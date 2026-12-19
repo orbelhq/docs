@@ -6,7 +6,8 @@ hero:
   text: Ship APIs at the speed of thought.
   tagline: A lightweight, open source framework for JSON APIs. One line per endpoint, strict from the first commit, ready for AI agents.
   image:
-    src: /mark.svg
+    light: /mark.svg
+    dark: /mark-dark.svg
     alt: Orbel
   actions:
     - theme: brand
