@@ -72,3 +72,32 @@ orbel migrate
 ```
 
 Each file runs in a transaction and is recorded in the `migrations` table, so it runs only once.
+
+```bash
+orbel make:migration create_orders   # creates database/migrations/0002_create_orders.sql
+orbel migrate:status                 # lists each file, applied (with its date) or pending
+```
+
+## Fake data
+
+Seeds fill the tables with fake rows, for demos and prototypes. Each file of `database/seeds/` receives
+`$seed`:
+
+```php
+// database/seeds/users.php
+use Orbel\Data\Fake;
+
+$seed->table('users', 10, fn (Fake $fake): array => [
+    'email' => $fake->email(),
+    'name' => $fake->name(),
+]);
+```
+
+```bash
+orbel db:seed
+```
+
+The rows go through the storage of the application: JSON files, or the SQL tables with
+`ORBEL_STORAGE=database`. `Fake` gives `name()`, `email()`, `word()`, `sentence()`, `number($min, $max)`,
+`boolean()`, `date()` and `pick([...])`. It gives the same values on every run, so a demo always looks the
+same. The callback also receives the number of the row, from 1: `fn (Fake $fake, int $n) => [...]`.

@@ -22,5 +22,8 @@ change) and adds the matching keys to `.env`. Run it again at any time to change
 | MySQL | `mysql:8.4` | `mysql:3306` |
 | Redis | `redis:7-alpine` | `redis:6379` |
 
+The `api` service has a health check on [`GET /health`](./responses#health), so `docker compose ps`
+shows when the API answers. `orbel down` stops the services and `orbel logs -f api` follows the logs.
+
 Data is kept in Docker volumes. To change the PHP version later, set `PHP_VERSION` in `.env`, then
 `docker compose build api`.
