@@ -4,8 +4,8 @@ import { withBase } from 'vitepress'
 
 <template>
   <div class="more">
-    <a :href="withBase('/php/0.x/releases')">Upgrade guide</a>
-    <a href="https://github.com/orbelhq/php-framework/blob/0.x/CHANGELOG.md" target="_blank" rel="noreferrer">Changelog</a>
+    <a :href="withBase('/php/1.x/releases')">Upgrade guide</a>
+    <a href="https://github.com/orbelhq/php-framework/blob/1.x/CHANGELOG.md" target="_blank" rel="noreferrer">Changelog</a>
     <a :href="withBase('/llms.txt')" target="_blank">llms.txt</a>
   </div>
 </template>

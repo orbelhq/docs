@@ -34,4 +34,4 @@ The tool takes the path parameters and the fields of the rules, runs the route w
 
 ## Upgrade
 
-Require `orbel/framework` `^0.3` and `orbel/capsule` `^0.3`. The [upgrade guide](/php/0.x/releases) lists the changes.
+Require `orbel/framework` `^0.3` and `orbel/capsule` `^0.3`. The [upgrade guide](/php/1.x/releases) lists the changes.

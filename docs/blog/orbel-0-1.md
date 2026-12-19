@@ -19,4 +19,4 @@ The first release of Orbel, a lightweight, API-first framework for PHP 8.2 and u
 - **Worker mode.** FrankenPHP by default, with no global state.
 - **Strict from the first commit.** `orbel check` runs the code style, PHPStan at the maximum level and the tests, in the CI as on your machine.
 
-Start with the [installation](/php/0.x/installation).
+Start with the [installation](/php/1.x/installation).

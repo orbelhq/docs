@@ -4,8 +4,8 @@ import { withBase } from 'vitepress'
 
 <template>
   <div class="announce">
-    <span>Orbel 0.7 is out<span class="long">: design the API, then try it in the browser</span>.</span>
-    <a :href="withBase('/blog/orbel-0-7')">Read the release notes</a>
+    <span>Orbel 1.0 is out<span class="long">: stable, supported until the end of 2028</span>.</span>
+    <a :href="withBase('/blog/orbel-1-0')">Read the release notes</a>
   </div>
 </template>
 
