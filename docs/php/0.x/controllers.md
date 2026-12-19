@@ -41,7 +41,7 @@ the API, so the model can change without breaking clients.
 
 | Return | Response |
 | --- | --- |
-| A `JsonResource` or `Paginated` | `200` with `{"data": ...}` |
+| A `Resource` or `Paginated` | `200` with `{"data": ...}` |
 | `Json::created($resource)` | `201` with `{"data": ...}` |
 | `null` (declared `: null`) | `204 No Content` |
 | A `ResponseInterface` | Sent as is |

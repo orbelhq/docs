@@ -11,7 +11,7 @@ A project created from `orbel/php` holds:
 | `bootstrap/app.php` | Builds the application once per worker: global middleware go here |
 | `public/index.php` | HTTP entry point |
 | `orbel` | The command line of the project |
-| `storage/` | JSON data, cache and logs |
+| `storage/` | JSON data and cache |
 | `compose.yaml`, `.devcontainer/` | Docker, written by Capsule |
 | `AGENTS.md`, `.ai/skills/`, `.mcp.json` | Instructions and tools for AI coding agents |
 

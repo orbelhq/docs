@@ -27,6 +27,7 @@ Each file of `config/` returns an array and receives `$env`:
 // config/app.php
 return [
     'name' => $env->get('APP_NAME', 'Orbel API'),
+    'env' => $env->get('APP_ENV', 'production'),
     'debug' => $env->bool('APP_DEBUG'),
 ];
 ```
@@ -35,5 +36,6 @@ A class asks for `Orbel\Config\Config` and reads a key with dots: `$config->stri
 `$config->bool('app.debug')`, `$config->get('mail.from')`. `Orbel\Config\Env` reads `.env` directly with
 `get()`, `bool()` and `int()`.
 
-With `app.debug` set to `true`, an unexpected error shows its message in the response. Keep it `false`
-in production.
+With `app.debug` set to `true`, an unexpected error shows its message in the response. Debug only works
+when `app.env` is not `production`: a prototype put online with `APP_ENV=production` never shows its errors,
+even with `APP_DEBUG=true` left in `.env`.
