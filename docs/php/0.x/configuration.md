@@ -16,7 +16,8 @@ APP_DEBUG=true
 | `APP_NAME`, `APP_ENV`, `APP_DEBUG` | `config/app.php` | `Orbel API`, `production`, `false` |
 | `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | [Database](./database) | `sqlite` |
 | `SESSION_LIFETIME` | [Sessions](./sessions), in seconds | `7200` |
-| `ORBEL_STORAGE_PATH` | Data and cache folder | `storage` |
+| `STORAGE_DRIVER`, `STORAGE_PATH` | Where [resources and repositories](./repositories) keep their rows (`json` or `database`), and the data and cache folder | `json`, `storage` |
+| `LOG_LEVEL` | [Logging](./logging): the lowest level written | `debug` |
 | `PHP_VERSION` | The Docker image | `8.4` |
 
 ## Config files

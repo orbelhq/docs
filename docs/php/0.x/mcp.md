@@ -15,9 +15,9 @@ Orbel speaks the Model Context Protocol in two ways, for two audiences.
 
 | Tool | Returns |
 | --- | --- |
-| `list-routes` | Every route with its version, rules, summary and handler |
+| `routes` | Every route with its version, rules, summary and handler |
 | `openapi` | The OpenAPI 3.1 document of the API |
-| `run-check` | The result of `orbel check`: style, static analysis and tests |
+| `check` | The result of `orbel check`: style, static analysis and tests |
 
 New projects declare it in `.mcp.json`, read by coding agents that support MCP:
 
@@ -35,7 +35,7 @@ A route already holds what an MCP tool needs: a description, an input schema (it
 response. Add `->mcp()` and the route becomes a tool of the endpoint `POST /mcp`:
 
 ```php
-$router->get('/products/{id:int}', [ProductController::class, 'show'])
+$router->get('/products/{id}', [ProductController::class, 'show'])
     ->summary('Show a product')
     ->description('Returns the product with its price in cents.')
     ->mcp();

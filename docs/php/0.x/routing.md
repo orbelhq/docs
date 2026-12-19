@@ -7,12 +7,12 @@ Routes live in `routes/v1.php`, `routes/v2.php`...: one file per version of the 
 // routes/v1.php
 use App\Users\UserController;
 
-$router->get('/users/{id:int}', [UserController::class, 'show'])
+$router->get('/users/{id}', [UserController::class, 'show'])
     ->summary('Show a user');
 $router->post('/users', [UserController::class, 'store'])
     ->summary('Create a user');
-$router->patch('/users/{id:int}', [UserController::class, 'update']);
-$router->delete('/users/{id:int}', [UserController::class, 'destroy']);
+$router->patch('/users/{id}', [UserController::class, 'update']);
+$router->delete('/users/{id}', [UserController::class, 'destroy']);
 ```
 
 The methods are `get`, `post`, `put`, `patch` and `delete`. A `HEAD` request uses the `GET` route.
@@ -34,13 +34,20 @@ Every option follows the route:
 
 | Type | Matches | Reaches the controller as |
 | --- | --- | --- |
-| `{id:int}` | Digits | `int` |
+| `{id}`, `{user_id}` (any name ending in `_id`) | Digits | `int` |
 | `{slug:slug}` | `my-post-2` | `string` |
-| `{id:uuid}` | A UUID | `string` |
+| `{key:uuid}` | A UUID | `string` |
 | `{name}` or `{name:string}` | Any segment | `string` |
 
-A path that matches no route gets a `404`; a path that exists with another method gets a `405` with the
-`Allow` header.
+## Methods
+
+| Request | Answer |
+| --- | --- |
+| `GET`, `POST`, `PUT`, `PATCH`, `DELETE` | The route of that method |
+| `HEAD` | The `GET` route, without the body |
+| `OPTIONS` | `204` with `Allow`, the methods of the path |
+| Another method on a known path | `405` with `Allow` |
+| An unknown path | `404` |
 
 ## Groups
 

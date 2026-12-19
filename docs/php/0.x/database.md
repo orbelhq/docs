@@ -98,6 +98,6 @@ orbel db:seed
 ```
 
 The rows go through the storage of the application: JSON files, or the SQL tables with
-`ORBEL_STORAGE=database`. `Fake` gives `name()`, `email()`, `word()`, `sentence()`, `number($min, $max)`,
+`STORAGE_DRIVER=database`. `Fake` gives `name()`, `email()`, `word()`, `sentence()`, `number($min, $max)`,
 `boolean()`, `date()` and `pick([...])`. It gives the same values on every run, so a demo always looks the
 same. The callback also receives the number of the row, from 1: `fn (Fake $fake, int $n) => [...]`.

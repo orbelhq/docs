@@ -42,6 +42,7 @@ const guide = (base: string) => [
       { text: 'Sessions', link: `${base}/sessions` },
       { text: 'Rate limiting', link: `${base}/rate-limiting` },
       { text: 'CORS', link: `${base}/cors` },
+      { text: 'Logging', link: `${base}/logging` },
     ],
   },
   {

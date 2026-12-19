@@ -12,7 +12,7 @@ After checking the credentials, start a session and return its token once:
 public function login(
     Input $input,
     Sessions $sessions,
-): ResponseInterface
+): TokenResource
 {
     $user = $this->users->authenticate(
         $input->string('email'),
@@ -22,7 +22,7 @@ public function login(
 
     $session = $sessions->start(['user_id' => $user->id]);
 
-    return Json::created(TokenResource::make($session));
+    return TokenResource::make($session); // a POST answers 201
 }
 ```
 

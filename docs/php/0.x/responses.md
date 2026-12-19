@@ -37,9 +37,10 @@ JSON fields are in `snake_case`. Every successful body uses one envelope:
 ## Status codes
 
 ```php
-return UserResource::make($user);                // 200
-return Json::created(UserResource::make($user)); // 201 Created
+return UserResource::make($user); // 200, or 201 Created for a POST
 ```
+
+A `POST` that returns a resource with an `id` also gets `Location`, such as `/v1/users/3`.
 
 An action that returns nothing (`void`), such as a delete, answers `204 No Content`.
 
