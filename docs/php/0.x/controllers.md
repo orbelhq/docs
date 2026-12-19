@@ -27,7 +27,7 @@ Orbel fills each parameter of a method, by name or by type, in this order:
 3. `ServerRequestInterface`: the PSR-7 request.
 4. A request attribute named after its class, such as `Session` behind `RequireSession`.
 5. `Page`: the requested page of a list (see [Responses](./responses#pagination)).
-6. Any class, built by the container: repositories, `Database`, `Cache`, your services.
+6. Any class, built by the container: repositories, `Database`, `Cache`, `LoggerInterface`, your services.
 7. The default value of the parameter.
 
 The constructor works the same way: declare the services a controller needs and the container builds
