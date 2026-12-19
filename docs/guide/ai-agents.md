@@ -21,6 +21,17 @@ recipes and the real state of the application without guessing.
 | `orbel-testing` | Write or fix HTTP tests |
 | `orbel-mcp` | Expose endpoints as MCP tools |
 
+## Install the skills for your agent
+
+The skills live in `.ai/skills`. `ai:install` copies them to `.claude/skills` and `.agents/skills`,
+where AI coding agents look for them:
+
+```bash
+./orbel ai:install
+```
+
+Run it again after you change a skill: it replaces the copies.
+
 ## One way to do each thing
 
 Orbel keeps one form for a route, a controller, an error and a response, so an agent has nothing to

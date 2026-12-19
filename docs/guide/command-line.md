@@ -14,6 +14,7 @@ Run every command with `orbel` (the global command) or `./orbel` (the project sc
 | `orbel migrate` | Apply the SQL migrations |
 | `orbel cache:clear` | Empty the cache |
 | `orbel mcp` | Start the development MCP server |
+| `orbel ai:install` | Copy the skills to the folders that AI agents read |
 | `orbel make:resource Product name:string price:int` | Create a domain: model, repository, resource, controller |
 | `orbel make:controller Order` | Create `src/Orders/OrderController.php` |
 | `orbel make:middleware RequireAdmin` | Create `src/Http/RequireAdmin.php` |
