@@ -58,6 +58,30 @@ public function index(Page $page): Paginated
 
 `collection()` also takes a plain list of models: `UserResource::collection($users)`.
 
+### Filter and sort
+
+Declare the filters of a list as rules of its route, and `sort` with the columns it accepts. The
+repository takes the validated input as is:
+
+```php
+$router->get('/users', [UserController::class, 'index'])
+    ->rules([
+        'role' => 'in:admin,member',
+        'sort' => 'in:id,-id,name,-name',
+    ]);
+
+public function index(Page $page, Input $input): Paginated
+{
+    $users = $this->users->paginate($page, $input);
+
+    return UserResource::collection($users);
+}
+```
+
+`GET /v1/users?role=admin&sort=-id` keeps the admins, newest first. A filter keeps the rows whose
+field equals the value; `-` before a column sorts in descending order. Any other value answers
+`422`, so only what the route declares reaches the storage.
+
 ```json
 {
   "data": [{"id": 21, "email": "..."}],

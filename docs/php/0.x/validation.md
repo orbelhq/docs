@@ -12,8 +12,10 @@ $router->post('/users', [UserController::class, 'store'])
     ]);
 ```
 
-For `POST`, `PUT`, `PATCH` and `DELETE`, the rules apply to the JSON body; for `GET`, to the query
-string. A body must be sent as `application/json`, otherwise the answer is `415`.
+For `POST`, `PUT`, `PATCH` and `DELETE`, the rules apply to the body; for `GET`, to the query
+string. A body is sent as `application/json`, or as `multipart/form-data` when it carries
+[files](./uploads); anything else answers `415`. The values of a query string or a form are text:
+`integer`, `numeric` and `boolean` fields get their type (`?user_id=3` gives `3`).
 
 ## Rules
 
@@ -23,8 +25,17 @@ string. A body must be sent as `application/json`, otherwise the answer is `415`
 | `nullable` | May be `null` |
 | `string`, `integer`, `numeric`, `boolean`, `array` | Has this JSON type |
 | `email` | Is a valid email address |
-| `min:n`, `max:n` | Has at least / at most `n` (characters for a string, items for an array, value for a number) |
+| `url` | Is an `http` or `https` URL |
+| `date` | Is a calendar date such as `2026-12-31` |
+| `uuid` | Is a UUID |
+| `min:n`, `max:n` | Has at least / at most `n` (characters for a string, items for an array, value for a number, KB for a file) |
 | `in:a,b,c` | Is one of the listed values |
+| `unique:users` | Is not already used by another row of the `users` table |
+| `file`, `image` | Is an uploaded file; `image` checks the content is JPEG, PNG, GIF or WebP |
+
+`unique` compares the field of the same name: `'email' => 'required|email|unique:users'` answers
+`The email field is already taken.` On `PATCH /users/{id}`, the user being changed keeps its own
+email.
 
 ## The `422` response
 

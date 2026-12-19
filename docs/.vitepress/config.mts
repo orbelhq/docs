@@ -31,6 +31,7 @@ const guide = (base: string) => [
       { text: 'Resources in one line', link: `${base}/resources` },
       { text: 'Models and repositories', link: `${base}/repositories` },
       { text: 'Database', link: `${base}/database` },
+      { text: 'File uploads', link: `${base}/uploads` },
     ],
   },
   {
