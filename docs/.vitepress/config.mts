@@ -1,58 +1,65 @@
 import { defineConfig } from 'vitepress'
 
-const guide = [
+// The guide of one version of the PHP framework. A new version (main, then 1.x) copies its folder.
+const guide = (base: string) => [
   {
     text: 'Getting started',
+    collapsed: false,
     items: [
-      { text: 'Installation', link: '/guide/installation' },
-      { text: 'Your first endpoint', link: '/guide/first-endpoint' },
-      { text: 'Project structure', link: '/guide/structure' },
-      { text: 'Configuration', link: '/guide/configuration' },
+      { text: 'Installation', link: `${base}/installation` },
+      { text: 'Your first endpoint', link: `${base}/first-endpoint` },
+      { text: 'Project structure', link: `${base}/structure` },
+      { text: 'Configuration', link: `${base}/configuration` },
     ],
   },
   {
     text: 'The API contract',
+    collapsed: true,
     items: [
-      { text: 'Routing', link: '/guide/routing' },
-      { text: 'Versioning', link: '/guide/versioning' },
-      { text: 'Validation', link: '/guide/validation' },
-      { text: 'Controllers', link: '/guide/controllers' },
-      { text: 'Responses and errors', link: '/guide/responses' },
-      { text: 'OpenAPI', link: '/guide/openapi' },
+      { text: 'Routing', link: `${base}/routing` },
+      { text: 'Versioning', link: `${base}/versioning` },
+      { text: 'Validation', link: `${base}/validation` },
+      { text: 'Controllers', link: `${base}/controllers` },
+      { text: 'Responses and errors', link: `${base}/responses` },
+      { text: 'OpenAPI', link: `${base}/openapi` },
     ],
   },
   {
     text: 'Data',
+    collapsed: true,
     items: [
-      { text: 'Resources in one line', link: '/guide/resources' },
-      { text: 'Models and repositories', link: '/guide/repositories' },
-      { text: 'Database', link: '/guide/database' },
+      { text: 'Resources in one line', link: `${base}/resources` },
+      { text: 'Models and repositories', link: `${base}/repositories` },
+      { text: 'Database', link: `${base}/database` },
     ],
   },
   {
     text: 'Services',
+    collapsed: true,
     items: [
-      { text: 'Middleware', link: '/guide/middleware' },
-      { text: 'Cache', link: '/guide/cache' },
-      { text: 'Sessions', link: '/guide/sessions' },
-      { text: 'Rate limiting', link: '/guide/rate-limiting' },
-      { text: 'CORS', link: '/guide/cors' },
+      { text: 'Middleware', link: `${base}/middleware` },
+      { text: 'Cache', link: `${base}/cache` },
+      { text: 'Sessions', link: `${base}/sessions` },
+      { text: 'Rate limiting', link: `${base}/rate-limiting` },
+      { text: 'CORS', link: `${base}/cors` },
     ],
   },
   {
     text: 'AI',
+    collapsed: true,
     items: [
-      { text: 'AI coding agents', link: '/guide/ai-agents' },
-      { text: 'MCP', link: '/guide/mcp' },
+      { text: 'AI coding agents', link: `${base}/ai-agents` },
+      { text: 'MCP', link: `${base}/mcp` },
     ],
   },
   {
     text: 'Tooling',
+    collapsed: true,
     items: [
-      { text: 'Command line', link: '/guide/command-line' },
-      { text: 'Testing', link: '/guide/testing' },
-      { text: 'Docker with Capsule', link: '/guide/docker' },
-      { text: 'Releases and upgrades', link: '/guide/releases' },
+      { text: 'Command line', link: `${base}/command-line` },
+      { text: 'Testing', link: `${base}/testing` },
+      { text: 'Docker with Capsule', link: `${base}/docker` },
+      { text: 'Releases and upgrades', link: `${base}/releases` },
     ],
   },
 ]
@@ -63,20 +70,41 @@ export default defineConfig({
   base: '/docs/',
   cleanUrls: true,
   lastUpdated: true,
-  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/docs/favicon.svg' }]],
+  srcExclude: ['README.md'],
+  markdown: { theme: { light: 'github-dark', dark: 'github-dark' } },
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/docs/favicon.svg' }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
+    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap' }],
+  ],
   themeConfig: {
     logo: { light: '/logo-light.svg', dark: '/logo-dark.svg', alt: 'Orbel' },
     siteTitle: false,
     nav: [
-      { text: 'Guide', link: '/guide/installation' },
-      { text: 'llms.txt', link: '/llms.txt', target: '_blank' },
-      { text: 'v0.3', items: [{ text: 'Changelog', link: 'https://github.com/orbelhq/php-framework/blob/0.x/CHANGELOG.md' }] },
+      { text: 'Framework', link: '/#framework' },
+      {
+        text: 'Products',
+        items: [
+          { text: 'Capsule', link: '/php/0.x/docker' },
+          { text: 'Station', link: 'https://github.com/orbelhq/station/releases' },
+          { text: 'CLI', link: 'https://github.com/orbelhq/cli' },
+        ],
+      },
+      { text: 'Docs', link: '/php/0.x/installation', activeMatch: '^/php/' },
+      { text: 'Blog', link: '/blog/', activeMatch: '^/blog/' },
+      {
+        text: 'Community',
+        items: [
+          { text: 'GitHub', link: 'https://github.com/orbelhq' },
+          { text: 'Contributing', link: 'https://github.com/orbelhq/php-framework/blob/0.x/CONTRIBUTING.md' },
+          { text: 'Code of conduct', link: 'https://github.com/orbelhq/.github/blob/main/CODE_OF_CONDUCT.md' },
+        ],
+      },
     ],
-    sidebar: { '/guide/': guide },
+    sidebar: { '/php/0.x/': guide('/php/0.x') },
     socialLinks: [{ icon: 'github', link: 'https://github.com/orbelhq' }],
     search: { provider: 'local' },
     editLink: { pattern: 'https://github.com/orbelhq/docs/edit/main/docs/:path' },
-    outline: [2, 3],
-    footer: { message: 'Released under the MIT License.' },
+    outline: { level: [2, 3], label: 'On this page' },
   },
 })
