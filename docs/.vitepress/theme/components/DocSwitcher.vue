@@ -144,7 +144,7 @@ function toggle(menu: 'language' | 'version') {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #b8b3a7;
+  background: #c4c4c8;
 }
 
 .dot.ok {

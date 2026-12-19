@@ -4,8 +4,8 @@ Orbel builds the OpenAPI 3.1 document of your API from the routes. Nothing else 
 parameters, request bodies, responses and errors come from the route declarations.
 
 ```bash
-./orbel openapi                              # print the document
-./orbel openapi --output=public/openapi.json # write it to a file
+orbel openapi                              # print the document
+orbel openapi --output=public/openapi.json # write it to a file
 ```
 
 | From the route | In the document |

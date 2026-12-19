@@ -8,6 +8,7 @@ import DocSwitcher from './components/DocSwitcher.vue'
 import HomePage from './components/HomePage.vue'
 import PostHeader from './components/PostHeader.vue'
 import SidebarLinks from './components/SidebarLinks.vue'
+import SiteFooter from './components/SiteFooter.vue'
 import './style.css'
 
 export default {
@@ -19,6 +20,7 @@ export default {
       'sidebar-nav-after': () => h(SidebarLinks),
       'aside-outline-before': () => h(CopyPage),
       'doc-before': () => h(PostHeader),
+      'layout-bottom': () => h(SiteFooter),
     }),
   enhanceApp({ app }) {
     app.component('HomePage', HomePage)

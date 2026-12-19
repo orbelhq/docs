@@ -1,4 +1,6 @@
 ---
+lastUpdated: false
+editLink: false
 title: Orbel 0.1
 description: Versioned routing, validation, RFC 9457 errors, worker mode, and one command to check it all.
 date: 2026-12-18T08:00:00Z

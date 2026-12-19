@@ -5,12 +5,15 @@ window. It allows 60 requests per minute by default.
 
 ```php
 // one route
-$router->post('/login', [AuthController::class, 'login'])->middleware(Throttle::class);
+$router->post('/login', [AuthController::class, 'login'])
+    ->middleware(Throttle::class);
 ```
 
 ```php
 // every route, with your own limits, in bootstrap/app.php
-$app->middleware(new Throttle($app->container()->make(Cache::class), requests: 120, seconds: 60));
+$cache = $app->container()->make(Cache::class);
+
+$app->middleware(new Throttle($cache, requests: 120, seconds: 60));
 ```
 
 Every response carries the `RateLimit-Limit`, `RateLimit-Remaining` and `RateLimit-Reset` headers.

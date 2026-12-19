@@ -17,7 +17,8 @@ resources (`UserResourceV2`), and keeps the other files of the domain shared.
 A client can also call a path without its prefix and choose the version with a header:
 
 ```bash
-curl http://localhost:8000/users/1 -H 'Accept-Version: 1'   # served by /v1/users/1
+# served by /v1/users/1
+curl http://localhost:8000/users/1 -H 'Accept-Version: 1'
 ```
 
 ## Deprecate a version

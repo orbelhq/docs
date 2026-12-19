@@ -51,7 +51,7 @@ field never reaches your code:
 public function store(Input $input): ResponseInterface
 {
     $input->all();             // every validated field
-    $input->string('name');    // typed getters: string(), int(), bool(), get()
+    $input->string('name');    // also int(), bool(), get()
     $input->has('role');
 }
 ```

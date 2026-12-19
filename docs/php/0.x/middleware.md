@@ -6,7 +6,8 @@ CORS, headers.
 ## For one route
 
 ```php
-$router->get('/me', [AccountController::class, 'me'])->middleware(RequireSession::class);
+$router->get('/me', [AccountController::class, 'me'])
+    ->middleware(RequireSession::class);
 ```
 
 Route middleware run after the route is matched, and before validation and the controller.
@@ -31,17 +32,22 @@ Pass an instance to choose its options.
 ## Write one
 
 ```bash
-./orbel make:middleware RequireAdmin   # src/Http/RequireAdmin.php
+orbel make:middleware RequireAdmin   # src/Http/RequireAdmin.php
 ```
 
 ```php
 final readonly class RequireAdmin implements MiddlewareInterface
 {
-    public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
+    public function process(
+        ServerRequestInterface $request,
+        RequestHandlerInterface $handler,
+    ): ResponseInterface
     {
         $session = $request->getAttribute(Session::class);
+        $admin = $session instanceof Session
+            && $session->get('role') === 'admin';
 
-        if (!$session instanceof Session || $session->get('role') !== 'admin') {
+        if (!$admin) {
             throw new HttpException(403, 'Admins only.');
         }
 

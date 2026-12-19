@@ -71,7 +71,7 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: true,
   srcExclude: ['README.md'],
-  markdown: { theme: { light: 'github-dark', dark: 'github-dark' } },
+  markdown: { theme: { light: 'github-light', dark: 'github-dark' } },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/docs/favicon.svg' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
@@ -104,6 +104,7 @@ export default defineConfig({
     sidebar: { '/php/0.x/': guide('/php/0.x') },
     socialLinks: [{ icon: 'github', link: 'https://github.com/orbelhq' }],
     search: { provider: 'local' },
+    lastUpdated: { formatOptions: { dateStyle: 'long' } },
     editLink: { pattern: 'https://github.com/orbelhq/docs/edit/main/docs/:path' },
     outline: { level: [2, 3], label: 'On this page' },
   },

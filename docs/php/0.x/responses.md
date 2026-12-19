@@ -31,9 +31,9 @@ JSON fields are in `snake_case`. Every successful body uses one envelope:
 ## Status codes
 
 ```php
-return new UserResource($user);              // 200
+return new UserResource($user);                // 200
 return Json::created(new UserResource($user)); // 201 Created
-return null;                                   // 204 No Content (method declared `: null`)
+return null;                                   // 204 No Content
 ```
 
 ## Pagination
@@ -44,7 +44,9 @@ A list asks for `Page`, read from `?page=2&per_page=20` (20 by default, 100 at m
 ```php
 public function index(Page $page): Paginated
 {
-    return $this->users->paginate($page)->map(fn (User $user) => new UserResource($user));
+    return $this->users
+        ->paginate($page)
+        ->map(fn (User $user) => new UserResource($user));
 }
 ```
 
@@ -61,14 +63,19 @@ Throw `Orbel\Http\HttpException` anywhere:
 
 ```php
 throw new HttpException(404, 'User 9 does not exist.');
-throw new HttpException(409, 'This email is taken.', ['field' => 'email']);
+throw new HttpException(409, 'Email taken.', ['field' => 'email']);
 ```
 
 Every error, from your code or from Orbel (`404`, `405`, `415`, `422`, `429`), is an RFC 9457
 problem details response with the type `application/problem+json`:
 
 ```json
-{"type": "about:blank", "title": "Not Found", "status": 404, "detail": "User 9 does not exist."}
+{
+  "type": "about:blank",
+  "title": "Not Found",
+  "status": 404,
+  "detail": "User 9 does not exist."
+}
 ```
 
 Any other exception becomes a `500`. Its message is shown only when `app.debug` is `true`.

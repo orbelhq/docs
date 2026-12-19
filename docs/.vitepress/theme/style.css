@@ -1,11 +1,20 @@
-/* Orbel theme: cream pages (60), ink text and code (30), orange for the main action only (10). */
+/* Orbel theme: white pages (60), ink text and code (30), orange for the main action only (10). */
 :root {
-  --o-bg: #f6f3ec;
+  --o-bg: #ffffff;
   --o-ink: #11131a;
   --o-deep: #11131a;
   --o-cream: #f6f3ec;
   --o-flare: #f2561c;
   --o-ion: #0f7a6e;
+  --code-bg: #fafafa;
+  --code-bar: #f4f4f5;
+  --code-line: #eaeaea;
+  --code-fg: #11131a;
+  --code-dim: #5e6270;
+  --code-mute: #8d909a;
+  --code-k: #b8400f;
+  --code-s: #0f7a6e;
+  --o-edge: clamp(23px, 5vw, 72px);
   --vp-layout-top-height: 40px;
   --vp-font-family-base: 'Geist', ui-sans-serif, system-ui, sans-serif;
   --vp-font-family-mono: 'Geist Mono', ui-monospace, monospace;
@@ -13,36 +22,44 @@
   --vp-c-brand-2: #b8400f;
   --vp-c-brand-3: #f2561c;
   --vp-c-brand-soft: rgba(242, 86, 28, 0.1);
-  --vp-c-bg: #f6f3ec;
-  --vp-c-bg-alt: #f6f3ec;
-  --vp-c-bg-elv: #fcfbf7;
-  --vp-c-bg-soft: #efeadf;
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-alt: #ffffff;
+  --vp-c-bg-elv: #fafafa;
+  --vp-c-bg-soft: #f4f4f5;
   --vp-c-text-1: #11131a;
   --vp-c-text-2: #5e6270;
   --vp-c-text-3: #8d909a;
-  --vp-c-divider: #e3ded2;
-  --vp-c-gutter: #e3ded2;
-  --vp-code-block-bg: #11131a;
-  --vp-code-block-color: #d6d8df;
-  --vp-code-copy-code-bg: #1a1d26;
+  --vp-c-divider: #eaeaea;
+  --vp-c-gutter: #eaeaea;
+  --vp-code-block-bg: #fafafa;
+  --vp-code-block-color: #11131a;
+  --vp-code-copy-code-bg: #f4f4f5;
   --vp-code-line-height: 1.8;
-  --vp-code-font-size: 0.86em;
-  --vp-code-bg: #fcfbf7;
+  --vp-code-font-size: 0.82em;
+  --vp-code-bg: #fafafa;
   --vp-code-color: #11131a;
   --vp-button-brand-bg: #f2561c;
   --vp-button-brand-hover-bg: #d14a14;
   --vp-button-brand-active-bg: #b8400f;
   --vp-custom-block-tip-border: transparent;
-  --vp-custom-block-tip-bg: #fcfbf7;
-  --vp-sidebar-bg-color: #f6f3ec;
-  --vp-nav-bg-color: #f6f3ec;
-  --vp-local-search-bg: #fcfbf7;
+  --vp-custom-block-tip-bg: #fafafa;
+  --vp-sidebar-bg-color: #ffffff;
+  --vp-nav-bg-color: #ffffff;
+  --vp-local-search-bg: #fafafa;
 }
 
 .dark {
   --o-bg: #0e1015;
   --o-ink: #f6f3ec;
   --o-ion: #3cc7b5;
+  --code-bg: #11131a;
+  --code-bar: #0b0d12;
+  --code-line: #232733;
+  --code-fg: #d6d8df;
+  --code-dim: #9ea2ad;
+  --code-mute: #6b7080;
+  --code-k: #ff8a5c;
+  --code-s: #7fd8cb;
   --vp-c-brand-1: #ff8a5c;
   --vp-c-brand-2: #f2561c;
   --vp-c-bg: #0e1015;
@@ -55,6 +72,8 @@
   --vp-c-divider: #242833;
   --vp-c-gutter: #242833;
   --vp-code-block-bg: #14171e;
+  --vp-code-block-color: #d6d8df;
+  --vp-code-copy-code-bg: #1a1d26;
   --vp-code-bg: #14171e;
   --vp-code-color: #f6f3ec;
   --vp-sidebar-bg-color: #0e1015;
@@ -97,7 +116,18 @@ h4 {
 
 .VPNavBar {
   backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+/* One hairline under the whole bar, drawn above its children so nothing hides part of it. */
+.VPNavBar::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  height: 1px;
+  background: var(--vp-c-divider);
+  content: '';
 }
 
 .VPNavBar .divider {
@@ -197,17 +227,55 @@ h4 {
 }
 
 .vp-doc :not(pre) > code {
-  padding: 1px 6px;
-  border: 1px solid var(--vp-c-divider);
+  padding: 2px 5px;
   border-radius: 4px;
+  background: var(--vp-c-bg-soft);
+}
+
+.vp-doc h2 code,
+.vp-doc h3 code {
+  padding: 0;
+  background: none;
+  font-size: 0.9em;
+}
+
+/* A code group reads as one box: its tabs sit on top of the code. */
+.vp-doc .vp-code-group .tabs {
+  border-radius: 10px 10px 0 0;
+  background: var(--vp-c-bg-soft);
+  box-shadow: inset 0 0 0 1px var(--vp-c-divider);
+}
+
+.vp-doc .vp-code-group div[class*='language-'] {
+  margin-top: 0 !important;
+  border-radius: 0 0 10px 10px !important;
+  box-shadow:
+    inset 1px 0 0 var(--vp-c-divider),
+    inset -1px 0 0 var(--vp-c-divider),
+    inset 0 -1px 0 var(--vp-c-divider);
+}
+
+.dark .vp-doc .vp-code-group .tabs,
+.dark .vp-doc .vp-code-group div[class*='language-'] {
+  box-shadow: none;
+}
+
+/* Blog posts end closer to the footer. */
+.VPDoc:not(.has-sidebar) {
+  padding-bottom: 96px !important;
 }
 
 .vp-doc div[class*='language-'] {
   border-radius: 10px !important;
+  box-shadow: inset 0 0 0 1px var(--vp-c-divider);
+}
+
+.dark .vp-doc div[class*='language-'] {
+  box-shadow: none;
 }
 
 .vp-doc div[class*='language-'] > span.lang {
-  color: #7d8190;
+  color: var(--vp-c-text-3);
   font-family: var(--vp-font-family-mono);
 }
 
@@ -250,7 +318,60 @@ h4 {
 }
 
 .pager-link {
+  border-color: var(--vp-c-divider) !important;
   border-radius: 10px !important;
+  transition: border-color 0.15s;
+}
+
+.pager-link:hover {
+  border-color: var(--vp-c-text-3) !important;
+}
+
+.pager-link .desc {
+  color: var(--vp-c-text-3) !important;
+  font-size: 13px !important;
+}
+
+.pager-link .title {
+  color: var(--vp-c-text-1) !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+}
+
+.VPDocFooter .edit-link-button {
+  color: var(--vp-c-text-2) !important;
+  font-weight: 400 !important;
+}
+
+.VPDocFooter .edit-link-button:hover {
+  color: var(--vp-c-text-1) !important;
+}
+
+.VPDocFooter .last-updated-text {
+  color: var(--vp-c-text-3) !important;
+  font-weight: 400 !important;
+}
+
+/* On small screens, code blocks and tables stay inside the text column. */
+@media (max-width: 639px) {
+  .vp-doc div[class*='language-'],
+  .vp-doc .vp-code-group {
+    margin-inline: 0 !important;
+  }
+
+  .vp-doc .vp-code-group .tabs {
+    margin-inline: 0 !important;
+    padding-inline: 12px !important;
+  }
+
+  .vp-doc table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .vp-doc td:first-child {
+    white-space: nowrap;
+  }
 }
 
 /* Home and blog: a framed grid of sections */
@@ -261,7 +382,7 @@ h4 {
 }
 
 .o-sec {
-  padding: clamp(56px, 7vw, 104px) clamp(20px, 5vw, 72px);
+  padding: clamp(56px, 7vw, 104px) var(--o-edge);
   border-bottom: 1px solid var(--vp-c-divider);
 }
 
@@ -350,5 +471,39 @@ h4 {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+}
+
+/* Without a sidebar, the bar lines up with the page frame: logo and icons on the content edges. */
+.VPNavBar:not(.has-sidebar) .wrapper {
+  padding-inline: 0;
+}
+
+.VPNavBar:not(.has-sidebar) .container {
+  max-width: 1280px;
+  padding-inline: calc(var(--o-edge) + 1px);
+}
+
+/* The menu icon ends on the content edge, like the GitHub icon on wide screens. */
+.VPNavBar:not(.has-sidebar) .VPNavBarHamburger {
+  margin-right: -24px;
+}
+
+/* In the docs, the search box starts on the left edge of the text column. */
+@media (min-width: 960px) {
+  .VPNavBar.has-sidebar .VPNavBarSearch {
+    padding-left: calc(max(64px, (100vw - 272px - 688px) / 2) - 13px);
+  }
+}
+
+@media (min-width: 1280px) {
+  .VPNavBar.has-sidebar .VPNavBarSearch {
+    padding-left: calc(max(64px, (100vw - 272px - 992px) / 2 + 24px) - 13px);
+  }
+}
+
+@media (min-width: 1440px) {
+  .VPNavBar.has-sidebar .VPNavBarSearch {
+    padding-left: 99px;
   }
 }

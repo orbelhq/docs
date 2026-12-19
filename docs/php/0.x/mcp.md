@@ -4,14 +4,14 @@ Orbel speaks the Model Context Protocol in two ways, for two audiences.
 
 | | Development server | API exposed as MCP |
 | --- | --- | --- |
-| Started by | `./orbel mcp` | `->mcp()` on a route |
+| Started by | `orbel mcp` | `->mcp()` on a route |
 | For | The agent that writes the project | The agents that use your API |
 | Exposes | Routes, OpenAPI, `orbel check` | The endpoints you choose, as tools |
 | Runs | On your machine, over stdio | In the application, on `POST /mcp` |
 
 ## The development server
 
-`./orbel mcp` serves these tools over stdio:
+`orbel mcp` serves these tools over stdio:
 
 | Tool | Returns |
 | --- | --- |
@@ -55,5 +55,5 @@ Nothing is exposed without `->mcp()`. A call runs the route with the headers of 
 through the same middleware and validation as any request: a route behind `RequireSession` needs the
 same `Authorization: Bearer` header on `/mcp`. Protect every route that modifies data.
 
-The endpoint uses the Streamable HTTP transport with JSON responses. `./orbel routes --json` shows
+The endpoint uses the Streamable HTTP transport with JSON responses. `orbel routes --json` shows
 which routes are exposed (`"mcp": true`).

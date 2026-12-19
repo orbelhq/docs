@@ -6,7 +6,7 @@ An endpoint is one line in a routes file, one controller method and one test. Th
 ## 1. Create the domain
 
 ```bash
-./orbel make:resource Product name:string price:int
+orbel make:resource Product name:string price:int
 ```
 
 It writes `src/Products/` with four files, all named after the model:
@@ -30,7 +30,10 @@ $router->get('/products/{id:int}', [ProductController::class, 'show'])
 
 $router->post('/products', [ProductController::class, 'store'])
     ->summary('Create a product')
-    ->rules(['name' => 'required|string|max:120', 'price' => 'required|integer|min:0']);
+    ->rules([
+        'name' => 'required|string|max:120',
+        'price' => 'required|integer|min:0',
+    ]);
 ```
 
 ## 3. Read the controller
@@ -43,14 +46,16 @@ final readonly class ProductController
     public function show(int $id): ProductResource
     {
         $product = $this->products->find($id)
-            ?? throw new HttpException(404, sprintf('Product %d does not exist.', $id));
+            ?? throw new HttpException(404, "No product $id.");
 
         return new ProductResource($product);
     }
 
     public function store(Input $input): ResponseInterface
     {
-        return Json::created(new ProductResource($this->products->create($input->all())));
+        $product = $this->products->create($input->all());
+
+        return Json::created(new ProductResource($product));
     }
 }
 ```
@@ -65,7 +70,7 @@ What Orbel does for you:
 ## 4. Test it
 
 ```bash
-./orbel make:test Product
+orbel make:test Product
 ```
 
-Write each case in `tests/Feature/ProductsTest.php` (see [Testing](./testing)), then run `./orbel check`.
+Write each case in `tests/Feature/ProductsTest.php` (see [Testing](./testing)), then run `orbel check`.
