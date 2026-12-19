@@ -1,4 +1,6 @@
 ---
+lastUpdated: false
+editLink: false
 title: The orbel command, on Homebrew
 description: Install the global command once, create projects anywhere, and run each project's own commands.
 date: 2026-12-18T12:00:00Z

@@ -16,7 +16,7 @@ DB_USERNAME=app
 DB_PASSWORD=secret
 ```
 
-With Docker, `./orbel capsule:install --with=postgres` adds the service and these keys.
+With Docker, `orbel capsule:install --with=postgres` adds the service and these keys.
 
 ## Queries
 
@@ -29,7 +29,11 @@ final readonly class ProductRepository
 
     public function cheap(int $max): array
     {
-        return $this->db->select('SELECT * FROM products WHERE price <= :max', ['max' => $max], Product::class);
+        return $this->db->select(
+            'SELECT * FROM products WHERE price <= :max',
+            ['max' => $max],
+            Product::class,
+        );
     }
 }
 ```
@@ -64,7 +68,7 @@ CREATE TABLE products (
 ```
 
 ```bash
-./orbel migrate
+orbel migrate
 ```
 
 Each file runs in a transaction and is recorded in the `migrations` table, so it runs only once.

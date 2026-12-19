@@ -11,7 +11,8 @@ final readonly class UserController
 
     public function show(int $id): UserResource
     {
-        $user = $this->users->find($id) ?? throw new HttpException(404, "User $id does not exist.");
+        $user = $this->users->find($id)
+            ?? throw new HttpException(404, "User $id does not exist.");
 
         return new UserResource($user);
     }
@@ -45,4 +46,4 @@ the API, so the model can change without breaking clients.
 | `null` (declared `: null`) | `204 No Content` |
 | A `ResponseInterface` | Sent as is |
 
-Create an empty controller with `./orbel make:controller Order` (`src/Orders/OrderController.php`).
+Create an empty controller with `orbel make:controller Order` (`src/Orders/OrderController.php`).

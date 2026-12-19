@@ -18,11 +18,12 @@ deprecated in a minor version (with an `E_USER_DEPRECATED` notice) and removed i
 Update the three packages together:
 
 ```bash
-composer require orbel/framework:^0.3 && composer require --dev orbel/capsule:^0.3
+composer require orbel/framework:^0.3
+composer require --dev orbel/capsule:^0.3
 ```
 
 Then read the matching section of
-[UPGRADE.md](https://github.com/orbelhq/php-framework/blob/0.x/UPGRADE.md) and run `./orbel check`.
+[UPGRADE.md](https://github.com/orbelhq/php-framework/blob/0.x/UPGRADE.md) and run `orbel check`.
 
 Every change is listed in the
 [changelog](https://github.com/orbelhq/php-framework/blob/0.x/CHANGELOG.md).

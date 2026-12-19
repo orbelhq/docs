@@ -1,6 +1,6 @@
 # Command line
 
-Run every command with `orbel` (the global command) or `./orbel` (the project script). Each one accepts
+Run every command with `orbel`, the global command: inside a project, it runs the project's own commands. Each one accepts
 `--json` and then prints a single JSON document for tools and AI agents.
 
 | Command | What it does |
@@ -28,7 +28,7 @@ Every generated file passes `orbel check` without a change.
 ## Your own commands
 
 ```bash
-./orbel make:command SendReport
+orbel make:command SendReport
 ```
 
 Then list the class in your `composer.json`:
@@ -43,5 +43,5 @@ Then list the class in your `composer.json`:
 }
 ```
 
-`./orbel send-report` now runs it, and `./orbel list` shows it. Packages declare their commands the
+`orbel send-report` now runs it, and `orbel list` shows it. Packages declare their commands the
 same way.

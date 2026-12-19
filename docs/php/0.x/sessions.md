@@ -9,9 +9,15 @@ leak sessions. Nothing is kept in a global, so sessions work in worker mode.
 After checking the credentials, start a session and return its token once:
 
 ```php
-public function login(Input $input, Sessions $sessions): ResponseInterface
+public function login(
+    Input $input,
+    Sessions $sessions,
+): ResponseInterface
 {
-    $user = $this->users->authenticate($input->string('email'), $input->string('password'))
+    $user = $this->users->authenticate(
+        $input->string('email'),
+        $input->string('password'),
+    )
         ?? throw new HttpException(401, 'Wrong email or password.');
 
     $session = $sessions->start(['user_id' => $user->id]);
@@ -23,7 +29,8 @@ public function login(Input $input, Sessions $sessions): ResponseInterface
 ## Protect a route
 
 ```php
-$router->get('/me', [AccountController::class, 'me'])->middleware(RequireSession::class);
+$router->get('/me', [AccountController::class, 'me'])
+    ->middleware(RequireSession::class);
 ```
 
 ```bash
@@ -36,7 +43,9 @@ controller asks for the `Session`:
 ```php
 public function me(Session $session): UserResource
 {
-    return new UserResource($this->users->find($session->get('user_id')));
+    $user = $this->users->find($session->get('user_id'));
+
+    return new UserResource($user);
 }
 ```
 

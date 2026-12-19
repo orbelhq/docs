@@ -4,8 +4,8 @@ Capsule (`orbel/capsule`, installed in every new project) is the Docker environm
 the only thing to install on your machine.
 
 ```bash
-./orbel capsule:install --php=8.4 --with=postgres,redis
-./orbel up
+orbel capsule:install --php=8.4 --with=postgres,redis
+orbel up
 ```
 
 `capsule:install` writes `compose.yaml` (FrankenPHP in worker mode, code mounted and reloaded on every

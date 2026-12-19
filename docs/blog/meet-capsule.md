@@ -1,4 +1,6 @@
 ---
+lastUpdated: false
+editLink: false
 title: Meet Capsule
 description: The Docker environment of Orbel projects, in one command.
 date: 2026-12-18T18:00:00Z
@@ -13,8 +15,8 @@ Capsule is the Docker environment of Orbel projects. One command picks your PHP 
 
 ```bash
 composer require orbel/capsule --dev
-./orbel capsule:install --php=8.4 --with=postgres,redis
-./orbel up
+orbel capsule:install --php=8.4 --with=postgres,redis
+orbel up
 ```
 
 `capsule:install` writes a `compose.yaml` and the matching `.env` values, on FrankenPHP images. Capsule ships the same minor as the framework. Read [Docker with Capsule](/php/0.x/docker) for every option.

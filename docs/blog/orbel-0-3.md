@@ -1,4 +1,6 @@
 ---
+lastUpdated: false
+editLink: false
 title: 'Orbel 0.3: your API, as MCP tools'
 description: An MCP server for the agents that write your project, routes exposed as tools with one method, and the make commands.
 date: 2026-12-19T12:00:00Z
@@ -20,7 +22,8 @@ Orbel 0.3 makes the framework speak MCP, the protocol AI agents use to call tool
 Add `->mcp()` to a route and it becomes a tool of the endpoint `POST /mcp`:
 
 ```php
-$router->get('/products/{id}', [ProductController::class, 'show'])->mcp();
+$router->get('/products/{id}', [ProductController::class, 'show'])
+    ->mcp();
 ```
 
 The tool takes the path parameters and the fields of the rules, runs the route with its middleware and validation, and returns its response. `GET` routes are marked read-only. A resource exposes some of its actions with `$router->resource('/orders', Order::class)->mcp(['index', 'show'])`.

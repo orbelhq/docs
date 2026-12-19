@@ -1,4 +1,6 @@
 ---
+lastUpdated: false
+editLink: false
 title: 'Orbel 0.2: data, cache and sessions'
 description: Resources in one line, raw SQL with migrations, a cache, Bearer sessions, rate limiting, CORS and OpenAPI.
 date: 2026-12-18T16:00:00Z

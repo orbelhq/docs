@@ -7,8 +7,10 @@ Routes live in `routes/v1.php`, `routes/v2.php`...: one file per version of the 
 // routes/v1.php
 use App\Users\UserController;
 
-$router->get('/users/{id:int}', [UserController::class, 'show'])->summary('Show a user');
-$router->post('/users', [UserController::class, 'store'])->summary('Create a user');
+$router->get('/users/{id:int}', [UserController::class, 'show'])
+    ->summary('Show a user');
+$router->post('/users', [UserController::class, 'store'])
+    ->summary('Create a user');
 $router->patch('/users/{id:int}', [UserController::class, 'update']);
 $router->delete('/users/{id:int}', [UserController::class, 'destroy']);
 ```
@@ -44,13 +46,14 @@ A path that matches no route gets a `404`; a path that exists with another metho
 
 ```php
 $router->group('admin', function ($router) {
-    $router->get('/stats', [StatsController::class, 'index']); // GET /v1/admin/stats
+    // GET /v1/admin/stats
+    $router->get('/stats', [StatsController::class, 'index']);
 });
 ```
 
 ## List the routes
 
 ```bash
-./orbel routes          # a table
-./orbel routes --json   # method, path, version, handler, summary, rules and mcp of each route
+orbel routes          # a table
+orbel routes --json   # every field of each route, as JSON
 ```

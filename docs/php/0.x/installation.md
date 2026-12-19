@@ -13,7 +13,8 @@ brew install orbelhq/tap/orbel
 ```
 
 ```bash [Script (Linux, macOS)]
-curl -fsSL https://raw.githubusercontent.com/orbelhq/cli/0.x/install.sh | sh
+curl -fsSL \
+  https://raw.githubusercontent.com/orbelhq/cli/0.x/install.sh | sh
 ```
 
 :::
@@ -43,7 +44,9 @@ curl -X POST http://localhost:8000/v1/users \
 ```
 
 Without the `orbel` command, Composer creates the same project: `composer create-project orbel/php my-api`.
-Inside a project, `./orbel` runs the same commands as `orbel`.
+
+Every command in this documentation is typed as `orbel <command>`. The `orbel` command comes from the
+global install above (Homebrew or the script): inside a project, it runs that project's commands.
 
 ## Without Docker
 
@@ -51,13 +54,13 @@ Install the dependencies and start the PHP built-in server:
 
 ```bash
 composer install
-./orbel serve
+orbel serve
 ```
 
 ## Check your work
 
 ```bash
-./orbel check
+orbel check
 ```
 
 It runs the code style, PHPStan at max level and the tests. A change is done when it passes; the CI of

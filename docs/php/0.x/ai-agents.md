@@ -6,8 +6,8 @@ recipes and the real state of the application without guessing.
 | File | Role |
 | --- | --- |
 | `AGENTS.md` | The single source of the project rules: commands, where code goes, names, limits. `CLAUDE.md` points to it. |
-| `.ai/skills/<name>/SKILL.md` | Step-by-step recipes, each ending with `./orbel check` |
-| `.mcp.json` | Declares the development MCP server, `./orbel mcp` |
+| `.ai/skills/<name>/SKILL.md` | Step-by-step recipes, each ending with `orbel check` |
+| `.mcp.json` | Declares the development MCP server, `orbel mcp` |
 
 ## Skills
 
@@ -27,7 +27,7 @@ The skills live in `.ai/skills`. `ai:install` copies them to `.claude/skills` an
 where AI coding agents look for them:
 
 ```bash
-./orbel ai:install
+orbel ai:install
 ```
 
 Run it again after you change a skill: it replaces the copies.
@@ -35,9 +35,9 @@ Run it again after you change a skill: it replaces the copies.
 ## One way to do each thing
 
 Orbel keeps one form for a route, a controller, an error and a response, so an agent has nothing to
-choose. Every command accepts `--json`, and `./orbel check` returns each failure with its file and line:
+choose. Every command accepts `--json`, and `orbel check` returns each failure with its file and line:
 an agent runs it after each change, exactly as the CI does.
 
 ```bash
-./orbel check --json
+orbel check --json
 ```

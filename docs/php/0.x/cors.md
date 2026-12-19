@@ -6,8 +6,11 @@ middleware first, in `bootstrap/app.php`:
 ```php
 use Orbel\Cors\Cors;
 
-$app->middleware(Cors::class);                                   // any origin
-$app->middleware(new Cors(['https://app.example.com']));         // a list of origins
+// any origin
+$app->middleware(Cors::class);
+
+// a list of origins
+$app->middleware(new Cors(['https://app.example.com']));
 ```
 
 It answers preflight `OPTIONS` requests itself and adds the CORS headers to every other response,

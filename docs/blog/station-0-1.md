@@ -1,4 +1,6 @@
 ---
+lastUpdated: false
+editLink: false
 title: 'Station 0.1: Orbel projects in one click'
 description: A desktop app that runs your projects with nothing else to install, on macOS, Linux and Windows.
 date: 2026-12-18T22:00:00Z

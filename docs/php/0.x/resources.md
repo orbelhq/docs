@@ -30,7 +30,7 @@ Once it needs business logic, generate a real domain with the same fields and re
 classic routes:
 
 ```bash
-./orbel make:resource Product name:string price:int
+orbel make:resource Product name:string price:int
 ```
 
 See [Your first endpoint](./first-endpoint).

@@ -6,11 +6,18 @@ worker. Ask for `Cache` (or `Psr\SimpleCache\CacheInterface`) in a constructor.
 ```php
 final readonly class StatsService
 {
-    public function __construct(private Cache $cache, private Database $db) {}
+    public function __construct(
+        private Cache $cache,
+        private Database $db,
+    ) {}
 
     public function totals(): array
     {
-        return $this->cache->remember('stats.totals', 300, fn () => $this->db->select('SELECT ...'));
+        return $this->cache->remember(
+            'stats.totals',
+            300,
+            fn () => $this->db->select('SELECT ...'),
+        );
     }
 }
 ```
@@ -22,7 +29,7 @@ seconds. The PSR-16 methods are all there: `get`, `set`, `has`, `delete`, `clear
 A key is any non-empty string without `{}()/\@:`. Empty the cache with:
 
 ```bash
-./orbel cache:clear
+orbel cache:clear
 ```
 
 Sessions and rate limiting are stored in the cache too.
