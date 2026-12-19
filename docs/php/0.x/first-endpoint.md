@@ -48,14 +48,14 @@ final readonly class ProductController
         $product = $this->products->find($id)
             ?? throw new HttpException(404, "No product $id.");
 
-        return new ProductResource($product);
+        return ProductResource::make($product);
     }
 
     public function store(Input $input): ResponseInterface
     {
         $product = $this->products->create($input->all());
 
-        return Json::created(new ProductResource($product));
+        return Json::created(ProductResource::make($product));
     }
 }
 ```

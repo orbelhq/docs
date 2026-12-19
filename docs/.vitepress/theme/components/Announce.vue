@@ -4,8 +4,8 @@ import { withBase } from 'vitepress'
 
 <template>
   <div class="announce">
-    <span>Orbel 0.3 is out<span class="long">: your API, as MCP tools</span>.</span>
-    <a :href="withBase('/blog/orbel-0-3')">Read the release notes</a>
+    <span>Orbel 0.5 is out<span class="long">: from prototype to demo, faster</span>.</span>
+    <a :href="withBase('/blog/orbel-0-5')">Read the release notes</a>
   </div>
 </template>
 

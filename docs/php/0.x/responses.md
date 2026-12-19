@@ -3,24 +3,30 @@
 ## Resources
 
 A resource turns a model into the JSON the API promises. It hides internal fields and adds computed ones.
+It extends `Orbel\Http\Resource` and only writes `toArray()`: `$this->email` reads the field of the
+model, and `$this->model` is the model itself.
 
 ```php
-use Orbel\Http\JsonResource;
+use Orbel\Http\Resource;
 
-final readonly class UserResource implements JsonResource
+/**
+ * @extends Resource<User>
+ */
+final class UserResource extends Resource
 {
-    public function __construct(private User $user) {}
-
     public function toArray(): array
     {
         return [
-            'id' => $this->user->id,
-            'email' => $this->user->email,
-            'display_name' => ucfirst($this->user->name),
+            'id' => $this->id,
+            'email' => $this->email,
+            'display_name' => ucfirst($this->name),
         ];
     }
 }
 ```
+
+The `@extends Resource<User>` line tells PHPStan which model the resource wraps, so `$this->email` is
+typed. Reading a field the model does not have throws an error.
 
 JSON fields are in `snake_case`. Every successful body uses one envelope:
 
@@ -31,24 +37,24 @@ JSON fields are in `snake_case`. Every successful body uses one envelope:
 ## Status codes
 
 ```php
-return new UserResource($user);                // 200
-return Json::created(new UserResource($user)); // 201 Created
-return null;                                   // 204 No Content
+return UserResource::make($user);                // 200
+return Json::created(UserResource::make($user)); // 201 Created
+return null;                                     // 204 No Content
 ```
 
 ## Pagination
 
-A list asks for `Page`, read from `?page=2&per_page=20` (20 by default, 100 at most), and returns a
-`Paginated` list:
+A list asks for `Page`, read from `?page=2&per_page=20` (20 by default, 100 at most), and wraps the page
+of the repository with `collection()`, which keeps the pagination:
 
 ```php
 public function index(Page $page): Paginated
 {
-    return $this->users
-        ->paginate($page)
-        ->map(fn (User $user) => new UserResource($user));
+    return UserResource::collection($this->users->paginate($page));
 }
 ```
+
+`collection()` also takes a plain list of models: `UserResource::collection($users)`.
 
 ```json
 {
@@ -79,3 +85,24 @@ problem details response with the type `application/problem+json`:
 ```
 
 Any other exception becomes a `500`. Its message is shown only when `app.debug` is `true`.
+
+## Request ID
+
+Every response carries an `X-Request-Id` header. When the client sends a safe id (up to 64 letters,
+digits, `.`, `_` or `-`), Orbel keeps it; otherwise it creates a random one. A controller can ask for it:
+
+```php
+public function show(int $id, RequestId $requestId): UserResource
+```
+
+With `APP_DEBUG=true`, the server also writes one line per request on `stderr`, without the query
+string:
+
+```
+19:40:01 GET /v1/users 200 3.1 ms 9f2c1ab3e4d5f607
+```
+
+## Health
+
+`GET /health` answers `200` with `{"data": {"status": "ok"}}`. It runs before every middleware, so a
+load balancer or a container check is never throttled nor asked for a session.

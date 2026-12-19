@@ -9,6 +9,8 @@ routes/
 └── v2.php   → /v2/...
 ```
 
+`orbel version:new` starts the next version: it copies the last `routes/vN.php` to `routes/vN+1.php`.
+
 A version that changes only a few endpoints declares those in `v2.php` with new controllers or
 resources (`UserResourceV2`), and keeps the other files of the domain shared.
 
@@ -23,7 +25,14 @@ curl http://localhost:8000/users/1 -H 'Accept-Version: 1'
 
 ## Deprecate a version
 
-Announce the end of a version in `bootstrap/app.php`:
+Announce the end of a version with one command:
+
+```bash
+orbel version:deprecate 1 --sunset=2027-07-01
+```
+
+It writes the dates in `config/versions.php` (deprecated today, removed at the sunset date), which the
+application reads. You can also set them in code, in `bootstrap/app.php`:
 
 ```php
 $app = Application::create(dirname(__DIR__));

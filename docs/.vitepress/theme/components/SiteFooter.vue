@@ -44,7 +44,7 @@ const framed = computed(() => frontmatter.value.layout === 'page')
           <a href="https://github.com/orbelhq/.github/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
         </div>
       </div>
-      <div class="legal"><span>© 2026 Orbel</span><span>PHP 0.3 · Go and Rust in design</span></div>
+      <div class="legal"><span>© 2026 Orbel</span><span>PHP 0.5 · Go and Rust in design</span></div>
     </footer>
   </div>
 </template>

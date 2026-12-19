@@ -37,7 +37,7 @@ const ai = [
 const step = (index: number): number => 45 + (index - 1) * 60
 
 const langs = [
-  { name: 'PHP', state: 'Available', ok: true, text: 'The framework, its skeleton and Capsule, at version 0.3.', code: 'composer create-project orbel/php' },
+  { name: 'PHP', state: 'Available', ok: true, text: 'The framework, its skeleton and Capsule, at version 0.5.', code: 'composer create-project orbel/php' },
   { name: 'Go', state: 'In design', ok: false, text: 'The same conventions, built on the standard library.', code: 'github.com/orbelhq/go-framework' },
   { name: 'Rust', state: 'In design', ok: false, text: 'The same conventions, built on axum, as the orbel crate.', code: 'cargo add orbel' },
 ]

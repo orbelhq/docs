@@ -22,7 +22,7 @@ public function login(
 
     $session = $sessions->start(['user_id' => $user->id]);
 
-    return Json::created(new TokenResource($session->token));
+    return Json::created(TokenResource::make($session));
 }
 ```
 
@@ -45,7 +45,7 @@ public function me(Session $session): UserResource
 {
     $user = $this->users->find($session->get('user_id'));
 
-    return new UserResource($user);
+    return UserResource::make($user);
 }
 ```
 
@@ -61,3 +61,20 @@ public function logout(Session $session, Sessions $sessions): null
 ```
 
 A session lasts `SESSION_LIFETIME` seconds (2 hours by default).
+
+## Cookies for browsers
+
+For an API called by a browser page, set `SESSION_COOKIE=true` in `.env`. `RequireSession` then also
+accepts the `orbel_session` cookie, and the login answer sets it:
+
+```php
+return Json::created(TokenResource::make($session))
+    ->withHeader('Set-Cookie', $sessions->cookie($session));
+```
+
+The cookie is `HttpOnly`, `Secure` and `SameSite=Lax`. `$sessions->cookie(null)` gives the header that
+removes it, for the logout.
+
+A request sent with the cookie that is not `GET`, `HEAD` or `OPTIONS` must carry the CSRF token of the
+session in `X-CSRF-Token`, otherwise the answer is `403`. Give the token to the page with the login
+answer, from `$session->csrf()`. The bearer token works as before and needs no CSRF token.

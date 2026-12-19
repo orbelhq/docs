@@ -14,7 +14,7 @@ final readonly class UserController
         $user = $this->users->find($id)
             ?? throw new HttpException(404, "User $id does not exist.");
 
-        return new UserResource($user);
+        return UserResource::make($user);
     }
 }
 ```

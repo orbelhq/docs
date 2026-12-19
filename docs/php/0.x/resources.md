@@ -18,7 +18,9 @@ $router->resource('products', [
 | `PATCH /v1/products/{id}` | `update` | `200`, same rules but every field optional |
 | `DELETE /v1/products/{id}` | `destroy` | `204`, or `404` |
 
-Rows are stored in `storage/data/products.json`, with an `id`. A third argument keeps only some actions,
+Rows are stored in `storage/data/products.json`, with an `id`. With `ORBEL_STORAGE=database` in `.env`,
+they go to the `products` table of the [database](./database) instead; a migration creates it with an
+integer `id` primary key. The routes and the code do not change. A third argument keeps only some actions,
 for a read-only API: `$router->resource('products', $rules, ['index', 'show'])`.
 
 `->mcp()` exposes the actions as MCP tools, all of them or a list:
@@ -26,11 +28,16 @@ for a read-only API: `$router->resource('products', $rules, ['index', 'show'])`.
 
 ## When the resource grows
 
-Once it needs business logic, generate a real domain with the same fields and replace the line with
-classic routes:
+Once it needs business logic, turn the line into code:
 
 ```bash
-orbel make:resource Product name:string price:int
+orbel make:resource Product --eject
 ```
+
+`src/Products/` gets the model, repository, resource and controller of the same five actions, built from
+the rules of the resource. The command prints the routes that replace the `resource()` line. The rows
+stay where they are.
+
+For a new domain, give the fields instead: `orbel make:resource Product name:string price:int`.
 
 See [Your first endpoint](./first-endpoint).
