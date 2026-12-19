@@ -39,8 +39,9 @@ JSON fields are in `snake_case`. Every successful body uses one envelope:
 ```php
 return UserResource::make($user);                // 200
 return Json::created(UserResource::make($user)); // 201 Created
-return null;                                     // 204 No Content
 ```
+
+An action that returns nothing (`void`), such as a delete, answers `204 No Content`.
 
 ## Pagination
 
@@ -65,10 +66,10 @@ public function index(Page $page): Paginated
 
 ## Errors
 
-Throw `Orbel\Http\HttpException` anywhere:
+A missing record needs no code: the repository's `get()`, `update()` and `delete()` answer `404`. For any
+other error, throw `Orbel\Http\HttpException` anywhere:
 
 ```php
-throw new HttpException(404, 'User 9 does not exist.');
 throw new HttpException(409, 'Email taken.', ['field' => 'email']);
 ```
 

@@ -37,10 +37,14 @@ final class UserRepository extends Repository
 
 | Method | Returns |
 | --- | --- |
+| `get(int $id)` | The model; `404` when it does not exist |
 | `find(int $id)` | The model, or `null` |
 | `create(array $values)` | The created model, with its new `id` |
-| `delete(int $id)` | `true` if the row existed |
+| `update(int $id, array $values)` | The changed model; `404` when it does not exist |
+| `delete(int $id)` | Nothing; `404` when it does not exist |
 | `paginate(Page $page)` | A `Paginated` list of models |
+
+The `404` reads `User 7 does not exist.`: a controller has no check to write.
 
 This repository stores rows in a JSON file named after the model, in plural: `User` →
 `storage/data/users.json`. It needs no database, which makes it ideal to prototype. Move to SQL with

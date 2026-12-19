@@ -43,20 +43,16 @@ controller asks for the `Session`:
 ```php
 public function me(Session $session): UserResource
 {
-    $user = $this->users->find($session->get('user_id'));
-
-    return UserResource::make($user);
+    return UserResource::make($this->users->get($session->get('user_id')));
 }
 ```
 
 ## End a session
 
 ```php
-public function logout(Session $session, Sessions $sessions): null
+public function logout(Session $session, Sessions $sessions): void
 {
     $sessions->end($session);
-
-    return null;
 }
 ```
 

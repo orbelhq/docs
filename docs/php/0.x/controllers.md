@@ -11,13 +11,12 @@ final readonly class UserController
 
     public function show(int $id): UserResource
     {
-        $user = $this->users->find($id)
-            ?? throw new HttpException(404, "User $id does not exist.");
-
-        return UserResource::make($user);
+        return UserResource::make($this->users->get($id));
     }
 }
 ```
+
+`get()` answers `404` by itself when the user does not exist, so the action fits on one line.
 
 ## Arguments
 

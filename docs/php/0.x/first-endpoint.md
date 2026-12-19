@@ -45,10 +45,7 @@ final readonly class ProductController
 
     public function show(int $id): ProductResource
     {
-        $product = $this->products->find($id)
-            ?? throw new HttpException(404, "No product $id.");
-
-        return ProductResource::make($product);
+        return ProductResource::make($this->products->get($id));
     }
 
     public function store(Input $input): ResponseInterface
