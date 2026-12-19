@@ -12,7 +12,7 @@ $router->resource('products', [
 
 | Route | Action | Answer |
 | --- | --- | --- |
-| `GET /v1/products` | `index` | `200`, paginated (`?page=2&per_page=20`) |
+| `GET /v1/products` | `index` | `200`, paginated (`?page=2`), filtered and sorted (`?price=35&sort=-id`) |
 | `GET /v1/products/{id}` | `show` | `200`, or `404` |
 | `POST /v1/products` | `store` | `201`, validated by the rules |
 | `PATCH /v1/products/{id}` | `update` | `200`, same rules but every field optional |

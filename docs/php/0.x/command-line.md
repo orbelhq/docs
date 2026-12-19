@@ -24,6 +24,7 @@ Run every command with `orbel`, the global command: inside a project, it runs th
 | `orbel ai:install` | Copy the skills to the folders that AI agents read |
 | `orbel make:resource Product name:string price:int` | Create a domain: model, repository, resource, controller |
 | `orbel make:resource Product --eject` | Turn `$router->resource('products')` into code |
+| `orbel make:api openapi.json` | Create the domains and routes of an OpenAPI document ([design first](./openapi#design-first)) |
 | `orbel make:controller Order` | Create `src/Orders/OrderController.php` |
 | `orbel make:middleware RequireAdmin` | Create `src/Http/RequireAdmin.php` |
 | `orbel make:command SendReport` | Create `src/Console/SendReportCommand.php` |
