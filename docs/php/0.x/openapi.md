@@ -10,7 +10,7 @@ orbel openapi --output=public/openapi.json # write it to a file
 
 | From the route | In the document |
 | --- | --- |
-| Method and path, `{id:int}` | Operation and typed path parameter |
+| Method and path, `{id}` | Operation and typed path parameter |
 | `->summary()`, `->description()` | `summary` and `description` |
 | `->rules()` on `POST`, `PUT`, `PATCH` | JSON schema of the request body, with required fields and bounds |
 | `->rules()` on `GET` | Query parameters |

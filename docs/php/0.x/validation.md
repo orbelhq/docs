@@ -48,11 +48,13 @@ The controller asks for `Orbel\Http\Input`. It holds **only** the declared field
 field never reaches your code:
 
 ```php
-public function store(Input $input): ResponseInterface
+public function store(Input $input): ProductResource
 {
     $input->all();             // every validated field
     $input->string('name');    // also int(), bool(), get()
     $input->has('role');
+
+    return ProductResource::make($this->products->create($input)); // takes the input as is
 }
 ```
 

@@ -22,7 +22,7 @@ final readonly class UserController
 
 Orbel fills each parameter of a method, by name or by type, in this order:
 
-1. A route parameter of the same name: `{id:int}` gives `int $id`.
+1. A route parameter of the same name: `{id}` gives `int $id`.
 2. `Input`: the validated input (see [Validation](./validation)).
 3. `ServerRequestInterface`: the PSR-7 request.
 4. A request attribute named after its class, such as `Session` behind `RequireSession`.
@@ -41,8 +41,8 @@ the API, so the model can change without breaking clients.
 | Return | Response |
 | --- | --- |
 | A `Resource` or `Paginated` | `200` with `{"data": ...}` |
-| `Json::created($resource)` | `201` with `{"data": ...}` |
-| `null` (declared `: null`) | `204 No Content` |
+| A `Resource`, from a `POST` | `201` with `{"data": ...}` and `Location: /v1/users/3` |
+| Nothing (a `void` action) | `204 No Content` |
 | A `ResponseInterface` | Sent as is |
 
 Create an empty controller with `orbel make:controller Order` (`src/Orders/OrderController.php`).

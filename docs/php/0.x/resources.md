@@ -18,7 +18,7 @@ $router->resource('products', [
 | `PATCH /v1/products/{id}` | `update` | `200`, same rules but every field optional |
 | `DELETE /v1/products/{id}` | `destroy` | `204`, or `404` |
 
-Rows are stored in `storage/data/products.json`, with an `id`. With `ORBEL_STORAGE=database` in `.env`,
+Rows are stored in `storage/data/products.json`, with an `id`. With `STORAGE_DRIVER=database` in `.env`,
 they go to the `products` table of the [database](./database) instead; a migration creates it with an
 integer `id` primary key. The routes and the code do not change. A third argument keeps only some actions,
 for a read-only API: `$router->resource('products', $rules, ['index', 'show'])`.
