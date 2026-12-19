@@ -1,0 +1,39 @@
+# Configuration
+
+## The `.env` file
+
+Values that change between machines live in `.env`, copied from `.env.example` when the project is
+created. Never commit `.env`.
+
+```dotenv
+APP_NAME="Orbel API"
+APP_ENV=local
+APP_DEBUG=true
+```
+
+| Key | Used by | Default |
+| --- | --- | --- |
+| `APP_NAME`, `APP_ENV`, `APP_DEBUG` | `config/app.php` | `Orbel API`, `production`, `false` |
+| `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | [Database](./database) | `sqlite` |
+| `SESSION_LIFETIME` | [Sessions](./sessions), in seconds | `7200` |
+| `ORBEL_STORAGE_PATH` | Data and cache folder | `storage` |
+| `PHP_VERSION` | The Docker image | `8.4` |
+
+## Config files
+
+Each file of `config/` returns an array and receives `$env`:
+
+```php
+// config/app.php
+return [
+    'name' => $env->get('APP_NAME', 'Orbel API'),
+    'debug' => $env->bool('APP_DEBUG'),
+];
+```
+
+A class asks for `Orbel\Config\Config` and reads a key with dots: `$config->string('app.name')`,
+`$config->bool('app.debug')`, `$config->get('mail.from')`. `Orbel\Config\Env` reads `.env` directly with
+`get()`, `bool()` and `int()`.
+
+With `app.debug` set to `true`, an unexpected error shows its message in the response. Keep it `false`
+in production.

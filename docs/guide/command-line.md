@@ -1,0 +1,46 @@
+# Command line
+
+Run every command with `orbel` (the global command) or `./orbel` (the project script). Each one accepts
+`--json` and then prints a single JSON document for tools and AI agents.
+
+| Command | What it does |
+| --- | --- |
+| `orbel new my-api` | Create a project (global command) |
+| `orbel up` | Start the API with Docker |
+| `orbel serve` | Start the PHP built-in server, without Docker |
+| `orbel check` | Code style, PHPStan at max level and tests: the work is done when it passes |
+| `orbel routes` | List the routes |
+| `orbel openapi` | Print the OpenAPI document, or write it with `--output=file` |
+| `orbel migrate` | Apply the SQL migrations |
+| `orbel cache:clear` | Empty the cache |
+| `orbel mcp` | Start the development MCP server |
+| `orbel make:resource Product name:string price:int` | Create a domain: model, repository, resource, controller |
+| `orbel make:controller Order` | Create `src/Orders/OrderController.php` |
+| `orbel make:middleware RequireAdmin` | Create `src/Http/RequireAdmin.php` |
+| `orbel make:command SendReport` | Create `src/Console/SendReportCommand.php` |
+| `orbel make:test Order` | Create `tests/Feature/OrdersTest.php` |
+| `orbel capsule:install` | Configure Docker (see [Docker](./docker)) |
+| `orbel self-update` | Update the global command |
+
+Every generated file passes `orbel check` without a change.
+
+## Your own commands
+
+```bash
+./orbel make:command SendReport
+```
+
+Then list the class in your `composer.json`:
+
+```json
+{
+    "extra": {
+        "orbel": {
+            "commands": ["App\\Console\\SendReportCommand"]
+        }
+    }
+}
+```
+
+`./orbel send-report` now runs it, and `./orbel list` shows it. Packages declare their commands the
+same way.
