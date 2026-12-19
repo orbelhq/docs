@@ -46,9 +46,13 @@
   --vp-sidebar-bg-color: #ffffff;
   --vp-nav-bg-color: #ffffff;
   --vp-local-search-bg: #fafafa;
+  --o-scroll: #d4d4d8;
+  --o-scroll-hover: #a1a1aa;
 }
 
 .dark {
+  --o-scroll: #2e3340;
+  --o-scroll-hover: #4a5060;
   --o-bg: #0e1015;
   --o-ink: #f6f3ec;
   --o-ion: #3cc7b5;
@@ -105,6 +109,32 @@ h4 {
 
 .dark .only-dark {
   display: block;
+}
+
+/* Scrollbars: thin, grey, no track, same on every scroll area. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--o-scroll) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: var(--o-scroll) padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--o-scroll-hover) padding-box;
 }
 
 /* Navigation */
