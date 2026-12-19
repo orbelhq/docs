@@ -12,7 +12,7 @@ const versions = [{ name: '0.x', note: 'current' }]
 
 const route = useRoute()
 const open = ref<'' | 'language' | 'version'>('')
-const parts = computed(() => route.path.replace(/^\/docs/, '').split('/').filter(Boolean))
+const parts = computed(() => route.path.split('/').filter(Boolean))
 const language = computed(() => languages.find((item) => item.slug === parts.value[0]) ?? languages[0])
 const version = computed(() => parts.value[1] ?? versions[0].name)
 const page = computed(() => parts.value[2] ?? 'installation')

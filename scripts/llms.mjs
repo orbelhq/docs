@@ -2,7 +2,7 @@
 // following https://llmstxt.org. The order is the one of the sidebar.
 import { readFileSync, writeFileSync } from 'node:fs'
 
-const site = 'https://orbelhq.github.io/docs'
+const site = 'https://orbelhq.com'
 const config = readFileSync('docs/.vitepress/config.mts', 'utf8')
 const guide = 'php/0.x'
 const pages = [...config.matchAll(/text: '([^']+)', link: `\$\{base\}\/([a-z-]+)`/g)]
