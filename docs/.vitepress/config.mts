@@ -67,13 +67,13 @@ const guide = (base: string) => [
 export default defineConfig({
   title: 'Orbel',
   description: 'Ship APIs at the speed of thought: a lightweight, AI-friendly, API-first framework.',
-  base: '/docs/',
+  base: '/',
   cleanUrls: true,
   lastUpdated: true,
   srcExclude: ['README.md'],
   markdown: { theme: { light: 'github-light', dark: 'github-dark' } },
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/docs/favicon.svg' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap' }],
   ],

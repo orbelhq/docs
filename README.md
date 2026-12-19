@@ -1,13 +1,13 @@
 # Orbel documentation
 
-The source of the Orbel documentation site, published at https://orbelhq.github.io/docs/ with its
+The source of the Orbel documentation site, published at https://orbelhq.com with its
 `llms.txt` and `llms-full.txt` for AI agents.
 
 ## Write
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173/docs/
+npm run dev      # http://localhost:5173/
 npm run build    # writes llms.txt, then the static site in docs/.vitepress/dist
 ```
 
