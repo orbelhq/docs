@@ -217,6 +217,11 @@ h4 {
   letter-spacing: -0.025em;
 }
 
+/* The h2 has no top padding here, so its # sits on the title line. */
+.vp-doc h2 .header-anchor {
+  top: 0;
+}
+
 .vp-doc h3 {
   font-weight: 600;
 }
