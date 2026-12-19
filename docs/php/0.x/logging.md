@@ -1,21 +1,20 @@
 # Logging
 
-Ask for `Psr\Log\LoggerInterface` in a constructor and write a line:
+Ask for `Psr\Log\LoggerInterface` in the action and write a line. The controller gets it like `Input`, with
+no constructor to write:
 
 ```php
-final readonly class UserController
+public function store(Input $input, LoggerInterface $log): UserResource
 {
-    public function __construct(private UserRepository $users, private LoggerInterface $logger) {}
+    $user = $this->users->create($input);
+    $log->info('User {id} created', ['id' => $user->id]);
 
-    public function store(Input $input): UserResource
-    {
-        $user = $this->users->create($input);
-        $this->logger->info('User {id} created', ['id' => $user->id]);
-
-        return UserResource::make($user);
-    }
+    return UserResource::make($user);
 }
 ```
+
+A route closure takes it the same way. A service that logs, such as a repository, asks for it in its
+constructor.
 
 Each message is one readable line on the standard error, where `orbel serve` and `orbel logs -f api` show it:
 
