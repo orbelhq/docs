@@ -27,15 +27,20 @@ string. A body is sent as `application/json`, or as `multipart/form-data` when i
 | `email` | Is a valid email address |
 | `url` | Is an `http` or `https` URL |
 | `date` | Is a calendar date such as `2026-12-31` |
+| `datetime` | Is a date and time of RFC 3339 with its offset, such as `2026-12-31T20:00:00Z` |
 | `uuid` | Is a UUID |
 | `min:n`, `max:n` | Has at least / at most `n` (characters for a string, items for an array, value for a number, KB for a file) |
 | `in:a,b,c` | Is one of the listed values |
 | `unique:users` | Is not already used by another row of the `users` table |
+| `exists:venues` | Is the id of a row of the `venues` table, such as a `venue_id` (give it `integer` too) |
+| `lowercase` | Any text: it is stored, compared by `unique` and filtered in lowercase |
 | `file`, `image` | Is an uploaded file; `image` checks the content is JPEG, PNG, GIF or WebP |
 
 `unique` compares the field of the same name: `'email' => 'required|email|unique:users'` answers
 `The email field is already taken.` On `PATCH /users/{id}`, the user being changed keeps its own
-email.
+email. It compares the value as stored: add `lowercase` to an email so that `Ada@example.com` and
+`ada@example.com` are one address, and write a `UNIQUE` index in the migration (see
+[HTTP behavior](./http#storage-and-unique-values)).
 
 ## The `422` response
 

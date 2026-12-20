@@ -16,7 +16,8 @@ orbel openapi --output=public/openapi.json # write it to a file
 | `->rules()` on `GET` | Query parameters |
 | Method | `201` for `POST`, `204` for `DELETE`, `200` otherwise |
 | Return type of the action: `UserResource`, or `Paginated` with `@return Paginated<UserResource>` | Fields of the response, with an example |
-| Path parameters, rules | `404`, `422` and the problem details response |
+| `$router->resource()` | Fields of the rows, with their `id` |
+| Path parameters, rules | `404`, `422` and the problem details response, with its schema (`components.schemas.Problem`) |
 
 The title and version come from `app.name` and `app.version` in the configuration. The fields of a
 response come from its resource: Orbel renders it with a sample model, so the example matches the

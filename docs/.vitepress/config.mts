@@ -21,6 +21,7 @@ const guide = (base: string) => [
       { text: 'Validation', link: `${base}/validation` },
       { text: 'Controllers', link: `${base}/controllers` },
       { text: 'Responses and errors', link: `${base}/responses` },
+      { text: 'HTTP behavior', link: `${base}/http` },
       { text: 'OpenAPI', link: `${base}/openapi` },
     ],
   },
