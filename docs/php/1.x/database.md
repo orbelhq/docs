@@ -71,7 +71,14 @@ CREATE TABLE products (
 orbel migrate
 ```
 
-Each file runs in a transaction and is recorded in the `migrations` table, so it runs only once.
+Each file runs in a transaction and is recorded in the `migrations` table, so it runs only once. A file
+that fails is rolled back and stays pending: fix it, then run `orbel migrate` again. MySQL commits by
+itself on `CREATE`, `ALTER` and `DROP`, so there a failing file can leave its first statements applied:
+keep one change per file.
+
+The SQL is the one of your database. The `id` column is written `INTEGER PRIMARY KEY` for SQLite,
+`SERIAL PRIMARY KEY` for PostgreSQL and `INT AUTO_INCREMENT PRIMARY KEY` for MySQL. Give a `UNIQUE` index
+to every field with the `unique` rule: a write that a constraint refuses answers `409 Conflict`.
 
 ```bash
 orbel make:migration create_orders   # creates database/migrations/0002_create_orders.sql
@@ -101,3 +108,4 @@ The rows go through the storage of the application: JSON files, or the SQL table
 `STORAGE_DRIVER=database`. `Fake` gives `name()`, `email()`, `word()`, `sentence()`, `number($min, $max)`,
 `boolean()`, `date()` and `pick([...])`. It gives the same values on every run, so a demo always looks the
 same. The callback also receives the number of the row, from 1: `fn (Fake $fake, int $n) => [...]`.
+`orbel db:seed` adds its rows on each run: run it on a database that `orbel migrate` just created.
