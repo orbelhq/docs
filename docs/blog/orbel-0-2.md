@@ -21,4 +21,4 @@ Orbel 0.2 adds what an API needs once it stores data and serves real clients.
 - **OpenAPI.** `orbel openapi` writes an OpenAPI 3.1 document built from your routes and rules.
 - **Commands.** `orbel serve` and `orbel make:resource Product name:string price:float`.
 
-Read the [guide](/php/0.x/resources) to start with resources.
+Read the [guide](/php/1.x/resources) to start with resources.

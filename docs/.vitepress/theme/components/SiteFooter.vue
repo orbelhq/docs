@@ -20,27 +20,27 @@ const framed = computed(() => frontmatter.value.layout === 'page')
         </div>
         <div>
           <h4>Framework</h4>
-          <a :href="withBase('/php/0.x/installation')">Installation</a>
-          <a :href="withBase('/php/0.x/routing')">Routing</a>
-          <a :href="withBase('/php/0.x/openapi')">OpenAPI</a>
-          <a :href="withBase('/php/0.x/mcp')">MCP</a>
+          <a :href="withBase('/php/1.x/installation')">Installation</a>
+          <a :href="withBase('/php/1.x/routing')">Routing</a>
+          <a :href="withBase('/php/1.x/openapi')">OpenAPI</a>
+          <a :href="withBase('/php/1.x/mcp')">MCP</a>
         </div>
         <div>
           <h4>Products</h4>
-          <a :href="withBase('/php/0.x/docker')">Capsule</a>
+          <a :href="withBase('/php/1.x/docker')">Capsule</a>
           <a href="https://github.com/orbelhq/station/releases">Station</a>
           <a href="https://github.com/orbelhq/cli">CLI</a>
         </div>
         <div>
           <h4>Resources</h4>
           <a :href="withBase('/blog/')">Blog</a>
-          <a href="https://github.com/orbelhq/php-framework/blob/0.x/CHANGELOG.md">Changelog</a>
+          <a href="https://github.com/orbelhq/php-framework/blob/1.x/CHANGELOG.md">Changelog</a>
           <a :href="withBase('/llms.txt')">llms.txt</a>
         </div>
         <div>
           <h4>Community</h4>
           <a href="https://github.com/orbelhq">GitHub</a>
-          <a href="https://github.com/orbelhq/php-framework/blob/0.x/CONTRIBUTING.md">Contributing</a>
+          <a href="https://github.com/orbelhq/php-framework/blob/1.x/CONTRIBUTING.md">Contributing</a>
           <a href="https://github.com/orbelhq/.github/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
         </div>
       </div>

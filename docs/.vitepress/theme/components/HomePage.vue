@@ -7,8 +7,8 @@ import OrbitMark from './OrbitMark.vue'
 const copied = ref(false)
 
 const products = [
-  { name: 'Framework', tag: 'orbel/framework', text: 'Routing, validation, versions, data, OpenAPI and MCP for PHP.', link: '/php/0.x/installation' },
-  { name: 'Capsule', tag: 'orbel/capsule', text: 'Docker for your project: FrankenPHP, Postgres, MySQL and Redis.', link: '/php/0.x/docker' },
+  { name: 'Framework', tag: 'orbel/framework', text: 'Routing, validation, versions, data, OpenAPI and MCP for PHP.', link: '/php/1.x/installation' },
+  { name: 'Capsule', tag: 'orbel/capsule', text: 'Docker for your project: FrankenPHP, Postgres, MySQL and Redis.', link: '/php/1.x/docker' },
   { name: 'Station', tag: 'Desktop app', text: 'Run Orbel projects in one click, with nothing else to install.', link: 'https://github.com/orbelhq/station/releases' },
   { name: 'CLI', tag: 'Global command', text: 'Create projects and keep Orbel up to date, in a static binary.', link: 'https://github.com/orbelhq/cli' },
 ]
@@ -66,7 +66,7 @@ async function copyInstall() {
         <h1>Ship APIs at the speed of thought.</h1>
         <p class="intro">A lightweight, API-first framework. Write a route and its rules: validation, versions, OpenAPI and MCP come with it.</p>
         <div class="ctas">
-          <a class="o-btn main" :href="withBase('/php/0.x/installation')">Get started →</a>
+          <a class="o-btn main" :href="withBase('/php/1.x/installation')">Get started →</a>
           <div class="install">
             <span class="c">$</span> orbel new my-api
             <button :aria-label="copied ? 'Copied' : 'Copy the command'" @click="copyInstall">{{ copied ? '✓' : '⧉' }}</button>
@@ -96,10 +96,10 @@ async function copyInstall() {
             <h2>The parts an API needs, in one small framework.</h2>
             <p>PSR standards, PHP 8.2 and up, worker mode by default, PHPStan at the maximum level in a blocking CI.</p>
           </div>
-          <a class="o-link" :href="withBase('/php/0.x/installation')">Read the docs →</a>
+          <a class="o-link" :href="withBase('/php/1.x/installation')">Read the docs →</a>
         </div>
         <div class="bento">
-          <a v-for="cap in capabilities" :key="cap.title" class="cell" :class="cap.size" :href="withBase(`/php/0.x/${cap.page}`)">
+          <a v-for="cap in capabilities" :key="cap.title" class="cell" :class="cap.size" :href="withBase(`/php/1.x/${cap.page}`)">
             <h3>{{ cap.title }}</h3>
             <p>{{ cap.text }}</p>
             <span v-if="cap.detail" class="ex"><span v-for="line in cap.detail" :key="line">{{ line }}</span></span>
@@ -117,7 +117,7 @@ async function copyInstall() {
               <h2>Built for the agents that write your code.</h2>
               <p>An agent finds the rules, the recipes and the real state of the application. Your API speaks MCP too.</p>
             </div>
-            <a class="o-link" :href="withBase('/php/0.x/ai-agents')">AI guide →</a>
+            <a class="o-link" :href="withBase('/php/1.x/ai-agents')">AI guide →</a>
           </div>
           <ol class="loop">
             <li v-for="([code, title, text], index) in ai" :key="code">
@@ -176,14 +176,14 @@ async function copyInstall() {
 
       <section class="comm">
         <a href="https://github.com/orbelhq"><span class="o-label"><OrbitMark class="lm" :angle="step(5)" /><b>05</b> Community</span><h3>GitHub</h3><p>Issues and every line of code, under the MIT license.</p></a>
-        <a href="https://github.com/orbelhq/php-framework/blob/0.x/CONTRIBUTING.md"><span class="o-label">&nbsp;</span><h3>Contribute</h3><p>One commit per pull request, checks that run like the CI.</p></a>
+        <a href="https://github.com/orbelhq/php-framework/blob/1.x/CONTRIBUTING.md"><span class="o-label">&nbsp;</span><h3>Contribute</h3><p>One commit per pull request, checks that run like the CI.</p></a>
         <a href="https://github.com/orbelhq/.github/blob/main/CODE_OF_CONDUCT.md"><span class="o-label">&nbsp;</span><h3>Code of conduct</h3><p>How we work together, and how to reach us.</p></a>
       </section>
 
       <section class="o-sec final">
         <h2>Start your next API in one command.</h2>
         <div class="ctas">
-          <a class="o-btn main" :href="withBase('/php/0.x/installation')">Get started →</a>
+          <a class="o-btn main" :href="withBase('/php/1.x/installation')">Get started →</a>
           <a class="o-btn line" href="https://github.com/orbelhq/php-framework">Star on GitHub</a>
         </div>
       </section>

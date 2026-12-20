@@ -87,23 +87,23 @@ export default defineConfig({
       {
         text: 'Products',
         items: [
-          { text: 'Capsule', link: '/php/0.x/docker' },
+          { text: 'Capsule', link: '/php/1.x/docker' },
           { text: 'Station', link: 'https://github.com/orbelhq/station/releases' },
           { text: 'CLI', link: 'https://github.com/orbelhq/cli' },
         ],
       },
-      { text: 'Docs', link: '/php/0.x/installation', activeMatch: '^/php/' },
+      { text: 'Docs', link: '/php/1.x/installation', activeMatch: '^/php/' },
       { text: 'Blog', link: '/blog/', activeMatch: '^/blog/' },
       {
         text: 'Community',
         items: [
           { text: 'GitHub', link: 'https://github.com/orbelhq' },
-          { text: 'Contributing', link: 'https://github.com/orbelhq/php-framework/blob/0.x/CONTRIBUTING.md' },
+          { text: 'Contributing', link: 'https://github.com/orbelhq/php-framework/blob/1.x/CONTRIBUTING.md' },
           { text: 'Code of conduct', link: 'https://github.com/orbelhq/.github/blob/main/CODE_OF_CONDUCT.md' },
         ],
       },
     ],
-    sidebar: { '/php/0.x/': guide('/php/0.x') },
+    sidebar: { '/php/1.x/': guide('/php/1.x') },
     socialLinks: [{ icon: 'github', link: 'https://github.com/orbelhq' }],
     search: { provider: 'local' },
     lastUpdated: { formatOptions: { dateStyle: 'long' } },

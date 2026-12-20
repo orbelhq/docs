@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 
 const site = 'https://orbelhq.com'
 const config = readFileSync('docs/.vitepress/config.mts', 'utf8')
-const guide = 'php/0.x'
+const guide = 'php/1.x'
 const pages = [...config.matchAll(/text: '([^']+)', link: `\$\{base\}\/([a-z-]+)`/g)]
   .filter(([, title]) => title !== 'Guide')
   .map(([, title, slug]) => ({ title, slug, body: readFileSync(`docs/${guide}/${slug}.md`, 'utf8').trim() }))

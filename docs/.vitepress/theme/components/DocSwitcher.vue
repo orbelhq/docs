@@ -2,13 +2,13 @@
 import { computed, ref } from 'vue'
 import { useRoute, withBase } from 'vitepress'
 
-// Languages and versions of the guide. A version is a branch (0.x, main, then 1.x), never a minor.
+// Languages and versions of the guide. A version is a branch (1.x, main, then 2.x), never a minor.
 const languages = [
   { name: 'PHP', slug: 'php', available: true },
   { name: 'Go', slug: 'go', available: false },
   { name: 'Rust', slug: 'rust', available: false },
 ]
-const versions = [{ name: '0.x', note: 'current' }]
+const versions = [{ name: '1.x', note: 'current' }]
 
 const route = useRoute()
 const open = ref<'' | 'language' | 'version'>('')

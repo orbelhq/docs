@@ -36,7 +36,8 @@ public function store(Input $input, Storage $storage): array
 {"data": {"path": "uploads/avatars/9f2c1ab3e4d5f607.png"}}
 ```
 
-The name the client sent is never used, so a file cannot land outside its folder, and `image`
+The name the client sent is never used, so a file cannot land outside its folder. An extension a
+server could run or a browser execute (`.php`, `.html`, `.svg`, `.js`...) is dropped, and `image`
 reads the real type of the content, not the one the client claims. Keep the path in a model to
 find the file again.
 

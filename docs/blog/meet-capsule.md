@@ -19,4 +19,4 @@ orbel capsule:install --php=8.4 --with=postgres,redis
 orbel up
 ```
 
-`capsule:install` writes a `compose.yaml` and the matching `.env` values, on FrankenPHP images. Capsule ships the same minor as the framework. Read [Docker with Capsule](/php/0.x/docker) for every option.
+`capsule:install` writes a `compose.yaml` and the matching `.env` values, on FrankenPHP images. Capsule ships the same minor as the framework. Read [Docker with Capsule](/php/1.x/docker) for every option.
