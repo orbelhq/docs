@@ -52,7 +52,7 @@ async function copyInstall() {
         <h1>Ship APIs at the speed of thought.</h1>
         <p class="intro">A lightweight, API-first framework. Write a route and its rules: validation, versions, OpenAPI and MCP come with it.</p>
         <div class="ctas">
-          <a class="o-btn main" :href="withBase('/php/1.x/installation')">Get started →</a>
+          <a class="o-btn main" :href="withBase('/docs')">Get started →</a>
           <div class="install">
             <span class="c">$</span> orbel new my-api
             <button :aria-label="copied ? 'Copied' : 'Copy the command'" @click="copyInstall">{{ copied ? '✓' : '⧉' }}</button>
@@ -150,7 +150,7 @@ async function copyInstall() {
       <section class="o-sec final">
         <h2>Start your next API in one command.</h2>
         <div class="ctas">
-          <a class="o-btn main" :href="withBase('/php/1.x/installation')">Get started →</a>
+          <a class="o-btn main" :href="withBase('/docs')">Get started →</a>
           <a class="o-btn line" href="https://github.com/orbelhq/php-framework">Star on GitHub</a>
         </div>
       </section>

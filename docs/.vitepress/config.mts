@@ -108,7 +108,7 @@ export default defineConfig({
           { text: 'CLI', link: 'https://github.com/orbelhq/cli' },
         ],
       },
-      { text: 'Docs', link: '/php/1.x/installation', activeMatch: '^/(php|go)/' },
+      { text: 'Docs', link: '/docs', activeMatch: '^/(docs|php/|go/)' },
       { text: 'Blog', link: '/blog/', activeMatch: '^/blog/' },
       {
         text: 'Community',

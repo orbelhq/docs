@@ -19,11 +19,10 @@ const framed = computed(() => frontmatter.value.layout === 'page')
           <p>A lightweight, API-first framework and the tools around it. Open source under the MIT license.</p>
         </div>
         <div>
-          <h4>Framework</h4>
-          <a :href="withBase('/php/1.x/installation')">Installation</a>
-          <a :href="withBase('/php/1.x/routing')">Routing</a>
-          <a :href="withBase('/php/1.x/openapi')">OpenAPI</a>
-          <a :href="withBase('/php/1.x/mcp')">MCP</a>
+          <h4>Docs</h4>
+          <a :href="withBase('/php/1.x/installation')">PHP guide</a>
+          <a :href="withBase('/go/1.x/installation')">Go guide</a>
+          <a :href="withBase('/llms.txt')">llms.txt</a>
         </div>
         <div>
           <h4>Products</h4>
@@ -34,8 +33,8 @@ const framed = computed(() => frontmatter.value.layout === 'page')
         <div>
           <h4>Resources</h4>
           <a :href="withBase('/blog/')">Blog</a>
-          <a href="https://github.com/orbelhq/php-framework/blob/1.x/CHANGELOG.md">Changelog</a>
-          <a :href="withBase('/llms.txt')">llms.txt</a>
+          <a href="https://github.com/orbelhq/php-framework/blob/1.x/CHANGELOG.md">PHP changelog</a>
+          <a href="https://github.com/orbelhq/go-framework/blob/1.x/CHANGELOG.md">Go changelog</a>
         </div>
         <div>
           <h4>Community</h4>
@@ -44,7 +43,7 @@ const framed = computed(() => frontmatter.value.layout === 'page')
           <a href="https://github.com/orbelhq/.github/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
         </div>
       </div>
-      <div class="legal"><span>© 2026 Orbel</span><span>PHP 1.x · Go 1.x · Rust in design</span></div>
+      <div class="legal"><span>© 2026 Orbel</span><span>PHP 1.x · Go 1.x</span></div>
     </footer>
   </div>
 </template>
