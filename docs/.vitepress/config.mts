@@ -114,6 +114,7 @@ export default defineConfig({
   markdown: { theme: { light: 'github-light', dark: 'github-dark' }, lineNumbers: true },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    ['link', { rel: 'ai-catalog', href: '/.well-known/ard.json' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap' }],
   ],

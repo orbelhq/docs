@@ -1,5 +1,5 @@
 // What AI agents read, written after each build: every page as Markdown next to its HTML, llms.txt, llms-full.txt
-// and the index of the skills in docs/public/.well-known/agent-skills.
+// and the two catalogs of the skills in docs/public/.well-known/agent-skills.
 import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, posix } from 'node:path'
@@ -9,6 +9,7 @@ import { guides, latest, type GuideLanguage } from './theme/guides'
 
 const intro = '# Orbel\n\n> Orbel is a lightweight, open source, API-first framework for JSON APIs, in PHP and Go: one line per endpoint, versioned routes, validation, RFC 9457 errors, OpenAPI, MCP, strict checks with `orbel check`.\n'
 
+type Skill = { name: string; title: string; description: string; url: string; digest: string }
 type GuidePage = { path: string; title: string; summary: string; body: string }
 
 export async function writeAgentFiles(config: SiteConfig): Promise<void> {
@@ -37,7 +38,12 @@ export async function writeAgentFiles(config: SiteConfig): Promise<void> {
   write('docs.md', index)
   write('blog/index.md', blog.replace('## Blog', '# Orbel blog'))
 
-  write('.well-known/agent-skills/index.json', skillIndex(join(config.srcDir, 'public/.well-known/agent-skills')))
+  const skills = readSkills(join(config.srcDir, 'public/.well-known/agent-skills'))
+
+  write('.well-known/agent-skills/index.json', skillIndex(skills))
+  // ai-catalog.json is the name that ard.json replaces: agents read one or the other.
+  write('.well-known/ard.json', resourceCatalog(skills))
+  write('.well-known/ai-catalog.json', resourceCatalog(skills))
 }
 
 // The Markdown file of a page: `php/2.x/routing.md` is served at `/php/2.x/routing.md`, next to `/php/2.x/routing`.
@@ -105,22 +111,47 @@ async function blogSection(): Promise<string> {
   return `## Blog\n\n${links.join('\n')}\n`
 }
 
-// The index of https://github.com/cloudflare/agent-skills-discovery-rfc, version 0.2.0.
-function skillIndex(folder: string): string {
-  const skills = readdirSync(folder, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map(({ name }) => {
+function readSkills(folder: string): Skill[] {
+  return readdirSync(folder, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map(({ name }) => {
     const source = readFileSync(join(folder, name, 'SKILL.md'))
+    const title = source.toString().match(/^# (.+)$/m)?.[1]
     const description = source.toString().match(/^description: (.+)$/m)?.[1]
 
-    if (!description) throw new Error(`The skill ${name} has no description.`)
+    if (!title || !description) throw new Error(`The skill ${name} needs a title and a description.`)
 
     return {
       name,
-      type: 'skill-md',
+      title,
       description,
       url: `/.well-known/agent-skills/${name}/SKILL.md`,
       digest: `sha256:${createHash('sha256').update(source).digest('hex')}`,
     }
   })
+}
 
-  return `${JSON.stringify({ $schema: 'https://schemas.agentskills.io/discovery/0.2.0/schema.json', skills }, null, 2)}\n`
+// The index of https://github.com/cloudflare/agent-skills-discovery-rfc, version 0.2.0.
+function skillIndex(skills: Skill[]): string {
+  return json({
+    $schema: 'https://schemas.agentskills.io/discovery/0.2.0/schema.json',
+    skills: skills.map(({ name, description, url, digest }) => ({ name, type: 'skill-md', description, url, digest })),
+  })
+}
+
+// The catalog of https://agenticresourcediscovery.org, version 0.9. An MCP server or an API of the site would go here.
+function resourceCatalog(skills: Skill[]): string {
+  return json({
+    specVersion: '0.9',
+    host: { displayName: 'Orbel', identifier: new URL(site).hostname },
+    entries: skills.map(({ name, title, description, url }) => ({
+      identifier: `urn:air:${new URL(site).hostname}:${name}:skill`,
+      displayName: title,
+      description,
+      type: 'application/ai-skill',
+      url: `${site}${url}`,
+    })),
+  })
+}
+
+function json(value: object): string {
+  return `${JSON.stringify(value, null, 2)}\n`
 }

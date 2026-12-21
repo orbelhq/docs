@@ -32,6 +32,7 @@ The build writes these files by itself from the pages, the sidebar and the blog:
 | `/llms-full.txt` | The newest guides in one file |
 | `/sitemap.xml` | Every page, for crawlers |
 | `/.well-known/agent-skills/index.json` | The skills, each with the digest of its file |
+| `/.well-known/ard.json`, `/.well-known/ai-catalog.json` | The same skills, in the format of [Agentic Resource Discovery](https://agenticresourcediscovery.org) |
 
 The site also gives two read-only tools, search and read a page, to agents that run in a browser with
 [WebMCP](https://webmachinelearning.github.io/webmcp/): `docs/.vitepress/theme/webmcp.ts`.

@@ -24,3 +24,4 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://orbelhq.com/sitemap.xml
+Agentmap: https://orbelhq.com/.well-known/ard.json
