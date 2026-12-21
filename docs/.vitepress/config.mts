@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { drafts, previewTags, writeFeed } from './blog'
 
 // The sidebar of one guide. Every section stays open, so the whole guide reads as one table of contents.
 // The pages that differ between the languages are passed in: the Go guide has handlers and services, the PHP guide
@@ -89,7 +90,10 @@ export default defineConfig({
   base: '/',
   cleanUrls: true,
   lastUpdated: true,
-  srcExclude: ['README.md'],
+  // A draft is left out of the published site; `npm run dev` shows it.
+  srcExclude: ['README.md', ...(process.argv.includes('dev') ? [] : drafts())],
+  transformHead: previewTags,
+  buildEnd: writeFeed,
   markdown: { theme: { light: 'github-light', dark: 'github-dark' } },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],

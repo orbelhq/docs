@@ -20,6 +20,7 @@ function format(date: string): string {
     <section class="o-sec head">
       <h1>Blog</h1>
       <p class="o-lead">Releases, guides and what we are building next.</p>
+      <a class="o-link feed" :href="withBase('/blog/feed.xml')" target="_blank">RSS feed →</a>
       <div class="filters" role="group" aria-label="Filter the posts">
         <button v-for="name in filters" :key="name" :aria-pressed="filter === name" @click="filter = name">
           {{ name === 'All' ? 'All' : `${name}s` }}
@@ -52,6 +53,11 @@ function format(date: string): string {
 </template>
 
 <style scoped>
+.feed {
+  display: inline-block;
+  margin-top: 16px;
+}
+
 .head {
   border-bottom: 0;
   padding-bottom: 40px;
