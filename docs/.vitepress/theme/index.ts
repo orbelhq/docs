@@ -10,6 +10,7 @@ import OldVersion from './components/OldVersion.vue'
 import PostHeader from './components/PostHeader.vue'
 import SidebarSearch from './components/SidebarSearch.vue'
 import SiteFooter from './components/SiteFooter.vue'
+import { registerTools } from './webmcp'
 import './style.css'
 
 export default {
@@ -26,5 +27,7 @@ export default {
     app.component('HomePage', HomePage)
     app.component('BlogIndex', BlogIndex)
     app.component('DocsEntry', DocsEntry)
+
+    if (!import.meta.env.SSR) registerTools()
   },
 } satisfies Theme

@@ -1,5 +1,8 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { defineConfig } from 'vitepress'
-import { drafts, previewTags, writeFeed } from './blog'
+import { opening, writeAgentFiles } from './agents'
+import { drafts, previewTags, site, writeFeed } from './blog'
 import { guides, latest, type GuideLanguage } from './theme/guides'
 
 // The sidebar of one guide. Its sections fold; the section of the open page unfolds.
@@ -98,8 +101,16 @@ export default defineConfig({
   lastUpdated: true,
   // A draft is left out of the published site; `npm run dev` shows it.
   srcExclude: ['README.md', ...(process.argv.includes('dev') ? [] : drafts())],
+  sitemap: { hostname: site },
+  // A page without a description in its front matter is described by its first sentences.
+  transformPageData(page, { siteConfig }) {
+    page.description ||= opening(readFileSync(join(siteConfig.srcDir, page.filePath), 'utf8')) ?? ''
+  },
   transformHead: previewTags,
-  buildEnd: writeFeed,
+  async buildEnd(config) {
+    await writeFeed(config)
+    await writeAgentFiles(config)
+  },
   markdown: { theme: { light: 'github-light', dark: 'github-dark' }, lineNumbers: true },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
