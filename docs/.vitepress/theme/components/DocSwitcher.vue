@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, withBase } from 'vitepress'
 import { counterpart } from '../guides'
 
@@ -31,12 +31,19 @@ function toggle(menu: 'language' | 'version') {
   open.value = open.value === menu ? '' : menu
 }
 
-// A click anywhere else closes the open menu.
+// A click outside the two menus closes the open one, also a click on the empty part of the bar.
 function close(event: MouseEvent) {
-  if (!root.value?.contains(event.target as Node)) {
+  const menus = root.value?.querySelectorAll('.menu') ?? []
+
+  if (![...menus].some((menu) => menu.contains(event.target as Node))) {
     open.value = ''
   }
 }
+
+// Opening another page closes the menu that led to it.
+watch(() => route.path, () => {
+  open.value = ''
+})
 
 onMounted(() => document.addEventListener('click', close))
 onBeforeUnmount(() => document.removeEventListener('click', close))
