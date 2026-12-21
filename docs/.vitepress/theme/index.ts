@@ -4,6 +4,7 @@ import { h } from 'vue'
 import BlogIndex from './components/BlogIndex.vue'
 import CopyPage from './components/CopyPage.vue'
 import DocSwitcher from './components/DocSwitcher.vue'
+import DocsEntry from './components/DocsEntry.vue'
 import HomePage from './components/HomePage.vue'
 import PostHeader from './components/PostHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
@@ -21,5 +22,6 @@ export default {
   enhanceApp({ app }) {
     app.component('HomePage', HomePage)
     app.component('BlogIndex', BlogIndex)
+    app.component('DocsEntry', DocsEntry)
   },
 } satisfies Theme

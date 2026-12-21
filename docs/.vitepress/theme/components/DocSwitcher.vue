@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { useRoute, withBase } from 'vitepress'
+import { computed, ref, watchEffect } from 'vue'
+import { inBrowser, useRoute, withBase } from 'vitepress'
+import { counterpart, remember } from '../guides'
 
 // Languages and versions of the guide. A version is a branch (1.x, main, then 2.x), never a minor.
 const languages = [
@@ -16,6 +17,17 @@ const parts = computed(() => route.path.split('/').filter(Boolean))
 const language = computed(() => languages.find((item) => item.slug === parts.value[0]) ?? languages[0])
 const version = computed(() => parts.value[1] ?? versions[0].name)
 const page = computed(() => parts.value[2] ?? 'installation')
+
+// The same page in another language, so a reader who switches keeps reading about the same subject.
+function pageIn(slug: string): string {
+  return slug === language.value.slug ? page.value : counterpart(page.value)
+}
+
+watchEffect(() => {
+  if (inBrowser) {
+    remember(parts.value[0] ?? '')
+  }
+})
 
 function toggle(menu: 'language' | 'version') {
   open.value = open.value === menu ? '' : menu
@@ -34,7 +46,7 @@ function toggle(menu: 'language' | 'version') {
           :is="item.available ? 'a' : 'span'"
           v-for="item in languages"
           :key="item.slug"
-          :href="item.available ? withBase(`/${item.slug}/${versions[0].name}/installation`) : undefined"
+          :href="item.available ? withBase(`/${item.slug}/${versions[0].name}/${pageIn(item.slug)}`) : undefined"
           :class="{ on: item.slug === language.slug, off: !item.available }"
           :title="item.available ? 'Available' : 'Coming later'"
         >
