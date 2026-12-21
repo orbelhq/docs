@@ -100,7 +100,6 @@ export default defineConfig({
     logo: { light: '/logo-light.svg', dark: '/logo-dark.svg', alt: 'Orbel' },
     siteTitle: false,
     nav: [
-      { text: 'Framework', link: '/#framework' },
       {
         text: 'Products',
         items: [

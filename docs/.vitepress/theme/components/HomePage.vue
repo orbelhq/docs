@@ -2,16 +2,9 @@
 import { ref } from 'vue'
 import { withBase } from 'vitepress'
 import { data as posts } from '../blog.data'
-import OrbitMark from './OrbitMark.vue'
 
 const copied = ref(false)
 
-const products = [
-  { name: 'Framework', tag: 'orbel/framework', text: 'Routing, validation, versions, data, OpenAPI and MCP for PHP.', link: '/php/1.x/installation' },
-  { name: 'Capsule', tag: 'orbel/capsule', text: 'Docker for your project: FrankenPHP, Postgres, MySQL and Redis.', link: '/php/1.x/docker' },
-  { name: 'Station', tag: 'Desktop app', text: 'Run Orbel projects in one click, with nothing else to install.', link: 'https://github.com/orbelhq/station/releases' },
-  { name: 'CLI', tag: 'Global command', text: 'Create projects and keep Orbel up to date, in a static binary.', link: 'https://github.com/orbelhq/cli' },
-]
 
 // The framework bento: the wide cell and Validation carry an example, the others a title and a sentence.
 const capabilities = [
@@ -33,24 +26,17 @@ const ai = [
   ['->mcp()', 'Ships your API as tools', 'Exposed on POST /mcp, with the same validation.'],
 ]
 
-// The satellite of each section mark moves a step round the ring as the page goes down.
-const step = (index: number): number => 45 + (index - 1) * 60
 
 const langs = [
   { name: 'PHP', state: 'Available', ok: true, text: 'The framework, its skeleton and Capsule, at version 1.x.', code: 'composer create-project orbel/php', link: '/php/1.x/installation' },
   { name: 'Go', state: 'Available', ok: true, text: 'The core and its skeleton at version 1.x, built on the standard library.', code: 'orbel new my-api --lang=go', link: '/go/1.x/installation' },
-  { name: 'Rust', state: 'In design', ok: false, text: 'The same conventions, built on axum, as the orbel crate.', code: 'cargo add orbel' },
 ]
 
-const planned = ['TypeScript', 'Python', 'Kotlin', 'C#']
 
 function format(date: string): string {
   return new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 }
 
-function href(link: string): string {
-  return link.startsWith('http') ? link : withBase(link)
-}
 
 async function copyInstall() {
   await navigator.clipboard.writeText('orbel new my-api')
@@ -74,27 +60,18 @@ async function copyInstall() {
         </div>
         <ul class="facts">
           <li>Open source, MIT</li>
-          <li>PHP 8.2 and up, Go 1.26 and up</li>
+          <li>PHP 8.4 and up, Go 1.26 and up</li>
           <li>OpenAPI 3.1 and MCP built in</li>
-          <li>Rust next</li>
         </ul>
       </section>
 
-      <section class="prods">
-        <a v-for="item in products" :key="item.name" class="prod" :href="href(item.link)">
-          <span class="tag">{{ item.tag }}</span>
-          <h3>{{ item.name }}</h3>
-          <p>{{ item.text }}</p>
-          <span class="o-link">Learn more →</span>
-        </a>
-      </section>
 
       <section id="framework" class="o-sec">
-        <div class="o-label"><OrbitMark class="lm" :angle="step(1)" /><b>01</b> The framework</div>
+        <div class="o-label">The framework</div>
         <div class="o-sh">
           <div>
             <h2>The parts an API needs, in one small framework.</h2>
-            <p>PSR standards, PHP 8.2 and up, worker mode by default, PHPStan at the maximum level in a blocking CI.</p>
+            <p>PSR standards, PHP 8.4 and up, worker mode by default, PHPStan at the maximum level in a blocking CI.</p>
           </div>
           <a class="o-link" :href="withBase('/php/1.x/installation')">Read the docs →</a>
         </div>
@@ -111,7 +88,7 @@ async function copyInstall() {
     <section class="ai">
       <div class="o-frame dark-frame">
         <div class="o-sec">
-          <div class="o-label"><OrbitMark class="lm" :angle="step(2)" /><b>02</b> AI native</div>
+          <div class="o-label">AI native</div>
           <div class="o-sh">
             <div>
               <h2>Built for the agents that write your code.</h2>
@@ -134,30 +111,25 @@ async function copyInstall() {
 
     <div class="o-frame">
       <section class="o-sec">
-        <div class="o-label"><OrbitMark class="lm" :angle="step(3)" /><b>03</b> Languages</div>
+        <div class="o-label">Languages</div>
         <div class="o-sh">
           <div>
             <h2>One approach, every language.</h2>
-            <p>The same routes, commands and JSON output in every language. PHP and Go today, then Rust, then TypeScript, Python, Kotlin and C#.</p>
+            <p>The same routes, commands and JSON output in every language. PHP and Go today; Rust and TypeScript are in preparation.</p>
           </div>
         </div>
         <div class="langs">
-          <div v-for="lang in langs" :key="lang.name" class="lang" :class="{ off: !lang.ok }">
+          <div v-for="lang in langs" :key="lang.name" class="lang">
             <div class="top"><h3>{{ lang.name }}</h3><span class="st"><i class="dot" :class="{ ok: lang.ok }" />{{ lang.state }}</span></div>
             <p>{{ lang.text }}</p>
             <code>{{ lang.code }}</code>
             <a v-if="lang.link" class="o-link" :href="withBase(lang.link)">Read the docs →</a>
           </div>
         </div>
-        <div class="planned">
-          <span class="pl-title">Planned</span>
-          <span v-for="name in planned" :key="name" class="pl"><i class="dot" />{{ name }}</span>
-          <span class="pl-note">After a stable 1.0, on the same specification.</span>
-        </div>
       </section>
 
       <section class="o-sec">
-        <div class="o-label"><OrbitMark class="lm" :angle="step(4)" /><b>04</b> Blog</div>
+        <div class="o-label">Blog</div>
         <div class="o-sh">
           <div>
             <h2>From the blog</h2>
@@ -166,8 +138,7 @@ async function copyInstall() {
           <a class="o-link" :href="withBase('/blog/')">All posts →</a>
         </div>
         <div class="posts">
-          <a v-for="(post, index) in posts.slice(0, 3)" :key="post.url" class="post" :href="withBase(post.url)">
-            <div class="cover" :class="`c${index}`"><img :src="withBase('/mark-dark.svg')" alt="" /></div>
+          <a v-for="post in posts.slice(0, 3)" :key="post.url" class="post" :href="withBase(post.url)">
             <p class="meta"><b>{{ post.category }}</b> {{ format(post.date) }}</p>
             <h3>{{ post.title }}</h3>
             <p>{{ post.excerpt }}</p>
@@ -175,11 +146,6 @@ async function copyInstall() {
         </div>
       </section>
 
-      <section class="comm">
-        <a href="https://github.com/orbelhq"><span class="o-label"><OrbitMark class="lm" :angle="step(5)" /><b>05</b> Community</span><h3>GitHub</h3><p>Issues and every line of code, under the MIT license.</p></a>
-        <a href="https://github.com/orbelhq/php-framework/blob/1.x/CONTRIBUTING.md"><span class="o-label">&nbsp;</span><h3>Contribute</h3><p>One commit per pull request, checks that run like the CI.</p></a>
-        <a href="https://github.com/orbelhq/.github/blob/main/CODE_OF_CONDUCT.md"><span class="o-label">&nbsp;</span><h3>Code of conduct</h3><p>How we work together, and how to reach us.</p></a>
-      </section>
 
       <section class="o-sec final">
         <h2>Start your next API in one command.</h2>
@@ -286,100 +252,6 @@ async function copyInstall() {
   color: var(--vp-c-text-3);
 }
 
-.lm {
-  width: 16px;
-  height: 16px;
-  color: var(--vp-c-text-1);
-}
-
-.o-label b {
-  color: var(--vp-c-text-1);
-}
-
-.planned {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 28px;
-  margin-top: 20px;
-  padding: 20px 28px;
-  border: 1px dashed var(--vp-c-divider);
-  border-radius: 12px;
-  color: var(--vp-c-text-2);
-}
-
-.pl-title {
-  color: var(--vp-c-text-3);
-  font: 500 13px var(--vp-font-family-mono);
-}
-
-.pl {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--vp-c-text-1);
-  font-weight: 500;
-}
-
-.pl-note {
-  margin-left: auto;
-  color: var(--vp-c-text-3);
-  font-size: 13.5px;
-}
-
-.prods {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-bottom: 1px solid var(--vp-c-divider);
-}
-
-.prod {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 32px clamp(20px, 2.4vw, 32px) 36px;
-  border-right: 1px solid var(--vp-c-divider);
-  transition: background 0.15s;
-}
-
-.prod:last-child {
-  border-right: 0;
-}
-
-/* The outer cells line up their text with the content edge of the page. */
-.prod:first-child,
-.comm a:first-child {
-  padding-left: var(--o-edge);
-}
-
-.prod:last-child,
-.comm a:last-child {
-  padding-right: var(--o-edge);
-}
-
-.prod:hover {
-  background: var(--vp-c-bg-elv);
-}
-
-.tag {
-  color: var(--vp-c-text-3);
-  font: 500 12px var(--vp-font-family-mono);
-}
-
-.prod h3 {
-  font-size: 20px;
-}
-
-.prod p {
-  color: var(--vp-c-text-2);
-  font-size: 14.5px;
-}
-
-.prod .o-link {
-  margin-top: auto;
-  padding-top: 8px;
-}
-
 .bento {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -447,10 +319,6 @@ async function copyInstall() {
   color: var(--vp-c-text-3);
 }
 
-.ai .lm {
-  color: var(--o-cream);
-}
-
 .ai {
   border-bottom: 1px solid var(--vp-c-divider);
   background: var(--o-deep);
@@ -469,10 +337,6 @@ async function copyInstall() {
   color: #7d8190;
 }
 
-.ai .o-label b {
-  color: var(--o-cream);
-}
-
 .ai .o-sh p {
   color: #a5a9b4;
 }
@@ -481,7 +345,8 @@ async function copyInstall() {
   color: var(--o-cream);
 }
 
-/* The agent loop: four steps on one line, like the path of an orbit. */
+/* The agent loop: four steps on one line,
+like the path of an orbit. */
 .loop {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -548,7 +413,7 @@ async function copyInstall() {
 
 .langs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -560,11 +425,6 @@ async function copyInstall() {
   border: 1px solid var(--vp-c-divider);
   border-radius: 12px;
   background: var(--vp-c-bg-elv);
-}
-
-.lang.off {
-  border-style: dashed;
-  background: none;
 }
 
 .lang .top {
@@ -622,26 +482,6 @@ async function copyInstall() {
   gap: 12px;
 }
 
-.cover {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 10;
-  border-radius: 12px;
-  background: var(--o-deep);
-}
-
-.cover.c1 {
-  background: var(--o-flare);
-}
-
-.cover.c2 {
-  background: #1a1d26;
-}
-
-.cover img {
-  width: 30%;
-}
-
 .meta {
   display: flex;
   gap: 10px;
@@ -670,37 +510,6 @@ async function copyInstall() {
   text-underline-offset: 4px;
 }
 
-.comm {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-bottom: 1px solid var(--vp-c-divider);
-}
-
-.comm a {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 32px clamp(20px, 2.4vw, 32px);
-  border-right: 1px solid var(--vp-c-divider);
-}
-
-.comm a:last-child {
-  border-right: 0;
-}
-
-.comm a:hover {
-  background: var(--vp-c-bg-elv);
-}
-
-.comm .o-label {
-  margin: 0;
-}
-
-.comm p {
-  color: var(--vp-c-text-2);
-  font-size: 14.5px;
-}
-
 .final {
   display: grid;
   border-bottom: 0;
@@ -720,26 +529,6 @@ async function copyInstall() {
 }
 
 @media (max-width: 1000px) {
-  .prods {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .prod:nth-child(2) {
-    border-right: 0;
-  }
-
-  .prod:nth-child(odd) {
-    padding-left: var(--o-edge);
-  }
-
-  .prod:nth-child(even) {
-    padding-right: var(--o-edge);
-  }
-
-  .prod:nth-child(-n + 2) {
-    border-bottom: 1px solid var(--vp-c-divider);
-  }
-
   .loop {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 48px;
@@ -752,8 +541,8 @@ async function copyInstall() {
   }
 
   .cell.big h3,
-  .cell.big p,
-  .cell.big .ex {
+.cell.big p,
+.cell.big .ex {
     grid-area: auto;
   }
 
@@ -783,27 +572,19 @@ async function copyInstall() {
 
 @media (max-width: 800px) {
   .langs,
-  .comm,
-  .final {
+.final {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .comm a {
-    padding-inline: var(--o-edge);
-    border-right: 0;
-    border-bottom: 1px solid var(--vp-c-divider);
   }
 }
 
 @media (max-width: 560px) {
-  .prods,
   .posts,
-  .bento {
+.bento {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .cell.big,
-  .cell:last-child {
+.cell:last-child {
     grid-column: auto;
   }
 
@@ -826,12 +607,6 @@ async function copyInstall() {
   .node {
     top: 2px;
     left: -6px;
-  }
-
-  .prod {
-    padding-inline: var(--o-edge) !important;
-    border-right: 0;
-    border-bottom: 1px solid var(--vp-c-divider);
   }
 }
 </style>
