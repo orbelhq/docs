@@ -1,7 +1,9 @@
 # AI coding agents
 
-Every project is ready for a coding agent: the rules in one file, recipes for each task, and one command that
-says whether the work is done.
+## Introduction
+
+Every Orbel project is ready for a coding agent from the moment it is created. The project gives an agent its rules
+in one file, a recipe for each common task, and one command that says whether the work is done:
 
 | File or command | What the agent gets |
 | --- | --- |
@@ -11,15 +13,18 @@ says whether the work is done.
 | `orbel mcp` | The routes, the OpenAPI document and the checks, as MCP tools |
 | `orbel check` | The verdict: style, vet, lint, strict rules and tests |
 
+## Installing the skills
+
+The skills live in `.ai/skills`. The `ai install` command copies them to `.claude/skills` and `.agents/skills`,
+where agents look for them:
+
 ```bash
 orbel ai install
 ```
 
-copies the skills to `.claude/skills` and `.agents/skills`, where agents look for them.
-
 ## Limits the agent cannot bend
 
-`orbel check` refuses code over these limits, tests included:
+`orbel check` refuses code over these limits, the tests included:
 
 | Rule | Limit |
 | --- | --- |
@@ -32,7 +37,16 @@ copies the skills to `.claude/skills` and `.agents/skills`, where agents look fo
 | HTTP in the application layer | 0 |
 | Characters of a line | 120 |
 
-A directive that silences a finding fails the check, and so does a `.golangci.yml` with an exclusion or a
-loosened limit: an agent fixes the cause or stops.
+A directive that silences a finding fails the check, and so does a `.golangci.yml` with an exclusion or a loosened
+limit. An agent either fixes the cause, or stops.
 
-`git config core.hooksPath .githooks` runs `orbel check` before each commit, and the CI runs the same command.
+### Checking before each commit
+
+To run `orbel check` before each commit, point Git to the hooks of the project:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+The continuous integration runs the same command. To let an agent call the endpoints of your API as tools, see
+[MCP](./mcp).

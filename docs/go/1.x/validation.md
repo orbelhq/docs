@@ -1,7 +1,17 @@
 # Validation
 
-The input of a route is a struct of the application layer, in `internal/<domain>/params.go`, and the second
-argument of its handler. Its `validate` tags are the rules:
+## Introduction
+
+Orbel validates the input of an endpoint before your handler runs. The input is a struct of the application layer,
+and its `validate` tags are the rules. A request that breaks them never reaches the handler: the client receives a
+`422` response that lists every failing field. The same struct describes the request in the
+[OpenAPI](./openapi) document and the input of an [MCP tool](./mcp).
+
+## Validation quickstart
+
+### Declaring the input
+
+The input of a route lives in `internal/<domain>/params.go`. Each field has its JSON name and its rules:
 
 ```go
 type CreateParams struct {
@@ -10,8 +20,19 @@ type CreateParams struct {
 }
 ```
 
-The body of a `POST`, `PUT` or `PATCH` is read as JSON, the query string of a `GET`. Only the fields of the
-struct reach the handler. A failure answers `422` with every failing field, before the handler runs:
+### Receiving the input
+
+The input is the second argument of the handler. Only the fields of the struct reach it:
+
+```go
+func (h *Handler) Create(r *orbel.Request, params users.CreateParams) (*orbel.Response, error)
+```
+
+The body of a `POST`, `PUT` or `PATCH` is read as JSON, and the query string of a `GET`.
+
+### The validation errors
+
+When a field fails, Orbel answers `422 Unprocessable Content`, with every failing field at once:
 
 ```json
 {
@@ -23,10 +44,10 @@ struct reach the handler. A failure answers `422` with every failing field, befo
 }
 ```
 
-## Rules
+## Available validation rules
 
-The type comes from the Go type of the field: `string`, `int`, `float64`, `bool`, a slice, or
-`*multipart.FileHeader` for a [file](./uploads). The tag adds:
+The type of a field comes from its Go type: `string`, `int`, `float64`, `bool`, a slice, or
+`*multipart.FileHeader` for a [file](./uploads). The tag adds the rules:
 
 | Tag | Meaning |
 | --- | --- |
@@ -41,12 +62,12 @@ The type comes from the Go type of the field: `string`, `int`, `float64`, `bool`
 
 A wrong rule panics when the route is declared, not at the first request.
 
-A query string is typed by its field: `?rank=2` on a `Rank int` gives `2`. An `int` refuses `36.0`, and
-`null` is refused unless the field is `nullable`.
+A query string is typed by its field: `?rank=2` on a `Rank int` gives `2`. An `int` refuses `36.0`, and `null` is
+refused unless the field is `nullable`.
 
-## Updates
+## Partial updates
 
-On a `PATCH`, only the fields sent change. Make them pointers with `omitempty` and leave out `required`:
+On a `PATCH`, only the fields sent change. Make them pointers with `omitempty`, and leave out `required`:
 
 ```go
 type UpdateParams struct {
@@ -55,12 +76,17 @@ type UpdateParams struct {
 }
 ```
 
-`unique` skips the row being updated. A field that a client may clear is a `nullable.Value[T]` tagged
-`omitzero`: `{"seat": null}` sets it to `null`, `{}` keeps it.
+The `unique` rule skips the row being updated.
+
+### Fields a client may clear
+
+A field that a client may set back to `null` is a `nullable.Value[T]`, tagged `omitzero`. `{"seat": null}` then
+sets it to `null`, and `{}` keeps it:
 
 ```go
 Seat nullable.Value[string] `json:"seat,omitzero" validate:"nullable,max=10"`
 ```
 
-Two requests that send the same value at the same moment can both pass `unique`: keep a `UNIQUE` constraint in
-the migration too. The second write then answers `409`.
+> [!WARNING]
+> Two requests that send the same value at the same moment may both pass `unique`. Keep a `UNIQUE` constraint in
+> the migration too: the second write then answers `409`.

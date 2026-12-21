@@ -1,7 +1,10 @@
 # AI coding agents
 
-Every Orbel project is ready for AI coding agents from its creation. An agent finds the rules, the
-recipes and the real state of the application without guessing.
+## Introduction
+
+Every Orbel project is ready for AI coding agents from the moment it is created. The project tells an agent its
+rules, gives it a recipe for each common task, and lets it read the real state of the application, so the agent
+never has to guess.
 
 | File | Role |
 | --- | --- |
@@ -10,6 +13,8 @@ recipes and the real state of the application without guessing.
 | `.mcp.json` | Declares the development MCP server, `orbel mcp` |
 
 ## Skills
+
+A skill is a recipe for one task. An agent picks the skill that matches what it was asked to do:
 
 | Skill | When the agent uses it |
 | --- | --- |
@@ -21,23 +26,25 @@ recipes and the real state of the application without guessing.
 | `orbel-testing` | Write or fix HTTP tests |
 | `orbel-mcp` | Expose endpoints as MCP tools |
 
-## Install the skills for your agent
+### Installing the skills
 
-The skills live in `.ai/skills`. `ai:install` copies them to `.claude/skills` and `.agents/skills`,
+The skills live in `.ai/skills`. The `ai:install` command copies them to `.claude/skills` and `.agents/skills`,
 where AI coding agents look for them:
 
 ```bash
 orbel ai:install
 ```
 
-Run it again after you change a skill: it replaces the copies.
+Run the command again after you change a skill: it replaces the copies.
 
 ## One way to do each thing
 
-Orbel keeps one form for a route, a controller, an error and a response, so an agent has nothing to
-choose. Every command accepts `--json`, and `orbel check` returns each failure with its file and line:
-an agent runs it after each change, exactly as the CI does.
+Orbel keeps a single form for a route, a controller, an error and a response, so an agent has nothing to choose.
+Every command accepts `--json`, and `orbel check` reports each failure with its file and line:
 
 ```bash
 orbel check --json
 ```
+
+An agent runs this command after each change, exactly as the continuous integration does. To let an agent call
+the endpoints of your API as tools, see [MCP](./mcp).

@@ -1,27 +1,40 @@
 # CORS
 
-A browser application on another origin needs CORS headers to call the API. Register the `Cors`
-middleware first, in `bootstrap/app.php`:
+## Introduction
+
+A browser page served from another origin, such as `https://app.example.com`, may only call your API when the API
+answers the CORS headers. The `Orbel\Cors\Cors` middleware answers them for you.
+
+## Configuring CORS
+
+Register the `Cors` middleware first, in `bootstrap/app.php`. Without arguments, it allows any origin:
 
 ```php
 use Orbel\Cors\Cors;
 
-// any origin
 $app->middleware(Cors::class);
+```
 
-// a list of origins
+To allow only some origins, pass them as a list:
+
+```php
 $app->middleware(new Cors(['https://app.example.com']));
 ```
 
-It answers preflight `OPTIONS` requests itself and adds the CORS headers to every other response,
-errors included, so the browser can read a `422` or a `404`.
+The middleware answers the preflight `OPTIONS` requests itself, and adds the CORS headers to every other response,
+the errors included, so the browser can read a `422` or a `404`.
 
-A browser sends the session cookie to another origin only when the API allows it. Turn it on for a list
-of origins, never for `*`:
+## Credentials
+
+A browser only sends the session cookie to another origin when the API allows it. Turn it on for a list of
+origins:
 
 ```php
 $app->middleware(new Cors(['https://app.example.com'], credentials: true));
 ```
 
-The answers then carry `Access-Control-Allow-Credentials: true`. Unsafe requests with the cookie still
-need the `X-CSRF-Token` header (see [Sessions](./sessions)).
+The answers then carry `Access-Control-Allow-Credentials: true`.
+
+> [!WARNING]
+> Credentials are never allowed for `*`. Unsafe requests sent with the cookie still need the `X-CSRF-Token` header,
+> see [Sessions](./sessions#cookies-for-browsers).

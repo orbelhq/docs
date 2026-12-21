@@ -1,7 +1,14 @@
 # Testing
 
-`orbeltest` sends requests to the API without a server. HTTP tests live next to the handlers, in
-`internal/users/usersapi`, in the package `usersapi_test`:
+## Introduction
+
+The `orbeltest` package sends requests to the API without starting a server. HTTP tests live next to the
+handlers, such as in `internal/users/usersapi`, in the `usersapi_test` package. Each test gets its own empty
+storage and cache.
+
+## Writing tests
+
+`orbeltest.New` builds the API for a test. The test sends requests and compares what it receives:
 
 ```go
 func TestAUserIsCreated(t *testing.T) {
@@ -27,9 +34,7 @@ func want(t *testing.T, action string, got, expected []any) {
 }
 ```
 
-Each test gets its own empty storage and cache. Run them with `orbel check`, or `go test -race ./...`.
-
-## Requests
+## Sending requests
 
 | Call | Sends |
 | --- | --- |
@@ -39,12 +44,33 @@ Each test gets its own empty storage and cache. Run them with `orbel check`, or 
 | `api.Get("/v1/me", "Authorization", "Bearer "+token)` | Headers, in pairs |
 | `api.PostForm(path, orbeltest.Form{"avatar": orbeltest.File("ada.png", png)})` | A multipart form |
 
-The response gives `Status`, `Header` and `Body`; `res.Decode(&v)` reads its JSON. A list decodes into
-`struct{ Body []usersapi.Response `json:"data"`; Meta store.Meta }`, the errors of a `422` into
-`struct{ Errors map[string][]string }`.
+### Reading responses
+
+The response gives `Status`, `Header` and `Body`, and `res.Decode(&v)` reads its JSON. A list decodes into a struct
+with its rows and its pagination:
+
+```go
+var list struct {
+	Body []usersapi.Response `json:"data"`
+	Meta store.Meta
+}
+```
+
+The errors of a `422` decode into `struct{ Errors map[string][]string }`.
 
 ## Tests keep the limits
 
-Tests hold to the limits of `orbel check` too: one `if` per test at most, no block inside a loop. Gather what a
-test checks in one comparison, as `want` does, and move a shared setup to a helper that starts with
-`t.Helper()`. A test is never skipped or weakened to pass: fix the code.
+Tests hold to the limits of `orbel check` too: one `if` per test at most, and no block inside a loop. Gather what a
+test checks in one comparison, as `want` does, and move a shared setup to a helper that starts with `t.Helper()`.
+
+> [!WARNING]
+> A test is never skipped or weakened to pass: fix the code.
+
+## Running tests
+
+Run the tests with the rest of the checks, or on their own with the race detector:
+
+```bash
+orbel check
+go test -race ./...
+```

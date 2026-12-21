@@ -1,10 +1,20 @@
 # Installation
 
+## Meet Orbel
+
+Orbel is a framework for JSON APIs. You declare each endpoint in one line, and its typed handler gives the input
+and the output of the route. From there, Orbel takes care of the rest of the contract: validation, errors in the
+RFC 9457 format, versioned routes, an OpenAPI document and an MCP server for AI agents. A project starts with
+strict checks, so the code an AI agent writes is held to the same rules as yours.
+
 Orbel for Go needs Go 1.26.12 or later and Git. With Docker, Go is only needed to write code.
 
-## Install the `orbel` command
+## Creating an Orbel project
 
-The `orbel` command creates projects and runs the commands of the project you are in.
+### Installing the `orbel` command
+
+Before creating your first project, install the `orbel` command. It creates new projects, and inside a project it
+runs the commands of that project:
 
 ::: code-group
 
@@ -20,10 +30,12 @@ curl -fsSL \
 :::
 
 On Windows, download `orbel-windows-x86_64.exe` from the
-[latest release](https://github.com/orbelhq/cli/releases/latest), save it as `orbel.exe` in a folder of
-your `PATH`.
+[latest release](https://github.com/orbelhq/cli/releases/latest) and save it as `orbel.exe` in a folder of your
+`PATH`.
 
-## Create a project
+### Creating the project
+
+Once the command is installed, create a Go project and start it:
 
 ```bash
 orbel new my-api --lang=go
@@ -31,7 +43,7 @@ cd my-api
 orbel serve
 ```
 
-Your API answers on `http://localhost:8000`. Try the example endpoint:
+Your API answers on `http://localhost:8000`. You may try the example endpoint that every new project ships with:
 
 ```bash
 curl -X POST http://localhost:8000/v1/users \
@@ -43,7 +55,9 @@ curl -X POST http://localhost:8000/v1/users \
 {"data": {"id": 1, "email": "ada@example.com", "name": "Ada"}}
 ```
 
-Without the `orbel` command, clone the skeleton and run its command with `go run`:
+### Without the `orbel` command
+
+You may also clone the skeleton and run its own command with `go run`:
 
 ```bash
 git clone https://github.com/orbelhq/go my-api
@@ -54,7 +68,9 @@ go run ./cmd/orbel serve
 
 `go run ./cmd/orbel` takes the same arguments as `orbel` everywhere in this guide.
 
-## With Docker
+### Running with Docker
+
+To run the API in a container instead, use the `up` command:
 
 ```bash
 orbel up
@@ -62,11 +78,21 @@ orbel up
 
 It builds a small image and serves the API on `http://localhost:8000`. See [Docker](./docker).
 
-## Check your work
+## Checking your work
+
+Every project comes with one command that tells you whether a change is done:
 
 ```bash
 orbel check
 ```
 
-It runs gofmt, go vet, golangci-lint, the strict rules and the tests with the race detector. A change is
-done when it passes; the CI of every new project runs the same command.
+It runs gofmt, go vet, golangci-lint, the strict rules and the tests with the race detector. A change is done when
+it passes, and the continuous integration of every new project runs the same command.
+
+## Next steps
+
+Now that your project runs, you may want to learn how it is configured and laid out:
+
+- [Configuration](./configuration)
+- [Directory structure](./structure)
+- [Your first endpoint](./first-endpoint)

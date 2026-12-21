@@ -23,7 +23,7 @@ GET /v1/products?price=35&sort=-id
 ```
 
 Give the route the fields it accepts, and `$router->resource()` does it for you.
-See [Responses](/php/1.x/responses#filter-and-sort).
+See [Responses](/php/1.x/responses#filtering-and-sorting).
 
 ## New rules
 
