@@ -82,6 +82,7 @@
   --vp-sidebar-bg-color: #0e1015;
   --vp-nav-bg-color: #0e1015;
   --vp-custom-block-tip-bg: #14171e;
+  --vp-local-search-bg: #14171e;
 }
 
 body {
@@ -501,6 +502,11 @@ h4 {
   background: var(--o-ion);
   color: #fff;
   content: '✓';
+}
+
+/* The dark theme has a lighter green, so its mark takes the page colour to stay readable. */
+.dark .vp-doc .custom-block.tip::before {
+  color: var(--vp-c-bg);
 }
 
 .vp-doc .custom-block p {

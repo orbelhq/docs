@@ -135,7 +135,16 @@ const guides = [
 }
 
 .band.php {
-  background: var(--o-ink);
+  background: #11131a;
+}
+
+/* In the dark theme the cards stay calm: a raised grey for PHP, a deeper orange for Go. */
+.dark .band.php {
+  background: #1f232d;
+}
+
+.dark .band.go {
+  background: #b8400f;
 }
 
 .band.go {
