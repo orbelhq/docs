@@ -4,7 +4,7 @@ import { useData, withBase } from 'vitepress'
 
 // The site footer, under every page that is not a documentation page.
 const { page, frontmatter } = useData()
-const shown = computed(() => !page.value.relativePath.startsWith('php/'))
+const shown = computed(() => !/^(php|go)\//.test(page.value.relativePath))
 // Framed pages (home, blog) keep the frame lines down to the bottom.
 const framed = computed(() => frontmatter.value.layout === 'page')
 </script>

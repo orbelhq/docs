@@ -37,8 +37,8 @@ const ai = [
 const step = (index: number): number => 45 + (index - 1) * 60
 
 const langs = [
-  { name: 'PHP', state: 'Available', ok: true, text: 'The framework, its skeleton and Capsule, at version 1.x.', code: 'composer create-project orbel/php' },
-  { name: 'Go', state: 'Available', ok: true, text: 'The core and its skeleton at version 1.x, built on the standard library.', code: 'orbel new my-api --lang=go' },
+  { name: 'PHP', state: 'Available', ok: true, text: 'The framework, its skeleton and Capsule, at version 1.x.', code: 'composer create-project orbel/php', link: '/php/1.x/installation' },
+  { name: 'Go', state: 'Available', ok: true, text: 'The core and its skeleton at version 1.x, built on the standard library.', code: 'orbel new my-api --lang=go', link: '/go/1.x/installation' },
   { name: 'Rust', state: 'In design', ok: false, text: 'The same conventions, built on axum, as the orbel crate.', code: 'cargo add orbel' },
 ]
 
@@ -146,6 +146,7 @@ async function copyInstall() {
             <div class="top"><h3>{{ lang.name }}</h3><span class="st"><i class="dot" :class="{ ok: lang.ok }" />{{ lang.state }}</span></div>
             <p>{{ lang.text }}</p>
             <code>{{ lang.code }}</code>
+            <a v-if="lang.link" class="o-link" :href="withBase(lang.link)">Read the docs →</a>
           </div>
         </div>
         <div class="planned">

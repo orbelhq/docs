@@ -1,11 +1,17 @@
 <script setup lang="ts">
-import { withBase } from 'vitepress'
+import { computed } from 'vue'
+import { useRoute, withBase } from 'vitepress'
+
+// The upgrade guide and changelog of the language of the page.
+const route = useRoute()
+const language = computed(() => (route.path.startsWith('/go/') ? 'go' : 'php'))
+const repository = computed(() => `${language.value}-framework`)
 </script>
 
 <template>
   <div class="more">
-    <a :href="withBase('/php/1.x/releases')">Upgrade guide</a>
-    <a href="https://github.com/orbelhq/php-framework/blob/1.x/CHANGELOG.md" target="_blank" rel="noreferrer">Changelog</a>
+    <a :href="withBase(`/${language}/1.x/releases`)">Upgrade guide</a>
+    <a :href="`https://github.com/orbelhq/${repository}/blob/1.x/CHANGELOG.md`" target="_blank" rel="noreferrer">Changelog</a>
     <a :href="withBase('/llms.txt')" target="_blank">llms.txt</a>
   </div>
 </template>
