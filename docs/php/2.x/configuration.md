@@ -25,10 +25,15 @@ Orbel and its features read the following keys:
 | --- | --- | --- |
 | `APP_NAME`, `APP_ENV`, `APP_DEBUG` | `config/app.php` | `Orbel API`, `production`, `false` |
 | `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | [Database](./database) | `sqlite` |
+| `DB_SSL_MODE`, `DB_SSL_CA` | The encrypted [connection](./database) to PostgreSQL or MySQL | none |
 | `SESSION_LIFETIME` | [Sessions](./sessions), in seconds | `7200` |
+| `SESSION_COOKIE` | [Sessions](./sessions) kept in a cookie too, for a browser | `false` |
+| `THROTTLE_REQUESTS` | The [rate limit](./rate-limiting) of each client, in requests a minute | `60` |
+| `TRUSTED_PROXIES` | The proxies trusted for the client address, see [Rate limiting](./rate-limiting) | none |
 | `STORAGE_DRIVER`, `STORAGE_PATH` | Where [repositories](./repositories) keep their rows (`json` or `database`), and the data and cache folder | `json`, `storage` |
 | `LOG_LEVEL` | [Logging](./logging): the lowest level written | `debug` |
-| `PHP_VERSION` | The Docker image | `8.4` |
+| `MAX_REQUESTS` | The number of requests after which a worker restarts, `0` for never | `0` |
+| `PHP_VERSION`, `APP_PORT` | The Docker image, and the port of the API on your machine | `8.4`, `8000` |
 
 ## Configuration files
 
@@ -78,7 +83,7 @@ The `string` and `bool` methods return a typed value, and `get` returns the raw 
 The `app.debug` setting decides how much an unexpected error tells the client. With debug on, the response holds
 the message and the trace of the error, and the `/docs` page is served.
 
-Debug only works when `app.env` is not `production`. A prototype put online with `APP_ENV=production` never
+Debug only works when `app.env` is not `production`. An API put online with `APP_ENV=production` never
 shows its errors, even if `APP_DEBUG=true` was left in its `.env` file.
 
 > [!WARNING]

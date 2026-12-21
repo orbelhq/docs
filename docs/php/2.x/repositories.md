@@ -41,8 +41,8 @@ $user = Model::make(User::class, ['id' => 1, 'email' => 'ada@example.com', 'site
 
 > [!NOTE]
 > PHPStan does not know by itself that the properties of a model are filled. The Orbel extension,
-> `vendor/orbel/framework/extension.neon`, tells it so. `orbel check` requires that file in `phpstan.neon`, and a
-> new project already includes it.
+> `vendor/orbel/framework/extension.neon`, tells it so. `orbel check` requires that file in
+> `phpstan.neon.dist`, and a new project already includes it.
 
 ## Defining repositories
 

@@ -33,6 +33,8 @@ The cache also offers lower-level methods:
 
 ## Clearing the cache
 
+The running API removes the expired entries by itself, once an hour.
+
 To empty the whole cache, run:
 
 ```bash

@@ -43,8 +43,8 @@ return static function (Router $router): void {
 ```
 
 For most endpoints, the handler is a `[Controller::class, 'method']` pair. A closure fits a tiny endpoint that
-needs no controller. Orbel loads only the files named `v` followed by a number: a file such as `v1-draft.php` is
-ignored. To learn how versions live side by side, see [Versioning](./versioning).
+needs no controller. Orbel loads every file of `routes` whose name starts with `v`, so keep only the files of
+your versions there. To learn how versions live side by side, see [Versioning](./versioning).
 
 ### Available router methods
 
@@ -62,8 +62,8 @@ You never declare `HEAD` or `OPTIONS` routes yourself. A `HEAD` request is serve
 path, without the body, and Orbel answers `OPTIONS` for every known path.
 
 > [!WARNING]
-> A method and a path may only be declared once. Declaring the same route twice throws a `LogicException` when the
-> application boots, so a conflict is found before the first request.
+> Declare a method and a path only once. Orbel 1.x does not report a route declared twice, and only one of the two
+> answers.
 
 ## Route parameters
 

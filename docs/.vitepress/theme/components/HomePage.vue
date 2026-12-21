@@ -116,7 +116,7 @@ async function copyInstall() {
         <div class="o-sh">
           <div>
             <h2>One approach, every language.</h2>
-            <p>The same routes, commands and JSON output in every language. PHP and Go today; Rust and TypeScript are in preparation.</p>
+            <p>The same HTTP contract, checks and JSON output in every language. PHP and Go today; Rust and TypeScript are in preparation.</p>
           </div>
         </div>
         <div class="langs">

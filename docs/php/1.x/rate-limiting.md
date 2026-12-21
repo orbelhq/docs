@@ -19,8 +19,8 @@ $router->post('/login', [AuthController::class, 'login'])
 
 ### Every route
 
-To choose your own limits for every route, register an instance in `bootstrap/app.php`. This is what a new
-project does, with the `THROTTLE_REQUESTS` key of `.env`:
+To choose your own limits for every route, register an instance in `bootstrap/app.php`. This example reads
+the limit from a `THROTTLE_REQUESTS` key of your `.env`:
 
 ```php
 $app = Application::create(dirname(__DIR__));

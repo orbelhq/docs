@@ -24,7 +24,7 @@ The command writes the five files of the `src/Products` module, all named after 
 | `Interface/ProductResource.php` | The JSON shape of a product: the public contract of the API |
 | `Interface/ProductController.php` | The endpoints |
 
-Add the module to the map of `phpstan.neon`, so that `orbel check` knows it, as
+Add the module to the map of `phpstan.neon.dist`, so that `orbel check` knows it, as
 [Directory structure](./structure#modules) shows:
 
 ```yaml

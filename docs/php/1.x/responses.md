@@ -145,7 +145,7 @@ public function show(int $id, RequestId $requestId): UserResource
 With debug on, the server also writes one line per request on `stderr`, without the query string:
 
 ```text
-19:40:01 GET /v1/users 200 3.1 ms 9f2c1ab3e4d5f607
+2026-12-21 19:40:01 INFO GET /v1/users 200 3.1 ms 9f2c1ab3e4d5f607
 ```
 
 ## Health

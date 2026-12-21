@@ -27,7 +27,7 @@ orbel routes --json
 | `orbel down`, `orbel logs` | Stop the services, show their logs (`orbel logs -f api`) |
 | `orbel serve` | Start the PHP built-in server, without Docker |
 | `orbel about` | Versions, environment, debug, database driver and number of routes |
-| `orbel check` | Code style, PHPStan at max level and tests: the work is done when it passes |
+| `orbel check` | No check turned off, code style, PHPStan at max level and tests: the work is done when it passes |
 | `orbel capsule:install` | Configure Docker, see [Docker](./docker) |
 | `orbel self-update` | Update the `orbel` command itself |
 

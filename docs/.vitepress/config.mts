@@ -124,7 +124,7 @@ export default defineConfig({
         text: 'Community',
         items: [
           { text: 'GitHub', link: 'https://github.com/orbelhq' },
-          { text: 'Contributing', link: 'https://github.com/orbelhq/php-framework/blob/1.x/CONTRIBUTING.md' },
+          { text: 'Contributing', link: 'https://github.com/orbelhq/php-framework/blob/2.x/CONTRIBUTING.md' },
           { text: 'Code of conduct', link: 'https://github.com/orbelhq/.github/blob/main/CODE_OF_CONDUCT.md' },
         ],
       },
