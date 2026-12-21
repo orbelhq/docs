@@ -15,7 +15,7 @@ Most of the code of a JSON API is not about the product. It checks the input, ch
 paginates a list and keeps the documentation in step with all of it. Orbel for PHP takes that part. You describe an
 endpoint where you declare its route, and you write the logic that only your project has.
 
-This post builds a small products API with Orbel 1.2, from an empty project to a tested business rule.
+This post builds a small products API with Orbel 2.0, from an empty project to a tested business rule.
 
 ## Create the project
 
@@ -53,22 +53,40 @@ write, which leaves you free to change the fields ten times in an afternoon.
 
 ## Turn it into code when it needs logic
 
-At some point a product gets a rule of its own. The `make:resource` command writes the four classes of the domain in
+At some point a product gets a rule of its own. The `make:resource` command writes the classes of the domain in
 `src/Products`:
 
 ```bash
 orbel make:resource Product name:string price:int published:bool
 ```
 
-| Class | Role |
-| --- | --- |
-| `Product` | The model, a `readonly` class that holds the fields |
-| `ProductRepository` | Reads and writes the products |
-| `ProductResource` | The JSON shape that the API promises |
-| `ProductController` | One method per endpoint |
+```text
+src/Products/
+├── Product.php                 the model
+├── Products.php                what the API does with products
+├── Application/
+│   └── ProductRepository.php   reads and writes the rows
+└── Interface/
+    ├── ProductController.php   one method per endpoint
+    └── ProductResource.php     the JSON that the API promises
+```
 
-It also prints the routes to paste in `routes/v1.php`, in place of the `resource` line. If the fields are already
-right, `orbel make:resource Product --eject` starts from the rules of that line instead.
+`Products` is the door of the domain. The controller goes through it, and so does any other domain that needs
+products. Nothing else touches the repository, so there is one place to look for a rule.
+
+The command also prints the routes to paste in `routes/v1.php`, in place of the `resource` line. If the fields are
+already right, `orbel make:resource Product --eject` starts from the rules of that line instead.
+
+One line is left to write. In `phpstan.neon.dist`, declare the new domain and the domains it may use, none for now:
+
+```neon
+orbel:
+    modules:
+        App\Users: []
+        App\Products: []
+```
+
+From then on, the checks of the project refuse a dependency that is not in this list.
 
 ## The route holds the contract
 
@@ -101,43 +119,63 @@ every problem at once, and your controller is never called:
 ```
 
 The rules also decide what gets in. `published` is not in the list, so a client that sends it changes nothing: the
-field never reaches your code. A new product is not published, which the model says with a default value:
+field never reaches your code. A new product starts unpublished, and `Products` is where you say so:
 
 ```php
+public function create(Input $input): Product
+{
+    return $this->repository->create([...$input->all(), 'published' => false]);
+}
+```
+
+The model itself only lists its fields. It knows nothing about JSON or storage:
+
+```php
+#[Model]
 final readonly class Product
 {
-    public function __construct(
-        public int $id,
-        public string $name,
-        public int $price,
-        public bool $published = false,
-    ) {}
+    public int $id;
+
+    public string $name;
+
+    public int $price;
+
+    public bool $published;
 }
 ```
 
 ## Write the business rule
 
-A product can be published once. This rule belongs to your API, so it is the part you write, in `ProductController`:
+A product can be published once. This rule belongs to your API, so it is the part you write, in `Products`:
+
+```php
+public function publish(int $id): Product
+{
+    if ($this->repository->get($id)->published) {
+        throw new HttpException(409, 'This product is already published.');
+    }
+
+    return $this->repository->update($id, ['published' => true]);
+}
+```
+
+The controller calls it and shapes the answer:
 
 ```php
 public function publish(int $id): ProductResource
 {
-    if ($this->products->get($id)->published) {
-        throw new HttpException(409, 'This product is already published.');
-    }
-
-    return ProductResource::make($this->products->update($id, ['published' => true]));
+    return ProductResource::make($this->products->publish($id));
 }
 ```
 
-Add its route next to the others:
+Add the route next to the others:
 
 ```php
 $router->post('/products/{id}/publish', [ProductController::class, 'publish'])
     ->summary('Publish a product');
 ```
 
-The method only holds the rule, because the rest is already covered:
+The code only holds the rule, because the rest is already covered:
 
 - `{id}` matches digits only and arrives as an `int`.
 - `get` answers `404` by itself when the product does not exist.
@@ -177,14 +215,16 @@ Then one command gives the verdict on the whole project:
 orbel check
 ```
 
-It runs the code style, PHPStan at its strictest level and the tests. The continuous integration of a new project runs
-the same command, so the answer is the same on your machine and on the server.
+It runs the code style, PHPStan at its strictest level and the tests, and it fails when a comment or a setting turns
+one of them off. The continuous integration of a new project runs the same command, so the answer is the same on your
+machine and on the server.
 
 ## Documentation that follows the code
 
-In development, open `http://localhost:8000/docs`. The page lists every endpoint with its fields and its responses,
-and sends real requests. It reads the OpenAPI 3.1 document that Orbel builds from your routes, and
-`orbel openapi --output=openapi.json` writes that document to a file for your clients.
+On your machine, set `APP_DEBUG=true` in `.env`, start the API again and open `http://localhost:8000/docs`. The page
+lists every endpoint with its fields and its responses, and sends real requests. It reads the OpenAPI 3.1 document
+that Orbel builds from your routes, and `orbel openapi --output=openapi.json` writes that document to a file for your
+clients.
 
 The work can also start from the other side. Agree on an OpenAPI document with the people who will use the API, then let
 Orbel write the domains and the routes from it:
@@ -196,15 +236,14 @@ orbel make:api openapi.json
 ## From JSON files to SQL
 
 When the data outgrows a file, set `STORAGE_DRIVER=database` in `.env` and the repositories read SQL tables instead.
-Orbel works with SQLite, MySQL, MariaDB and PostgreSQL. The controllers keep the same calls.
+Orbel works with SQLite, MySQL, MariaDB and PostgreSQL. The rest of the code keeps the same calls.
 
 Migrations are plain `.sql` files, and `Database` runs the queries you write, with their values sent as parameters:
 
 ```php
-$this->db->select(
+$rows = $this->db->select(
     'SELECT * FROM products WHERE price <= :max',
     ['max' => $max],
-    Product::class,
 );
 ```
 
@@ -239,8 +278,8 @@ Nothing is exposed without that call, and a tool goes through the same middlewar
 
 ## Get started
 
-Orbel for PHP is open source, under the MIT license. The 1.x line gets bug fixes until June 20, 2028 and security
-fixes until December 20, 2028.
+Orbel for PHP is open source, under the MIT license. The 2.x line gets bug fixes until June 21, 2028 and security
+fixes until December 21, 2028.
 
 - [Install Orbel](/php/1.x/installation) and create a project.
 - [Write your first endpoint](/php/1.x/first-endpoint), step by step.
