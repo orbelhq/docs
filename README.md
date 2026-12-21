@@ -19,6 +19,41 @@ npm run build    # writes llms.txt, then the static site in docs/.vitepress/dist
 | `docs/.vitepress/theme/` | Orbel colors and fonts |
 | `scripts/llms.mjs` | Builds `llms.txt` and `llms-full.txt` from the sidebar order |
 
+## Write a blog post
+
+A post is one Markdown file in `docs/blog/`, named after its URL: `docs/blog/orbel-1-1.md` is served at
+`/blog/orbel-1-1`. Start it from this front matter:
+
+```markdown
+---
+lastUpdated: false
+editLink: false
+sidebar: false
+aside: false
+title: 'Orbel 1.1: what it brings'
+description: One sentence for the blog list, the RSS feed and the preview of a shared link.
+date: 2027-01-15T10:00:00Z
+category: Release
+author: Ada Lovelace
+draft: true
+---
+
+# Orbel 1.1: what it brings
+
+The first paragraph says what changed and for whom.
+```
+
+| Key | What it does |
+| --- | --- |
+| `title`, `description` | The title and summary in the blog list, the RSS feed and the preview of a shared link |
+| `date` | The publication date, in UTC: the blog lists the newest first |
+| `category` | `Release`, `Product` or `Guide`: the filters of the blog page |
+| `author` | The name shown under the title; `The Orbel team` when left out |
+| `draft` | `true` keeps the post out of the published site; `npm run dev` still shows it. Remove the line to publish |
+
+The blog page, the home page and `/blog/feed.xml` (RSS) list every published post by themselves. A post goes
+online when it reaches `main`.
+
 ## Rules
 
 - English, short sentences, one concept per page, a complete example on each page.

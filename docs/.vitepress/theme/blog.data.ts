@@ -6,6 +6,7 @@ export interface Post {
   date: string
   category: string
   excerpt: string
+  author: string
 }
 
 declare const data: Post[]
@@ -15,13 +16,14 @@ export { data }
 export default createContentLoader('blog/*.md', {
   transform: (pages) =>
     pages
-      .filter((page) => page.frontmatter.date)
+      .filter((page) => page.frontmatter.date && !page.frontmatter.draft)
       .map((page) => ({
         title: page.frontmatter.title,
         url: page.url,
         date: new Date(page.frontmatter.date).toISOString(),
         category: page.frontmatter.category,
         excerpt: page.frontmatter.description,
+        author: page.frontmatter.author ?? 'The Orbel team',
       }))
       .sort((a, b) => b.date.localeCompare(a.date)),
 })

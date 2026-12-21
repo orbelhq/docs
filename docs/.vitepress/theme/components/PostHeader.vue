@@ -12,7 +12,7 @@ const date = computed(() =>
 <template>
   <div v-if="isPost" class="post-header">
     <a :href="withBase('/blog/')">← Blog</a>
-    <p><b>{{ frontmatter.category }}</b> · {{ date }}</p>
+    <p><b>{{ frontmatter.category }}</b> · {{ date }} · {{ frontmatter.author ?? 'The Orbel team' }}</p>
   </div>
 </template>
 
