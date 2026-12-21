@@ -46,7 +46,7 @@ Each test gets a fresh application and an empty storage folder. See [Testing](/p
 ## Fake data for demos
 
 `orbel db:seed` runs the files of `database/seeds/` to fill your tables with fake rows. They are the same
-on every run, so a demo always looks the same. See [Database](/php/1.x/database#fake-data).
+on every run, so a demo always looks the same. See [Database](/php/1.x/database#seeding).
 
 ## From JSON to SQL, then to code
 

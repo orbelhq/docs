@@ -1,7 +1,9 @@
 # HTTP behavior
 
-Orbel answers the HTTP standards for you. This page lists what every response gets, and what Orbel leaves
-out on purpose, so you know what a client can rely on.
+## Introduction
+
+Orbel follows the HTTP standards for you. This page lists what every response receives, and what Orbel leaves out
+on purpose, so you know exactly what a client of your API can rely on.
 
 ## What every response gets
 
@@ -17,6 +19,19 @@ out on purpose, so you know what a client can rely on.
 | `401` | `WWW-Authenticate: Bearer` (RFC 6750) |
 | Versions | `Deprecation` and `Sunset` on a deprecated version |
 
+### Safe retries with `If-Match`
+
+Every `GET` answer carries an `ETag`. A client that sends it back in `If-Match` with a write is sure to change
+the version it read: if another request changed the resource in between, the write answers `412` and the client
+reads it again before retrying.
+
+```bash
+curl -X PATCH http://localhost:8000/v1/users/1 \
+  -H 'Content-Type: application/json' \
+  -H 'If-Match: <the ETag of the GET answer>' \
+  -d '{"name": "Ada Lovelace"}'
+```
+
 ## What Orbel leaves out
 
 | Not answered | Why |
@@ -29,24 +44,28 @@ out on purpose, so you know what a client can rely on.
 
 ## Storage and unique values
 
-`unique:users` compares the value as it is stored: `Ada@example.com` and `ada@example.com` are two values.
-Give an email `lowercase` to store and compare it in lowercase:
+The `unique:users` rule compares the value as it is stored, so `Ada@example.com` and `ada@example.com` are two
+different values. Give an email the `lowercase` rule to store and compare it in lowercase:
 
 ```php
 'email' => 'required|email|lowercase|unique:users',
 ```
 
-Two requests that send the same value at the same moment can both pass `unique`. Only the database decides
-then: write a `UNIQUE` index in the migration of every `unique` field. With it, the second write answers
-`409 Conflict`. The JSON file storage has no index: it is made for demos and a single server.
+Two requests that send the same value at the same moment may both pass `unique`. Only the database can decide
+between them, so write a `UNIQUE` index in the migration of every `unique` field. With the index, the second write
+answers `409 Conflict`.
+
+> [!WARNING]
+> The JSON file storage has no index. It is made for demos and for a single server.
 
 ## Host and production
 
-In debug, a request from your own computer to a `Host` other than localhost answers `421`: a page whose
-DNS name was rebound to `127.0.0.1` cannot read the API. `/mcp` checks the `Host` too. In production, the
-web server in front (Caddy with Capsule) serves only your domain names and gives TLS.
+With debug on, a request from your own computer to a `Host` other than `localhost` answers `421`: a page whose DNS
+name was rebound to `127.0.0.1` cannot read the API. The `/mcp` endpoint checks the `Host` too. In production, the
+web server in front of the API (Caddy, with Capsule) serves only your domain names and provides TLS.
 
 ## Uploaded files
 
-An upload is stored outside `public/`, under a random name, with the extension of its content and mode
-`0600`. Serve it through an action, never include it, and keep `X-Content-Type-Options: nosniff`.
+An upload is stored outside `public/`, under a random name, with the extension of its content and the file mode
+`0600`. Serve it through an action, never include it, and keep the `X-Content-Type-Options: nosniff` header. See
+[File uploads](./uploads).

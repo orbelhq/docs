@@ -1,138 +1,87 @@
 import { defineConfig } from 'vitepress'
 
-// The guide of one version of the PHP framework. A new version (main, then 1.x) copies its folder.
-const guide = (base: string) => [
+// The sidebar of one guide. Every section stays open, so the whole guide reads as one table of contents.
+// The pages that differ between the languages are passed in: the Go guide has handlers and services, the PHP guide
+// controllers and repositories.
+const sidebar = (base: string, language: { controllers: Item; models: Item; repository: string }) => [
   {
-    text: 'Getting started',
-    collapsed: false,
+    text: 'Prologue',
     items: [
-      { text: 'Installation', link: `${base}/installation` },
-      { text: 'Your first endpoint', link: `${base}/first-endpoint` },
-      { text: 'Project structure', link: `${base}/structure` },
-      { text: 'Configuration', link: `${base}/configuration` },
+      { text: 'Releases and upgrades', link: `${base}/releases` },
+      { text: 'Contribution guide', link: `https://github.com/orbelhq/${language.repository}/blob/1.x/CONTRIBUTING.md` },
     ],
   },
   {
-    text: 'The API contract',
-    collapsed: true,
+    text: 'Getting started',
+    items: [
+      { text: 'Installation', link: `${base}/installation` },
+      { text: 'Configuration', link: `${base}/configuration` },
+      { text: 'Directory structure', link: `${base}/structure` },
+      { text: 'Your first endpoint', link: `${base}/first-endpoint` },
+      { text: 'AI coding agents', link: `${base}/ai-agents` },
+      { text: 'Docker', link: `${base}/docker` },
+    ],
+  },
+  {
+    text: 'The basics',
     items: [
       { text: 'Routing', link: `${base}/routing` },
       { text: 'Versioning', link: `${base}/versioning` },
+      { text: 'Middleware', link: `${base}/middleware` },
+      language.controllers,
       { text: 'Validation', link: `${base}/validation` },
-      { text: 'Controllers', link: `${base}/controllers` },
       { text: 'Responses and errors', link: `${base}/responses` },
       { text: 'HTTP behavior', link: `${base}/http` },
-      { text: 'OpenAPI', link: `${base}/openapi` },
-    ],
-  },
-  {
-    text: 'Data',
-    collapsed: true,
-    items: [
-      { text: 'Resources in one line', link: `${base}/resources` },
-      { text: 'Models and repositories', link: `${base}/repositories` },
-      { text: 'Database', link: `${base}/database` },
-      { text: 'File uploads', link: `${base}/uploads` },
-    ],
-  },
-  {
-    text: 'Services',
-    collapsed: true,
-    items: [
-      { text: 'Middleware', link: `${base}/middleware` },
-      { text: 'Cache', link: `${base}/cache` },
       { text: 'Sessions', link: `${base}/sessions` },
-      { text: 'Rate limiting', link: `${base}/rate-limiting` },
-      { text: 'CORS', link: `${base}/cors` },
       { text: 'Logging', link: `${base}/logging` },
     ],
   },
   {
-    text: 'AI',
-    collapsed: true,
+    text: 'Digging deeper',
     items: [
-      { text: 'AI coding agents', link: `${base}/ai-agents` },
-      { text: 'MCP', link: `${base}/mcp` },
+      { text: 'Command line', link: `${base}/command-line` },
+      { text: 'Cache', link: `${base}/cache` },
+      { text: 'Rate limiting', link: `${base}/rate-limiting` },
+      { text: 'CORS', link: `${base}/cors` },
+      { text: 'File uploads', link: `${base}/uploads` },
+      { text: 'OpenAPI', link: `${base}/openapi` },
     ],
   },
   {
-    text: 'Tooling',
-    collapsed: true,
+    text: 'Database',
     items: [
-      { text: 'Command line', link: `${base}/command-line` },
-      { text: 'Testing', link: `${base}/testing` },
-      { text: 'Docker with Capsule', link: `${base}/docker` },
-      { text: 'Releases and upgrades', link: `${base}/releases` },
+      { text: 'Getting started', link: `${base}/database` },
+      language.models,
+      { text: 'Resources', link: `${base}/resources` },
     ],
+  },
+  {
+    text: 'AI',
+    items: [{ text: 'MCP', link: `${base}/mcp` }],
+  },
+  {
+    text: 'Testing',
+    items: [{ text: 'Getting started', link: `${base}/testing` }],
   },
 ]
 
+type Item = { text: string; link: string }
+
+// The guide of one version of the PHP framework. A new version (main, then 1.x) copies its folder.
+const guide = (base: string) =>
+  sidebar(base, {
+    controllers: { text: 'Controllers', link: `${base}/controllers` },
+    models: { text: 'Models and repositories', link: `${base}/repositories` },
+    repository: 'php-framework',
+  })
+
 // The guide of one version of the Go framework.
-const goGuide = (base: string) => [
-  {
-    text: 'Getting started',
-    collapsed: false,
-    items: [
-      { text: 'Installation', link: `${base}/installation` },
-      { text: 'Your first endpoint', link: `${base}/first-endpoint` },
-      { text: 'Project structure', link: `${base}/structure` },
-      { text: 'Configuration', link: `${base}/configuration` },
-    ],
-  },
-  {
-    text: 'The API contract',
-    collapsed: true,
-    items: [
-      { text: 'Routing', link: `${base}/routing` },
-      { text: 'Versioning', link: `${base}/versioning` },
-      { text: 'Validation', link: `${base}/validation` },
-      { text: 'Handlers', link: `${base}/handlers` },
-      { text: 'Responses and errors', link: `${base}/responses` },
-      { text: 'HTTP behavior', link: `${base}/http` },
-      { text: 'OpenAPI', link: `${base}/openapi` },
-    ],
-  },
-  {
-    text: 'Data',
-    collapsed: true,
-    items: [
-      { text: 'Resources in one command', link: `${base}/resources` },
-      { text: 'Services and tables', link: `${base}/services` },
-      { text: 'Database', link: `${base}/database` },
-      { text: 'File uploads', link: `${base}/uploads` },
-    ],
-  },
-  {
-    text: 'Services',
-    collapsed: true,
-    items: [
-      { text: 'Middleware', link: `${base}/middleware` },
-      { text: 'Cache', link: `${base}/cache` },
-      { text: 'Sessions', link: `${base}/sessions` },
-      { text: 'Rate limiting', link: `${base}/rate-limiting` },
-      { text: 'CORS', link: `${base}/cors` },
-      { text: 'Logging', link: `${base}/logging` },
-    ],
-  },
-  {
-    text: 'AI',
-    collapsed: true,
-    items: [
-      { text: 'AI coding agents', link: `${base}/ai-agents` },
-      { text: 'MCP', link: `${base}/mcp` },
-    ],
-  },
-  {
-    text: 'Tooling',
-    collapsed: true,
-    items: [
-      { text: 'Command line', link: `${base}/command-line` },
-      { text: 'Testing', link: `${base}/testing` },
-      { text: 'Docker', link: `${base}/docker` },
-      { text: 'Releases and upgrades', link: `${base}/releases` },
-    ],
-  },
-]
+const goGuide = (base: string) =>
+  sidebar(base, {
+    controllers: { text: 'Handlers', link: `${base}/handlers` },
+    models: { text: 'Services and tables', link: `${base}/services` },
+    repository: 'go-framework',
+  })
 
 export default defineConfig({
   title: 'Orbel',

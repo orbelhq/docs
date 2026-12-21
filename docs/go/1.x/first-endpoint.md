@@ -1,12 +1,15 @@
 # Your first endpoint
 
-An endpoint is one line in a routes file and one method of a handler. This page adds
-`POST /v1/users/{id}/rename` to the skeleton.
+## Introduction
 
-## 1. The input
+An endpoint in Orbel is one line in a routes file and one method of a handler. This page walks you through adding
+`POST /v1/users/{id}/rename` to the users domain of a new project. Each step lives in its own layer: the input and
+the rule in the application layer, the handler in the interface layer, and the route in `routes`.
 
-The input is a struct of the application layer, in `internal/users/params.go`. Its `validate` tags are the
-rules:
+## Defining the input
+
+The input of the endpoint is a struct of the application layer, in `internal/users/params.go`. Its `validate` tags
+are the rules of the body:
 
 ```go
 // RenameParams is the body of POST /v1/users/1/rename.
@@ -15,9 +18,9 @@ type RenameParams struct {
 }
 ```
 
-## 2. The rule
+## Writing the rule
 
-The `Service` of the domain holds what the API does, in `internal/users/service.go`:
+The `Service` of the domain holds what the API does. Add the method to `internal/users/service.go`:
 
 ```go
 // Rename gives the user of the id a new name.
@@ -26,9 +29,9 @@ func (s *Service) Rename(ctx context.Context, id int, params RenameParams) (User
 }
 ```
 
-## 3. The handler
+## Writing the handler
 
-The handler reads the request and calls the `Service`, in `internal/users/usersapi/handler.go`:
+The handler reads the request and calls the `Service`. Add it to `internal/users/usersapi/handler.go`:
 
 ```go
 // Rename answers POST /v1/users/1/rename.
@@ -39,17 +42,20 @@ func (h *Handler) Rename(r *orbel.Request, params users.RenameParams) (Response,
 }
 ```
 
-Its second argument is the validated body. Its result is written in `{"data": ...}`.
+The second argument of the handler is the validated body, and its result is written in `{"data": ...}`. To learn
+every shape a handler may take, see [Handlers](./handlers).
 
-## 4. The route
+## Declaring the route
 
-One line in `routes/users.go`:
+Finally, declare the route in `routes/users.go`:
 
 ```go
 orbel.Post(r, "/users/{id}/rename", user.Rename).
 	Summary("Rename a user").
 	Returns(usersapi.Example)
 ```
+
+The endpoint now answers:
 
 ```bash
 curl -X POST http://localhost:8000/v1/users/1/rename \
@@ -60,11 +66,13 @@ curl -X POST http://localhost:8000/v1/users/1/rename \
 {"data": {"id": 1, "email": "ada@example.com", "name": "Grace"}}
 ```
 
-An empty name answers `422` with the field in error, an unknown id answers `404`, both as
-[problem details](./responses). The route is in the OpenAPI document and on `/docs` with its input and its
-output.
+Orbel handles every other case for you. An empty name answers `422` with the field in error, and an unknown id
+answers `404`, both as [problem details](./responses). The route also appears in the OpenAPI document and on
+`/docs`, with its input and its output.
 
-## 5. A test
+## Testing the endpoint
+
+Add a test next to the handler, in the `usersapi` package:
 
 ```go
 func TestAUserIsRenamed(t *testing.T) {
@@ -80,4 +88,4 @@ func TestAUserIsRenamed(t *testing.T) {
 }
 ```
 
-Then run `orbel check`. See [Testing](./testing).
+Then run the checks of the project. When `orbel check` passes, your endpoint is done. See [Testing](./testing).

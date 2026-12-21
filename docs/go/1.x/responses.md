@@ -1,5 +1,13 @@
 # Responses and errors
 
+## Introduction
+
+Every response of an Orbel API follows the same shape. A successful body is wrapped in a `data` envelope, and an
+error is an RFC 9457 problem details response. Your handlers return values and errors, and Orbel turns them into
+the right status code and body.
+
+## Returning responses
+
 What a handler returns decides the answer:
 
 | Return | Answer |
@@ -11,9 +19,10 @@ What a handler returns decides the answer:
 | `&orbel.Response{Status: 202, Body: job}, nil` | The status, headers and body you set |
 | `Response{}, problem.New(409, "Already published.")` | An error, as problem details |
 
-## A response is a contract
+### A response is a contract
 
-Return a `Response`, never the model. The response is the public JSON; the model is how the data is stored:
+A handler returns a `Response`, never the model. The response is the public JSON of the API, while the model is
+how the data is stored, so the model can change without breaking the clients:
 
 ```go
 // Response is the JSON of a user: the public contract of the API.
@@ -27,9 +36,11 @@ type Response struct {
 var Example = Response{ID: 1, Email: "ada@example.com", Name: "Ada Lovelace"}
 ```
 
-## Pages
+Give the `Example` to the route with `Returns`, and the OpenAPI document shows it.
 
-A list returns a `store.Page`. Its `meta` gives the position in the list:
+## Pagination
+
+A list returns a `store.Page`, mapped to responses with `store.MapPage`. Its `meta` gives the position in the list:
 
 ```json
 {
@@ -38,23 +49,35 @@ A list returns a `store.Page`. Its `meta` gives the position in the list:
 }
 ```
 
-`?per_page=` goes up to 100. A page out of range answers `400`.
+`?per_page=` goes up to 100, and a page out of range answers `400`.
 
 ## Errors
 
-Every error answers as problem details (RFC 9457), with `application/problem+json`:
+### Returning errors
+
+To answer an error, return a problem from the `problem` package. You may add members and headers to it:
+
+```go
+return Response{}, problem.New(409, "Already published.").
+	WithExtension("field", "slug").
+	WithHeader("Retry-After", "60")
+```
+
+`.WithCause(err)` keeps the cause of a problem for the log, never for the client.
+
+### Problem details
+
+Every error answers as problem details (RFC 9457), of type `application/problem+json`:
 
 ```json
 {"type": "about:blank", "title": "Conflict", "status": 409, "detail": "Already published."}
 ```
 
+Some errors need no code at all:
+
 | Error | Answer |
 | --- | --- |
 | `problem.New(409, "Already published.")` | `409` with that detail |
-| `.WithExtension("field", value)` | Adds a member to the document |
-| `.WithHeader("Retry-After", "60")` | Adds a header to the answer |
 | An unknown id in a store | `404` |
 | A write that a SQL constraint refuses (`store.ErrConflict`) | `409` |
-| Any other error, or a panic | `500`, logged; its message is shown only with `APP_DEBUG=true` |
-
-`.WithCause(err)` keeps the cause of a problem for the log, never for the client.
+| Any other error, or a panic | `500`, logged; its message is only shown with `APP_DEBUG=true` |

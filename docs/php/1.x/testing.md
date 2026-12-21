@@ -1,8 +1,20 @@
 # Testing
 
-Tests send requests to the application in memory, without a server. Each test of `tests/Feature/`
-extends `Tests\TestCase` (itself an `Orbel\Testing\TestCase`), which gives it a fresh application and an
-empty storage folder.
+## Introduction
+
+Orbel is built with testing in mind. Tests send requests to the application in memory, without starting a server,
+so a whole suite runs in seconds. Each test of `tests/Feature` extends `Tests\TestCase`, itself an
+`Orbel\Testing\TestCase`, which gives every test a fresh application and an empty storage folder.
+
+## Writing tests
+
+The `make:test` command starts the test file of a domain:
+
+```bash
+orbel make:test User   # tests/Feature/UsersTest.php
+```
+
+A test sends requests with `get`, `post`, `patch` and `delete`, then chains assertions on the response:
 
 ```php
 namespace Tests\Feature;
@@ -30,19 +42,26 @@ final class UsersTest extends TestCase
 }
 ```
 
-`$this->get()`, `post()`, `patch()` and `delete()` send a request; headers are the last argument. The
-assertions chain:
+The headers of a request are the last argument of each method. Write one test per endpoint, and one per error
+case.
+
+## Available assertions
 
 | Assertion | Checks |
 | --- | --- |
 | `assertOk()`, `assertCreated()`, `assertNoContent()` | `200`, `201`, `204` |
 | `assertNotFound()`, `assertUnprocessable()` | `404`, `422` |
-| `assertStatus(409)` | any status; a wrong one fails with the body of the response |
-| `assertJson([...])` | the whole JSON body |
-| `assertJsonPath('data.email', 'ada@example.com')` | one value, by keys joined with dots |
-| `assertHeader('Content-Type', '...')` | one header |
+| `assertStatus(409)` | Any status; a wrong one fails with the body of the response |
+| `assertJson([...])` | The whole JSON body |
+| `assertJsonPath('data.email', 'ada@example.com')` | One value, by keys joined with dots |
+| `assertHeader('Content-Type', '...')` | One header |
 
-`status()`, `header($name)` and `json()` read the response for any other check.
+For any other check, `status()`, `header($name)` and `json()` read the response.
 
-Write one test per endpoint and one per error case. `orbel make:test Order` starts the file of a
-domain, and `orbel check` runs the whole suite.
+## Running tests
+
+`orbel check` runs the whole suite, with the code style and the static analysis:
+
+```bash
+orbel check
+```

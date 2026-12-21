@@ -1,7 +1,14 @@
 # Services and tables
 
+## Introduction
+
 The `Service` of a domain is its façade: the interface layer and the other domains read and change the domain
-through it only. It keeps its model in a `*store.Table`:
+through it only. A service keeps its model in a `*store.Table`, which stores rows in JSON files or in the
+database with the same code.
+
+## Defining services
+
+A service holds its table, and its constructor builds it from the storage of the application:
 
 ```go
 // Service is the façade of the products.
@@ -15,10 +22,13 @@ func NewService(storage *store.Storage) *Service {
 }
 ```
 
-`store.NewTable[Product]` works on the table `products`, named after the model, in JSON files or in the
-database: the code is the same.
+`store.NewTable[Product]` works on the `products` table, named after the model.
 
-| Method | Does |
+## Retrieving and writing rows
+
+Every table offers the same methods:
+
+| Method | What it does |
 | --- | --- |
 | `Paginate(ctx, page, filter, options...)` | A page of the rows whose fields match `filter` |
 | `Find(ctx, id)` | The row of the id, or a not found error that answers `404` |
@@ -28,9 +38,10 @@ database: the code is the same.
 | `Update(ctx, id, values)` | Changes the fields that the params hold |
 | `Delete(ctx, id)` | Deletes the row |
 
-## Filter and sort
+### Filtering and sorting
 
-A filter is a struct whose json fields select rows; `store.SortBy` orders them, `-` first for descending:
+A filter is a struct whose JSON fields select rows. `store.SortBy` orders them, with a `-` first for a descending
+order:
 
 ```go
 type filter struct {
@@ -42,7 +53,11 @@ func (s *Service) List(ctx context.Context, page store.PageRequest, params ListP
 }
 ```
 
-Allow the sorts in the params: `Sort string `json:"sort,omitempty" validate:"oneof=id -id name -name"``.
+Declare the sorts a client may ask for in the params:
+
+```go
+Sort string `json:"sort,omitempty" validate:"oneof=id -id name -name"`
+```
 
 ## Between domains
 
@@ -52,13 +67,20 @@ A domain that needs another receives its `Service` in its constructor:
 func NewService(storage *store.Storage, customers *customers.Service) *Service
 ```
 
-It never reads the table of the other domain. Related models hold the id of the other: a post has
-`UserID int` with `json:"user_id"`, and lists the posts of a user with `filter{UserID: userID}`. Never query
-inside a loop: `FindMany` reads the rows of many ids at once.
+It never reads the table of the other domain.
 
-## Seeds
+### Related models
 
-`internal/products/seed.go` fills the table with fake rows for `orbel db seed`:
+A model holds the id of the model it belongs to. A post has a `UserID int` field, tagged `json:"user_id"`, and lists
+the posts of a user with `filter{UserID: userID}`.
+
+> [!WARNING]
+> Never query inside a loop. `FindMany` reads the rows of many ids at once.
+
+## Seeding
+
+A seed fills a table with fake rows, for `orbel db seed`. Write it in the application layer, such as
+`internal/products/seed.go`:
 
 ```go
 func Seed(ctx context.Context, seed *store.Seeder) error {
@@ -70,5 +92,11 @@ func fakeProduct(fake *store.Fake, n int) any {
 }
 ```
 
-`routes/api.go` adds it with `app.AddSeeds(products.Seed)`. `store.Fake` gives `Name`, `Email`, `Word`,
-`Sentence`, `Number`, `Bool` and `Date`; `store.Pick(fake, values)` picks one of the values.
+Then add it in `routes/api.go`:
+
+```go
+app.AddSeeds(products.Seed)
+```
+
+`store.Fake` gives `Name`, `Email`, `Word`, `Sentence`, `Number`, `Bool` and `Date`, and `store.Pick(fake, values)`
+picks one of the values.

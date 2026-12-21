@@ -1,4 +1,12 @@
-# Project structure
+# Directory structure
+
+## Introduction
+
+A new Orbel project gives you a structure that fits a JSON API of any size. Each business domain is a module of
+two packages, and other code reaches it only through its façade, so you, your team and AI agents always know where
+a piece of code goes.
+
+## The root directory
 
 ```text
 my-api/
@@ -22,9 +30,9 @@ my-api/
 └── compose.yaml
 ```
 
-## Two layers per domain
+## The layers of a domain
 
-Each domain is a module of two packages. Other code reaches it through its `Service`, its façade.
+Each domain is a module of two packages. Its `Service` is the façade that the rest of the code calls:
 
 | Layer | Package | Holds |
 | --- | --- | --- |
@@ -32,10 +40,20 @@ Each domain is a module of two packages. Other code reaches it through its `Serv
 | Interface | `internal/users/usersapi` | `Handler` (the typed handlers), `Response` (the public JSON), `Example`, the HTTP tests |
 | Application | `internal/users` | `User` (the model), the params, `Service`, `Seed` |
 
-- The interface layer calls the application layer, never the reverse. The application layer never imports
-  `net/http` nor `orbel`: golangci-lint refuses it.
-- Another domain uses users through `*users.Service`, given to its constructor:
-  `orders.NewService(app.Storage(), customers)`. It never imports `usersapi`, nor reads the table of users.
-- Dependencies are explicit: `usersapi.NewHandler(users.NewService(app.Storage()))` in `routes/users.go`.
+### The direction of the calls
 
-`orbel make resource` writes a new domain in this layout. See [Resources](./resources).
+The interface layer calls the application layer, never the reverse. The application layer never imports
+`net/http` nor `orbel`, and golangci-lint refuses the code that does.
+
+### Dependencies between domains
+
+Another domain uses users through `*users.Service`, given to its constructor, such as
+`orders.NewService(app.Storage(), customers)`. It never imports `usersapi`, and never reads the table of users.
+
+Every dependency is explicit. `routes/users.go` builds the handler of the domain from its service:
+
+```go
+user := usersapi.NewHandler(users.NewService(app.Storage()))
+```
+
+The `orbel make resource` command writes a new domain in this layout, see [Resources](./resources).

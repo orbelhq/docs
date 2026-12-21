@@ -1,30 +1,39 @@
 # MCP
 
-Orbel speaks the Model Context Protocol twice: for the agents that write your project, and for the agents that
-use your API.
+## Introduction
 
-## While you code
+The Model Context Protocol (MCP) lets AI agents call tools. Orbel speaks it in two ways, for two audiences: a
+development server for the agents that write your project, and an MCP endpoint in your API for the agents that use
+it.
 
-`.mcp.json` starts the development server of the project:
+## The development server
+
+The `.mcp.json` file of a project starts its development server:
 
 ```json
 {"mcpServers": {"orbel": {"command": "go", "args": ["run", "./cmd/orbel", "mcp"]}}}
 ```
 
-It is a stdio server with three tools that answer JSON: `routes`, `openapi` and `check`. An agent reads the real
-state of the API instead of guessing it from files.
+It is a stdio server with three tools that answer JSON: `routes`, `openapi` and `check`. With them, an agent reads
+the real state of the API instead of guessing it from the files.
 
-## In your API
+## Exposing your API
 
-`.MCP()` makes a route a tool of `POST /mcp`:
+The `MCP` method of a route makes it a tool of the `POST /mcp` endpoint:
 
 ```go
 orbel.Get(r, "/products", product.List).Summary("List the products").MCP()
 ```
 
-The tool is named after the route, `get_v1_products`, with the path parameters and the fields of the input as
-its input schema. A call runs through the same middlewares, validation, session and handler as an HTTP request.
-A tool of a route with `.RequireSession()` is listed only to a request that has a session.
+The tool is named after the route, `get_v1_products`. Its input schema holds the path parameters and the fields of
+the input.
 
-`POST /mcp` takes `application/json` only, and refuses a request from a foreign `Origin`. Expose only what an
-agent should do.
+### Security
+
+A tool call runs through the same middlewares, validation, session and handler as an HTTP request. The tool of a
+route with `RequireSession()` is only listed to a request that has a session.
+
+`POST /mcp` only accepts `application/json`, and refuses a request from a foreign `Origin`.
+
+> [!WARNING]
+> Expose only what an agent should be able to do.

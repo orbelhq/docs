@@ -1,6 +1,10 @@
 # MCP
 
-Orbel speaks the Model Context Protocol in two ways, for two audiences.
+## Introduction
+
+The Model Context Protocol (MCP) lets AI agents call tools. Orbel speaks it in two ways, for two audiences: a
+development server for the agent that writes your project, and an MCP endpoint in your API for the agents that use
+it.
 
 | | Development server | API exposed as MCP |
 | --- | --- | --- |
@@ -11,7 +15,7 @@ Orbel speaks the Model Context Protocol in two ways, for two audiences.
 
 ## The development server
 
-`orbel mcp` serves these tools over stdio:
+The `orbel mcp` command serves these tools over stdio:
 
 | Tool | Returns |
 | --- | --- |
@@ -19,7 +23,7 @@ Orbel speaks the Model Context Protocol in two ways, for two audiences.
 | `openapi` | The OpenAPI 3.1 document of the API |
 | `check` | The result of `orbel check`: style, static analysis and tests |
 
-New projects declare it in `.mcp.json`, read by coding agents that support MCP:
+New projects declare the server in `.mcp.json`, which coding agents that support MCP read:
 
 ```json
 {
@@ -29,10 +33,10 @@ New projects declare it in `.mcp.json`, read by coding agents that support MCP:
 }
 ```
 
-## Expose your API
+## Exposing your API
 
-A route already holds what an MCP tool needs: a description, an input schema (its rules) and a
-response. Add `->mcp()` and the route becomes a tool of the endpoint `POST /mcp`:
+A route already holds what an MCP tool needs: a description, an input schema, which is its rules, and a response.
+Add `mcp` to the route, and it becomes a tool of the `POST /mcp` endpoint:
 
 ```php
 $router->get('/products/{id}', [ProductController::class, 'show'])
@@ -43,17 +47,27 @@ $router->get('/products/{id}', [ProductController::class, 'show'])
 $router->resource('products', $rules)->mcp(['index', 'show', 'store']);
 ```
 
+### From routes to tools
+
 | From the route | In the tool |
 | --- | --- |
 | Method and path | Its name: `get_v1_products_id` |
-| `->summary()`, `->description()` | Its title and description |
-| Path parameters and `->rules()` | Its JSON input schema |
+| `summary` and `description` | Its title and description |
+| Path parameters and `rules` | Its JSON input schema |
 | The response | The result, as text and structured content; an error status is a tool error |
 | `GET` | Marked read-only; other methods are marked as modifying data |
 
-Nothing is exposed without `->mcp()`. A call runs the route with the headers of the MCP request,
-through the same middleware and validation as any request: a route behind `RequireSession` needs the
-same `Authorization: Bearer` header on `/mcp`. Protect every route that modifies data.
+Nothing is exposed without `mcp`. To see which routes are exposed, look for `"mcp": true` in the output of
+`orbel routes --json`.
 
-The endpoint uses the Streamable HTTP transport with JSON responses. `orbel routes --json` shows
-which routes are exposed (`"mcp": true`).
+### Security
+
+A tool call runs the route with the headers of the MCP request, through the same middleware and validation as any
+request. A route behind `RequireSession` needs the same `Authorization: Bearer` header on `/mcp`, and a route that
+requires a session is only listed to a request that has one.
+
+> [!WARNING]
+> Protect every route that modifies data before you expose it. `POST /mcp` also refuses an `Origin` other than its
+> own host, so a page of another site never calls a tool.
+
+The endpoint uses the Streamable HTTP transport, with JSON responses.

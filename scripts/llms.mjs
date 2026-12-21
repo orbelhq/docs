@@ -5,18 +5,32 @@ import { readFileSync, writeFileSync } from 'node:fs'
 const site = 'https://orbelhq.com'
 const config = readFileSync('docs/.vitepress/config.mts', 'utf8')
 
-// The sidebar of a guide is the source between its declaration and the next one.
+// The sidebar is shared by the guides: each guide fills in its own pages (`language.controllers`, ...).
+const shared = config.split('const sidebar = ')[1].split('type Item')[0]
+const pagePattern = /text: '([^']+)', link: `\$\{base\}\/([a-z-]+)`/g
+const pagesOf = (source) => [...source.matchAll(pagePattern)].map(([, title, slug]) => ({ title, slug }))
+
 const guides = [
   { name: 'PHP', folder: 'php/1.x', source: config.split('const guide = ')[1].split('const goGuide = ')[0] },
   { name: 'Go', folder: 'go/1.x', source: config.split('const goGuide = ')[1].split('export default')[0] },
-].map((guide) => ({
-  ...guide,
-  pages: [...guide.source.matchAll(/text: '([^']+)', link: `\$\{base\}\/([a-z-]+)`/g)].map(([, title, slug]) => ({
-    title,
-    slug,
-    body: readFileSync(`docs/${guide.folder}/${slug}.md`, 'utf8').trim(),
-  })),
-}))
+].map((guide) => {
+  const own = Object.fromEntries(
+    [...guide.source.matchAll(/(\w+): \{ text: '([^']+)', link: `\$\{base\}\/([a-z-]+)`/g)]
+      .map(([, key, title, slug]) => [key, { title, slug }]),
+  )
+  const order = [...shared.matchAll(/text: '[^']+', link: `\$\{base\}\/[a-z-]+`|language\.(controllers|models)\b/g)]
+    .map(([match, key]) => (key ? own[key] : pagesOf(match)[0]))
+
+  return {
+    ...guide,
+    // The title is the one of the page: the sidebar names two pages "Getting started".
+    pages: order.map(({ slug }) => {
+      const body = readFileSync(`docs/${guide.folder}/${slug}.md`, 'utf8').trim()
+
+      return { title: body.split('\n')[0].replace(/^# /, ''), slug, body }
+    }),
+  }
+})
 
 const intro = '# Orbel\n\n> Orbel is a lightweight, open source, API-first framework for JSON APIs, in PHP and Go: one line per endpoint, versioned routes, validation, RFC 9457 errors, OpenAPI, MCP, strict checks with `orbel check`.\n'
 

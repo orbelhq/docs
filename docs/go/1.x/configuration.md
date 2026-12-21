@@ -1,10 +1,14 @@
 # Configuration
 
-`routes.API` builds the app from an `orbel.Config`. `cmd/api` reads it from `.env` with
-`orbel.LoadConfig(".env")`; a variable of the environment wins over the file. A setting that is wrong stops
-the API at start with its name.
+## Introduction
 
-Copy `.env.example` to `.env` to start:
+An Orbel application is built from an `orbel.Config`. In a project, `cmd/api` reads it from the `.env` file with
+`orbel.LoadConfig(".env")`, and `routes.API` builds the application from it. A variable of the environment wins
+over the file, and a setting that is wrong stops the API at start, with its name.
+
+## Environment configuration
+
+To start, copy `.env.example` to `.env`:
 
 ```ini
 APP_NAME="Orbel API"
@@ -16,6 +20,8 @@ LOG_LEVEL=debug
 DATABASE_URL=sqlite:storage/database.sqlite
 STORAGE_DRIVER=json
 ```
+
+Orbel reads the following variables:
 
 | Variable | Default | What it does |
 | --- | --- | --- |
@@ -32,15 +38,23 @@ STORAGE_DRIVER=json
 | `SESSION_COOKIE` | `false` | Gives the session in a cookie too, for a browser |
 | `TRUSTED_PROXIES` | none | Proxies whose `X-Forwarded-For` gives the client address: `10.0.0.0/8,192.168.1.10` |
 
-## In code
+> [!WARNING]
+> Never deploy with `APP_DEBUG=true`.
 
-A test or a program can write the configuration by hand: `orbel.New` gives each empty field its default.
+## Configuration in code
+
+A test or a program may write the configuration by hand. `orbel.New` gives each empty field its default:
 
 ```go
 app, err := routes.API(orbel.Config{Environment: "testing", StoragePath: t.TempDir()})
 ```
 
-`app.Config()` returns the configuration in use. `Config.Logger` is the `*slog.Logger` of the API, and
-`Config.SessionStore` and `Config.RateCounter` replace where sessions and rate limits are kept.
+### Accessing the configuration
 
-Never deploy with `APP_DEBUG=true`.
+`app.Config()` returns the configuration in use. Some of its fields replace a part of Orbel:
+
+| Field | What it holds |
+| --- | --- |
+| `Config.Logger` | The `*slog.Logger` of the API, see [Logging](./logging) |
+| `Config.SessionStore` | Where the [sessions](./sessions) are kept |
+| `Config.RateCounter` | Where the [rate limits](./rate-limiting) are counted |
