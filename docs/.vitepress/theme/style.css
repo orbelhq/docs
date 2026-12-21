@@ -177,30 +177,73 @@ h4 {
   color: var(--vp-c-text-1) !important;
 }
 
-/* Sidebar: collapsible groups, a grey guide line, the page in orange on the line */
-.VPSidebar .group + .group {
-  border-top: 0 !important;
-  padding-top: 4px !important;
+/* Guides: a bar with the language and version under the navigation, then the sidebar, the page and its outline.
+   Corners are square and lines are hairlines, so the page reads as one sheet. */
+:root {
+  --o-docbar-height: 44px;
 }
 
+@media (min-width: 960px) {
+  :root:has(.switcher.bar) {
+    --vp-doc-top-height: var(--o-docbar-height);
+  }
+
+  :root:has(.switcher.bar) .VPSidebar {
+    top: calc(var(--vp-nav-height) + var(--o-docbar-height));
+    padding-top: 0;
+  }
+
+  :root:has(.switcher.bar) .VPSidebar .curtain {
+    display: none;
+  }
+
+  :root:has(.switcher.bar) .VPLocalNav {
+    top: calc(var(--vp-nav-height) + var(--o-docbar-height));
+  }
+
+  :root:has(.switcher.bar) .VPContent.has-sidebar {
+    padding-top: calc(var(--vp-nav-height) + var(--o-docbar-height));
+  }
+
+  /* The search box moves to the top of the sidebar; its shortcuts still open the same search. */
+  .VPNavBar.has-sidebar #local-search {
+    display: none;
+  }
+}
+
+/* Sidebar: folded sections with a chevron, the open section on a grey line, the page in orange on the line */
 .VPSidebar {
   border-right: 1px solid var(--vp-c-divider);
 }
 
+.VPSidebar .group + .group {
+  margin-top: 0;
+  padding-top: 0 !important;
+  border-top: 0 !important;
+}
+
+.VPSidebarItem.level-0 {
+  padding-bottom: 0 !important;
+}
+
+.VPSidebarItem.level-0 > .item {
+  padding: 4px 0;
+}
+
 .VPSidebarItem.level-0 > .item .text {
-  font-weight: 500 !important;
   color: var(--vp-c-text-1) !important;
+  font-weight: 500 !important;
 }
 
 .VPSidebarItem.level-0 > .items {
-  margin: 2px 0 10px;
+  margin: 4px 0 12px;
   padding-left: 0 !important;
   border-left: 1px solid var(--vp-c-divider);
 }
 
 .VPSidebarItem.level-1 .item {
   margin-left: -1px;
-  padding-left: 14px !important;
+  padding-left: 15px !important;
   border-left: 1px solid transparent;
 }
 
@@ -221,49 +264,108 @@ h4 {
   font-size: 14px !important;
 }
 
-.VPSidebarItem.level-0 {
-  padding-bottom: 0 !important;
-}
-
 .VPSidebarItem.collapsible > .item .caret {
   color: var(--vp-c-text-3);
 }
 
-/* Page */
-.vp-doc h1 {
-  font-size: clamp(34px, 4vw, 46px);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.08;
+.VPSidebarItem .caret-icon {
+  transform: rotate(90deg);
 }
 
+.VPSidebarItem.collapsed .caret-icon {
+  transform: rotate(0);
+}
+
+/* Page: a column of about 740px, light titles, roomy lines */
+@media (min-width: 1280px) {
+  .VPDoc.has-aside .content-container {
+    max-width: 736px !important;
+  }
+}
+
+.vp-doc {
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc strong,
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4 {
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc h1 {
+  font-size: 40px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+/* A section starts under a line, except the first one right under the title. */
 .vp-doc h2 {
-  margin-top: 52px;
+  margin-top: 56px;
+  padding-top: 48px;
+  border-top: 1px solid var(--vp-c-divider);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.vp-doc h1 + h2 {
+  margin-top: 40px;
   padding-top: 0;
   border-top: 0;
-  font-size: 25px;
-  font-weight: 600;
-  letter-spacing: -0.025em;
 }
 
-/* The h2 has no top padding here, so its # sits on the title line. */
 .vp-doc h2 .header-anchor {
-  top: 0;
+  top: auto;
 }
 
 .vp-doc h3 {
-  font-weight: 600;
+  margin-top: 48px;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 .vp-doc p,
 .vp-doc li {
-  line-height: 1.7;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.vp-doc p {
+  margin: 20px 0;
+}
+
+.vp-doc a {
+  color: var(--vp-c-text-1);
+  text-decoration: underline;
+  text-decoration-color: var(--vp-c-text-3);
+  text-underline-offset: 3px;
+  font-weight: 400;
+}
+
+.vp-doc a:hover {
+  color: var(--vp-c-brand-1);
+  text-decoration-color: currentColor;
+}
+
+.vp-doc .header-anchor {
+  text-decoration: none;
 }
 
 .vp-doc :not(pre) > code {
   padding: 2px 5px;
-  border-radius: 4px;
+  border-radius: 0;
   background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc a > code {
+  color: inherit;
 }
 
 .vp-doc h2 code,
@@ -273,44 +375,153 @@ h4 {
   font-size: 0.9em;
 }
 
+/* Code: a white sheet with a hairline frame and line numbers, without a language label */
+.vp-doc div[class*='language-'] {
+  margin: 24px 0 !important;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 0 !important;
+  background: var(--vp-c-bg) !important;
+}
+
+.vp-doc div[class*='language-'] pre {
+  padding: 22px 0 !important;
+}
+
+.vp-doc div[class*='language-'] code {
+  font-size: 13px;
+  line-height: 26px;
+}
+
+.vp-doc div[class*='language-'] > span.lang {
+  display: none;
+}
+
+.vp-doc .line-numbers-wrapper {
+  top: 22px;
+  width: 44px;
+  padding-top: 0;
+  border-right: 0;
+  color: var(--vp-c-text-3);
+  font-size: 13px;
+  line-height: 26px;
+}
+
+.vp-doc .line-numbers-mode .line-numbers-wrapper ~ pre code,
+.vp-doc div.line-numbers-mode pre {
+  padding-left: 0 !important;
+}
+
+.vp-doc div.line-numbers-mode {
+  padding-left: 44px;
+}
+
+.vp-doc div[class*='language-'] code {
+  padding: 0 24px 0 8px;
+}
+
+.vp-doc div[class*='language-'] > button.copy {
+  border-radius: 0;
+}
+
 /* A code group reads as one box: its tabs sit on top of the code. */
+.vp-doc .vp-code-group {
+  margin: 24px 0;
+}
+
 .vp-doc .vp-code-group .tabs {
-  border-radius: 10px 10px 0 0;
-  background: var(--vp-c-bg-soft);
-  box-shadow: inset 0 0 0 1px var(--vp-c-divider);
+  border: 1px solid var(--vp-c-divider);
+  border-bottom: 0;
+  border-radius: 0;
+  background: var(--vp-c-bg);
 }
 
 .vp-doc .vp-code-group div[class*='language-'] {
   margin-top: 0 !important;
-  border-radius: 0 0 10px 10px !important;
-  box-shadow:
-    inset 1px 0 0 var(--vp-c-divider),
-    inset -1px 0 0 var(--vp-c-divider),
-    inset 0 -1px 0 var(--vp-c-divider);
 }
 
-.dark .vp-doc .vp-code-group .tabs,
-.dark .vp-doc .vp-code-group div[class*='language-'] {
-  box-shadow: none;
+/* Callouts: a grey sheet with a hairline frame and a square mark on the left */
+.vp-doc .custom-block {
+  position: relative;
+  margin: 28px 0;
+  padding: 24px 28px 24px 84px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 0;
+  background: var(--vp-c-bg-elv);
+  color: var(--vp-c-text-2);
+  font-size: 16px;
+}
+
+.vp-doc .custom-block::before {
+  position: absolute;
+  top: 26px;
+  left: 20px;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  background: var(--vp-c-text-1);
+  color: var(--vp-c-bg);
+  font: 600 16px var(--vp-font-family-mono);
+  content: 'i';
+}
+
+.vp-doc .custom-block.warning::before,
+.vp-doc .custom-block.danger::before,
+.vp-doc .custom-block.caution::before,
+.vp-doc .custom-block.important::before {
+  background: var(--o-flare);
+  color: #fff;
+  content: '!';
+}
+
+.vp-doc .custom-block.tip::before {
+  background: var(--o-ion);
+  color: #fff;
+  content: '✓';
+}
+
+.vp-doc .custom-block p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.vp-doc .custom-block p + p {
+  margin-top: 12px;
+}
+
+.vp-doc .custom-block .custom-block-title + p {
+  margin-top: 0;
+}
+
+/* The kind of the callout opens its first line, as a word in capitals. */
+.vp-doc .custom-block .custom-block-title {
+  float: left;
+  margin: 0 !important;
+  padding-right: 8px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--vp-c-text-1);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.vp-doc .custom-block a,
+.vp-doc .custom-block code {
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc .custom-block :not(pre) > code {
+  background: var(--vp-c-bg-soft);
+}
+
+.vp-doc .custom-block div[class*='language-'] {
+  margin: 16px 0 0 !important;
 }
 
 /* Blog posts end closer to the footer. */
 .VPDoc:not(.has-sidebar) {
   padding-bottom: 96px !important;
-}
-
-.vp-doc div[class*='language-'] {
-  border-radius: 10px !important;
-  box-shadow: inset 0 0 0 1px var(--vp-c-divider);
-}
-
-.dark .vp-doc div[class*='language-'] {
-  box-shadow: none;
-}
-
-.vp-doc div[class*='language-'] > span.lang {
-  color: var(--vp-c-text-3);
-  font-family: var(--vp-font-family-mono);
 }
 
 .vp-doc table {
@@ -333,27 +544,42 @@ h4 {
   font-weight: 500;
 }
 
-.vp-doc .custom-block {
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 10px;
+.vp-doc td {
+  font-size: 15px;
 }
 
+/* Outline: "On this page" in small capitals, the headings on a grey line */
 .VPDocAsideOutline .outline-title {
+  margin-bottom: 12px;
   color: var(--vp-c-text-3);
-  font: 500 12px var(--vp-font-family-mono);
+  font: 400 11px var(--vp-font-family-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .VPDocAsideOutline .content {
+  padding-left: 14px;
   border-left: 1px solid var(--vp-c-divider);
 }
 
+.VPDocAsideOutline .outline-link {
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  line-height: 28px;
+}
+
+.VPDocAsideOutline .outline-link:hover,
+.VPDocAsideOutline .outline-link.active {
+  color: var(--vp-c-text-1);
+}
+
 .VPDocAsideOutline .outline-marker {
-  background-color: var(--vp-c-text-1);
+  background-color: var(--o-flare);
 }
 
 .pager-link {
   border-color: var(--vp-c-divider) !important;
-  border-radius: 10px !important;
+  border-radius: 0 !important;
   transition: border-color 0.15s;
 }
 
@@ -508,6 +734,32 @@ h4 {
   }
 }
 
+/* The menu follows the logo; the search, the theme switch and GitHub sit on the right. */
+.VPNavBar .content-body {
+  justify-content: flex-start !important;
+}
+
+.VPNavBarMenu {
+  order: -1;
+}
+
+.VPNavBarSearch {
+  flex-grow: 0 !important;
+  margin-left: auto;
+  padding-right: 16px;
+}
+
+@media (min-width: 960px) {
+  .VPNavBar.has-sidebar .container > .title {
+    width: auto !important;
+    padding-left: 32px !important;
+  }
+
+  .VPNavBar.has-sidebar .content {
+    padding-left: 160px !important;
+  }
+}
+
 /* Without a sidebar, the bar lines up with the page frame: logo and icons on the content edges. */
 .VPNavBar:not(.has-sidebar) .wrapper {
   padding-inline: 0;
@@ -521,23 +773,4 @@ h4 {
 /* The menu icon ends on the content edge, like the GitHub icon on wide screens. */
 .VPNavBar:not(.has-sidebar) .VPNavBarHamburger {
   margin-right: -24px;
-}
-
-/* In the docs, the search box starts on the left edge of the text column. */
-@media (min-width: 960px) {
-  .VPNavBar.has-sidebar .VPNavBarSearch {
-    padding-left: calc(max(64px, (100vw - 272px - 688px) / 2) - 13px);
-  }
-}
-
-@media (min-width: 1280px) {
-  .VPNavBar.has-sidebar .VPNavBarSearch {
-    padding-left: calc(max(64px, (100vw - 272px - 992px) / 2 + 24px) - 13px);
-  }
-}
-
-@media (min-width: 1440px) {
-  .VPNavBar.has-sidebar .VPNavBarSearch {
-    padding-left: 99px;
-  }
 }

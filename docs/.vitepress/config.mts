@@ -1,10 +1,13 @@
 import { defineConfig } from 'vitepress'
 import { drafts, previewTags, writeFeed } from './blog'
 
-// The sidebar of one guide. Every section stays open, so the whole guide reads as one table of contents.
+// The sidebar of one guide. Its sections fold; the section of the open page unfolds.
 // The pages that differ between the languages are passed in: the Go guide has handlers and services, the PHP guide
 // controllers and repositories.
-const sidebar = (base: string, language: { controllers: Item; models: Item; repository: string }) => [
+const sidebar = (base: string, language: { controllers: Item; models: Item; repository: string }) =>
+  sections(base, language).map((section) => ({ ...section, collapsed: true }))
+
+const sections = (base: string, language: { controllers: Item; models: Item; repository: string }) => [
   {
     text: 'Prologue',
     items: [
@@ -94,7 +97,7 @@ export default defineConfig({
   srcExclude: ['README.md', ...(process.argv.includes('dev') ? [] : drafts())],
   transformHead: previewTags,
   buildEnd: writeFeed,
-  markdown: { theme: { light: 'github-light', dark: 'github-dark' } },
+  markdown: { theme: { light: 'github-light', dark: 'github-dark' }, lineNumbers: true },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],

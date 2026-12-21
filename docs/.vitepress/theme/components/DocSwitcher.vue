@@ -1,61 +1,68 @@
 <script setup lang="ts">
-import { computed, ref, watchEffect } from 'vue'
-import { inBrowser, useRoute, withBase } from 'vitepress'
-import { counterpart, remember } from '../guides'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { useRoute, withBase } from 'vitepress'
+import { counterpart } from '../guides'
+
+// The language and version menus of a guide. On wide screens they sit in a bar under the navigation, on small
+// screens at the top of the sidebar.
+defineProps<{ place: 'bar' | 'sidebar' }>()
 
 // Languages and versions of the guide. A version is a branch (1.x, main, then 2.x), never a minor.
 const languages = [
-  { name: 'PHP', slug: 'php', available: true },
-  { name: 'Go', slug: 'go', available: true },
-  { name: 'Rust', slug: 'rust', available: false },
+  { name: 'PHP', slug: 'php' },
+  { name: 'Go', slug: 'go' },
 ]
-const versions = [{ name: '1.x', note: 'current' }]
+const versions = [{ name: '1.x', note: 'Latest' }]
 
 const route = useRoute()
+const root = ref<HTMLElement>()
 const open = ref<'' | 'language' | 'version'>('')
 const parts = computed(() => route.path.split('/').filter(Boolean))
-const language = computed(() => languages.find((item) => item.slug === parts.value[0]) ?? languages[0])
+const language = computed(() => languages.find((item) => item.slug === parts.value[0]))
 const version = computed(() => parts.value[1] ?? versions[0].name)
-const page = computed(() => parts.value[2] ?? 'installation')
+const page = computed(() => (parts.value[2] ?? 'installation').replace(/\.html$/, ''))
 
 // The same page in another language, so a reader who switches keeps reading about the same subject.
 function pageIn(slug: string): string {
-  return slug === language.value.slug ? page.value : counterpart(page.value)
+  return slug === language.value?.slug ? page.value : counterpart(page.value)
 }
-
-watchEffect(() => {
-  if (inBrowser) {
-    remember(parts.value[0] ?? '')
-  }
-})
 
 function toggle(menu: 'language' | 'version') {
   open.value = open.value === menu ? '' : menu
 }
+
+// A click anywhere else closes the open menu.
+function close(event: MouseEvent) {
+  if (!root.value?.contains(event.target as Node)) {
+    open.value = ''
+  }
+}
+
+onMounted(() => document.addEventListener('click', close))
+onBeforeUnmount(() => document.removeEventListener('click', close))
 </script>
 
 <template>
-  <div class="switcher" @keydown.esc="open = ''">
+  <div v-if="language" ref="root" class="switcher" :class="place" @keydown.esc="open = ''">
     <div class="menu">
       <button class="sel" :aria-expanded="open === 'language'" @click="toggle('language')">
-        <i class="dot ok" />{{ language.name }}
+        {{ language.name }}
         <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
       </button>
       <div v-if="open === 'language'" class="list">
-        <component
-          :is="item.available ? 'a' : 'span'"
+        <a
           v-for="item in languages"
           :key="item.slug"
-          :href="item.available ? withBase(`/${item.slug}/${versions[0].name}/${pageIn(item.slug)}`) : undefined"
-          :class="{ on: item.slug === language.slug, off: !item.available }"
-          :title="item.available ? 'Available' : 'Coming later'"
+          :href="withBase(`/${item.slug}/${versions[0].name}/${pageIn(item.slug)}`)"
+          :class="{ on: item.slug === language.slug }"
         >
-          <i class="dot" :class="{ ok: item.available }" />{{ item.name }}
-        </component>
+          {{ item.name }}
+        </a>
       </div>
     </div>
+    <span class="sep" />
     <div class="menu">
-      <button class="sel" :aria-expanded="open === 'version'" @click="toggle('version')">
+      <button class="sel mono" :aria-expanded="open === 'version'" @click="toggle('version')">
         {{ version }}
         <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
       </button>
@@ -66,7 +73,7 @@ function toggle(menu: 'language' | 'version') {
           :href="withBase(`/${language.slug}/${item.name}/${page}`)"
           :class="{ on: item.name === version }"
         >
-          {{ item.name }}<small>{{ item.note }}</small>
+          <span class="mono">{{ item.name }}</span><small>{{ item.note }}</small>
         </a>
       </div>
     </div>
@@ -75,10 +82,38 @@ function toggle(menu: 'language' | 'version') {
 
 <style scoped>
 .switcher {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px;
-  padding: 20px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* The bar spans the page under the navigation; the sidebar starts under it. */
+.switcher.bar {
+  position: fixed;
+  top: var(--vp-nav-height);
+  right: 0;
+  left: 0;
+  z-index: var(--vp-z-index-nav);
+  height: var(--o-docbar-height);
+  padding: 0 32px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+}
+
+.switcher.sidebar {
+  padding: 24px 0 8px;
+}
+
+@media (max-width: 959px) {
+  .switcher.bar {
+    display: none;
+  }
+}
+
+@media (min-width: 960px) {
+  .switcher.sidebar {
+    display: none;
+  }
 }
 
 .menu {
@@ -88,78 +123,67 @@ function toggle(menu: 'language' | 'version') {
 .sel {
   display: flex;
   align-items: center;
-  gap: 8px;
-  width: 100%;
-  height: 40px;
-  padding: 0 12px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
-  background: var(--vp-c-bg-elv);
+  gap: 6px;
+  height: 32px;
+  color: var(--vp-c-text-1);
   font-size: 14px;
-  font-weight: 500;
+}
+
+.mono {
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+}
+
+.sep {
+  width: 1px;
+  height: 16px;
+  background: var(--vp-c-divider);
 }
 
 .chev {
   width: 14px;
   height: 14px;
-  margin-left: auto;
   fill: none;
-  stroke: var(--vp-c-text-3);
+  stroke: var(--vp-c-text-2);
   stroke-width: 2;
   stroke-linecap: round;
 }
 
 .list {
   position: absolute;
-  top: 46px;
-  left: 0;
+  top: 38px;
+  left: -12px;
   z-index: 20;
-  min-width: 100%;
-  padding: 4px;
+  min-width: 160px;
+  padding: 6px 0;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
-  background: var(--vp-c-bg-elv);
+  background: var(--vp-c-bg);
   box-shadow: 0 12px 32px -16px rgba(17, 19, 26, 0.25);
 }
 
-.list a,
-.list span {
+.list a {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 10px;
-  border-radius: 6px;
+  padding: 7px 12px;
+  color: var(--vp-c-text-2);
   font-size: 14px;
   white-space: nowrap;
 }
 
-.list a:hover,
-.list .on {
+.list a:hover {
   background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
 }
 
-.list .off {
-  color: var(--vp-c-text-3);
-  cursor: default;
+.list .on {
+  color: var(--vp-c-brand-1);
 }
 
 .list small {
   margin-left: auto;
-  padding-left: 12px;
+  padding-left: 16px;
   color: var(--vp-c-text-3);
   font-size: 12px;
-}
-
-.dot {
-  display: inline-block;
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #c4c4c8;
-}
-
-.dot.ok {
-  background: var(--o-ion);
 }
 </style>
