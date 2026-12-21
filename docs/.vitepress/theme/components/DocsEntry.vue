@@ -1,16 +1,14 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
 
-// The entry of the documentation: one card per framework, with a route of its guide and the pages readers open most.
+// The entry of the documentation: one card per framework, with what it needs and the pages readers open most.
 const guides = [
   {
     name: 'Orbel PHP',
     slug: 'php',
+    language: 'PHP',
     line: 'The API-first framework for PHP 8.4, with versioned routes, typed validation and MCP built in.',
-    code: [
-      [['$router->', ''], ['get', 'call'], ["('/users/{id}', ", ''], ['[UserController::class', 'name'], [", 'show'])", '']],
-      [['    ->', ''], ['summary', 'call'], ["('Show a user');", '']],
-    ],
+    needs: 'orbel/framework 1.x · PHP 8.4 or later',
     pages: [
       ['Installation', 'installation'],
       ['Routing', 'routing'],
@@ -23,11 +21,9 @@ const guides = [
   {
     name: 'Orbel Go',
     slug: 'go',
+    language: 'Go',
     line: 'The same contract-first approach in idiomatic Go, with typed handlers and a single binary.',
-    code: [
-      [['orbel.', ''], ['Get', 'call'], ['(r, "/users/{id}", ', ''], ['user.Get', 'name'], [').', '']],
-      [['    ', ''], ['Summary', 'call'], ['("Show a user")', '']],
-    ],
+    needs: 'go-framework 1.x · Go 1.26 or later',
     pages: [
       ['Installation', 'installation'],
       ['Routing', 'routing'],
@@ -57,11 +53,8 @@ const guides = [
     <section class="grid">
       <article v-for="guide in guides" :key="guide.slug" class="card">
         <a class="band" :class="guide.slug" :href="withBase(`/${guide.slug}/1.x/installation`)" :aria-label="guide.name">
-          <code>
-            <span v-for="(line, index) in guide.code" :key="index" class="line">
-              <span v-for="([text, kind], at) in line" :key="at" :class="kind">{{ text }}</span>
-            </span>
-          </code>
+          <strong>{{ guide.language }}</strong>
+          <span>{{ guide.needs }}</span>
         </a>
         <div class="body">
           <h3><a :href="withBase(`/${guide.slug}/1.x/installation`)">{{ guide.name }}</a></h3>
@@ -134,7 +127,8 @@ const guides = [
 
 .band {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
   height: 220px;
   padding: 0 clamp(24px, 4vw, 48px);
   overflow: hidden;
@@ -148,29 +142,18 @@ const guides = [
   background: var(--o-flare);
 }
 
-.band code {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.band strong {
+  color: #fff;
+  font-size: 64px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.band span {
+  margin-top: 16px;
   color: #fff;
   font: 14px var(--vp-font-family-mono);
-  white-space: pre;
-}
-
-.band .name {
-  color: rgba(255, 255, 255, 0.6);
-}
-
-.band.php .call {
-  color: #ff9a6e;
-}
-
-.band.go .call {
-  color: var(--o-ink);
-}
-
-.band.go .name {
-  color: rgba(17, 19, 26, 0.7);
 }
 
 .body {
@@ -245,8 +228,8 @@ li svg {
     border-left: 0;
   }
 
-  .band code {
-    font-size: 12px;
+  .band strong {
+    font-size: 48px;
   }
 }
 </style>

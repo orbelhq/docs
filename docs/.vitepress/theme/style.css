@@ -211,6 +211,29 @@ h4 {
   }
 }
 
+/* On wide screens the guide keeps the sidebar on the left edge, under the language bar, instead of centering the
+   layout: the sidebar, the bar, the logo and the menu stay lined up whatever the width of the window. */
+@media (min-width: 1440px) {
+  .VPSidebar {
+    width: var(--vp-sidebar-width) !important;
+    padding-left: 32px !important;
+  }
+
+  .VPContent.has-sidebar,
+  .VPLocalNav.has-sidebar {
+    padding-right: 0 !important;
+    padding-left: var(--vp-sidebar-width) !important;
+  }
+
+  .VPNavBar.has-sidebar .content {
+    padding-right: 32px !important;
+  }
+
+  .VPNavBar.has-sidebar .divider {
+    padding-left: var(--vp-sidebar-width) !important;
+  }
+}
+
 /* Sidebar: folded sections with a chevron, the open section on a grey line, the page in orange on the line */
 .VPSidebar {
   border-right: 1px solid var(--vp-c-divider);
