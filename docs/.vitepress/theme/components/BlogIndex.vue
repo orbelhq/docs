@@ -28,7 +28,6 @@ function format(date: string): string {
     </section>
     <section v-if="filter === 'All'" class="o-sec feature-wrap">
       <a class="feature" :href="withBase(featured.url)">
-        <div class="cover"><img :src="withBase('/mark-dark.svg')" alt="" /></div>
         <div>
           <p class="meta"><b>{{ featured.category }}</b> · {{ format(featured.date) }}</p>
           <h2>{{ featured.title }}</h2>
@@ -93,21 +92,7 @@ h1 {
 
 .feature {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: clamp(28px, 4vw, 56px);
-  align-items: center;
-}
-
-.cover {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 10;
-  border-radius: 12px;
-  background: var(--o-deep);
-}
-
-.cover img {
-  width: 26%;
+  max-width: 760px;
 }
 
 .feature h2 {
@@ -165,7 +150,6 @@ h1 {
 }
 
 @media (max-width: 860px) {
-  .feature,
   .list a {
     grid-template-columns: 1fr;
   }
