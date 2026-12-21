@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
+import { latest } from '../guides'
 
 // The site footer, under every page that is not a documentation page.
 const { page, frontmatter } = useData()
@@ -20,13 +21,13 @@ const framed = computed(() => frontmatter.value.layout === 'page')
         </div>
         <div>
           <h4>Docs</h4>
-          <a :href="withBase('/php/1.x/installation')">PHP guide</a>
-          <a :href="withBase('/go/1.x/installation')">Go guide</a>
+          <a :href="withBase(`/php/${latest('php')}/installation`)">PHP guide</a>
+          <a :href="withBase(`/go/${latest('go')}/installation`)">Go guide</a>
           <a :href="withBase('/llms.txt')">llms.txt</a>
         </div>
         <div>
           <h4>Products</h4>
-          <a :href="withBase('/php/1.x/docker')">Capsule</a>
+          <a :href="withBase(`/php/${latest('php')}/docker`)">Capsule</a>
           <a href="https://github.com/orbelhq/station/releases">Station</a>
           <a href="https://github.com/orbelhq/cli">CLI</a>
         </div>
@@ -43,7 +44,7 @@ const framed = computed(() => frontmatter.value.layout === 'page')
           <a href="https://github.com/orbelhq/.github/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
         </div>
       </div>
-      <div class="legal"><span>© 2026 Orbel</span><span>PHP 1.x · Go 1.x</span></div>
+      <div class="legal"><span>© 2026 Orbel</span><span>PHP {{ latest('php') }} · Go {{ latest('go') }}</span></div>
     </footer>
   </div>
 </template>

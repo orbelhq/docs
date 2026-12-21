@@ -1,18 +1,19 @@
 import { defineConfig } from 'vitepress'
 import { drafts, previewTags, writeFeed } from './blog'
+import { guides, latest, type GuideLanguage } from './theme/guides'
 
 // The sidebar of one guide. Its sections fold; the section of the open page unfolds.
 // The pages that differ between the languages are passed in: the Go guide has handlers and services, the PHP guide
 // controllers and repositories.
-const sidebar = (base: string, language: { controllers: Item; models: Item; repository: string }) =>
+const sidebar = (base: string, language: { controllers: Item; models: Item; repository: string; branch: string }) =>
   sections(base, language).map((section) => ({ ...section, collapsed: true }))
 
-const sections = (base: string, language: { controllers: Item; models: Item; repository: string }) => [
+const sections = (base: string, language: { controllers: Item; models: Item; repository: string; branch: string }) => [
   {
     text: 'Prologue',
     items: [
       { text: 'Releases and upgrades', link: `${base}/releases` },
-      { text: 'Contribution guide', link: `https://github.com/orbelhq/${language.repository}/blob/1.x/CONTRIBUTING.md` },
+      { text: 'Contribution guide', link: `https://github.com/orbelhq/${language.repository}/blob/${language.branch}/CONTRIBUTING.md` },
     ],
   },
   {
@@ -71,12 +72,13 @@ const sections = (base: string, language: { controllers: Item; models: Item; rep
 
 type Item = { text: string; link: string }
 
-// The guide of one version of the PHP framework. A new version (main, then 1.x) copies its folder.
-const guide = (base: string) =>
+// The guide of one version of the PHP framework, read from its branch: a new version copies the folder of the last.
+const guide = (base: string, branch: string) =>
   sidebar(base, {
     controllers: { text: 'Controllers', link: `${base}/controllers` },
     models: { text: 'Models and repositories', link: `${base}/repositories` },
     repository: 'php-framework',
+    branch,
   })
 
 // The guide of one version of the Go framework.
@@ -85,6 +87,7 @@ const goGuide = (base: string) =>
     controllers: { text: 'Handlers', link: `${base}/handlers` },
     models: { text: 'Services and tables', link: `${base}/services` },
     repository: 'go-framework',
+    branch: '1.x',
   })
 
 export default defineConfig({
@@ -110,7 +113,7 @@ export default defineConfig({
       {
         text: 'Products',
         items: [
-          { text: 'Capsule', link: '/php/1.x/docker' },
+          { text: 'Capsule', link: `/php/${latest('php')}/docker` },
           { text: 'Station', link: 'https://github.com/orbelhq/station/releases' },
           { text: 'CLI', link: 'https://github.com/orbelhq/cli' },
         ],
@@ -126,9 +129,23 @@ export default defineConfig({
         ],
       },
     ],
-    sidebar: { '/php/1.x/': guide('/php/1.x'), '/go/1.x/': goGuide('/go/1.x') },
+    sidebar: {
+      '/php/2.x/': guide('/php/2.x', 'main'),
+      '/php/1.x/': guide('/php/1.x', '1.x'),
+      '/go/1.x/': goGuide('/go/1.x'),
+    },
     socialLinks: [{ icon: 'github', link: 'https://github.com/orbelhq' }],
-    search: { provider: 'local' },
+    search: {
+      provider: 'local',
+      options: {
+        // Only the newest version of each guide is searched, so a result never opens an older version.
+        _render(src, env, md) {
+          const [language, version] = env.relativePath.split('/')
+
+          return language in guides && version !== latest(language as GuideLanguage) ? '' : md.render(src, env)
+        },
+      },
+    },
     lastUpdated: { formatOptions: { dateStyle: 'long' } },
     editLink: { pattern: 'https://github.com/orbelhq/docs/edit/main/docs/:path' },
     outline: { level: [2, 3], label: 'On this page' },
