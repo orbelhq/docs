@@ -81,7 +81,7 @@ public function logout(Session $session, Sessions $sessions): void
 ## Cookies for browsers
 
 For an API called by a browser page, set `SESSION_COOKIE=true` in `.env`. `RequireSession` then also accepts the
-`orbel_session` cookie, and the login answer sets it:
+`__Host-orbel_session` cookie, and the login answer sets it:
 
 ```php
 return Json::created(TokenResource::make($session))
