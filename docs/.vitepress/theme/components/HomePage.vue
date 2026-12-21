@@ -37,8 +37,8 @@ const ai = [
 const step = (index: number): number => 45 + (index - 1) * 60
 
 const langs = [
-  { name: 'PHP', state: 'Available', ok: true, text: 'The framework, its skeleton and Capsule, at version 0.5.', code: 'composer create-project orbel/php' },
-  { name: 'Go', state: 'In design', ok: false, text: 'The same conventions, built on the standard library.', code: 'github.com/orbelhq/go-framework' },
+  { name: 'PHP', state: 'Available', ok: true, text: 'The framework, its skeleton and Capsule, at version 1.x.', code: 'composer create-project orbel/php' },
+  { name: 'Go', state: 'Available', ok: true, text: 'The core and its skeleton at version 1.x, built on the standard library.', code: 'orbel new my-api --lang=go' },
   { name: 'Rust', state: 'In design', ok: false, text: 'The same conventions, built on axum, as the orbel crate.', code: 'cargo add orbel' },
 ]
 
@@ -74,9 +74,9 @@ async function copyInstall() {
         </div>
         <ul class="facts">
           <li>Open source, MIT</li>
-          <li>PHP 8.2 and up</li>
+          <li>PHP 8.2 and up, Go 1.26 and up</li>
           <li>OpenAPI 3.1 and MCP built in</li>
-          <li>Go and Rust next</li>
+          <li>Rust next</li>
         </ul>
       </section>
 
@@ -138,7 +138,7 @@ async function copyInstall() {
         <div class="o-sh">
           <div>
             <h2>One approach, every language.</h2>
-            <p>The same routes, commands and JSON output in every language. PHP first, then Go and Rust, then TypeScript, Python, Kotlin and C#.</p>
+            <p>The same routes, commands and JSON output in every language. PHP and Go today, then Rust, then TypeScript, Python, Kotlin and C#.</p>
           </div>
         </div>
         <div class="langs">
