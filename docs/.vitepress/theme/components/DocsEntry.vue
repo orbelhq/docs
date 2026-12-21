@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
+import { latest } from '../guides'
 
 // The entry of the documentation: one card per framework, with what it needs and the pages readers open most.
 const guides = [
   {
     name: 'Orbel PHP',
-    slug: 'php',
+    slug: 'php' as const,
     language: 'PHP',
     line: 'The API-first framework for PHP 8.4, with versioned routes, typed validation and MCP built in.',
-    needs: 'orbel/framework 1.x · PHP 8.4 or later',
+    needs: `orbel/framework ${latest('php')} · PHP 8.4 or later`,
     pages: [
       ['Installation', 'installation'],
       ['Routing', 'routing'],
@@ -20,10 +21,10 @@ const guides = [
   },
   {
     name: 'Orbel Go',
-    slug: 'go',
+    slug: 'go' as const,
     language: 'Go',
     line: 'The same contract-first approach in idiomatic Go, with typed handlers and a single binary.',
-    needs: 'go-framework 1.x · Go 1.26 or later',
+    needs: `go-framework ${latest('go')} · Go 1.26 or later`,
     pages: [
       ['Installation', 'installation'],
       ['Routing', 'routing'],
@@ -52,17 +53,17 @@ const guides = [
 
     <section class="grid">
       <article v-for="guide in guides" :key="guide.slug" class="card">
-        <a class="band" :class="guide.slug" :href="withBase(`/${guide.slug}/1.x/installation`)" :aria-label="guide.name">
+        <a class="band" :class="guide.slug" :href="withBase(`/${guide.slug}/${latest(guide.slug)}/installation`)" :aria-label="guide.name">
           <strong>{{ guide.language }}</strong>
           <span>{{ guide.needs }}</span>
         </a>
         <div class="body">
-          <h3><a :href="withBase(`/${guide.slug}/1.x/installation`)">{{ guide.name }}</a></h3>
+          <h3><a :href="withBase(`/${guide.slug}/${latest(guide.slug)}/installation`)">{{ guide.name }}</a></h3>
           <p>{{ guide.line }}</p>
           <div class="label">Popular pages</div>
           <ul>
             <li v-for="[text, page] in guide.pages" :key="page">
-              <a :href="withBase(`/${guide.slug}/1.x/${page}`)">
+              <a :href="withBase(`/${guide.slug}/${latest(guide.slug)}/${page}`)">
                 {{ text }}
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
               </a>

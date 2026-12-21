@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { withBase } from 'vitepress'
+import { latest } from '../guides'
 import { data as posts } from '../blog.data'
 
 const copied = ref(false)
@@ -28,8 +29,8 @@ const ai = [
 
 
 const langs = [
-  { name: 'PHP', state: 'Available', ok: true, text: 'The framework, its skeleton and Capsule, at version 1.x.', code: 'composer create-project orbel/php', link: '/php/1.x/installation' },
-  { name: 'Go', state: 'Available', ok: true, text: 'The core and its skeleton at version 1.x, built on the standard library.', code: 'orbel new my-api --lang=go', link: '/go/1.x/installation' },
+  { name: 'PHP', state: 'Available', ok: true, text: `The framework, its skeleton and Capsule, at version ${latest('php')}.`, code: 'composer create-project orbel/php', link: `/php/${latest('php')}/installation` },
+  { name: 'Go', state: 'Available', ok: true, text: `The core and its skeleton at version ${latest('go')}, built on the standard library.`, code: 'orbel new my-api --lang=go', link: `/go/${latest('go')}/installation` },
 ]
 
 
@@ -73,10 +74,10 @@ async function copyInstall() {
             <h2>The parts an API needs, in one small framework.</h2>
             <p>PSR standards, PHP 8.4 and up, worker mode by default, PHPStan at the maximum level in a blocking CI.</p>
           </div>
-          <a class="o-link" :href="withBase('/php/1.x/installation')">Read the docs →</a>
+          <a class="o-link" :href="withBase(`/php/${latest('php')}/installation`)">Read the docs →</a>
         </div>
         <div class="bento">
-          <a v-for="cap in capabilities" :key="cap.title" class="cell" :class="cap.size" :href="withBase(`/php/1.x/${cap.page}`)">
+          <a v-for="cap in capabilities" :key="cap.title" class="cell" :class="cap.size" :href="withBase(`/php/${latest('php')}/${cap.page}`)">
             <h3>{{ cap.title }}</h3>
             <p>{{ cap.text }}</p>
             <span v-if="cap.detail" class="ex"><span v-for="line in cap.detail" :key="line">{{ line }}</span></span>
@@ -94,7 +95,7 @@ async function copyInstall() {
               <h2>Built for the agents that write your code.</h2>
               <p>An agent finds the rules, the recipes and the real state of the application. Your API speaks MCP too.</p>
             </div>
-            <a class="o-link" :href="withBase('/php/1.x/ai-agents')">AI guide →</a>
+            <a class="o-link" :href="withBase(`/php/${latest('php')}/ai-agents`)">AI guide →</a>
           </div>
           <ol class="loop">
             <li v-for="([code, title, text], index) in ai" :key="code">

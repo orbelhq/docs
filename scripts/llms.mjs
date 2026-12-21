@@ -10,9 +10,13 @@ const shared = config.split('const sidebar = ')[1].split('type Item')[0]
 const pagePattern = /text: '([^']+)', link: `\$\{base\}\/([a-z-]+)`/g
 const pagesOf = (source) => [...source.matchAll(pagePattern)].map(([, title, slug]) => ({ title, slug }))
 
+// The newest version of each guide, the first of its list in docs/.vitepress/theme/guides.ts.
+const versions = readFileSync('docs/.vitepress/theme/guides.ts', 'utf8')
+const latest = (language) => versions.match(new RegExp(`${language}: \\{[^}]*versions: \\['([^']+)'`))[1]
+
 const guides = [
-  { name: 'PHP', folder: 'php/1.x', source: config.split('const guide = ')[1].split('const goGuide = ')[0] },
-  { name: 'Go', folder: 'go/1.x', source: config.split('const goGuide = ')[1].split('export default')[0] },
+  { name: 'PHP', folder: `php/${latest('php')}`, source: config.split('const guide = ')[1].split('const goGuide = ')[0] },
+  { name: 'Go', folder: `go/${latest('go')}`, source: config.split('const goGuide = ')[1].split('export default')[0] },
 ].map((guide) => {
   const own = Object.fromEntries(
     [...guide.source.matchAll(/(\w+): \{ text: '([^']+)', link: `\$\{base\}\/([a-z-]+)`/g)]

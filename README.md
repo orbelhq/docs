@@ -14,7 +14,8 @@ npm run build    # writes llms.txt, then the static site in docs/.vitepress/dist
 | Path | Content |
 | --- | --- |
 | `docs/index.md` | Home page |
-| `docs/php/1.x/*.md`, `docs/go/1.x/*.md` | The guide of each language: one page per concept |
+| `docs/php/2.x/*.md`, `docs/php/1.x/*.md`, `docs/go/1.x/*.md` | The guide of each language and version: one page per concept |
+| `docs/.vitepress/theme/guides.ts` | The versions of each guide, newest first: the site opens and searches the newest |
 | `docs/.vitepress/config.mts` | Navigation and the sidebar shared by the guides: add every new page there |
 | `docs/.vitepress/theme/` | Orbel colors and fonts |
 | `scripts/llms.mjs` | Builds `llms.txt` and `llms-full.txt` from the sidebar order |

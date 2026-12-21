@@ -1,25 +1,23 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, withBase } from 'vitepress'
-import { counterpart } from '../guides'
+import { counterpart, guides, latest, type GuideLanguage } from '../guides'
 
 // The language and version menus of a guide. On wide screens they sit in a bar under the navigation, on small
 // screens at the top of the sidebar.
 defineProps<{ place: 'bar' | 'sidebar' }>()
 
-// Languages and versions of the guide. A version is a branch (1.x, main, then 2.x), never a minor.
-const languages = [
-  { name: 'PHP', slug: 'php' },
-  { name: 'Go', slug: 'go' },
-]
-const versions = [{ name: '1.x', note: 'Latest' }]
+const languages = (Object.keys(guides) as GuideLanguage[]).map((slug) => ({ name: guides[slug].name, slug }))
 
 const route = useRoute()
 const root = ref<HTMLElement>()
 const open = ref<'' | 'language' | 'version'>('')
 const parts = computed(() => route.path.split('/').filter(Boolean))
 const language = computed(() => languages.find((item) => item.slug === parts.value[0]))
-const version = computed(() => parts.value[1] ?? versions[0].name)
+const version = computed(() => parts.value[1] ?? '')
+const versions = computed(() =>
+  language.value ? guides[language.value.slug].versions.map((name, index) => ({ name, note: index === 0 ? 'Latest' : '' })) : [],
+)
 const page = computed(() => (parts.value[2] ?? 'installation').replace(/\.html$/, ''))
 
 // The same page in another language, so a reader who switches keeps reading about the same subject.
@@ -60,7 +58,7 @@ onBeforeUnmount(() => document.removeEventListener('click', close))
         <a
           v-for="item in languages"
           :key="item.slug"
-          :href="withBase(`/${item.slug}/${versions[0].name}/${pageIn(item.slug)}`)"
+          :href="withBase(`/${item.slug}/${latest(item.slug)}/${pageIn(item.slug)}`)"
           :class="{ on: item.slug === language.slug }"
         >
           {{ item.name }}
