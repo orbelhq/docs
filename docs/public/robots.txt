@@ -1,18 +1,27 @@
-# Search engines and AI agents may read this site and quote it in their answers. Training AI models on it is not allowed.
+# Everything on this site is public documentation: search engines and AI agents may read, quote and learn from it.
 # Content signals: https://contentsignals.org
 
 User-agent: *
-Content-Signal: search=yes, ai-input=yes, ai-train=no
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
-# The crawlers that collect pages to train AI models.
+# The same rules, by name, for the crawlers and agents of AI services.
 User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
 User-agent: ClaudeBot
-User-agent: CCBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
 User-agent: Applebot-Extended
 User-agent: meta-externalagent
+User-agent: Amazonbot
 User-agent: Bytespider
-Disallow: /
+User-agent: CCBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
 
 Sitemap: https://orbelhq.com/sitemap.xml
 Agentmap: https://orbelhq.com/.well-known/ard.json
