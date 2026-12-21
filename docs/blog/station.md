@@ -44,7 +44,7 @@ Two projects rarely move to a new PHP version on the same day. In Station, the v
 choose it in the list next to the project name. If the project is running, it stops, and the next start uses the new
 version.
 
-Orbel 1.2 needs PHP 8.4 or 8.5. On macOS and Linux, Station also offers 8.2 and 8.3 for older projects. Each version
+Orbel 2.0 needs PHP 8.4 or 8.5. On macOS and Linux, Station also offers 8.2 and 8.3 for older projects. Each version
 is downloaded once and kept apart from the PHP of your system, which Station never touches.
 
 ## What runs underneath
@@ -106,8 +106,9 @@ it opens, installs it in the background and offers to restart.
 
 Station is in early development, and three limits of 0.1 are good to know:
 
-- **Creating a project.** On macOS and Linux, **New project** can stop on an installation script of the project
-  template. Create the project with the [`orbel` command](/blog/orbel-command), then use **Open a folder**.
+- **Installing a project.** On macOS and Linux, **New project** can stop on an installation script of the project
+  template, and so can **Start** when the `vendor` folder is missing. Create the project with the
+  [`orbel` command](/blog/orbel-command), which installs the dependencies, then use **Open a folder**.
 - **Domains on macOS.** **Use .test domains** does not turn on there. The ports work as usual.
 - **Languages.** Station runs PHP projects. For a [Go project](/blog/orbel-go), use `orbel serve`.
 
