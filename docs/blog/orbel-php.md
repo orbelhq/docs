@@ -281,8 +281,8 @@ Nothing is exposed without that call, and a tool goes through the same middlewar
 Orbel for PHP is open source, under the MIT license. The 2.x line gets bug fixes until June 21, 2028 and security
 fixes until December 21, 2028.
 
-- [Install Orbel](/php/1.x/installation) and create a project.
-- [Write your first endpoint](/php/1.x/first-endpoint), step by step.
+- [Install Orbel](/php/2.x/installation) and create a project.
+- [Write your first endpoint](/php/2.x/first-endpoint), step by step.
 - Read the code of the [framework](https://github.com/orbelhq/php-framework) and of the
   [project template](https://github.com/orbelhq/php).
 
