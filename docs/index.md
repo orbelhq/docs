@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Orbel
-titleTemplate: Ship APIs at the speed of thought
+titleTemplate: The API-first framework for PHP and Go
 ---
 
 <HomePage />

@@ -18,6 +18,8 @@ npm run build    # the static site and the files for AI agents, in docs/.vitepre
 | `docs/.vitepress/config.mts` | Navigation and the sidebar shared by the guides: add every new page there |
 | `docs/.vitepress/theme/` | Orbel colors and fonts |
 | `docs/.vitepress/agents.ts` | Writes the files for AI agents after each build |
+| `docs/.vitepress/seo.ts` | The title, description, preview tags and structured data of each page |
+| `docs/public/og.png` | The image shown with a shared link |
 | `docs/public/robots.txt` | What search engines and AI agents may do with the content |
 | `docs/public/.well-known/agent-skills/` | The skills that teach an agent to use Orbel, one `SKILL.md` per folder |
 
@@ -30,7 +32,7 @@ The build writes these files by itself from the pages, the sidebar and the blog:
 | `/php/2.x/routing.md`, `/blog/orbel-php.md`... | Every page as Markdown, at its URL with `.md`; each HTML page points to it |
 | `/llms.txt` | The list of the pages of the newest guides and of the blog posts, with a summary |
 | `/llms-full.txt` | The newest guides in one file |
-| `/sitemap.xml` | Every page, for crawlers |
+| `/sitemap.xml` | Every page of the newest guides and of the blog, for crawlers |
 | `/.well-known/agent-skills/index.json` | The skills, each with the digest of its file |
 | `/.well-known/ard.json`, `/.well-known/ai-catalog.json` | The same skills, in the format of [Agentic Resource Discovery](https://agenticresourcediscovery.org) |
 

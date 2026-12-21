@@ -1,8 +1,8 @@
-// The blog at build time: which posts are drafts, the RSS feed, and the tags that preview a page when it is shared.
+// The blog at build time: which posts are drafts and the RSS feed.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { createContentLoader, type ContentData, type HeadConfig, type SiteConfig, type TransformContext } from 'vitepress'
+import { createContentLoader, type ContentData, type SiteConfig } from 'vitepress'
 
 export const site = 'https://orbelhq.com'
 export const defaultAuthor = 'The Orbel team'
@@ -63,42 +63,6 @@ export async function writeFeed(config: SiteConfig): Promise<void> {
       '',
     ].join('\n'),
   )
-}
-
-// The Open Graph and Twitter tags of a page, so a shared link shows its own title and summary, its canonical URL and
-// its Markdown version for AI agents.
-export function previewTags({ pageData, siteConfig }: TransformContext): HeadConfig[] {
-  const path = pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
-  const title = pageData.frontmatter.title ?? pageData.title ?? siteConfig.site.title
-  const description = pageData.frontmatter.description ?? (pageData.description || siteConfig.site.description)
-  const isPost = pageData.relativePath.startsWith('blog/') && pageData.frontmatter.date
-  const tags: HeadConfig[] = [
-    ['meta', { property: 'og:site_name', content: 'Orbel' }],
-    ['meta', { property: 'og:type', content: isPost ? 'article' : 'website' }],
-    ['meta', { property: 'og:title', content: title }],
-    ['meta', { property: 'og:description', content: description }],
-    ['meta', { property: 'og:url', content: `${site}/${path}` }],
-    ['meta', { name: 'twitter:card', content: 'summary' }],
-    ['meta', { name: 'twitter:title', content: title }],
-    ['meta', { name: 'twitter:description', content: description }],
-    ['link', { rel: 'alternate', type: 'application/rss+xml', title: 'Orbel blog', href: '/blog/feed.xml' }],
-  ]
-
-  if (!pageData.isNotFound) {
-    tags.push(
-      ['link', { rel: 'canonical', href: `${site}/${path}` }],
-      ['link', { rel: 'alternate', type: 'text/markdown', href: `/${pageData.relativePath}` }],
-    )
-  }
-
-  if (isPost) {
-    tags.push(
-      ['meta', { property: 'article:published_time', content: new Date(pageData.frontmatter.date).toISOString() }],
-      ['meta', { name: 'author', content: pageData.frontmatter.author ?? defaultAuthor }],
-    )
-  }
-
-  return tags
 }
 
 function escape(text: string): string {
