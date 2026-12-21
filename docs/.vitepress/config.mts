@@ -1,5 +1,7 @@
 import { defineConfig } from 'vitepress'
-import { drafts, previewTags, writeFeed } from './blog'
+import { writeAgentFiles } from './agents'
+import { drafts, site, writeFeed } from './blog'
+import { describePage, newestPages, pageTags } from './seo'
 import { guides, latest, type GuideLanguage } from './theme/guides'
 
 // The sidebar of one guide. Its sections fold; the section of the open page unfolds.
@@ -92,17 +94,24 @@ const goGuide = (base: string) =>
 
 export default defineConfig({
   title: 'Orbel',
-  description: 'Ship APIs at the speed of thought: a lightweight, AI-friendly, API-first framework.',
+  description: 'Orbel is an open source, API-first framework for JSON APIs in PHP and Go. Write a route and its rules: validation, versions, OpenAPI and MCP come with it.',
   base: '/',
   cleanUrls: true,
   lastUpdated: true,
   // A draft is left out of the published site; `npm run dev` shows it.
   srcExclude: ['README.md', ...(process.argv.includes('dev') ? [] : drafts())],
-  transformHead: previewTags,
-  buildEnd: writeFeed,
+  sitemap: { hostname: site, transformItems: newestPages },
+  transformPageData: describePage,
+  transformHead: pageTags,
+  async buildEnd(config) {
+    await writeFeed(config)
+    await writeAgentFiles(config)
+  },
   markdown: { theme: { light: 'github-light', dark: 'github-dark' }, lineNumbers: true },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
+    ['link', { rel: 'ai-catalog', href: '/.well-known/ard.json' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap' }],
   ],
