@@ -18,7 +18,7 @@ version. Until then, it keeps working.
 
 | Version | PHP | Bug fixes until | Security fixes until |
 | --- | --- | --- | --- |
-| 2.x | 8.4 or later | TODO-2X-BUGFIX | TODO-2X-SECURITY |
+| 2.x | 8.4 or later | 2028-06-21 | 2028-12-21 |
 | 1.x | 8.4 or later | 2028-06-20 | 2028-12-20 |
 
 The 0.x versions are no longer supported.
@@ -33,9 +33,9 @@ composer require --dev orbel/capsule:^1.3
 ```
 
 Then read the matching section of the
-[upgrade guide](https://github.com/orbelhq/php-framework/blob/main/UPGRADE.md) and run `orbel check`. Every change
+[upgrade guide](https://github.com/orbelhq/php-framework/blob/2.x/UPGRADE.md) and run `orbel check`. Every change
 of every release is listed in the
-[changelog](https://github.com/orbelhq/php-framework/blob/main/CHANGELOG.md).
+[changelog](https://github.com/orbelhq/php-framework/blob/2.x/CHANGELOG.md).
 
 ### Upgrading from 1.x
 

@@ -130,7 +130,7 @@ export default defineConfig({
       },
     ],
     sidebar: {
-      '/php/2.x/': guide('/php/2.x', 'main'),
+      '/php/2.x/': guide('/php/2.x', '2.x'),
       '/php/1.x/': guide('/php/1.x', '1.x'),
       '/go/1.x/': goGuide('/go/1.x'),
     },
