@@ -67,6 +67,73 @@ const guide = (base: string) => [
   },
 ]
 
+// The guide of one version of the Go framework.
+const goGuide = (base: string) => [
+  {
+    text: 'Getting started',
+    collapsed: false,
+    items: [
+      { text: 'Installation', link: `${base}/installation` },
+      { text: 'Your first endpoint', link: `${base}/first-endpoint` },
+      { text: 'Project structure', link: `${base}/structure` },
+      { text: 'Configuration', link: `${base}/configuration` },
+    ],
+  },
+  {
+    text: 'The API contract',
+    collapsed: true,
+    items: [
+      { text: 'Routing', link: `${base}/routing` },
+      { text: 'Versioning', link: `${base}/versioning` },
+      { text: 'Validation', link: `${base}/validation` },
+      { text: 'Handlers', link: `${base}/handlers` },
+      { text: 'Responses and errors', link: `${base}/responses` },
+      { text: 'HTTP behavior', link: `${base}/http` },
+      { text: 'OpenAPI', link: `${base}/openapi` },
+    ],
+  },
+  {
+    text: 'Data',
+    collapsed: true,
+    items: [
+      { text: 'Resources in one command', link: `${base}/resources` },
+      { text: 'Services and tables', link: `${base}/services` },
+      { text: 'Database', link: `${base}/database` },
+      { text: 'File uploads', link: `${base}/uploads` },
+    ],
+  },
+  {
+    text: 'Services',
+    collapsed: true,
+    items: [
+      { text: 'Middleware', link: `${base}/middleware` },
+      { text: 'Cache', link: `${base}/cache` },
+      { text: 'Sessions', link: `${base}/sessions` },
+      { text: 'Rate limiting', link: `${base}/rate-limiting` },
+      { text: 'CORS', link: `${base}/cors` },
+      { text: 'Logging', link: `${base}/logging` },
+    ],
+  },
+  {
+    text: 'AI',
+    collapsed: true,
+    items: [
+      { text: 'AI coding agents', link: `${base}/ai-agents` },
+      { text: 'MCP', link: `${base}/mcp` },
+    ],
+  },
+  {
+    text: 'Tooling',
+    collapsed: true,
+    items: [
+      { text: 'Command line', link: `${base}/command-line` },
+      { text: 'Testing', link: `${base}/testing` },
+      { text: 'Docker', link: `${base}/docker` },
+      { text: 'Releases and upgrades', link: `${base}/releases` },
+    ],
+  },
+]
+
 export default defineConfig({
   title: 'Orbel',
   description: 'Ship APIs at the speed of thought: a lightweight, AI-friendly, API-first framework.',
@@ -93,7 +160,7 @@ export default defineConfig({
           { text: 'CLI', link: 'https://github.com/orbelhq/cli' },
         ],
       },
-      { text: 'Docs', link: '/php/1.x/installation', activeMatch: '^/php/' },
+      { text: 'Docs', link: '/php/1.x/installation', activeMatch: '^/(php|go)/' },
       { text: 'Blog', link: '/blog/', activeMatch: '^/blog/' },
       {
         text: 'Community',
@@ -104,7 +171,7 @@ export default defineConfig({
         ],
       },
     ],
-    sidebar: { '/php/1.x/': guide('/php/1.x') },
+    sidebar: { '/php/1.x/': guide('/php/1.x'), '/go/1.x/': goGuide('/go/1.x') },
     socialLinks: [{ icon: 'github', link: 'https://github.com/orbelhq' }],
     search: { provider: 'local' },
     lastUpdated: { formatOptions: { dateStyle: 'long' } },

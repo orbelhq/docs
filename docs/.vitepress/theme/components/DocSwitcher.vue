@@ -5,7 +5,7 @@ import { useRoute, withBase } from 'vitepress'
 // Languages and versions of the guide. A version is a branch (1.x, main, then 2.x), never a minor.
 const languages = [
   { name: 'PHP', slug: 'php', available: true },
-  { name: 'Go', slug: 'go', available: false },
+  { name: 'Go', slug: 'go', available: true },
   { name: 'Rust', slug: 'rust', available: false },
 ]
 const versions = [{ name: '1.x', note: 'current' }]

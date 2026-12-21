@@ -21,6 +21,8 @@ cd my-api
 orbel serve
 ```
 
+The [Go guide](/go/1.x/installation) covers every feature, page by page.
+
 ## What stable means
 
 - A minor version (`1.1`, `1.2`...) adds features and never breaks code that compiles against an earlier 1.x.
