@@ -34,13 +34,13 @@ const framed = computed(() => frontmatter.value.layout === 'page')
         <div>
           <h4>Resources</h4>
           <a :href="withBase('/blog/')">Blog</a>
-          <a href="https://github.com/orbelhq/php-framework/blob/1.x/CHANGELOG.md">PHP changelog</a>
-          <a href="https://github.com/orbelhq/go-framework/blob/1.x/CHANGELOG.md">Go changelog</a>
+          <a :href="`https://github.com/orbelhq/php-framework/blob/${latest('php')}/CHANGELOG.md`">PHP changelog</a>
+          <a :href="`https://github.com/orbelhq/go-framework/blob/${latest('go')}/CHANGELOG.md`">Go changelog</a>
         </div>
         <div>
           <h4>Community</h4>
           <a href="https://github.com/orbelhq">GitHub</a>
-          <a href="https://github.com/orbelhq/php-framework/blob/1.x/CONTRIBUTING.md">Contributing</a>
+          <a :href="`https://github.com/orbelhq/php-framework/blob/${latest('php')}/CONTRIBUTING.md`">Contributing</a>
           <a href="https://github.com/orbelhq/.github/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
         </div>
       </div>

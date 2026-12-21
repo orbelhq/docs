@@ -50,7 +50,7 @@ orbel make:api openapi.json
 ```
 
 Each resource of the document, such as `POST /v1/products` with a JSON body, becomes a domain in `src/Products`,
-with its model, repository, resource and controller, and its five routes in `routes/v1.php`. The rules are read
+with its model, façade, repository, resource and controller, and its five routes in `routes/v1.php`. The rules are read
 from the body: types, required fields, formats, bounds and lists of values. A domain that already exists is left
 as it is.
 

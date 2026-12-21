@@ -76,7 +76,7 @@ Add a test next to the handler, in the `usersapi` package:
 
 ```go
 func TestAUserIsRenamed(t *testing.T) {
-	api := withAda(t)
+	api, _ := withAda(t)
 	res := api.Post("/v1/users/1/rename", users.RenameParams{Name: "Grace"})
 
 	var renamed struct {

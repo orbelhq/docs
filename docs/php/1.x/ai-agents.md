@@ -22,6 +22,9 @@ A skill is a recipe for one task. An agent picks the skill that matches what it 
 | `orbel-endpoint` | Add or change an endpoint |
 | `orbel-validation` | Define what an endpoint accepts |
 | `orbel-response` | Shape what an endpoint returns |
+| `orbel-data` | Store data: JSON files or SQL, migrations, seeds |
+| `orbel-middleware` | Add CORS, rate limiting, a cache or a middleware of your own |
+| `orbel-sessions` | Sign users in and protect endpoints |
 | `orbel-versioning` | Release a new API version or deprecate one |
 | `orbel-testing` | Write or fix HTTP tests |
 | `orbel-mcp` | Expose endpoints as MCP tools |

@@ -53,6 +53,7 @@ When a field fails, Orbel answers `422 Unprocessable Content`, with every failin
   "type": "about:blank",
   "title": "Unprocessable Content",
   "status": 422,
+  "detail": "The request is invalid.",
   "errors": {
     "email": ["The email field must be a valid email address."],
     "name": ["The name field is required."]

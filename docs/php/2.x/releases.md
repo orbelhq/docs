@@ -42,7 +42,8 @@ of every release is listed in the
 2.0 changes the public API. The main changes to make in a 1.x project:
 
 - **Modules**: each domain of `src` gets a façade at its root, its repository in `Application/` and its controller
-  and resource in `Interface/`, and `phpstan.neon` lists the modules, see [Directory structure](./structure#modules).
+  and resource in `Interface/`, and `phpstan.neon.dist` lists the modules, see
+  [Directory structure](./structure#modules).
 - **Models**: a model is marked `#[Model]` and declares its fields as properties, with no constructor; build one
   with `Model::make`, see [Models and repositories](./repositories#defining-models).
 - **Database**: `select`, `first`, `find`, `all` and `paginate` return rows, and take no class.
@@ -51,6 +52,7 @@ of every release is listed in the
 - **Errors**: `HttpException` takes the status and the detail; headers, extra members and the cause are chained.
 - **Renamed arguments**: `Json::ok(body:)`, `Output::json(value:)`, `Validator::validate(input:)`,
   `Sessions::start(values:)` and `$session->values`.
-- **Checks**: the `legacy` and `legacyModules` lists of `phpstan.neon` are gone, so every function meets the limits.
+- **Checks**: the `legacy` and `legacyModules` lists of `phpstan.neon.dist` are gone, so every function meets the
+  limits.
 
 The upgrade guide shows each change with the code before and after.

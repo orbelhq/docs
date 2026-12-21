@@ -21,7 +21,7 @@ The `orbel mcp` command serves these tools over stdio:
 | --- | --- |
 | `routes` | Every route with its version, rules, summary and handler |
 | `openapi` | The OpenAPI 3.1 document of the API |
-| `check` | The result of `orbel check`: style, static analysis and tests |
+| `check` | The result of `orbel check`: checks turned off, style, static analysis and tests |
 
 New projects declare the server in `.mcp.json`, which coding agents that support MCP read:
 

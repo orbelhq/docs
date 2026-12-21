@@ -61,7 +61,7 @@ A module only talks to another module through its façade. The controller of `Or
 it never names `App\Users\Application\UserRepository`. The container builds every class from the types of its
 constructor, so the façade reaches the controller with no provider to write.
 
-`phpstan.neon` lists the modules of the project, each with the modules it may use:
+`phpstan.neon.dist` lists the modules of the project, each with the modules it may use:
 
 ```yaml
 parameters:

@@ -41,9 +41,9 @@ cd my-api
 orbel up
 ```
 
-The `up` command starts the project in Docker, so PHP itself does not need to be installed on your machine.
-When it is done, your API answers on `http://localhost:8000`. You may try the example endpoint that every new
-project ships with:
+You need PHP 8.4 or later and Composer to create the project, and Docker for `orbel up`: the web server and the
+databases run in containers, so you install none of them. When it is done, your API answers on
+`http://localhost:8000`. You may try the example endpoint that every new project ships with:
 
 ```bash
 curl -X POST http://localhost:8000/v1/users \
@@ -61,11 +61,9 @@ curl -X POST http://localhost:8000/v1/users \
 
 ### Running without Docker
 
-If PHP 8.4 or later and Composer are installed on your machine, you may skip Docker. Install the dependencies
-and start the PHP built-in server instead:
+You may also skip Docker. Start the PHP built-in server instead:
 
 ```bash
-composer install
 orbel serve
 ```
 

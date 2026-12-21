@@ -3,7 +3,8 @@
 ## Introduction
 
 Capsule (`orbel/capsule`) is the Docker environment of Orbel, and every new project installs it. With Capsule,
-Docker is the only program you need on your machine: PHP, the web server and the database all run in containers.
+the API, the web server and the database all run in containers. Your machine only needs Docker, and PHP to run the
+`orbel` commands.
 
 ## Installing the services
 

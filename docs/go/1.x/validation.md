@@ -56,6 +56,7 @@ The type of a field comes from its Go type: `string`, `int`, `float64`, `bool`, 
 | `email`, `url`, `date`, `datetime`, `uuid` | Format of a string (`date` is `2026-12-31`) |
 | `min=3`, `max=80` | Length of a string, value of a number, count of a slice, size of a file in KB |
 | `oneof=id -id name` | One of the values, separated by spaces |
+| `lowercase` | Stores the text in lowercase, so that `unique` sees `Ada@…` and `ada@…` as the same value |
 | `unique=users` | No other row of the table holds the value |
 | `exists=venues` | A row of the table has this id |
 | `image` | A JPEG, PNG, GIF or WebP image, read from its content |
