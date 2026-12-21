@@ -152,7 +152,7 @@ orbel up -d
 docker compose exec api php orbel migrate
 ```
 
-The routes and the controllers do not change. The [Database](/php/1.x/database) page covers the rest.
+The routes and the controllers do not change. The [Database](/php/2.x/database) page covers the rest.
 
 > [!WARNING]
 > The rows of the JSON files are not copied to the database. Make the move before the data matters, or import it
@@ -203,6 +203,6 @@ orbel capsule:install --with=postgres
 orbel up
 ```
 
-The [Docker with Capsule](/php/1.x/docker) page is the reference for every option, and the code is on
+The [Docker with Capsule](/php/2.x/docker) page is the reference for every option, and the code is on
 [GitHub](https://github.com/orbelhq/capsule). If you would rather not install Docker at all,
 [Station](/blog/station) runs the same projects from a desktop app.
