@@ -27,6 +27,7 @@ orbel openapi --output=public/openapi.json # write it to a file
 | Return type of the action: `UserResource`, or `Paginated` with `@return Paginated<UserResource>` | Fields of the response, with an example |
 | `$router->resource()` | Fields of the rows, with their `id` |
 | Path parameters, rules | `404`, `422` and the problem details response, with its schema (`components.schemas.Problem`) |
+| `->middleware(RequireSession::class)` | The `bearerAuth` scheme in `components.securitySchemes`, `security` and `401` on the operation |
 
 The title and the version come from `app.name` and `app.version` in the configuration. The fields of a response
 come from its resource: Orbel renders it with a sample model, so the example matches the JSON your API sends.
@@ -49,10 +50,18 @@ Orbel build the API from it:
 orbel make:api openapi.json
 ```
 
-Each resource of the document, such as `POST /v1/products` with a JSON body, becomes a domain in `src/Products`,
-with its model, façade, repository, resource and controller, and its five routes in `routes/v1.php`. The rules are read
-from the body: types, required fields, formats, bounds and lists of values. A domain that already exists is left
-as it is.
+Each resource of the document, such as `POST /v1/products` with a JSON body that has properties, becomes a domain
+in `src/Products`, with its façade and its four layers, and its routes in `routes/v1/products.php`: the routes of the
+operations that the document declares, `GET` and `POST` of `/v1/products`, `GET`, `PATCH` and `DELETE` of
+`/v1/products/{id}`. Paths in kebab-case, such as `/v1/loan-requests`, give `LoanRequest`. The rules are read from
+the body: types, required fields, formats, bounds and lists of values; a nested object is an `array`. The command
+follows the references inside the document, such as `{"$ref": "#/components/schemas/Product"}`, and stops, writing
+nothing, on a reference to another file: bundle the document into one file first. A domain that already exists is
+left as it is.
+
+The command then lists every operation of the document that it did not write, `Not written: "GET /v1/ping"`, and
+what it does not read: summaries, query parameters, responses, keywords beside a `$ref`, the types of the items of a
+list and nested properties. With `--json`, they are in `ignored` and `next`.
 
 This lets you review the contract with the front-end or mobile team first, generate the code, then fill the
 controllers.

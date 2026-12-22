@@ -3,25 +3,29 @@
 ## Introduction
 
 Once clients depend on your API, an endpoint can no longer change its contract. Orbel lets you publish a new
-version next to the old one instead: each version of the API is its own routes file, served under its own prefix.
+version next to the old one instead: each version of the API has its own routes files, served under its own
+prefix.
 
 ```text
 routes/
-├── v1.php   → /v1/...
-└── v2.php   → /v2/...
+├── v1.php            → /v1/...
+├── v1/products.php   → /v1/products...
+├── v2.php            → /v2/...
+└── v2/products.php   → /v2/products...
 ```
 
 ## Starting a new version
 
-The `version:new` command starts the next version. It copies the last `routes/vN.php` file to `routes/vN+1.php`:
+The `version:new` command starts the next version. It copies the routes files of the last version, `routes/v1.php`
+and each file of `routes/v1/`, to `routes/v2.php` and `routes/v2/`:
 
 ```bash
 orbel version:new
 ```
 
-`/v2` then answers next to `/v1`, which stays untouched. A version that changes only a few endpoints declares
-those in `v2.php` with new controllers or resources, such as `UserResourceV2`, and keeps sharing the other files of
-the domain.
+`/v2` then answers next to `/v1`, which stays untouched. A version that changes only a few endpoints declares those in
+its file of `routes/v2/`, such as `routes/v2/users.php`, with new controllers or resources, such as `UserResourceV2`,
+and keeps sharing the other files of the domain.
 
 ## The `Accept-Version` header
 

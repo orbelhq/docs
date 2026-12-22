@@ -22,18 +22,24 @@ DB_PASSWORD=secret
 
 With Docker, `orbel capsule:install --with=postgres` adds the service and these keys for you.
 
+SQLite is the default connection. Without `DB_DATABASE`, its file is `database.sqlite` in the folder of
+`STORAGE_PATH`, `storage/database.sqlite`, created with its folder at the first connection. A relative
+`DB_DATABASE`, such as `DB_DATABASE=storage/shop.sqlite`, starts at the folder of the project, whatever the folder
+the server or the command runs in. A migration that fails names its file:
+`Migration "0002_create_orders.sql" failed: ...`.
+
 To encrypt the connection, set `DB_SSL_MODE` (PostgreSQL) and `DB_SSL_CA` (PostgreSQL and MySQL, which then
 checks the certificate of the server). TLS stays off while they are not set.
 
 ## Running SQL queries
 
-Ask for `Database` in a constructor, in the `Application` layer of a module. The values of a query always go
-through parameters, never into the SQL string:
+Ask for `Database` in a constructor, in the `Infrastructure` layer of a module, next to its repository. The values of a
+query always go through parameters, never into the SQL string:
 
 ```php
-namespace App\Products\Application;
+namespace App\Products\Infrastructure;
 
-use App\Products\Product;
+use App\Products\Domain\Product;
 use Orbel\Data\Model;
 use Orbel\Database\Database;
 

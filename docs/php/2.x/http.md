@@ -11,13 +11,15 @@ on purpose, so you know exactly what a client of your API can rely on.
 | --- | --- |
 | Errors | Problem details (RFC 9457), `application/problem+json`, described in the OpenAPI document |
 | `ETag` | A strong tag on each `GET` and `HEAD` answer; `If-None-Match` answers `304` |
-| `If-Match` | On `PUT`, `PATCH` and `DELETE`, a tag that no longer matches answers `412`: read again, then retry |
+| `If-Match` | On `PUT`, `PATCH` and `DELETE`, a tag that no longer matches answers `412`: read again, then retry. The check and the write run under a lock of the resource, so of two writes with the same tag, one passes and the other answers `412` |
 | `If-None-Match: *` on a write | Answers `412` when the resource exists |
 | Compression | `gzip` for a JSON or text body of 1 KB or more, when the client accepts it |
 | `Cache-Control` | `no-cache`; `private, no-cache` with a token or a session cookie; `no-store` on `401` and with `Set-Cookie` |
 | Security headers | `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'`, `Referrer-Policy: no-referrer`, `X-Content-Type-Options: nosniff` |
-| `401` | `WWW-Authenticate: Bearer` (RFC 6750) |
-| Versions | `Deprecation` and `Sunset` on a deprecated version |
+| `401` | `WWW-Authenticate: Bearer` (RFC 6750); an error with its own `WWW-Authenticate`, such as a `403`, keeps its status |
+| `201` | `Location` only when a `GET` route answers it |
+| `204`, `304` | No `Content-Type` |
+| Versions | `Deprecation` and `Sunset` on every response of a deprecated version, its errors included |
 | Limits | A JSON body up to 128 KiB (`413`) that nests up to 32 arrays or objects (`400`) |
 
 A route that takes a larger JSON body says so:

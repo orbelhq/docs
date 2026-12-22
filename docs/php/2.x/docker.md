@@ -29,7 +29,7 @@ From the API, each service answers on its own host:
 | --- | --- | --- |
 | PostgreSQL | `postgres:17-alpine` | `postgres:5432` |
 | MySQL | `mysql:8.4` | `mysql:3306` |
-| Redis | `redis:7-alpine` | `redis:6379` |
+| Redis | `redis:7-alpine` | `redis:6379`, for your own code: Orbel itself keeps its cache in files |
 
 ## Running the containers
 

@@ -18,7 +18,7 @@ A skill is a recipe for one task. An agent picks the skill that matches what it 
 
 | Skill | When the agent uses it |
 | --- | --- |
-| `orbel-domain` | Create a module: model, façade, repository, resource, controller, routes and tests |
+| `orbel-domain` | Create a module: its façade and its four layers, its routes and tests |
 | `orbel-endpoint` | Add or change an endpoint |
 | `orbel-validation` | Define what an endpoint accepts |
 | `orbel-response` | Shape what an endpoint returns |
