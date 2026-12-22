@@ -97,3 +97,22 @@ that removes it.
 > A request sent with the cookie that is not `GET`, `HEAD` or `OPTIONS` must carry the CSRF token of the session
 > in the `X-CSRF-Token` header, or it answers `403`. Give the token to the page with the login answer, from
 > `$session->csrf()`. The bearer token needs no CSRF token.
+
+## Several servers
+
+The sessions live in the [cache](./cache), in files, for one server. For several servers, give the application a store
+that they share, such as Redis. In `bootstrap/app.php`, add these lines before the `Throttle` is created:
+
+```php
+use Psr\SimpleCache\CacheInterface; // with the other imports, at the top of the file
+
+$services->instance(CacheInterface::class, $cache);
+$services->instance(Counter::class, $counter);
+```
+
+`$cache` is any PSR-16 cache. `$counter` is an object of your own that implements `Orbel\Cache\Counter`. Its one method
+adds one to a key, keeps it for a number of seconds and returns the new count. It must count exactly when several
+servers call it at once, as `INCR` does in Redis.
+
+Give both. The cache keeps the sessions, and the counter makes sure that a token is rotated once among all the servers.
+The [rate limits](./rate-limiting) are counted with it too: behind a load balancer, also set `TRUSTED_PROXIES`.
