@@ -18,7 +18,7 @@ final readonly class StatsService
 {
     public function __construct(
         private Cache $cache,
-        private Database $db,
+        private OrderTotals $orders,
     ) {}
 }
 ```
@@ -34,10 +34,13 @@ public function totals(): mixed
     return $this->cache->remember(
         'stats.totals',
         300,
-        fn () => $this->db->select('SELECT ...'),
+        fn () => $this->orders->perMonth(),
     );
 }
 ```
+
+Here `OrderTotals` is a class of the `Infrastructure` layer that runs the query, see
+[Running SQL queries](./database#running-sql-queries).
 
 `remember` returns `mixed`, like `get`: a value read back from a file is not proved to be of the type the closure
 returns. Every PSR-16 method is available too: `get`, `set`, `has`, `delete`, `clear` and their `Multiple`

@@ -96,7 +96,8 @@ $this->db->transaction(function (Database $db): void {
 });
 ```
 
-A transaction opened inside another one joins it.
+A transaction opened inside another one joins it. Only the `Infrastructure` layer uses `Database`: write a change of
+several tables in one of its classes, and call that class from the service.
 
 ## Migrations
 

@@ -28,16 +28,33 @@ The `image` rule reads the real type of the content, not the type the client cla
 
 ## Storing files
 
-The `file` method of the input returns the uploaded file. `Storage::upload` moves it under
-`storage/uploads/{folder}`, with a random name, and returns its path:
+The `file` method of the input returns the uploaded file, which the controller gives to its service:
 
 ```php
-public function store(Input $input, Storage $storage): array
+public function store(Input $input): array
 {
-    $photo = $input->file('photo');
-    $path = $storage->upload($photo, 'avatars');
+    return ['path' => $this->avatars->keep($input->file('photo'))];
+}
+```
 
-    return ['path' => $path];
+`$this->avatars` is the service of the module, received in the constructor of the controller. The service gives it to
+a class of the `Infrastructure` layer, the only one that uses the storage. `Storage::upload`
+moves the file under `storage/uploads/{folder}`, with a random name, and returns its path:
+
+```php
+namespace App\Avatars\Infrastructure;
+
+use Orbel\Data\Storage;
+use Psr\Http\Message\UploadedFileInterface;
+
+final readonly class AvatarFiles
+{
+    public function __construct(private Storage $storage) {}
+
+    public function keep(UploadedFileInterface $photo): string
+    {
+        return $this->storage->upload($photo, 'avatars');
+    }
 }
 ```
 

@@ -97,7 +97,11 @@ The `unique` rule compares the field of the same name in the table. When the val
 'email' => 'required|email|lowercase|unique:users',
 ```
 
-On `PATCH /users/{id}`, the user being changed keeps its own email. The rule compares the value as it is stored,
+On `PATCH /users/{id}`, the user being changed keeps its own email: the rule leaves out the row whose id is the `{id}`
+of the path. When the path holds the id of another table, name the parameter after it, such as
+`/teams/{team_id}/users`: with `{id}`, the rule would leave out the user that has the id of the team.
+
+The rule compares the value as it is stored,
 which is why the example adds `lowercase`: `Ada@example.com` and `ada@example.com` are then one address.
 
 > [!WARNING]

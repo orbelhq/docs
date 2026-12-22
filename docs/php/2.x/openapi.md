@@ -51,7 +51,8 @@ orbel make:api openapi.json
 ```
 
 Each resource of the document, such as `POST /v1/products` with a JSON body that has properties, becomes a domain
-in `src/Products`, with its façade and its four layers, and its routes in `routes/v1/products.php`: the routes of the
+in `src/Products`, with its façade and its four layers, and its routes in `Interface/ProductRoutes.php`, listed in
+`routes/api.php`: the routes of the
 operations that the document declares, `GET` and `POST` of `/v1/products`, `GET`, `PATCH` and `DELETE` of
 `/v1/products/{id}`. Paths in kebab-case, such as `/v1/loan-requests`, give `LoanRequest`. The rules are read from
 the body: types, required fields, formats, bounds and lists of values; a nested object is an `array`. The command

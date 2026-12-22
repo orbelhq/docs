@@ -3,29 +3,40 @@
 ## Introduction
 
 Once clients depend on your API, an endpoint can no longer change its contract. Orbel lets you publish a new
-version next to the old one instead: each version of the API has its own routes files, served under its own
+version next to the old one instead: `routes/api.php` lists the domains of each version, served under its own
 prefix.
 
-```text
-routes/
-├── v1.php            → /v1/...
-├── v1/products.php   → /v1/products...
-├── v2.php            → /v2/...
-└── v2/products.php   → /v2/products...
+```php
+$v1 = [
+    Users::routes(...),
+    Orders::routes(...),
+];
+
+$v2 = [
+    Users::routesV2(...),
+    Orders::routes(...),
+];
+
+return static function (Router $router) use ($v1, $v2): void {
+    $router->version(1, ...$v1);
+    $router->version(2, ...$v2);
+};
 ```
 
 ## Starting a new version
 
-The `version:new` command starts the next version. It copies the routes files of the last version, `routes/v1.php`
-and each file of `routes/v1/`, to `routes/v2.php` and `routes/v2/`:
+The `version:new` command starts the next version. In `routes/api.php`, it lists the domains of the last version
+in the next one, `$v2`, served under `/v2`:
 
 ```bash
 orbel version:new
 ```
 
-`/v2` then answers next to `/v1`, which stays untouched. A version that changes only a few endpoints declares those in
-its file of `routes/v2/`, such as `routes/v2/users.php`, with new controllers or resources, such as `UserResourceV2`,
-and keeps sharing the other files of the domain.
+`/v2` then answers next to `/v1`, which stays untouched. Remove the domains that the new version drops. For a domain
+that changes, write its routes of version 2 beside the first ones, such as `src/Users/Interface/UserRoutesV2.php`,
+with new controller methods or resources, such as `UserResourceV2`. Its façade gives them as `Users::routesV2()`,
+listed in `$v2`. The models and the repositories stay shared. A project that keeps a file per version has them
+copied too: `routes/v1.php` and `routes/v1/` to `routes/v2.php` and `routes/v2/`.
 
 ## The `Accept-Version` header
 

@@ -9,7 +9,7 @@ in it is named after the domain, so you, your team and AI agents always know whe
 
 | Path | What it holds |
 | --- | --- |
-| `routes/` | A folder per version of the API, `routes/v1/` served under `/v1`, with a file per domain such as `routes/v1/users.php`; `routes/v1.php` holds the routes of no domain |
+| `routes/` | `routes/api.php` lists the domains that each version serves, one line each; the routes of a domain are in its `Interface` layer, such as `src/Users/Interface/UserRoutes.php` |
 | `src/` | Your code, in the `App\` namespace, one folder per business domain |
 | `tests/Feature/` | HTTP tests, run without a server |
 | `config/`, `.env` | The [configuration](./configuration) |
@@ -31,6 +31,7 @@ src/Users/
 ├── Users.php                       the façade: what the other modules may use
 ├── Interface/
 │   ├── UserController.php          the endpoints
+│   ├── UserRoutes.php              the routes of the domain
 │   └── UserResource.php            the JSON shape of a user
 ├── Application/
 │   └── UserService.php             the use cases
@@ -41,10 +42,21 @@ src/Users/
 ```
 
 Every module has its façade at its root and these four layers, as `make:resource` and `make:api` write them.
-`Interface` holds what faces the clients of the API, the controller and its resource; it calls `Application`, the
-use cases, which calls `Infrastructure`, the storage; each may use `Domain`, the model. In a module of the map
-below, `orbel check` holds the layers: `Interface` never uses `Infrastructure`, `Application` never uses
-`Interface`, `Infrastructure` uses neither of them, and `Domain` uses no other layer.
+`Interface` holds what faces the clients of the API, the controller, its routes and its resource; it calls `Application`, the
+use cases, which calls `Infrastructure`, the storage; each may use `Domain`, the model.
+
+`orbel check` holds the layers of every module, and names the class that breaks them and where to move its code:
+
+| Layer | Uses | Alone to use |
+| --- | --- | --- |
+| The façade | `Application`, `Domain`, `Interface`, and the router to give its routes | |
+| `Interface` | `Application`, `Domain` | A request, a response, a middleware, a resource, the router |
+| `Application` | `Infrastructure`, `Domain` | |
+| `Infrastructure` | `Domain` | SQL, PDO, the repositories, `Storage` |
+| `Domain` | No other layer | |
+
+A layer never calls the façade of its own module. A class of `Infrastructure` may send a request to another API and
+read its response, and a file of `routes/` calls a controller, never a service or a repository.
 
 The same names run through the whole project:
 
@@ -77,8 +89,8 @@ parameters:
 ```
 
 `orbel check` refuses a class of another module that this map does not allow, a class of its `Interface`,
-`Application` or `Infrastructure` layer, and a map whose modules depend on each other in a cycle. A module that the
-map does not list may use no other module: when you add a module, add its line to the map.
+`Application` or `Infrastructure` layer, and a map whose modules depend on each other in a cycle. List every
+module: one that the map does not list uses no other module, but each module of the map may use it.
 
 ## Worker mode
 

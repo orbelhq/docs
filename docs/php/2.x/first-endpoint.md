@@ -25,10 +25,13 @@ of the domain:
 | `Application/ProductService.php` | The use cases: list, find, create, change, delete |
 | `Domain/Product.php` | The model: a `#[Model]` class with public properties |
 | `Infrastructure/ProductRepository.php` | Reads and writes products, in `storage/data/products.json` for a start |
-| `routes/v1/products.php` | The routes of the domain, in the last version of the API |
+| `Interface/ProductRoutes.php` | The routes of the domain, which the façade gives as `Products::routes()` |
 
-A module that the map of `phpstan.neon.dist` does not list may use no other module, and `orbel check` does not
-check its layers: add its line, as [Directory structure](./structure#modules) shows:
+The command also lists the domain in the last version of the API, in `routes/api.php`, and writes its test,
+`tests/Feature/ProductsTest.php`.
+
+`orbel check` holds the layers of the new module at once. Add its line to the map of `phpstan.neon.dist` too, with the
+modules it may use, as [Directory structure](./structure#modules) shows:
 
 ```yaml
 parameters:
@@ -40,37 +43,55 @@ parameters:
 
 ## Declaring the routes
 
-The routes of the domain are in `routes/v1/products.php`, a file of version 1 that the application loads after
-`routes/v1.php`. Remove the ones you do not want:
+The routes of the domain are in `src/Products/Interface/ProductRoutes.php`, in its `Interface` layer. Remove the
+ones you do not want:
 
 ```php
 <?php
 
 declare(strict_types=1);
 
-use App\Products\Interface\ProductController;
+namespace App\Products\Interface;
+
 use Orbel\Routing\Router;
 
-return static function (Router $router): void {
-    $controller = ProductController::class;
-    $path = '/products';
-    $router->get($path, [$controller, 'index'])
-        ->summary('List the products')
-        ->rules(ProductController::INDEX);
+final class ProductRoutes
+{
+    public static function register(Router $router): void
+    {
+        $controller = ProductController::class;
+        $path = '/products';
+        $router->get($path, [$controller, 'index'])
+            ->summary('List the products')
+            ->rules(ProductController::INDEX);
 
-    $router->get($path . '/{id}', [$controller, 'show'])
-        ->summary('Show a product');
+        $router->get($path . '/{id}', [$controller, 'show'])
+            ->summary('Show a product');
 
-    $router->post($path, [$controller, 'store'])
-        ->summary('Create a product')
-        ->rules(ProductController::STORE);
+        $router->post($path, [$controller, 'store'])
+            ->summary('Create a product')
+            ->rules(ProductController::STORE);
 
-    $router->patch($path . '/{id}', [$controller, 'update'])
-        ->summary('Change a product')
-        ->rules(ProductController::UPDATE);
+        $router->patch($path . '/{id}', [$controller, 'update'])
+            ->summary('Change a product')
+            ->rules(ProductController::UPDATE);
 
-    $router->delete($path . '/{id}', [$controller, 'destroy'])
-        ->summary('Delete a product');
+        $router->delete($path . '/{id}', [$controller, 'destroy'])
+            ->summary('Delete a product');
+    }
+}
+```
+
+The façade gives them, and `routes/api.php` lists them in version 1, one line per domain:
+
+```php
+$v1 = [
+    Users::routes(...),
+    Products::routes(...),
+];
+
+return static function (Router $router) use ($v1): void {
+    $router->version(1, ...$v1);
 };
 ```
 
@@ -112,14 +133,8 @@ Short as it is, this controller already handles every case of the two endpoints:
 
 ## Testing the endpoints
 
-Finally, create the test file of the domain:
-
-```bash
-orbel make:test Product
-```
-
-Write a case for each endpoint in `tests/Feature/ProductsTest.php`, as [Testing](./testing) shows, then run the
-checks of the project:
+`make:resource` wrote `tests/Feature/ProductsTest.php`: its list is served, and an empty body is refused. Add a case
+for each endpoint, as [Testing](./testing) shows, then run the checks of the project:
 
 ```bash
 orbel check
