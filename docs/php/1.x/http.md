@@ -18,6 +18,7 @@ on purpose, so you know exactly what a client of your API can rely on.
 | Security headers | `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'`, `Referrer-Policy: no-referrer`, `X-Content-Type-Options: nosniff` |
 | `401` | `WWW-Authenticate: Bearer` (RFC 6750) |
 | Versions | `Deprecation` and `Sunset` on a deprecated version |
+| Limits | A JSON body up to 1 MB (`413`) that nests up to 32 arrays or objects (`400`) |
 
 ### Safe retries with `If-Match`
 

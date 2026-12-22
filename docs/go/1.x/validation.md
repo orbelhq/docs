@@ -89,5 +89,5 @@ Seat nullable.Value[string] `json:"seat,omitzero" validate:"nullable,max=10"`
 ```
 
 > [!WARNING]
-> Two requests that send the same value at the same moment may both pass `unique`. Keep a `UNIQUE` constraint in
-> the migration too: the second write then answers `409`.
+> Two requests that send the same value at the same moment may both pass `unique`. The JSON tables then refuse the
+> second write with `409`. In a database, only a `UNIQUE` constraint does: keep one in the migration.

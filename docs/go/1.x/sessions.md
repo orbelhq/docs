@@ -57,7 +57,8 @@ if err := r.Session().Decode(&account); err != nil {
 
 ## Rotating and ending sessions
 
-`h.sessions.Rotate` gives a session a new token. To sign a user out, end the session:
+`h.sessions.Rotate` gives a session a new token, for example after a change of password. A token is rotated once: when
+two requests rotate it at the same moment, the second one answers `401`. To sign a user out, end the session:
 
 ```go
 err := h.sessions.End(r.Context(), r.Session())
@@ -77,3 +78,13 @@ The browser sends that token in the `X-CSRF-Token` header of every `POST`, `PUT`
 answer with `.WithCookie(h.sessions.ExpiredCookie())`.
 
 A browser page of another origin also needs [CORS with credentials](./cors#credentials).
+
+## Several instances
+
+The sessions live in files, for one instance of the API. For several instances, set `Config.SessionStore` to a store
+that they share, such as Redis. Give it a `Take` method too, which removes a key and tells whether it was there, so that
+a token is rotated once among all the instances:
+
+```go
+Take(ctx context.Context, key string) (bool, error)
+```

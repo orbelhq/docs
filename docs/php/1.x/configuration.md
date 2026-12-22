@@ -28,7 +28,7 @@ Orbel and its features read the following keys:
 | `DB_SSL_MODE`, `DB_SSL_CA` | The encrypted [connection](./database) to PostgreSQL or MySQL | none |
 | `SESSION_LIFETIME` | [Sessions](./sessions), in seconds | `7200` |
 | `SESSION_COOKIE` | [Sessions](./sessions) kept in a cookie too, for a browser | `false` |
-| `TRUSTED_PROXIES` | The proxies trusted for the client address, see [Rate limiting](./rate-limiting) | none |
+| `TRUSTED_PROXIES` | The proxies trusted for the client address and the scheme, see [Rate limiting](./rate-limiting) | none |
 | `STORAGE_DRIVER`, `STORAGE_PATH` | Where [repositories](./repositories) keep their rows (`json` or `database`), and the data and cache folder | `json`, `storage` |
 | `LOG_LEVEL` | [Logging](./logging): the lowest level written | `debug` |
 | `MAX_REQUESTS` | The number of requests after which a worker restarts, `0` for never; set it in the environment of the container | `0` |

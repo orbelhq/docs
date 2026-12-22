@@ -67,6 +67,8 @@ $session = $sessions->rotate($session);
 return TokenResource::make($session);
 ```
 
+A token is rotated once. When two requests rotate it at the same moment, the second one answers `401`.
+
 ## Ending a session
 
 To log a user out, end the session. Its token stops working at once:

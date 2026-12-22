@@ -101,5 +101,5 @@ On `PATCH /users/{id}`, the user being changed keeps its own email. The rule com
 which is why the example adds `lowercase`: `Ada@example.com` and `ada@example.com` are then one address.
 
 > [!WARNING]
-> Under concurrent requests, only a `UNIQUE` index of the table guarantees a value. Write one in the migration of
+> In a database, only a `UNIQUE` index guarantees a value under concurrent requests. Write one in the migration of
 > every `unique` field, as [HTTP behavior](./http#storage-and-unique-values) explains.

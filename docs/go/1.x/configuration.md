@@ -28,7 +28,8 @@ Orbel reads the following variables:
 | `APP_NAME` | `Orbel API` | The title of the OpenAPI document |
 | `APP_VERSION` | `1.0.0` | The version in the OpenAPI document |
 | `APP_ENV` | `production` | The environment, such as `local` or `production` |
-| `APP_DEBUG` | `false` | Shows `/docs`, `/openapi.json` and the message of internal errors; never on with `APP_ENV=production` |
+| `APP_DEBUG` | `false` | Shows `/docs`, `/openapi.json` and the message of internal errors; only when `APP_ENV` is `local`, `development` or `testing` |
+| `APP_HOSTS` | any host; only `localhost` in debug | The [hosts](./http#host-and-production) that the API answers, separated by commas |
 | `HOST`, `PORT` | `127.0.0.1`, `8000` | Where the API listens |
 | `LOG_LEVEL` | `info` | `debug`, `info`, `warn` or `error` |
 | `DATABASE_URL` | none | `sqlite:...`, `postgres://...` or `mysql://...` |
@@ -37,6 +38,13 @@ Orbel reads the following variables:
 | `SESSION_LIFETIME` | `7200` | Seconds a session lasts |
 | `SESSION_COOKIE` | `false` | Gives the session in a cookie too, for a browser |
 | `TRUSTED_PROXIES` | none | Proxies whose `X-Forwarded-For` gives the client address: `10.0.0.0/8,192.168.1.10` |
+
+A `#` after a space starts a comment. Put quotes around a value that holds one:
+
+```ini
+APP_ENV=local # my computer
+APP_NAME="Orders # 1"
+```
 
 > [!WARNING]
 > Never deploy with `APP_DEBUG=true`.
