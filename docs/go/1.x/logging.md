@@ -25,8 +25,23 @@ func (s *Service) Create(ctx context.Context, params CreateParams) (Order, error
 The record above is written as:
 
 ```text
-time=2026-12-21T18:00:01.000Z level=INFO msg="order created" id=3
+time=2026-12-21T18:00:01.000Z level=INFO msg="order created" id=3 request_id=YEYYPOSNZCMGQOEWROZO2KI27X
 ```
+
+The context gives the record its `request_id`: call `InfoContext(ctx, ...)`, not `Info(...)`. A
+logger made with `WithGroup` writes it inside its group. For an error, return it
+wrapped with what failed, `fmt.Errorf("save the order: %w", err)`: Orbel logs it once, with its request.
+
+## Finding a bug
+
+The response carries the same id in `X-Request-Id`. Copy it from the response, or ask your user for it, then search the
+log:
+
+```bash
+orbel logs api | grep YEYYPOSNZCMGQOEWROZO2KI27X
+```
+
+You read all that the request did, your own records included, up to the error.
 
 ## Log levels
 
@@ -41,9 +56,22 @@ LOG_LEVEL=warn
 
 | When | Record |
 | --- | --- |
-| An unexpected error or a panic, the cause of a `500` | `level=ERROR msg="internal error"` with the error, method, path and request id, and the stack of a panic |
+| An error of `500` or more, or a panic | `level=ERROR msg="internal error"` with the error, method, path and request id, and the stack of a panic |
 | Each request, at the `debug` level | `level=DEBUG msg=request` with the method, path, status, duration and request id |
 
-A `404`, a `422` or any other problem is an answer to the client, not an error of the API, so it is not logged. The
-request record leaves out the query string, which may hold secrets, and carries the `X-Request-Id` of the
-response, so you can find the record of a request a client reports.
+A `404`, a `422` or any other problem below `500` is an answer to the client, not an error of the API, so it is not
+logged.
+
+## Keeping the log safe
+
+Orbel leaves the query string, the headers and the body out of the log, and `log/slog` quotes the line breaks and
+control characters of a value, so that a client cannot forge a record. The rest is up to you: never log a password, a
+token or whole params, and never put a secret in the message of an error or in a path.
+
+## Using another handler
+
+Set `Logger` before you create the application, with any `slog.Handler`. Its records carry the `request_id` too:
+
+```go
+cfg.Logger = slog.New(slog.NewJSONHandler(os.Stderr, nil))
+```
