@@ -3,7 +3,7 @@
 ## Introduction
 
 A controller holds the endpoints of one domain. The `UserController` of a project handles the requests that read,
-create and change users, and the route files only point to its methods. A controller lives in the `Interface`
+create and change users, and the routes of the domain only point to its methods. A controller lives in the `Interface`
 layer of its module, such as `src/Users/Interface`, next to the resource it returns, and calls the use cases of
 the module in its service.
 

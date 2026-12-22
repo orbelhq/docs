@@ -81,7 +81,8 @@ It runs the code style, PHPStan at its maximum level and the tests. A change is 
 continuous integration of every new project runs the same command, so what passes on your machine passes there.
 
 Through PHPStan, the command also holds the code to the limits of Orbel: the size of each function and file, the
-depth of nesting, the names, and the [modules](./structure#modules) that each module may use. It refuses anything
+depth of nesting, the names, the layers of each module, and the [modules](./structure#modules) that each module may
+use. It refuses anything
 that turns a check off, such as a `@phpstan-ignore` comment, an `ignoreErrors` setting or a skipped test: fix the
 code instead.
 

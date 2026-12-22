@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Every endpoint of an Orbel API is declared in a route file. A route ties an HTTP method and a path to the code
+Every endpoint of an Orbel API is declared in the routes of its domain. A route ties an HTTP method and a path to the code
 that handles it, and it carries the whole contract of the endpoint: its summary, the rules of its input and the
 middleware it runs. Orbel reads that contract to validate requests, to write the OpenAPI document and to expose
 the endpoint to AI agents, so a route is the single place where an endpoint is described.
@@ -17,36 +17,64 @@ $router->get('/ping', fn (): array => ['pong' => true]);
 
 ### The route files
 
-Routes live in the `routes` directory, with a folder per version of the API and a file per domain in it, such as
-`routes/v1/users.php`, which is where `make:resource` and `make:api` write. `routes/v1.php`, loaded first, holds the
-routes of no domain, such as a `$router->resource()` line. A routes function keeps the limits of any function of
-`orbel check`, 8 statements and 20 lines. Each file returns a closure that receives the `Router`, and every route
-it declares is served under the prefix of its version. The `/users` route below answers on `/v1/users`:
+`routes/api.php` lists the domains that each version of the API serves, one line per domain. Every route of a
+domain is served under the prefix of its version, so the `/users` route below answers on `/v1/users`:
 
 ```php
 <?php
 
 declare(strict_types=1);
 
-use App\Users\Interface\UserController;
+use App\Users\Users;
 use Orbel\Routing\Router;
 
-return static function (Router $router): void {
-    $router->get('/users', [UserController::class, 'index'])
-        ->summary('List the users');
+$v1 = [
+    Users::routes(...),
+];
 
-    $router->get('/users/{id}', [UserController::class, 'show'])
-        ->summary('Show a user');
-
-    $router->post('/users', [UserController::class, 'store'])
-        ->summary('Create a user')
-        ->rules(['email' => 'required|email|unique:users', 'name' => 'required|string|max:80']);
+return static function (Router $router) use ($v1): void {
+    $router->version(1, ...$v1);
 };
 ```
 
+The routes of a domain live in its `Interface` layer, such as `src/Users/Interface/UserRoutes.php`, which is where
+`make:resource` and `make:api` write, and its façade gives them as `Users::routes()`:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Users\Interface;
+
+use Orbel\Routing\Router;
+
+final class UserRoutes
+{
+    public static function register(Router $router): void
+    {
+        $router->get('/users', [UserController::class, 'index'])
+            ->summary('List the users');
+
+        $router->get('/users/{id}', [UserController::class, 'show'])
+            ->summary('Show a user');
+
+        $router->post('/users', [UserController::class, 'store'])
+            ->summary('Create a user')
+            ->rules(UserController::STORE);
+    }
+}
+```
+
+A routes function keeps the limits of any function of `orbel check`, 8 statements and 20 lines, and a file of
+`routes/` calls a controller, never a service or a repository. A project may also keep a file per version,
+`routes/v1.php` and the files of `routes/v1/`, which are loaded under `/v1` before `routes/api.php`. Each such file
+returns a closure that receives the `Router`. Beside `routes/api.php`, Orbel loads only the files and folders named `v` followed
+by a number:
+`v1-draft.php` or `v02/` is ignored.
+
 For most endpoints, the handler is a `[Controller::class, 'method']` pair. A closure fits a tiny endpoint that
-needs no controller. Orbel loads only the files and folders named `v` followed by a number: `v1-draft.php` or
-`v02/` is ignored. To learn how versions live side by side, see [Versioning](./versioning).
+needs no controller. To learn how versions live side by side, see [Versioning](./versioning).
 
 ### Available router methods
 
@@ -150,7 +178,8 @@ Groups may be nested: the prefix of an inner group is added to the prefix of the
 ## Resource routes
 
 A JSON resource that only stores, lists and changes records does not need a controller. The `resource` method
-declares its five routes in one line, from the rules of its fields:
+declares its five routes in one line, from the rules of its fields, in a function of the list of a version in
+`routes/api.php`:
 
 ```php
 $router->resource('products', ['name' => 'required|string|max:120', 'price' => 'required|integer|min:0']);

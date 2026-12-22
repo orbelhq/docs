@@ -2,8 +2,8 @@
 
 ## Introduction
 
-A resource with no business rule yet does not need a model, a repository or a controller. One line in a route file
-declares it whole, with its five endpoints: list, show, create, update and delete. When it needs business logic, one
+A resource with no business rule yet does not need a model, a repository or a controller. One function in the list of a
+version, in `routes/api.php`, declares it whole, with its five endpoints: list, show, create, update and delete. When it needs business logic, one
 command turns the line into a domain of your code.
 
 ## Declaring a resource
@@ -11,12 +11,15 @@ command turns the line into a domain of your code.
 The `resource` method of the router accepts the name of the resource and the rules of its fields:
 
 ```php
-return static function (Router $router): void {
-    $router->resource('products', [
-        'name' => 'required|string|max:120',
-        'price' => 'required|integer|min:0',
-    ]);
-};
+$v1 = [
+    Users::routes(...),
+    static function (Router $router): void {
+        $router->resource('products', [
+            'name' => 'required|string|max:120',
+            'price' => 'required|integer|min:0',
+        ]);
+    },
+];
 ```
 
 This single line declares the following routes:
@@ -60,8 +63,9 @@ orbel make:resource Product --eject
 ```
 
 `src/Products` then gets its façade and its four layers, with the same five actions, built from the rules of the
-resource, and `routes/v1/products.php` gets the routes that replace the `resource` line. Delete that line: the
-application starts again once it is gone. The rows stay where they are.
+resource, with its routes in `Interface/ProductRoutes.php`, and `routes/api.php` lists the domain. Delete the function of
+the `resource` line: the application starts again once it is gone, and the new routes replace it. List the domain in each other
+version that declared the resource. The rows stay where they are.
 
 For a new domain, give the fields instead, as [Your first endpoint](./first-endpoint) shows:
 

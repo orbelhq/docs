@@ -37,7 +37,7 @@ orbel routes --json
 | --- | --- |
 | `orbel routes` | List the routes |
 | `orbel openapi` | Print the OpenAPI document, or write it with `--output=file` |
-| `orbel version:new` | Start the next API version from the last one |
+| `orbel version:new` | Start the next API version with the domains of the last one, in `routes/api.php` |
 | `orbel version:deprecate 1 --sunset=2027-07-01` | Deprecate a version |
 
 ### Database and cache
@@ -55,8 +55,8 @@ orbel routes --json
 
 | Command | What it does |
 | --- | --- |
-| `orbel make:resource Product name:string price:int` | Create a module, a façade and four layers, and its routes in `routes/v1/products.php` |
-| `orbel make:resource Product --eject` | Turn `$router->resource('products', ...)` into code, with its routes in `routes/v1/products.php`; you then delete that line |
+| `orbel make:resource Product name:string price:int` | Create a module, a façade and four layers, its routes in `Interface/ProductRoutes.php`, its line in `routes/api.php`, and its test `tests/Feature/ProductsTest.php` |
+| `orbel make:resource Product --eject` | Turn `$router->resource('products', ...)` into code, listed in `routes/api.php`; you then delete the function of that line |
 | `orbel make:api openapi.json` | Create the domains and routes of an OpenAPI document, see [Design first](./openapi#design-first) |
 | `orbel make:controller Order` | Create `src/Orders/Interface/OrderController.php` |
 | `orbel make:middleware RequireAdmin` | Create `src/Http/RequireAdmin.php` |

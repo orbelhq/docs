@@ -37,6 +37,17 @@ Then read the matching section of the
 of every release is listed in the
 [changelog](https://github.com/orbelhq/php-framework/blob/2.x/CHANGELOG.md).
 
+### Upgrading from 2.1
+
+A 2.1 project keeps working on 2.2: its files `routes/v{n}.php` and those of `routes/v{n}/` are still loaded. 2.2 adds
+`routes/api.php`, loaded after them, so move a file of that name elsewhere first. `make:resource` and `make:api` now
+write the routes of a domain in its `Interface` layer and list the domain in `routes/api.php`. To move a domain that
+you have, give its façade a `routes()` function that holds the routes of `routes/v1/users.php`, delete that file, and
+list `Users::routes(...)` in `$v1`, as [Routing](./routing#the-route-files) shows. `orbel check` now holds the layers
+of every domain, listed in the map of `phpstan.neon.dist` or not, and sees every class name that the code writes, such
+as `new Invoice()`. List each module in the map: a module of the map may use the façade of a module that it does not
+list, see [Directory structure](./structure#modules).
+
 ### Upgrading from 1.x
 
 2.0 changes the public API. The main changes to make in a 1.x project:
