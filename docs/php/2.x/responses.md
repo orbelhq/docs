@@ -152,11 +152,14 @@ Every response carries an `X-Request-Id` header. When the client sends a safe id
 public function show(int $id, RequestId $requestId): UserResource
 ```
 
-With debug on, the server also writes one line per request on `stderr`, without the query string:
+With debug on, the server also writes one line per request in the log, without the query string:
 
 ```text
-2026-12-21 19:40:01 INFO GET /v1/users 200 3.1 ms 9f2c1ab3e4d5f607
+2026-12-21 19:40:01 INFO GET /v1/users 200 3.1 ms {"request_id":"9f2c1ab3e4d5f607"}
 ```
+
+The id also ends every line that the request writes in the log, yours included: see
+[Finding a bug](./logging#finding-a-bug).
 
 ## Health
 
