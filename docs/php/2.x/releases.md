@@ -41,9 +41,9 @@ of every release is listed in the
 
 2.0 changes the public API. The main changes to make in a 1.x project:
 
-- **Modules**: each domain of `src` gets a façade at its root, its repository in `Application/` and its controller
-  and resource in `Interface/`, and `phpstan.neon.dist` lists the modules, see
-  [Directory structure](./structure#modules).
+- **Modules**: each domain of `src` gets a façade at its root and four layers: its controller and resource in
+  `Interface/`, its service in `Application/`, its model in `Domain/` and its repository in `Infrastructure/`, and
+  `phpstan.neon.dist` lists the modules, see [Directory structure](./structure#modules).
 - **Models**: a model is marked `#[Model]` and declares its fields as properties, with no constructor; build one
   with `Model::make`, see [Models and repositories](./repositories#defining-models).
 - **Database**: `select`, `first`, `find`, `all` and `paginate` return rows, and take no class.
