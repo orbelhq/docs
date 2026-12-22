@@ -52,3 +52,6 @@ TRUSTED_PROXIES=10.0.0.0/8,192.168.1.10
 
 The address of the client is then read from `X-Forwarded-For`. Without the key, the header is never read, so a
 client cannot forge its address.
+
+The scheme of the request comes from `X-Forwarded-Proto`, for a proxy of the list only. If a proxy ends the TLS of
+your API, list it: otherwise `$request->getUri()` gives `http`.

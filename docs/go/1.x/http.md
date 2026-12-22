@@ -18,7 +18,13 @@ client of your API can rely on.
 | `X-Request-Id` | On every response, and in the log line of the request |
 | `401` | `WWW-Authenticate: Bearer` (RFC 6750) |
 | Versions | `Vary: Accept-Version` on a path without prefix; `Deprecation` and `Sunset` on a deprecated version |
-| Limits | A JSON body up to 1 MB (`413`), a multipart form up to 10 MB, 100 items per page |
+| Limits | A JSON body up to 128 KiB (`413`) that nests up to 32 arrays or objects (`400`), a multipart form up to 10 MB, 100 items per page |
+
+A route that takes a larger JSON body says so:
+
+```go
+orbel.Post(r, "/imports", imports.Create).MaxBody(1 << 20) // 1 MiB
+```
 
 ## Preventing lost updates
 
@@ -47,8 +53,23 @@ The answer is then `412`, which tells the client to read the user again, then re
 
 ## Host and production
 
-`app.Run` stops gracefully when its context ends, after the requests in flight. With debug on `127.0.0.1`, a
-request to a `Host` other than `localhost` answers `421`: a page whose DNS name was rebound to `127.0.0.1` cannot
-read the API.
+`app.Run` stops gracefully when its context ends, after the requests in flight.
+
+On a server, list the names and addresses that clients call the API by in `APP_HOSTS`, without a port:
+
+```ini
+APP_HOSTS=api.example.com,10.0.0.2
+```
+
+A request to another host then answers `421`, so a page whose DNS name was rebound to your server cannot read the
+API. `localhost` and `GET /health` always answer. Without `APP_HOSTS`, the API answers any host in production, and
+only `localhost` in debug: to call it from your phone or from another container, add the name or the address that they
+use.
 
 In production, put the API behind a proxy that provides TLS, and list it in `TRUSTED_PROXIES`.
+
+## Compression and secrets
+
+A compressed answer has a size that depends on its content. When one answer holds both a secret and a text that the
+caller chose, such as a search term, an attacker who watches the sizes can guess the secret (the BREACH attack). So
+never put a token, such as the CSRF token, in an answer that repeats a value of the request.

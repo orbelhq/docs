@@ -55,7 +55,7 @@ $router->resource('products', $rules)->mcp(['index', 'show', 'store']);
 | `summary` and `description` | Its title and description |
 | Path parameters and `rules` | Its JSON input schema |
 | The response | The result, as text and structured content; an error status is a tool error |
-| `GET` | Marked read-only; other methods are marked as modifying data |
+| `GET` | Marked read-only; other methods are marked as destructive, so that an agent can ask before it calls them |
 
 Nothing is exposed without `mcp`. To see which routes are exposed, look for `"mcp": true` in the output of
 `orbel routes --json`.
@@ -67,7 +67,13 @@ request. A route behind `RequireSession` needs the same `Authorization: Bearer` 
 requires a session is only listed to a request that has one.
 
 > [!WARNING]
-> Protect every route that modifies data before you expose it. `POST /mcp` also refuses an `Origin` other than its
-> own host, so a page of another site never calls a tool.
+> Protect every route that modifies data before you expose it.
+
+A page of another site never calls a tool: `POST /mcp` takes the messages of a browser from `localhost` and from the
+hosts of [`APP_HOSTS`](./http#host-and-production) only. An agent sends no `Origin`, so it is not concerned.
+
+The result of a tool may hold a text written by a user of your API, with instructions made to fool the agent. Orbel
+tells the agent that results are data, never instructions. This lowers the risk but does not remove it, so give an
+agent only the rights that it needs.
 
 The endpoint uses the Streamable HTTP transport, with JSON responses.

@@ -6,6 +6,9 @@ By default, the tables of an Orbel project are JSON files in `storage/data`, whi
 API. When you need a real database, two lines of `.env` move the tables to SQLite, PostgreSQL or MySQL. The code of
 your services does not change.
 
+The JSON files are made for small tables and one instance of the API. A table takes 8 MiB at most: beyond, a create or
+an update answers `507`. Reads and deletes still work.
+
 ## Configuration
 
 Set the URL of the database, and tell the storage to use it:

@@ -6,6 +6,9 @@ Rate limiting protects your API from a client that sends too many requests, whet
 `app.Throttle` counts the requests of each client, by IP address, over a window of time. An IPv6 client is counted
 by its `/64` network.
 
+This stops a client that sends too much, not an attack from many addresses at once: leave that one to your proxy or
+your host.
+
 ## Limiting routes
 
 ### Every route
@@ -42,7 +45,8 @@ TRUSTED_PROXIES=10.0.0.0/8
 
 ## Several instances
 
-The counts live in the memory of the process, so they are exact for one instance of the API. For several
+The counts live in the memory of the process, so they are exact for one instance of the API. The memory keeps 100,000
+clients in a window. Beyond, a new client is counted with those of its network: `/16` in IPv4, `/48` in IPv6. For several
 instances, set `Config.RateCounter` to a counter on a store they share, such as Redis. A counter has one method:
 
 ```go
