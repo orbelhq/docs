@@ -38,7 +38,7 @@ public function store(Input $input): ProductResource
     $input->string('name');    // also int(), bool() and get()
     $input->has('role');
 
-    return ProductResource::make($this->products->create($input));
+    return ProductResource::make($this->service->create($input));
 }
 ```
 
@@ -73,7 +73,7 @@ type, so `?user_id=3` reaches your code as the number `3`.
 
 | Rule | Passes when the value |
 | --- | --- |
-| `required` | Is present |
+| `required` | Is present, and neither `null` nor `""` |
 | `nullable` | May be `null` |
 | `string`, `integer`, `numeric`, `boolean`, `array` | Has this JSON type |
 | `email` | Is a valid email address |

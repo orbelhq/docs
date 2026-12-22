@@ -3,7 +3,7 @@
 ## Introduction
 
 Orbel keeps data and storage apart. A model is a plain class that holds the fields of a record. A repository reads
-and writes those models, in a JSON file or in a SQL table. The repository stays inside its module: the façade of the
+and writes those models, in a JSON file or in a SQL table. The repository stays inside its module: the service of the
 module calls it, so the storage can change without touching the controllers or the other modules.
 
 ## Defining models
@@ -12,7 +12,7 @@ A model is a `final readonly` class marked `#[Model]`. Its fields are typed publ
 constructor. It knows nothing about storage or JSON:
 
 ```php
-namespace App\Users;
+namespace App\Users\Domain;
 
 use Orbel\Data\Model;
 
@@ -46,13 +46,13 @@ $user = Model::make(User::class, ['id' => 1, 'email' => 'ada@example.com', 'site
 
 ## Defining repositories
 
-A repository extends `Orbel\Data\Repository` and names its model. It lives in the `Application` layer of its
-module, and the container injects it into the façade:
+A repository extends `Orbel\Data\Repository` and names its model. It lives in the `Infrastructure` layer of its
+module, its model in `Domain`, and the container injects it into the service of the module, in `Application`:
 
 ```php
-namespace App\Users\Application;
+namespace App\Users\Infrastructure;
 
-use App\Users\User;
+use App\Users\Domain\User;
 use Orbel\Data\Repository;
 
 /** @extends Repository<User> */
@@ -98,7 +98,8 @@ The `Posts` module may use `Users` only when the map of modules allows it, see
 ### Avoiding one read per row
 
 To show the authors of a whole page of posts, read them all at once with `findMany`, instead of one read per
-post. The method belongs to the repository, so give the façade of `Users` a method that calls it:
+post. The method belongs to the repository, so give the service of `Users` a method that calls
+it, and its façade one that calls the service:
 
 ```php
 $ids = array_map(fn(Post $post): int => $post->user_id, $posts->records);
@@ -111,4 +112,4 @@ By default, a repository stores its rows in a JSON file named after the plural o
 `storage/data/users.json`. It needs no database, which makes it ideal to prototype.
 
 When the data grows, set `STORAGE_DRIVER=database` in `.env`: the rows then go to the table of the same name, in
-the [database](./database). The façade and the controllers keep the same calls.
+the [database](./database). The service and the controllers keep the same calls.

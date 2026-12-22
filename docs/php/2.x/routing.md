@@ -17,9 +17,11 @@ $router->get('/ping', fn (): array => ['pong' => true]);
 
 ### The route files
 
-Routes live in the `routes` directory, with one file per version of the API: `routes/v1.php`, `routes/v2.php`,
-and so on. Each file returns a closure that receives the `Router`, and every route it declares is served under
-the prefix of its version. The `/users` route below answers on `/v1/users`:
+Routes live in the `routes` directory, with a folder per version of the API and a file per domain in it, such as
+`routes/v1/users.php`, which is where `make:resource` and `make:api` write. `routes/v1.php`, loaded first, holds the
+routes of no domain, such as a `$router->resource()` line. A routes function keeps the limits of any function of
+`orbel check`, 8 statements and 20 lines. Each file returns a closure that receives the `Router`, and every route
+it declares is served under the prefix of its version. The `/users` route below answers on `/v1/users`:
 
 ```php
 <?php
@@ -43,8 +45,8 @@ return static function (Router $router): void {
 ```
 
 For most endpoints, the handler is a `[Controller::class, 'method']` pair. A closure fits a tiny endpoint that
-needs no controller. Orbel loads only the files named `v` followed by a number: a file such as `v1-draft.php` is
-ignored. To learn how versions live side by side, see [Versioning](./versioning).
+needs no controller. Orbel loads only the files and folders named `v` followed by a number: `v1-draft.php` or
+`v02/` is ignored. To learn how versions live side by side, see [Versioning](./versioning).
 
 ### Available router methods
 

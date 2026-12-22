@@ -16,7 +16,7 @@ After checking the credentials of a user, start a session with `Sessions::start`
 ```php
 public function login(Input $input, Sessions $sessions): TokenResource
 {
-    $user = $this->users->authenticate(
+    $user = $this->service->authenticate(
         $input->string('email'),
         $input->string('password'),
     )
@@ -47,12 +47,13 @@ Without a valid token, the answer is `401` with `WWW-Authenticate: Bearer`.
 
 ### Reading the session
 
-Behind the middleware, the controller asks for the `Session` and reads the values it was started with, in `$session->values` or one by one:
+Behind the middleware, the controller asks for the `Session` and reads the values it was started with, in
+`$session->values` or one by one:
 
 ```php
 public function me(Session $session): UserResource
 {
-    return UserResource::make($this->users->find($session->get('user_id')));
+    return UserResource::make($this->service->find($session->get('user_id')));
 }
 ```
 

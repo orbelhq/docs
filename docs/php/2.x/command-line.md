@@ -55,10 +55,10 @@ orbel routes --json
 
 | Command | What it does |
 | --- | --- |
-| `orbel make:resource Product name:string price:int` | Create a module: model, façade, repository, resource, controller |
-| `orbel make:resource Product --eject` | Turn `$router->resource('products', ...)` into code |
+| `orbel make:resource Product name:string price:int` | Create a module, a façade and four layers, and its routes in `routes/v1/products.php` |
+| `orbel make:resource Product --eject` | Turn `$router->resource('products', ...)` into code, with its routes in `routes/v1/products.php`; you then delete that line |
 | `orbel make:api openapi.json` | Create the domains and routes of an OpenAPI document, see [Design first](./openapi#design-first) |
-| `orbel make:controller Order` | Create `src/Orders/OrderController.php` |
+| `orbel make:controller Order` | Create `src/Orders/Interface/OrderController.php` |
 | `orbel make:middleware RequireAdmin` | Create `src/Http/RequireAdmin.php` |
 | `orbel make:command SendReport` | Create `src/Console/SendReportCommand.php` |
 | `orbel make:test Order` | Create `tests/Feature/OrdersTest.php` |

@@ -26,8 +26,8 @@ http://localhost:8000.
 
 1. Read `AGENTS.md` at the root of the project: it holds the rules of the code. Its recipes are in `.ai/skills`, one
    per task.
-2. Create a domain with `orbel make:resource Product name:string price:int`, add its module to `phpstan.neon`, then
-   declare the routes it prints in `routes/v1.php`.
+2. Create a domain with `orbel make:resource Product name:string price:int`, add its module to `phpstan.neon.dist`: its
+   routes are in `routes/v1/products.php`.
 3. Write the tests of each endpoint in `tests/Feature`.
 4. Run `orbel check --json` and fix the cause of each failure, never the check. The work is done when it passes.
 

@@ -4,7 +4,9 @@
 
 Orbel is built with testing in mind. Tests send requests to the application in memory, without starting a server,
 so a whole suite runs in seconds. Each test of `tests/Feature` extends `Tests\TestCase`, itself an
-`Orbel\Testing\TestCase`, which gives every test a fresh application and an empty storage folder.
+`Orbel\Testing\TestCase`, which gives every test a fresh application and a storage folder of its own: its rows,
+its cache, its locks and its sessions, so that nothing of a test reaches the next one or the development server.
+Code that uses `Database` itself connects with the `DB_*` values: set them in `phpunit.xml.dist`.
 
 ## Writing tests
 

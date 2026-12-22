@@ -10,7 +10,7 @@ of code goes.
 
 | Path | What it holds |
 | --- | --- |
-| `routes/` | One file per version of the API: `routes/v1.php` is served under `/v1` |
+| `routes/` | A folder per version of the API, `routes/v1/` served under `/v1`, with a file per domain such as `routes/v1/users.php`; `routes/v1.php` holds the routes of no domain |
 | `src/` | Your code, in the `App\` namespace, one folder per business domain |
 | `tests/Feature/` | HTTP tests, run without a server |
 | `config/`, `.env` | The [configuration](./configuration) |
@@ -29,18 +29,23 @@ file inside it is named after the singular model:
 
 ```text
 src/Users/
-├── User.php                        the model
-├── Users.php                       the façade: one method per use case
+├── Users.php                       the façade: what the other modules may use
+├── Interface/
+│   ├── UserController.php          the endpoints
+│   └── UserResource.php            the JSON shape of a user
 ├── Application/
-│   └── UserRepository.php          reads and writes users
-└── Interface/
-    ├── UserResource.php            the JSON shape of a user
-    └── UserController.php          the endpoints
+│   └── UserService.php             the use cases
+├── Domain/
+│   └── User.php                    the model
+└── Infrastructure/
+    └── UserRepository.php          reads and writes users
 ```
 
-The two layers keep the module tidy. `Interface` holds what faces the clients of the API, the controller and its
-resource. `Application` holds the code behind the use cases, such as the repository. The model and the façade sit
-at the root of the module, between the two.
+Every module has its façade at its root and these four layers, as `make:resource` and `make:api` write them.
+`Interface` holds what faces the clients of the API, the controller and its resource; it calls `Application`, the
+use cases, which calls `Infrastructure`, the storage; each may use `Domain`, the model. In a module of the map
+below, `orbel check` holds the layers: `Interface` never uses `Infrastructure`, `Application` never uses
+`Interface`, `Infrastructure` uses neither of them, and `Domain` uses no other layer.
 
 The same names run through the whole project:
 
@@ -49,7 +54,8 @@ The same names run through the whole project:
 | Folder | Plural, PascalCase | `src/Users/` |
 | Model | Singular | `User` |
 | Façade | Plural | `Users` |
-| Repository | Model + `Repository` | `Application/UserRepository` |
+| Service | Model + `Service` | `Application/UserService` |
+| Repository | Model + `Repository` | `Infrastructure/UserRepository` |
 | Resource | Model + `Resource` | `Interface/UserResource` |
 | Controller | Model + `Controller` | `Interface/UserController` |
 | Table | Plural, snake_case | `users` |
@@ -57,9 +63,9 @@ The same names run through the whole project:
 
 ## Modules
 
-A module only talks to another module through its façade. The controller of `Orders` may call `Users::find()`, but
-it never names `App\Users\Application\UserRepository`. The container builds every class from the types of its
-constructor, so the façade reaches the controller with no provider to write.
+A module only talks to another module through its façade. The service of `Orders` may call `Users::find()`, but it
+never names `App\Users\Infrastructure\UserRepository`. The container builds every class from the types of its
+constructor, so the façade reaches the service with no provider to write.
 
 `phpstan.neon.dist` lists the modules of the project, each with the modules it may use:
 
@@ -71,9 +77,9 @@ parameters:
             App\Orders: [App\Users]
 ```
 
-`orbel check` refuses a class of another module that this map does not allow, a class of its `Interface` or
-`Application` layer, and a map whose modules depend on each other in a cycle. When you add a module, add its line
-to the map.
+`orbel check` refuses a class of another module that this map does not allow, a class of its `Interface`,
+`Application` or `Infrastructure` layer, and a map whose modules depend on each other in a cycle. A module that the
+map does not list may use no other module: when you add a module, add its line to the map.
 
 ## Worker mode
 

@@ -58,12 +58,12 @@ nothing, such as a delete, answers `204 No Content`.
 ## Pagination
 
 A list asks for `Page`, which Orbel reads from `?page=2&per_page=20`: 20 rows by default, 100 at most. The
-`collection` method wraps the page that the façade returns and keeps its pagination:
+`collection` method wraps the page that the service returns and keeps its pagination:
 
 ```php
 public function index(Page $page, Input $input): Paginated
 {
-    return UserResource::collection($this->users->list($page, $input));
+    return UserResource::collection($this->service->list($page, $input));
 }
 ```
 
@@ -90,10 +90,10 @@ $router->get('/users', [UserController::class, 'index'])
     ]);
 ```
 
-The controller hands the validated input to the façade, which hands it to the repository as it is:
+The controller hands the validated input to the service, which hands it to the repository as it is:
 
 ```php
-// src/Users/Users.php
+// src/Users/Application/UserService.php
 public function list(Page $page, Input $query): Paginated
 {
     return $this->repository->paginate($page, $query);

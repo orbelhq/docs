@@ -14,7 +14,7 @@ with no constructor to write:
 ```php
 public function store(Input $input, LoggerInterface $log): UserResource
 {
-    $user = $this->users->create($input);
+    $user = $this->service->create($input);
     $log->info('User {id} created', ['id' => $user->id]);
 
     return UserResource::make($user);

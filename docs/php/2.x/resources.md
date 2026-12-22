@@ -59,9 +59,9 @@ Once a resource needs business logic, turn the line into code with the `--eject`
 orbel make:resource Product --eject
 ```
 
-`src/Products` then gets the model, façade, repository, resource and controller of the same five actions, built
-from the rules of the resource. The command prints the routes that replace the `resource` line, and the rows stay where they
-are.
+`src/Products` then gets its façade and its four layers, with the same five actions, built from the rules of the
+resource, and `routes/v1/products.php` gets the routes that replace the `resource` line. Delete that line: the
+application starts again once it is gone. The rows stay where they are.
 
 For a new domain, give the fields instead, as [Your first endpoint](./first-endpoint) shows:
 

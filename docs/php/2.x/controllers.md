@@ -4,8 +4,8 @@
 
 A controller holds the endpoints of one domain. The `UserController` of a project handles the requests that read,
 create and change users, and the route files only point to its methods. A controller lives in the `Interface`
-layer of its module, such as `src/Users/Interface`, next to the resource it returns, and reaches the rest of the
-module through its façade.
+layer of its module, such as `src/Users/Interface`, next to the resource it returns, and calls the use cases of
+the module in its service.
 
 ## Writing controllers
 
@@ -16,15 +16,15 @@ A controller is a `final readonly` class. Each public method is an endpoint:
 ```php
 namespace App\Users\Interface;
 
-use App\Users\Users;
+use App\Users\Application\UserService;
 
 final readonly class UserController
 {
-    public function __construct(private Users $users) {}
+    public function __construct(private UserService $service) {}
 
     public function show(int $id): UserResource
     {
-        return UserResource::make($this->users->find($id));
+        return UserResource::make($this->service->find($id));
     }
 }
 ```
@@ -35,13 +35,13 @@ Once the class exists, point a route to its method:
 $router->get('/users/{id}', [UserController::class, 'show']);
 ```
 
-The `find` method of the `Users` façade answers `404` by itself when the user does not exist, so the action fits
+The `find` method of `UserService` answers `404` by itself when the user does not exist, so the action fits
 on one line.
 
 To create an empty controller in its module folder, use the `make:controller` command:
 
 ```bash
-orbel make:controller Order   # src/Orders/OrderController.php
+orbel make:controller Order   # src/Orders/Interface/OrderController.php
 ```
 
 ## Dependency injection
@@ -74,5 +74,6 @@ so the model can change without breaking the clients. Orbel chooses the response
 | A `Resource`, from a `POST` | `201` with `{"data": ...}` and `Location: /v1/users/3` |
 | Nothing, from a `void` method | `204 No Content` |
 | A `ResponseInterface` | Sent as it is |
+| An array, from a closure or an action | `200` with `{"data": ...}` around the array, `201` from a `POST`, as for a ping or an upload |
 
 To learn how to write a resource, see [Responses and errors](./responses).
