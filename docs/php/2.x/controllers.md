@@ -60,7 +60,7 @@ Orbel fills each parameter of a controller method, by name or by type, in this o
 3. `ServerRequestInterface`: the PSR-7 request.
 4. A request attribute named after its class, such as the `Session` that `RequireSession` stores.
 5. `Page`: the requested page of a list, see [Pagination](./responses#pagination).
-6. Any class, built by the container: façades, `Database`, `Cache`, `LoggerInterface` and your own services.
+6. Any class, built by the container: the service of the module, `Cache`, `LoggerInterface` and your own services.
 7. The default value of the parameter.
 
 ## Return values
