@@ -24,7 +24,7 @@ is the size in KB, and `image` checks the content of the file, not its name.
 constructor of the handler, then call it with the folder:
 
 ```go
-func (h *Handler) Upload(r *orbel.Request, params users.AvatarParams) (Response, error) {
+func (h *Handler) Upload(r *orbel.Request, params application.AvatarParams) (Response, error) {
 	path, err := h.upload(params.Avatar, "avatars")
 	if err != nil {
 		return Response{}, err

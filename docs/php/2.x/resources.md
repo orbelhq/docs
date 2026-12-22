@@ -2,9 +2,9 @@
 
 ## Introduction
 
-To prototype an API, you do not need a model, a repository or a controller yet. One line in a route file declares
-a whole resource, with its five endpoints: list, show, create, update and delete. When the resource needs business
-logic, one command turns the line into code.
+A resource with no business rule yet does not need a model, a repository or a controller. One line in a route file
+declares it whole, with its five endpoints: list, show, create, update and delete. When it needs business logic, one
+command turns the line into a domain of your code.
 
 ## Declaring a resource
 

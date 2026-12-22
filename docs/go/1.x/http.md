@@ -33,7 +33,7 @@ sends the `ETag` of its `GET` back in `If-Match`, the handler can refuse a write
 
 ```go
 // Update answers PATCH /v1/users/1, unless If-Match names another version.
-func (h *Handler) Update(r *orbel.Request, params users.UpdateParams) (Response, error) {
+func (h *Handler) Update(r *orbel.Request, params application.UpdateParams) (Response, error) {
 	current, err := h.service.Find(r.Context(), r.ID())
 	if err != nil {
 		return Response{}, err

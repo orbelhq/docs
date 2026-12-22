@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center"><strong>Ship APIs at the speed of thought.</strong></p>
+<p align="center"><strong>Production APIs, domain by domain.</strong></p>
 
 <p align="center">
   <a href="https://github.com/orbelhq/docs/actions/workflows/deploy.yml"><img src="https://github.com/orbelhq/docs/actions/workflows/deploy.yml/badge.svg" alt="Deploy"></a>

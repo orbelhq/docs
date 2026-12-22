@@ -3,7 +3,7 @@
 ## Introduction
 
 The `orbeltest` package sends requests to the API without starting a server. HTTP tests live next to the
-handlers, such as in `internal/users/usersapi`, in the `usersapi_test` package. Each test gets its own empty
+handlers, such as in `internal/users/interfaces`, in the `interfaces_test` package. Each test gets its own empty
 storage and cache.
 
 ## Writing tests
@@ -13,10 +13,10 @@ storage and cache.
 ```go
 func TestAUserIsCreated(t *testing.T) {
 	api := orbeltest.New(t, routes.API)
-	res := api.Post("/v1/users", users.CreateParams{Email: "ada@example.com", Name: "Ada"})
+	res := api.Post("/v1/users", application.CreateParams{Email: "ada@example.com", Name: "Ada"})
 
 	var created struct {
-		Body usersapi.Response `json:"data"`
+		Body interfaces.Response `json:"data"`
 	}
 
 	res.Decode(&created)
@@ -51,7 +51,7 @@ with its rows and its pagination:
 
 ```go
 var list struct {
-	Body []usersapi.Response `json:"data"`
+	Body []interfaces.Response `json:"data"`
 	Meta store.Meta
 }
 ```

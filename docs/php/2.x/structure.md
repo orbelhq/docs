@@ -2,9 +2,8 @@
 
 ## Introduction
 
-A new Orbel project gives you a structure that fits a JSON API of any size. Each business domain has its own
-folder, and every file in it is named after the domain, so you, your team and AI agents always know where a piece
-of code goes.
+A new Orbel project gives you a structure organised by business domain. Each domain has its own folder, and every file
+in it is named after the domain, so you, your team and AI agents always know where a piece of code goes.
 
 ## The root directory
 

@@ -29,11 +29,11 @@ Two methods of a route add to the document:
 ```go
 orbel.Get(r, "/users/{id}", user.Get).
 	Summary("Show a user").
-	Returns(usersapi.Example)
+	Returns(users.Example)
 ```
 
 `Summary` names the operation, and `Returns` gives an example response. For a page, give a slice:
-`Returns([]usersapi.Response{usersapi.Example})`.
+`Returns([]users.Response{users.Example})`.
 
 ## Reading and trying the API
 

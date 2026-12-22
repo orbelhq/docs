@@ -22,7 +22,7 @@ router of a version and the application:
 
 ```go
 func userRoutes(r *orbel.Router, app *orbel.App) {
-	user := usersapi.NewHandler(users.NewService(app.Storage()))
+	user := users.NewHandler(app.Storage())
 
 	orbel.Get(r, "/users", user.List).Summary("List the users")
 	orbel.Get(r, "/users/{id}", user.Get).Summary("Show a user")
@@ -64,7 +64,7 @@ endpoint:
 ```go
 orbel.Post(r, "/users/{id}/rename", user.Rename).
 	Summary("Rename a user").
-	Returns(usersapi.Example).
+	Returns(users.Example).
 	RequireSession().
 	MCP()
 ```
@@ -72,7 +72,7 @@ orbel.Post(r, "/users/{id}/rename", user.Rename).
 | Method | Effect |
 | --- | --- |
 | `Summary("Show a user")` | Names the operation in the OpenAPI document |
-| `Returns(usersapi.Example)` | Gives an example response |
+| `Returns(users.Example)` | Gives an example response |
 | `RequireSession()` | Answers `401` without a valid Bearer token, see [Sessions](./sessions) |
 | `Use(middleware)` | Runs a middleware for this route only, see [Middleware](./middleware) |
 | `MCP()` | Exposes the route as a tool on `POST /mcp`, see [MCP](./mcp) |

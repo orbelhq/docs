@@ -17,7 +17,7 @@ const framed = computed(() => frontmatter.value.layout === 'page')
         <div>
           <img class="flogo only-light" :src="withBase('/logo-light.svg')" alt="Orbel" />
           <img class="flogo only-dark" :src="withBase('/logo-dark.svg')" alt="Orbel" />
-          <p>A lightweight, API-first framework and the tools around it. Open source under the MIT license.</p>
+          <p>An API-first framework for JSON APIs in production, and the tools around it. Open source under the MIT license.</p>
         </div>
         <div>
           <h4>Docs</h4>

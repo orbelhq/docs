@@ -2,10 +2,13 @@
 
 ## Meet Orbel
 
-Orbel is a framework for JSON APIs. You declare each endpoint in one line, and its typed handler gives the input
-and the output of the route. From there, Orbel takes care of the rest of the contract: validation, errors in the
-RFC 9457 format, versioned routes, an OpenAPI document and an MCP server for AI agents. A project starts with
-strict checks, so the code an AI agent writes is held to the same rules as yours.
+Orbel is a framework for JSON APIs that are built to run in production. Your code is organised by business domain, and
+an application answers JSON only: the one HTML page, `/docs`, is a development tool, served in debug only.
+
+You declare each endpoint in one line, and its typed handler gives the input and the output of the route. From there,
+Orbel takes care of the rest of the contract: validation, errors in the RFC 9457 format, versioned routes, an OpenAPI
+document and an MCP server for AI agents. A project starts with strict checks, so the code an AI agent writes is held
+to the same rules as yours.
 
 Orbel for Go needs Go 1.26.12 or later and Git. With Docker, Go is only needed to write code.
 

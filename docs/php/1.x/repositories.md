@@ -82,7 +82,7 @@ $authors = $this->users->findMany($ids);   // $authors[$post->user_id]
 ## Storage
 
 By default, a repository stores its rows in a JSON file named after the plural of the model: `User` is stored in
-`storage/data/users.json`. It needs no database, which makes it ideal to prototype.
+`storage/data/users.json`. It needs no database, which is enough to start.
 
-When the data grows, set `STORAGE_DRIVER=database` in `.env`: the rows then go to the table of the same name, in
+Before you put the API online, set `STORAGE_DRIVER=database` in `.env`: the rows then go to the table of the same name, in
 the [database](./database). The controllers keep the same calls.
