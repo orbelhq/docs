@@ -3,7 +3,7 @@
 ## Introduction
 
 A handler answers the requests of one route. Handlers are methods of the interface layer of a domain, in
-`internal/<domain>/<domain>api/handler.go`, and they stay thin: a handler reads the request, calls the `Service` of
+`internal/<domain>/interfaces/handler.go`, and they stay thin: a handler reads the request, calls the `Service` of
 its domain and returns its response. The business rules live in the `Service`, which knows nothing of HTTP.
 
 ## Writing handlers
@@ -29,7 +29,7 @@ To answer a status other than `200`, return an `*orbel.Response`. This handler a
 
 ```go
 // Create answers POST /v1/users: creates a user, answers 201 with its Location.
-func (h *Handler) Create(r *orbel.Request, params users.CreateParams) (*orbel.Response, error) {
+func (h *Handler) Create(r *orbel.Request, params application.CreateParams) (*orbel.Response, error) {
 	user, err := h.service.Create(r.Context(), params)
 	if err != nil {
 		return nil, err
@@ -41,10 +41,11 @@ func (h *Handler) Create(r *orbel.Request, params users.CreateParams) (*orbel.Re
 
 ## Dependency injection
 
-The `Handler` receives its `Service` in its constructor, and `routes/users.go` builds both:
+The `Handler` receives its `Service` in its constructor. The façade of the domain builds both, and `routes/users.go`
+calls it:
 
 ```go
-user := usersapi.NewHandler(users.NewService(app.Storage()))
+user := users.NewHandler(app.Storage())
 ```
 
 Every dependency is written in code, so there is nothing to configure and nothing hidden.

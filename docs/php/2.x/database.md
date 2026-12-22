@@ -142,7 +142,7 @@ is rolled back and stays pending: fix it, then run `orbel migrate` again.
 
 ## Seeding
 
-Seeds fill the tables with fake rows, for demos and prototypes. Each file of `database/seeds` returns a function
+Seeds fill the tables with fake rows, for development and demos. Each file of `database/seeds` returns a function
 that receives the `Seeder`:
 
 ```php

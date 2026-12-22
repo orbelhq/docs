@@ -25,8 +25,8 @@ Orbel for Go needs Go 1.26.12 or later. The API answers on http://localhost:8000
 
 1. Read `AGENTS.md` at the root of the project: it holds the rules of the code. Its recipes are in `.ai/skills`, one
    per task.
-2. Put the input struct and the rule in the domain package, the handler in its `api` package, and the route in
-   `routes`.
+2. Put the input struct and the use case in the `application` package of the domain, the model in `domain`, the
+   handler in `interfaces`, and the route in `routes`.
 3. Write the tests of each endpoint next to its handler.
 4. Run `orbel check -json` and fix the cause of each failure, never the check. The work is done when it passes; it
    needs golangci-lint.

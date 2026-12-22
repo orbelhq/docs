@@ -8,12 +8,12 @@ stored, in the cache, for `SESSION_LIFETIME` seconds.
 
 ## Signing in
 
-The handlers of sign-in live in the interface layer of a domain, such as `internal/auth/authapi`. They check the
-credentials through `auth.Service`, then start a session:
+The handlers of sign-in live in the interface layer of a domain, such as `internal/auth/interfaces`. They check
+the credentials through `application.Service`, then start a session:
 
 ```go
 // Create answers POST /v1/sessions: a session for the account of the credentials, 401 otherwise.
-func (h *Handler) Create(r *orbel.Request, params auth.Credentials) (*orbel.Response, error) {
+func (h *Handler) Create(r *orbel.Request, params application.Credentials) (*orbel.Response, error) {
 	account, err := h.service.SignIn(r.Context(), params)
 	if err != nil {
 		return nil, err
@@ -28,7 +28,7 @@ func (h *Handler) Create(r *orbel.Request, params auth.Credentials) (*orbel.Resp
 }
 ```
 
-`h.sessions` is `app.Sessions()`, given to the handler by `authapi.NewHandler(service, app.Sessions())`.
+`h.sessions` is `app.Sessions()`, given to the handler by its constructor, `NewHandler(service, app.Sessions())`.
 
 > [!TIP]
 > Check a password against its stored hash with `bcrypt.CompareHashAndPassword`, and answer the same `401` to a

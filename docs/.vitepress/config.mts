@@ -94,7 +94,7 @@ const goGuide = (base: string) =>
 
 export default defineConfig({
   title: 'Orbel',
-  description: 'Orbel is an open source, API-first framework for JSON APIs in PHP and Go. Write a route and its rules: validation, versions, OpenAPI and MCP come with it.',
+  description: 'Orbel is an open source, API-first framework for JSON APIs in production, in PHP and Go. Write a route and its rules: validation, versions, OpenAPI and MCP come with it.',
   base: '/',
   cleanUrls: true,
   lastUpdated: true,

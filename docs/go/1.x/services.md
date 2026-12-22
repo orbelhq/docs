@@ -2,27 +2,43 @@
 
 ## Introduction
 
-The `Service` of a domain is its façade: the interface layer and the other domains read and change the domain
-through it only. A service keeps its model in a `*store.Table`, which stores rows in JSON files or in the
-database with the same code.
+The `Service` of a domain holds its use cases, in the application layer: the interface layer and the other domains read
+and change the domain through it only. A service keeps its model in a `*store.Table`, which stores rows in JSON files
+or in the database with the same code.
 
 ## Defining services
 
-A service holds its table, and its constructor builds it from the storage of the application:
+A service receives its table in its constructor, in `internal/products/application/service.go`:
 
 ```go
-// Service is the façade of the products.
+// Service holds the use cases of the products, one per method.
 type Service struct {
-	table *store.Table[Product]
+	table *store.Table[domain.Product]
 }
 
-// NewService keeps the products in the table products of the storage.
-func NewService(storage *store.Storage) *Service {
-	return &Service{table: store.NewTable[Product](storage)}
+// NewService reads and changes the products of the table.
+func NewService(table *store.Table[domain.Product]) *Service {
+	return &Service{table: table}
 }
 ```
 
-`store.NewTable[Product]` works on the `products` table, named after the model.
+The table is in the infrastructure layer, in `internal/products/infrastructure/table.go`. `store.NewTable` works on
+the `products` table, named after the model:
+
+```go
+func NewTable(storage *store.Storage) *store.Table[domain.Product] {
+	return store.NewTable[domain.Product](storage)
+}
+```
+
+The façade, `internal/products/products.go`, joins them for the rest of the code:
+
+```go
+// NewService is what another domain needs to use the products of the storage.
+func NewService(storage *store.Storage) *Service {
+	return application.NewService(infrastructure.NewTable(storage))
+}
+```
 
 ## Retrieving and writing rows
 
@@ -48,7 +64,9 @@ type filter struct {
 	Name string `json:"name,omitempty"`
 }
 
-func (s *Service) List(ctx context.Context, page store.PageRequest, params ListParams) (store.Page[Product], error) {
+func (s *Service) List(
+	ctx context.Context, page store.PageRequest, params ListParams,
+) (store.Page[domain.Product], error) {
 	return s.table.Paginate(ctx, page, filter{Name: params.Name}, store.SortBy(params.Sort))
 }
 ```
@@ -61,7 +79,7 @@ Sort string `json:"sort,omitempty" validate:"oneof=id -id name -name"`
 
 ## Between domains
 
-A domain that needs another receives its `Service` in its constructor:
+A domain that needs another receives its `Service` in the constructor of its façade:
 
 ```go
 func NewService(storage *store.Storage, customers *customers.Service) *Service
@@ -80,7 +98,7 @@ the posts of a user with `filter{UserID: userID}`.
 ## Seeding
 
 A seed fills a table with fake rows, for `orbel db seed`. Write it in the application layer, such as
-`internal/products/seed.go`:
+`internal/products/application/seed.go`:
 
 ```go
 func Seed(ctx context.Context, seed *store.Seeder) error {
@@ -92,7 +110,8 @@ func fakeProduct(fake *store.Fake, n int) any {
 }
 ```
 
-Then add it in `routes/api.go`:
+Give it a `Seed` function in the façade of the domain, as `internal/users/users.go` does, then add it in
+`routes/api.go`:
 
 ```go
 app.AddSeeds(products.Seed)

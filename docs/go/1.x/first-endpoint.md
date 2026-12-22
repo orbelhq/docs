@@ -8,8 +8,8 @@ the rule in the application layer, the handler in the interface layer, and the r
 
 ## Defining the input
 
-The input of the endpoint is a struct of the application layer, in `internal/users/params.go`. Its `validate` tags
-are the rules of the body:
+The input of the endpoint is a struct of the application layer, in `internal/users/application/params.go`. Its
+`validate` tags are the rules of the body:
 
 ```go
 // RenameParams is the body of POST /v1/users/1/rename.
@@ -20,22 +20,22 @@ type RenameParams struct {
 
 ## Writing the rule
 
-The `Service` of the domain holds what the API does. Add the method to `internal/users/service.go`:
+The `Service` of the domain holds what the API does. Add the method to `internal/users/application/service.go`:
 
 ```go
 // Rename gives the user of the id a new name.
-func (s *Service) Rename(ctx context.Context, id int, params RenameParams) (User, error) {
+func (s *Service) Rename(ctx context.Context, id int, params RenameParams) (domain.User, error) {
 	return s.table.Update(ctx, id, params)
 }
 ```
 
 ## Writing the handler
 
-The handler reads the request and calls the `Service`. Add it to `internal/users/usersapi/handler.go`:
+The handler reads the request and calls the `Service`. Add it to `internal/users/interfaces/handler.go`:
 
 ```go
 // Rename answers POST /v1/users/1/rename.
-func (h *Handler) Rename(r *orbel.Request, params users.RenameParams) (Response, error) {
+func (h *Handler) Rename(r *orbel.Request, params application.RenameParams) (Response, error) {
 	user, err := h.service.Rename(r.Context(), r.ID(), params)
 
 	return NewResponse(user), err
@@ -52,7 +52,7 @@ Finally, declare the route in `routes/users.go`:
 ```go
 orbel.Post(r, "/users/{id}/rename", user.Rename).
 	Summary("Rename a user").
-	Returns(usersapi.Example)
+	Returns(users.Example)
 ```
 
 The endpoint now answers:
@@ -72,15 +72,15 @@ answers `404`, both as [problem details](./responses). The route also appears in
 
 ## Testing the endpoint
 
-Add a test next to the handler, in the `usersapi` package:
+Add a test next to the handler, in the `interfaces_test` package:
 
 ```go
 func TestAUserIsRenamed(t *testing.T) {
 	api, _ := withAda(t)
-	res := api.Post("/v1/users/1/rename", users.RenameParams{Name: "Grace"})
+	res := api.Post("/v1/users/1/rename", application.RenameParams{Name: "Grace"})
 
 	var renamed struct {
-		Body usersapi.Response `json:"data"`
+		Body interfaces.Response `json:"data"`
 	}
 
 	res.Decode(&renamed)

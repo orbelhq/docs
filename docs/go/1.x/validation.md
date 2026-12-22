@@ -11,7 +11,7 @@ and its `validate` tags are the rules. A request that breaks them never reaches 
 
 ### Declaring the input
 
-The input of a route lives in `internal/<domain>/params.go`. Each field has its JSON name and its rules:
+The input of a route lives in `internal/<domain>/application/params.go`. Each field has its JSON name and its rules:
 
 ```go
 type CreateParams struct {
@@ -25,7 +25,7 @@ type CreateParams struct {
 The input is the second argument of the handler. Only the fields of the struct reach it:
 
 ```go
-func (h *Handler) Create(r *orbel.Request, params users.CreateParams) (*orbel.Response, error)
+func (h *Handler) Create(r *orbel.Request, params application.CreateParams) (*orbel.Response, error)
 ```
 
 The body of a `POST`, `PUT` or `PATCH` is read as JSON, and the query string of a `GET`.

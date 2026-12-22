@@ -12,7 +12,7 @@ const capabilities = [
   { title: 'Routes and versions', text: 'One file per version. Deprecated versions send the Sunset header.', page: 'versioning', size: 'big', detail: ['GET   /v1/users/{id}', 'POST  /v1/users', 'GET   /v2/users/{id}', 'Sunset on v1, Jan 1 2027'] },
   { title: 'Validation', text: 'Rules next to the route. A wrong request gets a 422 with every field in error.', page: 'validation', detail: ['422  price must be a number'] },
   { title: 'Errors', text: 'RFC 9457, the same shape everywhere.', page: 'responses' },
-  { title: 'Resources', text: 'resource() gives five endpoints on a model.', page: 'resources' },
+  { title: 'Domains', text: 'A module per business domain: a façade and four layers, held by orbel check.', page: 'structure' },
   { title: 'Database', text: 'Raw SQL, readonly models, .sql migrations.', page: 'database' },
   { title: 'OpenAPI 3.1', text: 'Built from your routes with orbel openapi.', page: 'openapi' },
   { title: 'Sessions, limits, CORS', text: 'Bearer sessions, RateLimit headers, a PSR-16 cache.', page: 'sessions' },
@@ -50,8 +50,8 @@ async function copyInstall() {
   <div class="home">
     <div class="o-frame">
       <section class="o-sec hero">
-        <h1>Ship APIs at the speed of thought.</h1>
-        <p class="intro">A lightweight, API-first framework. Write a route and its rules: validation, versions, OpenAPI and MCP come with it.</p>
+        <h1>Production APIs,<br />domain by domain.</h1>
+        <p class="intro">An API-first framework for JSON APIs in production, organised by business domain. Write a route and its rules: validation, versions, OpenAPI and MCP come with it.</p>
         <div class="ctas">
           <a class="o-btn main" :href="withBase('/docs')">Get started →</a>
           <div class="install">
@@ -71,7 +71,7 @@ async function copyInstall() {
         <div class="o-label">The framework</div>
         <div class="o-sh">
           <div>
-            <h2>The parts an API needs, in one small framework.</h2>
+            <h2>The parts an API needs, in one framework.</h2>
             <p>PSR standards, PHP 8.4 and up, worker mode by default, PHPStan at the maximum level in a blocking CI.</p>
           </div>
           <a class="o-link" :href="withBase(`/php/${latest('php')}/installation`)">Read the docs →</a>
@@ -116,7 +116,7 @@ async function copyInstall() {
         <div class="o-sh">
           <div>
             <h2>One approach, every language.</h2>
-            <p>The same HTTP contract, checks and JSON output in every language. PHP and Go today; Rust and TypeScript are in preparation.</p>
+            <p>The same HTTP contract, checks and JSON output in every language. PHP and Go today; Rust and Node.js are in alpha.</p>
           </div>
         </div>
         <div class="langs">
@@ -181,8 +181,7 @@ async function copyInstall() {
 }
 
 .hero h1 {
-  max-width: 13ch;
-  font-size: clamp(48px, 7.4vw, 96px);
+  font-size: clamp(38px, 7.4vw, 96px);
   font-weight: 600;
   letter-spacing: -0.045em;
   line-height: 1.02;

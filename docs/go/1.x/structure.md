@@ -2,9 +2,9 @@
 
 ## Introduction
 
-A new Orbel project gives you a structure that fits a JSON API of any size. Each business domain is a module of
-two packages, and other code reaches it only through its façade, so you, your team and AI agents always know where
-a piece of code goes.
+A new Orbel project gives you a structure organised by business domain. Each domain is a module with a façade and
+four layers, and other code reaches it only through its façade, so you, your team and AI agents always know where a
+piece of code goes.
 
 ## The root directory
 
@@ -18,8 +18,12 @@ my-api/
 │   ├── v1.go                # version 1: one line per domain
 │   └── users.go             # the routes of users: one line per route
 ├── internal/
-│   └── users/               # application layer: model, params, Service, seed
-│       └── usersapi/        # interface layer: handlers, Response, HTTP tests
+│   └── users/
+│       ├── users.go         # the façade: what other code may use
+│       ├── interfaces/      # handlers, Response, HTTP tests
+│       ├── application/     # Service (the use cases), params, seed
+│       ├── domain/          # User, the model
+│       └── infrastructure/  # the table of users
 ├── database/migrations/     # .sql files applied by orbel migrate
 ├── storage/                 # JSON tables, cache and uploads
 ├── .ai/skills/              # recipes for coding agents
@@ -32,28 +36,33 @@ my-api/
 
 ## The layers of a domain
 
-Each domain is a module of two packages. Its `Service` is the façade that the rest of the code calls:
+Each domain is a façade and four layers, one package each. `orbel make resource` writes this layout:
 
 | Layer | Package | Holds |
 | --- | --- | --- |
 | Contract | `routes/` | The routes of each version and domain |
-| Interface | `internal/users/usersapi` | `Handler` (the typed handlers), `Response` (the public JSON), `Example`, the HTTP tests |
-| Application | `internal/users` | `User` (the model), the params, `Service`, `Seed` |
+| Façade | `internal/users` | `NewHandler`, `NewService`, `Seed`, and the names that other code uses, such as `users.User` |
+| Interface | `internal/users/interfaces` | `Handler` (the typed handlers), `Response` (the public JSON), `Example`, the HTTP tests |
+| Application | `internal/users/application` | `Service` (the use cases), the params, `Seed` |
+| Domain | `internal/users/domain` | `User`, the model |
+| Infrastructure | `internal/users/infrastructure` | `NewTable`, the table of users |
 
 ### The direction of the calls
 
-The interface layer calls the application layer, never the reverse. The application layer never imports
-`net/http` nor `orbel`, and golangci-lint refuses the code that does.
+The interface layer calls the application layer, which uses the table that the façade gives it. Each layer may use the
+domain layer, which uses no other. `orbel check` refuses an import against this order, and `net/http` or `orbel` in
+the application, domain and infrastructure layers.
 
 ### Dependencies between domains
 
 Another domain uses users through `*users.Service`, given to its constructor, such as
-`orders.NewService(app.Storage(), customers)`. It never imports `usersapi`, and never reads the table of users.
+`orders.NewService(app.Storage(), customers)`. It never imports a layer of users, which
+`orbel check` refuses, and never reads the table of users.
 
-Every dependency is explicit. `routes/users.go` builds the handler of the domain from its service:
+Every dependency is explicit. `routes/users.go` builds the handler of the domain from the storage:
 
 ```go
-user := usersapi.NewHandler(users.NewService(app.Storage()))
+user := users.NewHandler(app.Storage())
 ```
 
 The `orbel make resource` command writes a new domain in this layout, see [Resources](./resources).

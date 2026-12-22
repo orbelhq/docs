@@ -15,21 +15,23 @@ The `make resource` command accepts the name of the model and its fields. A fiel
 orbel make resource Product name:string price:float in_stock:bool
 ```
 
-It writes the two layers of the domain, and its routes:
+It writes the façade and the four layers of the domain, and its routes:
 
 | File | Layer | Holds |
 | --- | --- | --- |
-| `internal/products/product.go` | application | `Product`, a struct with JSON tags in snake_case |
-| `internal/products/params.go` | application | `CreateParams` and `UpdateParams`, with their rules |
-| `internal/products/service.go` | application | `Service`: `List`, `Find`, `Create`, `Update`, `Delete` |
-| `internal/products/productsapi/handler.go` | interface | `Handler`, the typed handlers |
-| `internal/products/productsapi/response.go` | interface | `Response`, `NewResponse` and `Example` |
-| `internal/products/productsapi/products_test.go` | interface | The HTTP tests of the routes |
+| `internal/products/products.go` | façade | `NewHandler`, `NewService`, and the names that other code uses |
+| `internal/products/interfaces/handler.go` | interface | `Handler`, the typed handlers |
+| `internal/products/interfaces/response.go` | interface | `Response`, `NewResponse` and `Example` |
+| `internal/products/interfaces/products_test.go` | interface | The HTTP tests of the routes |
+| `internal/products/application/service.go` | application | `Service`: `List`, `Find`, `Create`, `Update`, `Delete` |
+| `internal/products/application/params.go` | application | `CreateParams` and `UpdateParams`, with their rules |
+| `internal/products/domain/product.go` | domain | `Product`, a struct with JSON tags in snake_case |
+| `internal/products/infrastructure/table.go` | infrastructure | `NewTable`, the table of the products |
 | `routes/products.go` | contract | One line per route |
 
 ### The routes
 
-The command also adds `productRoutes(r, app)` to `V1`, so the API answers at once:
+The command also adds `productRoutes` to `v1Routes` in `routes/v1.go`, so the API answers at once:
 
 | Route | Answer |
 | --- | --- |
