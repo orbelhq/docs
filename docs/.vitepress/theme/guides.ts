@@ -1,8 +1,8 @@
 // The guides of the site, one per language, and how a reader moves between them.
 
-// Each guide with its versions, newest first. A version is a branch of the framework (1.x, 2.x), never a minor.
+// Each guide with its versions, newest first. A version is a branch of the framework (2.x, 3.x), never a minor.
 export const guides = {
-  php: { name: 'PHP', versions: ['2.x', '1.x'] },
+  php: { name: 'PHP', versions: ['3.x', '2.x', '1.x'] },
   go: { name: 'Go', versions: ['1.x'] },
 } as const
 
@@ -13,15 +13,28 @@ export function latest(language: GuideLanguage): string {
   return guides[language].versions[0]
 }
 
-// The pages that carry another name in the other guide; every other page has the same name in both.
-const counterparts: Record<string, string> = {
-  controllers: 'handlers',
+// The pages that carry another name in a guide than in the others; every other page has the same name in all of them.
+const php2 = {
   handlers: 'controllers',
-  repositories: 'services',
   services: 'repositories',
+  tables: 'repositories',
+  layers: 'structure',
+  idempotency: 'http',
+}
+const names: Record<string, Record<string, string>> = {
+  'php/3.x': { handlers: 'controllers', services: 'tables', repositories: 'tables', resources: 'first-endpoint' },
+  'php/2.x': php2,
+  'php/1.x': php2,
+  'go/1.x': {
+    controllers: 'handlers',
+    repositories: 'services',
+    tables: 'services',
+    layers: 'structure',
+    idempotency: 'http',
+  },
 }
 
-// The page of another guide that covers the same subject.
-export function counterpart(page: string): string {
-  return counterparts[page] ?? page
+// The page of a guide, such as `php/3.x`, that covers the subject of a page of another guide.
+export function pageIn(guide: string, page: string): string {
+  return names[guide]?.[page] ?? page
 }

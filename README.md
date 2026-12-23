@@ -30,7 +30,7 @@ npm run build    # the static site and the files for AI agents, in docs/.vitepre
 | Path | Content |
 | --- | --- |
 | `docs/index.md` | Home page |
-| `docs/php/2.x/*.md`, `docs/php/1.x/*.md`, `docs/go/1.x/*.md` | The guide of each language and version: one page per concept |
+| `docs/php/3.x/*.md`, `docs/php/2.x/*.md`, `docs/php/1.x/*.md`, `docs/go/1.x/*.md` | The guide of each language and version: one page per concept |
 | `docs/.vitepress/theme/guides.ts` | The versions of each guide, newest first: the site opens and searches the newest |
 | `docs/.vitepress/config.mts` | Navigation and the sidebar shared by the guides: add every new page there |
 | `docs/.vitepress/theme/` | Orbel colors and fonts |
@@ -90,7 +90,7 @@ The build writes these files by itself from the pages, the sidebar and the blog:
 
 | URL | Content |
 | --- | --- |
-| `/php/2.x/routing.md`, `/blog/orbel-php.md`... | Every page as Markdown, at its URL with `.md`; each HTML page points to it |
+| `/php/3.x/routing.md`, `/blog/orbel-php.md`... | Every page as Markdown, at its URL with `.md`; each HTML page points to it |
 | `/llms.txt` | The list of the pages of the newest guides and of the blog posts, with a summary |
 | `/llms-full.txt` | The newest guides in one file |
 | `/sitemap.xml` | Every page of the newest guides and of the blog, for crawlers |

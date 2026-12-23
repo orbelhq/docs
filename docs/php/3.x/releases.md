@@ -1,0 +1,57 @@
+# Releases and upgrades
+
+## Versioning scheme
+
+Orbel follows Semantic Versioning. The core (`orbel/framework`), the skeleton (`orbel/php`) and Capsule
+(`orbel/capsule`) are released separately; a 3.x project requires `orbel/framework` ^3.0.
+
+| Change | Example | What it holds |
+| --- | --- | --- |
+| Patch | `3.0.1` | Bug and security fixes only |
+| Minor | `3.1.0` | New features, never a break |
+| Major | `4.0.0` | Breaking changes, once a year |
+
+A feature is deprecated in a minor version, with an `E_USER_DEPRECATED` notice, and removed in the next major
+version. Until then, it keeps working.
+
+## Support policy
+
+| Version | PHP | Bug fixes until | Security fixes until |
+| --- | --- | --- | --- |
+| 3.x | 8.4 or later | 18 months after 3.0.0 | 2 years after 3.0.0 |
+| 2.x | 8.4 or later | 2028-06-21 | 2028-12-21 |
+| 1.x | 8.4 or later | 2028-06-20 | 2028-12-20 |
+
+The 0.x versions are no longer supported.
+
+## Upgrading from 2.x
+
+3.0 changes how an application is written, and the classes of 2.x have no alias. Start a new project from the skeleton of
+3.0, then move your domains into it one by one: `orbel make resource` writes a domain to compare with, and `orbel check`
+names what is left behind.
+
+The JSON that your clients read keeps its shape, `{"data": ...}` and `{"data": [...], "meta": {...}}`, but two statuses
+change: a creation answers `201` only through `Created`, and a taken value answers `422` with its field instead of `409`.
+
+| In 2.x | In 3.x |
+| --- | --- |
+| Four layers and a façade in each domain | [One flat folder](./structure#the-src-directory), a file per role, or [layers](./layers) for a rich domain |
+| `$router->get(...)` in a function, `->rules([...])` | [`Route::get(...)`](./routing), a value of a list |
+| `{id}` is an integer | `{id:int}` is an integer, `{id}` a text |
+| Rules in a string, `'required\|email\|max:254'`, and `Input` | A [class of params](./validation), `#[Email, Max(254)]` |
+| `UserResource` with `toArray()` | [`UserResponse`](./responses#writing-responses), a property per field |
+| `UserRepository` | A [table](./tables) in the service, `$tables->of(User::class)` |
+| `$router->resource(...)` in one line | `orbel make resource`, which writes the domain |
+| JSON files, `STORAGE_DRIVER`, `DB_*` | [SQLite by default](./database), `DATABASE_URL` |
+| `config/`, `routes/v1.php` | [`.env`](./configuration), [`bootstrap/app.php` and `bootstrap/routes.php`](./structure#the-bootstrap-directory) |
+| An `If-Match` that a write ignored | [`412`](./http#concurrent-changes-with-if-match), unless the controller checks it |
+| `RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset` | [`RateLimit-Policy` and `RateLimit`](./rate-limiting#the-responses) |
+| `$session->get('role')` | [`$session->string('role')`](./sessions#reading-the-session); a session names its account |
+| Capsule in every new project, with Redis | A `Dockerfile` in the project; [Capsule](./docker#adding-a-database-server) adds PostgreSQL or MySQL |
+| `orbel make:resource`, `orbel migrate:status` | `orbel make resource`, `orbel migrate status` |
+
+The rows of the JSON files are not copied: write a migration for each table, then load the rows that you keep.
+
+The [upgrade guide](https://github.com/orbelhq/php-framework/blob/3.x/UPGRADE.md) shows each change with the code before
+and after. Every change of every release is listed in the
+[changelog](https://github.com/orbelhq/php-framework/blob/3.x/CHANGELOG.md).

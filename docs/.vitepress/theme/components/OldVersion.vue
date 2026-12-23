@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute, withBase } from 'vitepress'
-import { guides, latest, type GuideLanguage } from '../guides'
+import { guides, latest, pageIn, type GuideLanguage } from '../guides'
 
-// On a page of an older version of a guide, a note that points to the same page in the newest version.
+// On a page of an older version of a guide, a note that points to the same subject in the newest version.
 const route = useRoute()
 const parts = computed(() => route.path.split('/').filter(Boolean))
 const language = computed(() => (parts.value[0] in guides ? (parts.value[0] as GuideLanguage) : null))
 const newest = computed(() => (language.value ? latest(language.value) : ''))
 const old = computed(() => language.value !== null && parts.value[1] !== newest.value)
-const page = computed(() => (parts.value[2] ?? 'installation').replace(/\.html$/, ''))
+const page = computed(() => pageIn(`${parts.value[0]}/${newest.value}`, (parts.value[2] ?? 'installation').replace(/\.html$/, '')))
 </script>
 
 <template>

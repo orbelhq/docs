@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, withBase } from 'vitepress'
-import { counterpart, guides, latest, type GuideLanguage } from '../guides'
+import { guides, latest, pageIn, type GuideLanguage } from '../guides'
 
 // The language and version menus of a guide. On wide screens they sit in a bar under the navigation, on small
 // screens at the top of the sidebar.
@@ -20,9 +20,9 @@ const versions = computed(() =>
 )
 const page = computed(() => (parts.value[2] ?? 'installation').replace(/\.html$/, ''))
 
-// The same page in another language, so a reader who switches keeps reading about the same subject.
-function pageIn(slug: string): string {
-  return slug === language.value?.slug ? page.value : counterpart(page.value)
+// The address of the same subject in another guide, so a reader who switches keeps reading about it.
+function link(slug: string, name: string): string {
+  return withBase(`/${slug}/${name}/${pageIn(`${slug}/${name}`, page.value)}`)
 }
 
 function toggle(menu: 'language' | 'version') {
@@ -58,7 +58,7 @@ onBeforeUnmount(() => document.removeEventListener('click', close))
         <a
           v-for="item in languages"
           :key="item.slug"
-          :href="withBase(`/${item.slug}/${latest(item.slug)}/${pageIn(item.slug)}`)"
+          :href="link(item.slug, latest(item.slug))"
           :class="{ on: item.slug === language.slug }"
         >
           {{ item.name }}
@@ -75,7 +75,7 @@ onBeforeUnmount(() => document.removeEventListener('click', close))
         <a
           v-for="item in versions"
           :key="item.name"
-          :href="withBase(`/${language.slug}/${item.name}/${page}`)"
+          :href="link(language.slug, item.name)"
           :class="{ on: item.name === version }"
         >
           <span class="mono">{{ item.name }}</span><small>{{ item.note }}</small>

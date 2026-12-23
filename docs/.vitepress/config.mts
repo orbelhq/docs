@@ -6,11 +6,11 @@ import { guides, latest, type GuideLanguage } from './theme/guides'
 
 // The sidebar of one guide. Its sections fold; the section of the open page unfolds.
 // The pages that differ between the languages are passed in: the Go guide has handlers and services, the PHP guide
-// controllers and repositories.
-const sidebar = (base: string, language: { controllers: Item; models: Item; repository: string; branch: string }) =>
+// controllers and tables, or repositories until 2.x.
+const sidebar = (base: string, language: { controllers: Item; models: Item[]; repository: string; branch: string }) =>
   sections(base, language).map((section) => ({ ...section, collapsed: true }))
 
-const sections = (base: string, language: { controllers: Item; models: Item; repository: string; branch: string }) => [
+const sections = (base: string, language: { controllers: Item; models: Item[]; repository: string; branch: string }) => [
   {
     text: 'Prologue',
     items: [
@@ -58,8 +58,7 @@ const sections = (base: string, language: { controllers: Item; models: Item; rep
     text: 'Database',
     items: [
       { text: 'Getting started', link: `${base}/database` },
-      language.models,
-      { text: 'Resources', link: `${base}/resources` },
+      ...language.models,
     ],
   },
   {
@@ -75,19 +74,28 @@ const sections = (base: string, language: { controllers: Item; models: Item; rep
 type Item = { text: string; link: string }
 
 // The guide of one version of the PHP framework, read from its branch: a new version copies the folder of the last.
-const guide = (base: string, branch: string) =>
+const guide = (base: string, branch: string, models: Item[]) =>
   sidebar(base, {
     controllers: { text: 'Controllers', link: `${base}/controllers` },
-    models: { text: 'Models and repositories', link: `${base}/repositories` },
+    models,
     repository: 'php-framework',
     branch,
   })
+
+// The pages of the models of PHP until 2.x.
+const repositories = (base: string): Item[] => [
+  { text: 'Models and repositories', link: `${base}/repositories` },
+  { text: 'Resources', link: `${base}/resources` },
+]
 
 // The guide of one version of the Go framework.
 const goGuide = (base: string) =>
   sidebar(base, {
     controllers: { text: 'Handlers', link: `${base}/handlers` },
-    models: { text: 'Services and tables', link: `${base}/services` },
+    models: [
+      { text: 'Services and tables', link: `${base}/services` },
+      { text: 'Resources', link: `${base}/resources` },
+    ],
     repository: 'go-framework',
     branch: '1.x',
   })
@@ -133,14 +141,19 @@ export default defineConfig({
         text: 'Community',
         items: [
           { text: 'GitHub', link: 'https://github.com/orbelhq' },
-          { text: 'Contributing', link: 'https://github.com/orbelhq/php-framework/blob/2.x/CONTRIBUTING.md' },
+          { text: 'Contributing', link: 'https://github.com/orbelhq/php-framework/blob/3.x/CONTRIBUTING.md' },
           { text: 'Code of conduct', link: 'https://github.com/orbelhq/.github/blob/main/CODE_OF_CONDUCT.md' },
         ],
       },
     ],
     sidebar: {
-      '/php/2.x/': guide('/php/2.x', '2.x'),
-      '/php/1.x/': guide('/php/1.x', '1.x'),
+      '/php/3.x/': guide('/php/3.x', '3.x', [
+        { text: 'Models and tables', link: '/php/3.x/tables' },
+        { text: 'Domains in layers', link: '/php/3.x/layers' },
+        { text: 'Idempotent requests', link: '/php/3.x/idempotency' },
+      ]),
+      '/php/2.x/': guide('/php/2.x', '2.x', repositories('/php/2.x')),
+      '/php/1.x/': guide('/php/1.x', '1.x', repositories('/php/1.x')),
       '/go/1.x/': goGuide('/go/1.x'),
     },
     socialLinks: [{ icon: 'github', link: 'https://github.com/orbelhq' }],

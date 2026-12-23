@@ -15,7 +15,7 @@ const guides = [
       ['Routing', 'routing'],
       ['Validation', 'validation'],
       ['Controllers', 'controllers'],
-      ['Models and repositories', 'repositories'],
+      ['Models and tables', 'tables'],
       ['MCP', 'mcp'],
     ],
   },
