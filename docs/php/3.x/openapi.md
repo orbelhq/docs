@@ -25,9 +25,9 @@ orbel openapi --output=openapi.json # write it to a file
 | The params, on `GET` and `DELETE` | The query parameters |
 | `PageRequest` | The `page` and `per_page` parameters |
 | The type that the controller returns, or the one of `returns` | The fields of the response |
-| `Created`, `void`, any other type | `201`, `204`, `200` |
+| `Created`, `Accepted`, `void`, any other type | `201`, `202`, `204`, `200` |
 | `Precondition`, `requirePrecondition` | The `If-Match` header, `412`, and `428` when it is required |
-| `idempotent` | The `Idempotency-Key` header, `400`, `409` and `422` |
+| `idempotent` | The `Idempotency-Key` header, `400`, `409` and `422`, and the `Idempotent-Replayed` header |
 | `header('X-Total', 'What it says')` | A header of the success; `ETag` and `Location` are there by themselves |
 | `requireSession` | The `Session` security scheme (HTTP bearer), `security` and `401` on the operation |
 

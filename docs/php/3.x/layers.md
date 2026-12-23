@@ -31,6 +31,9 @@ src/Orders/
 | `Infrastructure` | `Domain`, the storage, the service of another domain |
 | `Http` | `Application`, `Domain` |
 
+`Application` calls no function of the system either, such as `getenv()` or `file_get_contents()`: a port gives it what it
+needs.
+
 ## The domain
 
 The model is a plain class that keeps its rules by itself. An order is paid or cancelled, once, and counts its versions:

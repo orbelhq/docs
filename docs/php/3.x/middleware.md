@@ -43,6 +43,10 @@ To hand an object to the controller, add it to the request under its class,
 > [!WARNING]
 > A worker keeps a middleware between two requests. Never store the data of a request in one of its properties.
 
+A middleware of `bootstrap/Middleware` is technical: `orbel check` refuses there the storage and the services of a domain.
+One that needs them, such as a middleware that finds the client of an API key, goes in the folder of its domain, for
+example `src/Clients/SignClient.php`.
+
 ## Registering middleware
 
 ### Around some routes

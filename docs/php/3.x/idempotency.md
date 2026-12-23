@@ -11,21 +11,16 @@ request sent again with the same key gets the first answer.
 
 ## Creating the table
 
-The answers are kept in your database, in a table that one of your migrations creates. Write the file with
-`orbel make migration create_idempotency_keys`, then fill it with this SQL:
+The answers are kept in your database, in a table that one of your migrations creates. Orbel writes this migration for the
+database of `DATABASE_URL`, then `orbel migrate` applies it:
 
-```sql
-CREATE TABLE idempotency_keys (
-    id VARCHAR(64) PRIMARY KEY,
-    fingerprint VARCHAR(64) NOT NULL,
-    owner VARCHAR(32) NOT NULL,
-    response TEXT NOT NULL,
-    expires_at BIGINT NOT NULL
-);
-CREATE INDEX idempotency_keys_expires_at ON idempotency_keys (expires_at);
+```bash
+orbel make migration idempotency
+orbel migrate
 ```
 
-On MySQL, make `response` a `MEDIUMTEXT`: its `TEXT` ends at 64 KB. Apply the file with `orbel migrate`.
+Without the table, an API with an idempotent route is not ready: a FrankenPHP worker does not start, and under PHP-FPM
+`GET /ready` answers `500`.
 
 ## Making a route idempotent
 
@@ -54,9 +49,9 @@ curl -X POST http://localhost:8000/v1/orders \
 | Request | Answer |
 | --- | --- |
 | The first one with a key | The answer of the controller |
-| The same request, with the same key | The first answer again, and nothing runs |
+| The same request, with the same key | The first answer again, with `Idempotent-Replayed: true`, and nothing runs |
 | Without a key | `400` |
-| The same key, while the first request still runs | `409` |
+| The same key, while the first request still runs | `409`, with the seconds to wait in `Retry-After` |
 | The same key, with another body | `422` |
 
 The writes of the controller and the answer are stored in one transaction: both are kept, or neither is. An exception or a

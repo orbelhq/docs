@@ -13,10 +13,10 @@ on purpose, so you know exactly what a client of your API can rely on.
 | `ETag` | A strong tag on each `200` answer to `GET` and `HEAD`, where `If-None-Match` answers `304`, on a `201`, a `PUT` or a `PATCH` that shows the resource, and on a `200` to a `POST` that [names its version](#a-version-of-your-own) |
 | `If-Match` | On a write, a tag that no longer matches answers `412`, see [below](#concurrent-changes-with-if-match) |
 | Compression | `gzip` for a JSON or text body of 1 KB or more, when the client accepts it |
-| `Cache-Control` | `no-cache`; `private, no-cache` with a token or a session cookie; `no-store` on `401` and on an answer that sets a cookie |
+| `Cache-Control` | `no-cache`; `private, no-cache` with a token or a session cookie; `no-store` on `401` and on an answer that sets a cookie; the seconds of the route that [says so](#keeping-an-answer) |
 | Security headers | `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'`, `Referrer-Policy: no-referrer`, `X-Content-Type-Options: nosniff` |
-| `401`, `405` | `WWW-Authenticate: Bearer` (RFC 6750), `Allow` with the methods of the path |
-| `415` | On a body that is not JSON, in `application/merge-patch+json` or `application/json-patch+json`, or with a `Content-Encoding` |
+| `401`, `405` | `WWW-Authenticate: Bearer` (RFC 6750), `Allow` with the methods of the path, and `Accept-Patch` when one of them is `PATCH` |
+| `415` | On a body that is not JSON, in `application/merge-patch+json` or `application/json-patch+json`, in another charset than UTF-8, or with a `Content-Encoding` |
 | `RateLimit`, `RateLimit-Policy` | The [limit](./rate-limiting#the-responses) of the client, and what is left of it |
 | `201` | The `Location` of what was created |
 | `503` | When the database is busy or down, with `Retry-After` when nothing was changed |
@@ -31,6 +31,21 @@ Route::post('/imports', [ImportController::class, 'create'])
     ->summary('Import products')
     ->maxBody(1_048_576); // 1 MiB
 ```
+
+## Keeping an answer
+
+By default, a client asks again each time, and gets a `304` without a body when nothing changed. For an answer that seldom
+changes, a route gives the seconds during which the client uses it without asking:
+
+```php
+Route::get('/countries', [CountryController::class, 'list'])
+    ->summary('List the countries')
+    ->returns(CountryResponse::class)
+    ->cache(3600);
+```
+
+The answer has `Cache-Control: max-age=3600`, and `private, max-age=3600` for a request with a token or a session cookie, so
+that no shared cache keeps it. A client may show the old answer until the time is over: keep it short for what changes.
 
 ## Concurrent changes with `If-Match`
 
@@ -59,7 +74,9 @@ public function update(int $id, UpdateUserParams $params, Precondition $conditio
 
 The service passes it to the `update` or the `delete` of its table, which runs it on the row that it holds. So of two
 writes with the same tag, one passes and the other answers `412`. A write whose method takes no `Precondition` answers
-`412` to every `If-Match`, before it runs: otherwise, the client would believe that its version was checked.
+`412` to every `If-Match` and every `If-None-Match`, before it runs: otherwise, the client would believe that its version
+was checked. For the same reason, a method that takes a `Precondition` and never compares the `If-Match` sent answers a
+logged `500`.
 
 ### Requiring the header
 
@@ -91,7 +108,13 @@ $this->table->change($id, static function (Order $order) use ($check): array {
 });
 ```
 
-[Domains in layers](./layers) shows a whole example.
+[Domains in layers](./layers) shows a whole example. In such a domain, a use case may
+also compare the version itself, and refuse with an error of its own. The controller gives it the number of `If-Match`
+with `expectedInt`, which is `null` when any version is right. `expectedString` does so for a version that is a text:
+
+```php
+return OrderResponse::of($payOrder($id, $condition->expectedInt()));
+```
 
 ## What Orbel leaves out
 

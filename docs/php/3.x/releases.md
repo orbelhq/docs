@@ -24,6 +24,22 @@ version. Until then, it keeps working.
 
 The 0.x versions are no longer supported.
 
+## Upgrading from 3.0
+
+3.1 changes nothing in the classes that you use, but `orbel check` and some answers are stricter:
+
+- A PHP file has its place in the [folders of the project](./structure): `config/api.php` or `worker.php` moves to `src/`,
+  `bootstrap/` or `public/`.
+- A middleware that reads the storage or calls a service moves from `bootstrap/` to the folder of its domain.
+- A use case of a domain [in layers](./layers) calls no function of the system, such as `getenv()`: it asks a port.
+- A method that takes a [`Precondition`](./http#concurrent-changes-with-if-match) compares it, and a write that reads
+  `If-None-Match` takes one.
+- The line of each request in the [log](./logging#what-orbel-logs-for-you) follows `LOG_LEVEL` and `ACCESS_LOG_LEVEL`, no
+  longer `APP_DEBUG`.
+- An error is listed once in [`problems`](./responses#naming-a-problem).
+- A body in another charset than UTF-8 answers `415`.
+- A problem has an [`instance`](./responses#problem-details): a test that compares the whole document finds it too.
+
 ## Upgrading from 2.x
 
 3.0 changes how an application is written, and the classes of 2.x have no alias. Start a new project from the skeleton of
