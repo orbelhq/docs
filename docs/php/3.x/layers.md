@@ -33,34 +33,42 @@ src/Orders/
 
 ## The domain
 
-The model is a plain class that keeps its rules by itself. It changes only while it is open, and counts its versions:
+The model is a plain class that keeps its rules by itself. An order is paid or cancelled, once, and counts its versions:
 
 ```php
 namespace App\Orders\Domain;
 
 final readonly class Order
 {
-    /**
-     * @param list<OrderLine> $lines
-     */
-    public function __construct(public string $id, public array $lines, public Revision $revision)
+    public function __construct(public string $id, public Purchase $purchase, public Revision $revision) {}
+
+    public static function place(Purchase $purchase): self
     {
-        if ($lines === []) {
-            throw new InvalidOrder('An order has a line at least.');
-        }
+        return new self(OrderId::next(), $purchase, new Revision());
     }
 
-    /**
-     * @param list<OrderLine> $lines
-     */
-    public function withLines(array $lines): self
+    public function pay(): self
     {
-        return new self($this->id, $lines, $this->revision->next(OrderStatus::Open));
+        return new self($this->id, $this->purchase, $this->revision->close(OrderStatus::Paid));
     }
+
+    // cancel() closes it the same way
 }
 ```
 
-Its errors are plain exceptions, `final class InvalidOrder extends DomainException {}`. What it needs from outside is a
+`Purchase` is what the customer orders, with a line at least. `Revision` is the status and the version, and refuses to
+close an order twice:
+
+```php
+public function close(OrderStatus $status): self
+{
+    return $this->status === OrderStatus::Placed
+        ? new self($status, $this->version + 1)
+        : throw new OrderClosed(sprintf('The order is already %s.', $this->status->value));
+}
+```
+
+Its errors are plain exceptions, `final class OrderClosed extends DomainException {}`. What it needs from outside is a
 port, an interface in its own words:
 
 ```php
@@ -68,7 +76,7 @@ namespace App\Orders\Domain;
 
 use Closure;
 
-interface Orders
+interface OrderRepository
 {
     public function find(string $id): Order;
 
@@ -96,30 +104,37 @@ parameters:
 
 ## The use cases
 
-A use case is a class with one method, `__invoke`. It asks for the port, never for the adapter:
+A use case is a class with one method, `__invoke`. The example has four, one for each route:
+
+| Use case | Route |
+| --- | --- |
+| `PlaceOrder` | `POST /v1/orders`, once per [`Idempotency-Key`](./idempotency) |
+| `ShowOrder` | `GET /v1/orders/{id}` |
+| `PayOrder` | `POST /v1/orders/{id}/pay`, with `If-Match` |
+| `CancelOrder` | `POST /v1/orders/{id}/cancel`, with `If-Match` |
+
+A use case asks for the port, never for the adapter:
 
 ```php
 namespace App\Orders\Application;
 
 use App\Orders\Domain\Order;
-use App\Orders\Domain\OrderLine;
-use App\Orders\Domain\Orders;
+use App\Orders\Domain\OrderRepository;
 use Closure;
 
-final readonly class UpdateOrder
+final readonly class PayOrder
 {
-    public function __construct(private Orders $orders) {}
+    public function __construct(private OrderRepository $orders) {}
 
     /**
-     * @param list<OrderLine> $lines
-     * @param Closure(int): void $check
+     * @param Closure(int): void $check gets the stored version, and throws to refuse it
      */
-    public function __invoke(string $id, array $lines, Closure $check): Order
+    public function __invoke(string $id, Closure $check): Order
     {
-        return $this->orders->change($id, static function (Order $order) use ($lines, $check): Order {
+        return $this->orders->change($id, static function (Order $order) use ($check): Order {
             $check($order->revision->version);
 
-            return $order->withLines($lines);
+            return $order->pay();
         });
     }
 }
@@ -133,7 +148,7 @@ gives its values back:
 ```php
 namespace App\Orders\Infrastructure;
 
-final readonly class SqlOrders implements Orders
+final readonly class SqlOrderRepository implements OrderRepository
 {
     /** @var Table<OrderRow> */
     private Table $table;
@@ -143,15 +158,29 @@ final readonly class SqlOrders implements Orders
         $this->table = $tables->of(OrderRow::class);
     }
 
+    // find() and add() read and create a row the same way
+
     #[Override]
     public function change(string $id, Closure $change): Order
     {
         $rule = static fn(OrderRow $row): array => OrderRow::valuesOf($change($row->order()));
 
-        return $this->table->change($id, $rule)->order();
+        return self::known(fn(): OrderRow => $this->table->change($id, $rule));
     }
 
-    // find() and add() read and create a row the same way
+    /**
+     * @param Closure(): OrderRow $read
+     *
+     * @throws OrderNotFound in the words of the domain, which does not know the table
+     */
+    private static function known(Closure $read): Order
+    {
+        try {
+            return $read()->order();
+        } catch (NotFoundException $error) {
+            throw new OrderNotFound('No order has this id.', 0, $error);
+        }
+    }
 }
 ```
 
@@ -159,13 +188,13 @@ The row is held between the read and the write, so of two changes at once, the s
 
 ## The HTTP layer
 
-The controller calls the use cases. It gives the [`Precondition`](./http#a-version-of-your-own) as the check of the
-version:
+Each method of the controller asks for its use case. It gives the [`Precondition`](./http#a-version-of-your-own) as the
+check of the version:
 
 ```php
-public function update(string $id, OrderParams $params, Precondition $condition): OrderResponse
+public function pay(string $id, Precondition $condition, PayOrder $payOrder): OrderResponse
 {
-    return OrderResponse::of(($this->updateOrder)($id, $params->lines(), $condition->version(...)));
+    return OrderResponse::of($payOrder($id, $condition->version(...)));
 }
 ```
 
@@ -182,16 +211,15 @@ final class OrderModule
 {
     public static function register(Application $app): Application
     {
-        $app->container->factory(Orders::class, static fn(Container $container): Orders => $container->make(
-            SqlOrders::class,
-        ));
+        $orders = static fn(Container $container): OrderRepository => $container->make(SqlOrderRepository::class);
+        $app->container->factory(OrderRepository::class, $orders);
 
         return $app->problems([
             OrderNotFound::class => 404,
-            OrderConfirmed::class => new Problem(
+            OrderClosed::class => new Problem(
                 409,
-                'https://example.com/problems/order-confirmed',
-                'Order confirmed',
+                'https://example.com/problems/order-closed',
+                'The order is closed',
             ),
             InvalidOrder::class => 422,
         ]);
@@ -216,12 +244,18 @@ the other domain, and the map of `phpstan.neon.dist` allows it, `App\Orders: [Ap
 The rules need neither a request nor a database, so their tests are plain PHPUnit, in `tests/Unit`:
 
 ```php
-public function testAConfirmedOrderNoLongerChanges(): void
+public function testACancelledOrderIsNotPaid(): void
 {
-    $order = Order::place([new OrderLine('PEN', 1, 200)])->confirmed();
+    $order = self::placed()->cancel();
 
-    $this->expectException(OrderConfirmed::class);
+    $this->expectExceptionObject(new OrderClosed('The order is already cancelled.'));
+    $order->pay();
+}
 
-    $order->withLines([new OrderLine('PEN', 2, 200)]);
+// ...
+
+private static function placed(): Order
+{
+    return Order::place(new Purchase('Ada', [new OrderLine('Lamp', 2, 3550), new OrderLine('Desk', 1, 12000)]));
 }
 ```
