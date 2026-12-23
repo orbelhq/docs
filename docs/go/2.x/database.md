@@ -1,0 +1,227 @@
+# Database
+
+## Introduction
+
+An Orbel project stores its data in a SQL database. It starts on SQLite, a file of the project with nothing to install,
+and moves to PostgreSQL or MySQL with one setting and one driver. Your domains read and write [typed tables](./tables),
+and any other query is the SQL that you write: there are no hidden queries and no lazy loading.
+
+## Configuration
+
+`DATABASE_URL`, in `.env`, is the address of the database:
+
+```ini
+DATABASE_URL=sqlite:storage/database.sqlite
+```
+
+| Database | Address |
+| --- | --- |
+| SQLite | `sqlite:storage/database.sqlite`, a path from the folder of the project |
+| PostgreSQL | `postgres://user:password@localhost:5432/name` |
+| MySQL | `mysql://user:password@localhost:3306/name` |
+
+Percent-encode a special character of the user, the password or the name, as in any URL: `p@ss` is written `p%40ss`.
+
+### Using PostgreSQL or MySQL
+
+The framework needs nothing but the standard library, so the project imports the driver of its database. The code of the
+domains stays the same:
+
+1. Install the driver, `go get github.com/jackc/pgx/v5` for PostgreSQL or `go get github.com/go-sql-driver/mysql` for
+   MySQL.
+2. Import it in `bootstrap/app.go`, in place of that of SQLite. Then run `go mod tidy` and `gofmt -w bootstrap/app.go`,
+   which sorts the imports.
+3. Set `DATABASE_URL`, and write the [migrations](#writing-migrations) in the SQL of the database.
+4. Create the [database of the tests](./testing#the-database-of-the-tests).
+
+::: code-group
+
+```go [PostgreSQL]
+import _ "github.com/jackc/pgx/v5/stdlib"
+```
+
+```go [MySQL]
+import _ "github.com/go-sql-driver/mysql"
+```
+
+:::
+
+### Connections
+
+The API keeps up to `DATABASE_MAX_CONNECTIONS` connections open, 25 by default, and a request waits for a free one. This
+number times the servers of your API must stay under the `max_connections` of the database.
+
+## Migrations
+
+A migration is a plain SQL file of `database/migrations`. The files are applied in the order of their names:
+
+```sql
+-- database/migrations/0001_create_products.sql
+CREATE TABLE products (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name VARCHAR(255) NOT NULL,
+    price DOUBLE PRECISION NOT NULL
+);
+```
+
+### Writing migrations
+
+`make resource` writes the migration of its table, for the database of `DATABASE_URL`. For any other change, the
+`make migration` command creates the next numbered file, and you write its SQL:
+
+```bash
+orbel make migration add_stock_to_products   # database/migrations/0002_add_stock_to_products.sql
+```
+
+By default, a table has an integer `id` that the database gives itself:
+
+| Database | The column `id` |
+| --- | --- |
+| SQLite | `id INTEGER PRIMARY KEY AUTOINCREMENT` |
+| PostgreSQL | `id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY` |
+| MySQL | `id BIGINT AUTO_INCREMENT PRIMARY KEY` |
+
+A model may also choose [its own id](./tables#ids-that-the-domain-gives), such as a UUID.
+
+### Running migrations
+
+To apply the new migrations, run the `migrate` command. `migrate status` lists each file, applied with its date
+or pending:
+
+```bash
+orbel migrate
+orbel migrate status
+```
+
+Each file runs in a transaction and is recorded in the `migrations` table, so it only runs once, even when two servers
+migrate at the same moment. A file that fails is rolled back and stays pending: fix it, then run `orbel migrate` again.
+Never change a file that was applied: write another one.
+
+> [!WARNING]
+> MySQL commits by itself on `CREATE`, `ALTER` and `DROP`, so a failing file may leave its first statements
+> applied there. Keep one change per file.
+
+## Running SQL queries
+
+A [table](./tables) reads and writes the rows of one model. For anything else, such as a sum or a join, the service
+keeps the storage of its constructor, whose `Connection` gives the standard methods of `database/sql`:
+
+```go
+// Total is what a user spent.
+type Total struct {
+	UserID int     `json:"user_id"`
+	Total  float64 `json:"total"`
+}
+
+// TotalsPerUser are the users who spent this amount at least.
+func (s *Service) TotalsPerUser(ctx context.Context, least float64) ([]Total, error) {
+	const query = "SELECT user_id, SUM(total) FROM orders GROUP BY user_id HAVING SUM(total) >= ?"
+
+	rows, err := s.storage.Connection(ctx).QueryContext(ctx, query, least)
+	if err != nil {
+		return nil, fmt.Errorf("read the totals: %w", err)
+	}
+
+	defer func() { _ = rows.Close() }()
+
+	return readTotals(rows)
+}
+
+func readTotals(rows *sql.Rows) ([]Total, error) {
+	totals := []Total{}
+
+	for rows.Next() {
+		var total Total
+		if err := rows.Scan(&total.UserID, &total.Total); err != nil {
+			return nil, fmt.Errorf("read a total: %w", err)
+		}
+
+		totals = append(totals, total)
+	}
+
+	return totals, rows.Err()
+}
+```
+
+The values always go through the placeholders, never into the text of the query. A placeholder is `?` on SQLite and
+MySQL, and `$1` on PostgreSQL. `Connection` takes the context because it knows the transaction that runs in it: a query
+inside a transaction is part of it.
+
+## Transactions
+
+Each write of a table is a transaction by itself. To group the writes of several tables, open one in the service:
+
+```go
+// Create places an order: a stock too low refuses it, and leaves everything as it was.
+func (s *Service) Create(ctx context.Context, in CreateParams) (Order, error) {
+	var order Order
+
+	err := s.storage.Transaction(ctx, func(ctx context.Context) error {
+		product, err := s.products.Reserve(ctx, in.ProductID, in.Quantity)
+		if err != nil {
+			return err
+		}
+
+		order, err = s.table.Create(ctx, Order{
+			UserID: in.UserID, ProductID: product.ID, Quantity: in.Quantity,
+			Total: product.Price * float64(in.Quantity),
+		})
+
+		return err
+	})
+
+	return order, err
+}
+```
+
+When the function returns an error, everything it wrote is rolled back: an order refused leaves the stock as it was. The
+transaction travels in the context, so give each call the `ctx` that the function receives. A transaction opened inside
+another one joins it.
+
+## Seeding
+
+Seeds fill the tables with fake rows, for development and demos. Each file of `database/seeds` holds the function of a
+domain, which creates its rows through the service:
+
+```go
+package seeds
+
+import (
+	"context"
+	"fmt"
+
+	"github.com/orbelhq/go-framework/v2/store"
+
+	"app/internal/users"
+)
+
+// Users adds 20 fake users.
+func Users(ctx context.Context, seeder *store.Seeder) error {
+	service := users.NewService(seeder.Storage())
+
+	return seeder.Add("users", 20, func(fake *store.Fake, n int) error {
+		_, err := service.Create(ctx, users.CreateParams{Email: fmt.Sprintf("user%d@example.com", n), Name: fake.Name()})
+
+		return err
+	})
+}
+```
+
+A seed goes through the service, so its rows keep the rules of the business. `bootstrap/routes.go` names the seeds in
+the order that they run, and the `db seed` command runs them:
+
+```go
+app.Seeds(seeds.Users, seeds.Products)
+```
+
+```bash
+orbel db seed
+```
+
+`Fake` gives `Name()`, `Email()`, `Word()`, `Sentence(6)`, `Number(1, 100)`, `Bool()`, `Date()` and `store.Pick(fake,
+[]string{"draft", "published"})`. It gives the same values on every run, so a demo always looks the same. `n` is the
+number of the row, from 1.
+
+> [!NOTE]
+> `orbel db seed` adds its rows on each run. When one is refused, such as an email already taken, none is stored: run it
+> on a database that `orbel migrate` just created.

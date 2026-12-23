@@ -5,8 +5,8 @@ import { describePage, newestPages, pageTags } from './seo'
 import { guides, latest, type GuideLanguage } from './theme/guides'
 
 // The sidebar of one guide. Its sections fold; the section of the open page unfolds.
-// The pages that differ between the languages are passed in: the Go guide has handlers and services, the PHP guide
-// controllers and tables, or repositories until 2.x.
+// The pages that differ between the guides are passed in: Go has handlers and PHP controllers, then both have tables, in
+// place of the services of Go 1.x and of the repositories of PHP until 2.x.
 const sidebar = (base: string, language: { controllers: Item; models: Item[]; repository: string; branch: string }) =>
   sections(base, language).map((section) => ({ ...section, collapsed: true }))
 
@@ -88,17 +88,21 @@ const repositories = (base: string): Item[] => [
   { text: 'Resources', link: `${base}/resources` },
 ]
 
-// The guide of one version of the Go framework.
-const goGuide = (base: string) =>
+// The guide of one version of the Go framework, read from its branch.
+const goGuide = (base: string, branch: string, models: Item[]) =>
   sidebar(base, {
     controllers: { text: 'Handlers', link: `${base}/handlers` },
-    models: [
-      { text: 'Services and tables', link: `${base}/services` },
-      { text: 'Resources', link: `${base}/resources` },
-    ],
+    models,
     repository: 'go-framework',
-    branch: '1.x',
+    branch,
   })
+
+// The pages of the models since PHP 3.x and Go 2.x.
+const tables = (base: string): Item[] => [
+  { text: 'Models and tables', link: `${base}/tables` },
+  { text: 'Domains in layers', link: `${base}/layers` },
+  { text: 'Idempotent requests', link: `${base}/idempotency` },
+]
 
 export default defineConfig({
   title: 'Orbel',
@@ -147,14 +151,14 @@ export default defineConfig({
       },
     ],
     sidebar: {
-      '/php/3.x/': guide('/php/3.x', '3.x', [
-        { text: 'Models and tables', link: '/php/3.x/tables' },
-        { text: 'Domains in layers', link: '/php/3.x/layers' },
-        { text: 'Idempotent requests', link: '/php/3.x/idempotency' },
-      ]),
+      '/php/3.x/': guide('/php/3.x', '3.x', tables('/php/3.x')),
       '/php/2.x/': guide('/php/2.x', '2.x', repositories('/php/2.x')),
       '/php/1.x/': guide('/php/1.x', '1.x', repositories('/php/1.x')),
-      '/go/1.x/': goGuide('/go/1.x'),
+      '/go/2.x/': goGuide('/go/2.x', '2.x', tables('/go/2.x')),
+      '/go/1.x/': goGuide('/go/1.x', '1.x', [
+        { text: 'Services and tables', link: '/go/1.x/services' },
+        { text: 'Resources', link: '/go/1.x/resources' },
+      ]),
     },
     socialLinks: [{ icon: 'github', link: 'https://github.com/orbelhq' }],
     search: {
