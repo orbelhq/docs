@@ -4,6 +4,8 @@
 export const guides = {
   php: { name: 'PHP', versions: ['3.x', '2.x', '1.x'] },
   go: { name: 'Go', versions: ['2.x', '1.x'] },
+  rust: { name: 'Rust', versions: ['1.x'] },
+  node: { name: 'Node.js', versions: ['1.x'] },
 } as const
 
 export type GuideLanguage = keyof typeof guides
@@ -11,6 +13,11 @@ export type GuideLanguage = keyof typeof guides
 // The version a reader opens first: the newest one.
 export function latest(language: GuideLanguage): string {
   return guides[language].versions[0]
+}
+
+// Whether a path, such as `php/3.x/routing.md`, is a page of a guide.
+export function isGuidePage(path: string): boolean {
+  return path.split('/')[0] in guides
 }
 
 // The pages that carry another name in a guide than in the others; every other page has the same name in all of them.
@@ -33,6 +40,8 @@ const names: Record<string, Record<string, string>> = {
     layers: 'structure',
     idempotency: 'http',
   },
+  'rust/1.x': { controllers: 'handlers', services: 'tables', repositories: 'tables', resources: 'first-endpoint' },
+  'node/1.x': { handlers: 'controllers', services: 'tables', repositories: 'tables', resources: 'first-endpoint' },
 }
 
 // The page of a guide, such as `php/3.x`, that covers the subject of a page of another guide.

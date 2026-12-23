@@ -1,0 +1,215 @@
+# Database
+
+## Introduction
+
+An Orbel project stores its data in a SQL database. It starts on SQLite, a file of the project with nothing to install,
+and moves to PostgreSQL or MySQL with one setting and one driver. Your domains read and write [typed tables](./tables),
+and any other query is one that you write with [Kysely](https://kysely.dev), a typed SQL builder: there are no hidden
+queries and no lazy loading.
+
+## Configuration
+
+`DATABASE_URL`, in `.env`, is the address of the database:
+
+```ini
+DATABASE_URL=sqlite:storage/database.sqlite
+```
+
+| Database | Address |
+| --- | --- |
+| SQLite | `sqlite:storage/database.sqlite`, a path from the folder of the project |
+| PostgreSQL | `postgres://user:password@localhost:5432/name` |
+| MySQL | `mysql://user:password@localhost:3306/name` |
+
+Percent-encode a special character of the user, the password or the name, as in any URL: `p@ss` is written `p%40ss`.
+
+### Using PostgreSQL or MySQL
+
+SQLite comes with Node.js. For another database, the project gives its driver to the application. The code of the
+domains stays the same:
+
+1. Install the driver, `npm install pg` for PostgreSQL or `npm install mysql2` for MySQL.
+2. Give it to the application in `bootstrap/app.ts`.
+3. Set `DATABASE_URL`, and write the [migrations](#writing-migrations) in the SQL of the database.
+4. Create the [database of the tests](./testing#the-database-of-the-tests).
+
+::: code-group
+
+```ts [PostgreSQL]
+import { postgres } from '@orbel/framework/postgres';
+
+export function createApp(config: Config): App {
+  return new App(config, [postgres]).use(throttle({ requests: 60, seconds: 60 }));
+}
+```
+
+```ts [MySQL]
+import { mysql } from '@orbel/framework/mysql';
+
+export function createApp(config: Config): App {
+  return new App(config, [mysql]).use(throttle({ requests: 60, seconds: 60 }));
+}
+```
+
+:::
+
+> [!NOTE]
+> A MySQL server without TLS on your own computer also needs `?allowPublicKeyRetrieval=true` at the end of
+> `DATABASE_URL`.
+
+### Connections
+
+The API keeps up to `DATABASE_MAX_CONNECTIONS` connections open, 25 by default, and a request waits for a free one. This
+number times the servers of your API must stay under the `max_connections` of the database.
+
+## Migrations
+
+A migration is a plain SQL file of `database/migrations`. The files are applied in the order of their names:
+
+```sql
+-- database/migrations/0001_create_products.sql
+CREATE TABLE products (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name VARCHAR(255) NOT NULL,
+    price DOUBLE PRECISION NOT NULL
+);
+```
+
+### Writing migrations
+
+`make resource` writes the migration of its table, for the database of `DATABASE_URL`. For any other change, the
+`make migration` command creates the next numbered file, and you write its SQL:
+
+```bash
+orbel make migration add_stock_to_products   # database/migrations/0002_add_stock_to_products.sql
+```
+
+By default, a table has an integer `id` that the database gives itself:
+
+| Database | The column `id` |
+| --- | --- |
+| SQLite | `id INTEGER PRIMARY KEY AUTOINCREMENT` |
+| PostgreSQL | `id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY` |
+| MySQL | `id BIGINT AUTO_INCREMENT PRIMARY KEY` |
+
+A model may also choose [its own id](./tables#ids-that-the-domain-gives), such as a UUID.
+
+### Running migrations
+
+To apply the new migrations, run the `migrate` command. `migrate status` lists each file, applied with its date
+or pending:
+
+```bash
+orbel migrate
+orbel migrate status
+```
+
+Each file runs in a transaction and is recorded in the `migrations` table, so it only runs once, even when two servers
+migrate at the same moment. A file that fails is rolled back and stays pending: fix it, then run `orbel migrate` again.
+Never change a file that was applied: write another one.
+
+> [!WARNING]
+> MySQL commits by itself on `CREATE`, `ALTER` and `DROP`, so a failing file may leave its first statements
+> applied there. Keep one change per file.
+
+## Running SQL queries
+
+A [table](./tables) reads and writes the rows of one model. For anything else, such as a sum or a join, the service
+keeps the storage of its constructor, whose `queries` is a Kysely query builder. Name the tables that the query reads,
+with their models, and TypeScript checks every column:
+
+```ts
+/** What a user spent. */
+export interface Total {
+  readonly user_id: number;
+  readonly total: number;
+}
+
+/** The users who spent this amount at least. */
+totalsPerUser(least: number): Promise<readonly Total[]> {
+  return this.#storage.queries
+    .$extendTables<{ orders: Order }>()
+    .selectFrom('orders')
+    .select(({ fn }) => ['user_id', fn.sum<number>('total').as('total')])
+    .groupBy('user_id')
+    .having(({ fn }) => fn.sum('total'), '>=', least)
+    .execute();
+}
+```
+
+The values always go through placeholders, never into the text of the query. For a statement that the builder cannot
+write, the `sql` tag of Kysely does the same with the values between `${}`:
+
+```ts
+import { sql } from 'kysely';
+
+const { rows } = await sql<Total>`
+  SELECT user_id, SUM(total) AS total FROM orders GROUP BY user_id HAVING SUM(total) >= ${least}
+`.execute(this.#storage.queries);
+```
+
+A query inside a [transaction](#transactions) is part of it.
+
+> [!NOTE]
+> A query gives what the driver reads: PostgreSQL gives a sum as a text, and SQLite a boolean as `0` or `1`. The tables
+> of the models convert these values for you.
+
+## Transactions
+
+Each write of a table is a transaction by itself. To group the writes of several tables, open one in the service:
+
+```ts
+/** Places an order: a stock too low refuses it, and leaves everything as it was. */
+create({ user_id, product_id, quantity }: CreateOrderParams): Promise<Order> {
+  return this.#storage.transaction(async () => {
+    const { price } = await this.#products.reserve(product_id, quantity);
+
+    return this.#table.create({ user_id, product_id, quantity, total: price * quantity });
+  });
+}
+```
+
+When the function throws, everything it wrote is rolled back: an order refused leaves the stock as it was. The tables
+and the queries called inside the function join its transaction by themselves, those of another service included. A
+transaction opened inside another one joins it.
+
+## Seeding
+
+Seeds fill the tables with fake rows, for development and demos. Each file of `database/seeds` holds the function of a
+domain, which creates its rows through the service:
+
+```ts
+import type { Seeder } from '@orbel/framework/data';
+
+import { UserService } from '../../src/users/service.ts';
+
+/** Adds 20 fake users. */
+export async function seedUsers(seeder: Seeder): Promise<void> {
+  const users = new UserService(seeder.storage);
+
+  await seeder.add('users', 20, (fake, number) =>
+    users.create({ email: `user${String(number)}@example.com`, name: fake.name() }),
+  );
+}
+```
+
+A seed goes through the service, so its rows keep the rules of the business. `bootstrap/routes.ts` names the seeds in
+the order that they run, and the `db seed` command runs them:
+
+```ts
+return createApp(config)
+  .version(1, ...v1)
+  .seeds(seedUsers, seedProducts);
+```
+
+```bash
+orbel db seed
+```
+
+`fake` gives `name()`, `email()`, `word()`, `sentence(6)`, `number(1, 100)`, `boolean()`, `date()` and
+`pick(['draft', 'published'])`. It gives the same values on every run, so a demo always looks the same. `number` is the
+number of the row, from 1.
+
+> [!NOTE]
+> `orbel db seed` adds its rows on each run. When one is refused, such as an email already taken, none is stored: run it
+> on a database that `orbel migrate` just created.

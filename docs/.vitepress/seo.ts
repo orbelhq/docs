@@ -18,7 +18,7 @@ const organization: Schema = {
 }
 
 // A page without a description in its front matter is described by its first sentences, and the title of a guide page
-// names its guide: PHP and Go both have a page "Routing".
+// names its guide: each guide has a page "Routing".
 export function describePage(page: PageData, { siteConfig }: TransformPageContext): void {
   const guide = guideOf(page.relativePath)
 

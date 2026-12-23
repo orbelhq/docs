@@ -5,8 +5,8 @@ import { describePage, newestPages, pageTags } from './seo'
 import { guides, latest, type GuideLanguage } from './theme/guides'
 
 // The sidebar of one guide. Its sections fold; the section of the open page unfolds.
-// The pages that differ between the guides are passed in: Go has handlers and PHP controllers, then both have tables, in
-// place of the services of Go 1.x and of the repositories of PHP until 2.x.
+// The pages that differ between the guides are passed in: PHP and Node.js have controllers, Go and Rust handlers, then all
+// have tables, in place of the services of Go 1.x and of the repositories of PHP until 2.x.
 const sidebar = (base: string, language: { controllers: Item; models: Item[]; repository: string; branch: string }) =>
   sections(base, language).map((section) => ({ ...section, collapsed: true }))
 
@@ -97,7 +97,25 @@ const goGuide = (base: string, branch: string, models: Item[]) =>
     branch,
   })
 
-// The pages of the models since PHP 3.x and Go 2.x.
+// The guide of one version of the Rust framework, read from its branch.
+const rustGuide = (base: string, branch: string) =>
+  sidebar(base, {
+    controllers: { text: 'Handlers', link: `${base}/handlers` },
+    models: tables(base),
+    repository: 'rust-framework',
+    branch,
+  })
+
+// The guide of one version of the Node.js framework, read from its branch.
+const nodeGuide = (base: string, branch: string) =>
+  sidebar(base, {
+    controllers: { text: 'Controllers', link: `${base}/controllers` },
+    models: tables(base),
+    repository: 'node-framework',
+    branch,
+  })
+
+// The pages of the models since PHP 3.x and Go 2.x, and from the first version of Rust and Node.js.
 const tables = (base: string): Item[] => [
   { text: 'Models and tables', link: `${base}/tables` },
   { text: 'Domains in layers', link: `${base}/layers` },
@@ -106,7 +124,7 @@ const tables = (base: string): Item[] => [
 
 export default defineConfig({
   title: 'Orbel',
-  description: 'Orbel is an open source, API-first framework for JSON APIs in production, in PHP and Go. Write a route and its rules: validation, versions, OpenAPI and MCP come with it.',
+  description: 'Orbel is an open source, API-first framework for JSON APIs in production, in PHP, Go, Rust and Node.js. Write a route and its rules: validation, versions, OpenAPI and MCP come with it.',
   base: '/',
   cleanUrls: true,
   lastUpdated: true,
@@ -139,7 +157,7 @@ export default defineConfig({
           { text: 'CLI', link: 'https://github.com/orbelhq/cli' },
         ],
       },
-      { text: 'Docs', link: '/docs', activeMatch: '^/(docs|php/|go/)' },
+      { text: 'Docs', link: '/docs', activeMatch: `^/(docs|(${Object.keys(guides).join('|')})/)` },
       { text: 'Blog', link: '/blog/', activeMatch: '^/blog/' },
       {
         text: 'Community',
@@ -159,6 +177,8 @@ export default defineConfig({
         { text: 'Services and tables', link: '/go/1.x/services' },
         { text: 'Resources', link: '/go/1.x/resources' },
       ]),
+      '/rust/1.x/': rustGuide('/rust/1.x', '1.x'),
+      '/node/1.x/': nodeGuide('/node/1.x', '1.x'),
     },
     socialLinks: [{ icon: 'github', link: 'https://github.com/orbelhq' }],
     search: {

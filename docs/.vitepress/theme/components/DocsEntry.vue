@@ -30,7 +30,37 @@ const guides = [
       ['Routing', 'routing'],
       ['Validation', 'validation'],
       ['Handlers', 'handlers'],
-      ['Services and tables', 'services'],
+      ['Models and tables', 'tables'],
+      ['MCP', 'mcp'],
+    ],
+  },
+  {
+    name: 'Orbel Rust',
+    slug: 'rust' as const,
+    language: 'Rust',
+    line: 'The same contract on Axum and serde: a handler that Orbel cannot describe does not compile.',
+    needs: `orbel ${latest('rust')} · Rust 1.97 or later`,
+    pages: [
+      ['Installation', 'installation'],
+      ['Routing', 'routing'],
+      ['Validation', 'validation'],
+      ['Handlers', 'handlers'],
+      ['Models and tables', 'tables'],
+      ['MCP', 'mcp'],
+    ],
+  },
+  {
+    name: 'Orbel Node.js',
+    slug: 'node' as const,
+    language: 'Node.js',
+    line: 'The same contract in TypeScript, with Zod for the inputs and Kysely for the queries.',
+    needs: `@orbel/framework ${latest('node')} · Node.js 26 or later`,
+    pages: [
+      ['Installation', 'installation'],
+      ['Routing', 'routing'],
+      ['Validation', 'validation'],
+      ['Controllers', 'controllers'],
+      ['Models and tables', 'tables'],
       ['MCP', 'mcp'],
     ],
   },
@@ -42,8 +72,8 @@ const guides = [
     <section class="hero">
       <h1>Documentation and guides for building APIs with Orbel.</h1>
       <p>
-        Build your API in PHP or Go. Each guide takes you from installation to testing, with the same chapters in both
-        languages. Rust and Node.js are stable too: their guides are in their repositories for now.
+        Build your API in PHP, Go, Rust or Node.js. Each guide takes you from installation to testing, with the same
+        chapters in every language.
       </p>
     </section>
 
@@ -122,8 +152,12 @@ const guides = [
   border-bottom: 1px solid var(--vp-c-divider);
 }
 
-.card + .card {
+.card:nth-child(even) {
   border-left: 1px solid var(--vp-c-divider);
+}
+
+.card:nth-child(n + 3) {
+  border-top: 1px solid var(--vp-c-divider);
 }
 
 .band {
@@ -135,20 +169,24 @@ const guides = [
   overflow: hidden;
 }
 
-.band.php {
+.band.php,
+.band.node {
   background: #11131a;
 }
 
-/* In the dark theme the cards stay calm: a raised grey for PHP, a deeper orange for Go. */
-.dark .band.php {
+/* In the dark theme the cards stay calm: a raised grey, a deeper orange. */
+.dark .band.php,
+.dark .band.node {
   background: #1f232d;
 }
 
-.dark .band.go {
+.dark .band.go,
+.dark .band.rust {
   background: #b8400f;
 }
 
-.band.go {
+.band.go,
+.band.rust {
   background: var(--o-flare);
 }
 
