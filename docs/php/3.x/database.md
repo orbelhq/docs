@@ -1,0 +1,186 @@
+# Database
+
+## Introduction
+
+An Orbel project stores its data in a SQL database. It starts on SQLite, a file of the project with nothing to install, and
+moves to PostgreSQL or MySQL with one setting. Your domains read and write [typed tables](./tables), and any other query is
+the SQL that you write: there are no hidden queries and no lazy loading.
+
+## Configuration
+
+`DATABASE_URL`, in `.env`, is the address of the database:
+
+```dotenv
+DATABASE_URL=sqlite:storage/database.sqlite
+```
+
+| Database | Address |
+| --- | --- |
+| SQLite | `sqlite:storage/database.sqlite`, a path from the folder of the project |
+| PostgreSQL | `postgres://user:password@localhost:5432/name` |
+| MySQL | `mysql://user:password@localhost:3306/name` |
+
+Percent-encode a special character of the user, the password or the name, as in any URL: `p@ss` is written `p%40ss`. With
+Docker, Capsule adds the server and writes the address for you, see [Docker](./docker#adding-a-database-server).
+
+To encrypt the connection to a server and check its certificate, add the options of its driver:
+
+```dotenv
+DATABASE_URL="postgres://user:password@db.example.com:5432/name?sslmode=verify-full&sslrootcert=ca.pem"
+```
+
+For MySQL, the option is `?ssl-ca=ca.pem`.
+
+## Migrations
+
+A migration is a plain SQL file of `database/migrations`. The files are applied in the order of their names:
+
+```sql
+-- database/migrations/0001_create_products.sql
+CREATE TABLE products (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name VARCHAR(255) NOT NULL,
+    price DOUBLE PRECISION NOT NULL
+);
+```
+
+### Writing migrations
+
+`make resource` writes the migration of its table. For any other change, the `make migration` command creates the next
+numbered file, and you write its SQL:
+
+```bash
+orbel make migration add_stock_to_products   # database/migrations/0002_add_stock_to_products.sql
+```
+
+The SQL is the one of your database. By default, a table has an integer `id` that the database gives itself:
+
+| Database | The column `id` |
+| --- | --- |
+| SQLite | `id INTEGER PRIMARY KEY AUTOINCREMENT` |
+| PostgreSQL | `id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY` |
+| MySQL | `id BIGINT AUTO_INCREMENT PRIMARY KEY` |
+
+A model may also choose [its own id](./tables#ids-that-the-domain-gives), such as a UUID.
+
+### Running migrations
+
+To apply the new migrations, run the `migrate` command. `migrate status` lists each file, applied with its date
+or pending:
+
+```bash
+orbel migrate
+orbel migrate status
+```
+
+Each file runs in a transaction and is recorded in the `migrations` table, so it only runs once. A file that fails
+is rolled back and stays pending: fix it, then run `orbel migrate` again. Never change a file that was applied: write
+another one.
+
+> [!WARNING]
+> MySQL commits by itself on `CREATE`, `ALTER` and `DROP`, so a failing file may leave its first statements
+> applied there. Keep one change per file.
+
+## Running SQL queries
+
+A [table](./tables) reads and writes the rows of one model. For anything else, such as a sum or a join, write a class of
+the domain with a name of its own, which asks for `Orbel\Database\Database` in its constructor:
+
+```php
+namespace App\Orders;
+
+use Orbel\Database\Database;
+
+final readonly class OrderTotals
+{
+    public function __construct(private Database $database) {}
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    public function perUser(int $least): array
+    {
+        return $this->database->select(
+            'SELECT user_id, SUM(total) AS total FROM orders GROUP BY user_id HAVING SUM(total) >= ?',
+            [$least],
+        );
+    }
+}
+```
+
+The service of the domain receives it in its constructor. The values always go through the placeholders, never into the
+text of the query:
+
+| Method | What it does |
+| --- | --- |
+| `select($sql, $values)` | Gives the rows of a query, as arrays |
+| `run($sql, $values)` | Runs a statement that changes rows, and gives how many it changed |
+| `lastId()` | The id that the last `INSERT` gave |
+| `transaction($work)` | Runs a closure in a transaction |
+
+The placeholders are `?` with a list of values, or names with an array: `WHERE price < :most` with `['most' => 50]`. To turn
+a row into a model, call `Model::make(Order::class, $row)`: each column fills the property of the same name, converted to
+its type.
+
+## Transactions
+
+Each write of a table is a transaction by itself. To group the writes of several tables, open one in the service:
+
+```php
+public function create(CreateOrderParams $params): Order
+{
+    return $this->database->transaction(function () use ($params): Order {
+        $this->products->reserve($params->product_id, $params->quantity);
+
+        return $this->table->create($params);
+    });
+}
+```
+
+When the closure throws, everything it wrote is rolled back: an order refused leaves the stock as it was. A transaction
+opened inside another one joins it.
+
+## Seeding
+
+Seeds fill the tables with fake rows, for development and demos. Each file of `database/seeds` returns a function that
+receives the `Seeder`, and the services that create the rows:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+use App\Users\CreateUserParams;
+use App\Users\User;
+use App\Users\UserService;
+use Orbel\Data\Fake;
+use Orbel\Data\Seeder;
+
+return static function (Seeder $seeder, UserService $users): void {
+    $seeder->add('users', 10, static fn(Fake $fake, int $number): User => $users->create(CreateUserParams::of([
+        'email' => sprintf('user%d@example.com', $number),
+        'name' => $fake->name(),
+    ])));
+};
+```
+
+A seed goes through the service, so its rows keep the rules of the business and of the params. `bootstrap/routes.php` names
+the seeds in the order that they run, and the `db seed` command runs them:
+
+```php
+return static fn(Application $app): Application => $app
+    ->version(1, UserRoutes::all(), ProductRoutes::all())
+    ->seeds('users', 'products');
+```
+
+```bash
+orbel db seed
+```
+
+`Fake` gives `name()`, `email()`, `word()`, `sentence(6)`, `number(1, 100)`, `boolean()`, `date()` and
+`pick(['draft', 'published'])`. It gives the same values on every run, so a demo always looks the same. `$number` is the
+number of the row, from 1.
+
+> [!NOTE]
+> `orbel db seed` adds its rows on each run. When one is refused, such as an email already taken, none is stored: run it
+> on a database that `orbel migrate` just created.

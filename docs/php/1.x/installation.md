@@ -57,7 +57,7 @@ curl -X POST http://localhost:8000/v1/users \
 
 > [!NOTE]
 > `orbel new` creates a project on the latest version of Orbel, so start with the
-> [2.x guide](/php/2.x/installation). This guide is for the projects already on 1.x.
+> [3.x guide](/php/3.x/installation). This guide is for the projects already on 1.x.
 
 > [!TIP]
 > Every command in this documentation is written as `orbel <command>`.

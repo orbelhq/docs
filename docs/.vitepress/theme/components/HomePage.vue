@@ -9,14 +9,14 @@ const copied = ref(false)
 
 // The framework bento: the wide cell and Validation carry an example, the others a title and a sentence.
 const capabilities = [
-  { title: 'Routes and versions', text: 'One file per version. Deprecated versions send the Sunset header.', page: 'versioning', size: 'big', detail: ['GET   /v1/users/{id}', 'POST  /v1/users', 'GET   /v2/users/{id}', 'Sunset on v1, Jan 1 2027'] },
-  { title: 'Validation', text: 'Rules next to the route. A wrong request gets a 422 with every field in error.', page: 'validation', detail: ['422  price must be a number'] },
+  { title: 'Routes and versions', text: 'One line per version. Deprecated versions send the Sunset header.', page: 'versioning', size: 'big', detail: ['GET   /v1/users/{id:int}', 'POST  /v1/users', 'GET   /v2/users/{id:int}', 'Sunset on v1, Jan 1 2027'] },
+  { title: 'Validation', text: 'The input is a class, a rule per attribute. A wrong request gets a 422 with every field in error.', page: 'validation', detail: ['422  The price field must be a number.'] },
   { title: 'Errors', text: 'RFC 9457, the same shape everywhere.', page: 'responses' },
-  { title: 'Domains', text: 'A module per business domain: a façade and four layers, held by orbel check.', page: 'structure' },
-  { title: 'Database', text: 'Raw SQL, readonly models, .sql migrations.', page: 'database' },
+  { title: 'Domains', text: 'A flat folder per business domain, a file per role, held by orbel check.', page: 'structure' },
+  { title: 'Database', text: 'Typed tables, business rules in the model, .sql migrations.', page: 'database' },
   { title: 'OpenAPI 3.1', text: 'Built from your routes with orbel openapi.', page: 'openapi' },
   { title: 'Sessions, limits, CORS', text: 'Bearer sessions, RateLimit headers, a PSR-16 cache.', page: 'sessions' },
-  { title: 'Command line', text: 'make:*, serve and migrate, all with \u2011\u2011json.', page: 'command-line' },
+  { title: 'Command line', text: 'make resource, serve and migrate, all with \u2011\u2011json.', page: 'command-line' },
 ]
 
 // What an agent does with an Orbel project, in order: each step is one file or command.
