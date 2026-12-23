@@ -3,7 +3,7 @@
 // Each guide with its versions, newest first. A version is a branch of the framework (2.x, 3.x), never a minor.
 export const guides = {
   php: { name: 'PHP', versions: ['3.x', '2.x', '1.x'] },
-  go: { name: 'Go', versions: ['1.x'] },
+  go: { name: 'Go', versions: ['2.x', '1.x'] },
 } as const
 
 export type GuideLanguage = keyof typeof guides
@@ -25,6 +25,7 @@ const names: Record<string, Record<string, string>> = {
   'php/3.x': { handlers: 'controllers', services: 'tables', repositories: 'tables', resources: 'first-endpoint' },
   'php/2.x': php2,
   'php/1.x': php2,
+  'go/2.x': { controllers: 'handlers', services: 'tables', repositories: 'tables', resources: 'first-endpoint' },
   'go/1.x': {
     controllers: 'handlers',
     repositories: 'services',

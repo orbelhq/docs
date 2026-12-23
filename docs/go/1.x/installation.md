@@ -38,6 +38,10 @@ On Windows, download `orbel-windows-x86_64.exe` from the
 
 ### Creating the project
 
+> [!NOTE]
+> `orbel new` creates a project on the latest version of Orbel, so start with the
+> [2.x guide](/go/2.x/installation). This guide is for the projects already on 1.x.
+
 Once the command is installed, create a Go project and start it:
 
 ```bash
@@ -63,7 +67,7 @@ curl -X POST http://localhost:8000/v1/users \
 You may also clone the skeleton and run its own command with `go run`:
 
 ```bash
-git clone https://github.com/orbelhq/go my-api
+git clone --branch 1.x https://github.com/orbelhq/go my-api
 cd my-api
 cp .env.example .env
 go run ./cmd/orbel serve
