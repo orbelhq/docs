@@ -74,7 +74,8 @@ The code of a new domain passes `orbel check` without a change.
 
 ## Checking your work
 
-`orbel check` runs the script `check` of `package.json`, six steps in this order. It stops at the first one that fails:
+`orbel check` runs six steps in this order. The framework holds them, so a project cannot loosen them. A step that fails does not
+stop the next ones: one run shows all there is to fix.
 
 | Step | What it runs |
 | --- | --- |
@@ -85,7 +86,8 @@ The code of a new domain passes `orbel check` without a change.
 | `test` | The [tests](./testing), which must run every line and every function |
 | `audit` | `npm audit`, for the known security flaws of your packages |
 
-Run one of them alone by its name, such as `npm run lint`.
+Name the steps to run only these, such as `npx orbel check lint` or `npx orbel check format types`. `npm test` runs the step
+`test`.
 
 ## Writing commands
 
