@@ -40,6 +40,7 @@ Orbel reads the following keys:
 | `SESSION_COOKIE` | [Sessions](./sessions#cookies-for-browsers) kept in a cookie too, for a browser | `false` |
 | `TRUSTED_PROXIES` | The proxies trusted for the address of the client, see [Rate limiting](./rate-limiting#behind-a-proxy) | none |
 | `LOG_LEVEL` | The lowest level written to the [log](./logging): `debug`, `info`, `warn` or `error` | `info` |
+| `ACCESS_LOG_LEVEL` | The level of the line that each request writes in the log | `debug` |
 
 ### Timeouts
 
