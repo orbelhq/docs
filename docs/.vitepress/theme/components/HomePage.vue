@@ -31,6 +31,8 @@ const ai = [
 const langs = [
   { name: 'PHP', state: 'Available', ok: true, text: `The framework, its skeleton and Capsule, at version ${latest('php')}.`, code: 'composer create-project orbel/php', link: `/php/${latest('php')}/installation` },
   { name: 'Go', state: 'Available', ok: true, text: `The core and its skeleton at version ${latest('go')}, built on the standard library.`, code: 'orbel new my-api --lang=go', link: `/go/${latest('go')}/installation` },
+  { name: 'Rust', state: 'Available', ok: true, text: 'The core and its skeleton at version 1.x, built on Axum.', code: 'orbel new my-api --lang=rust', link: 'https://github.com/orbelhq/rust#readme' },
+  { name: 'Node.js', state: 'Available', ok: true, text: 'The core and its skeleton at version 1.x, in TypeScript, with Zod and Kysely.', code: 'orbel new my-api --lang=node', link: 'https://github.com/orbelhq/node-framework/blob/1.x/docs/guide.md' },
 ]
 
 
@@ -116,7 +118,7 @@ async function copyInstall() {
         <div class="o-sh">
           <div>
             <h2>One approach, every language.</h2>
-            <p>The same HTTP contract, checks and JSON output in every language. PHP and Go today; Rust and Node.js are in alpha.</p>
+            <p>The same HTTP contract, checks and JSON output in every language. PHP, Go, Rust and Node.js today.</p>
           </div>
         </div>
         <div class="langs">
