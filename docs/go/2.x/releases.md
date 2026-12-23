@@ -3,8 +3,8 @@
 ## Versioning scheme
 
 Orbel follows Semantic Versioning. The core (`github.com/orbelhq/go-framework/v2`) and the skeleton
-([orbelhq/go](https://github.com/orbelhq/go)) share the same major and minor numbers: the skeleton 2.0 requires the
-core v2.0.
+([orbelhq/go](https://github.com/orbelhq/go)) share the same major and minor numbers: the skeleton 2.1 requires the
+core v2.1.
 
 | Change | Example | What it holds |
 | --- | --- | --- |
@@ -34,6 +34,9 @@ Update the module, then run `orbel check`:
 ```bash
 go get github.com/orbelhq/go-framework/v2@latest
 ```
+
+From 2.1, an error listed twice in `app.Problems` stops the start, and a JSON body in another charset than UTF-8 answers
+`415`.
 
 ## Upgrading from 1.x
 

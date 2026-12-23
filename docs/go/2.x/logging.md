@@ -61,12 +61,15 @@ the key:
 LOG_LEVEL=warn
 ```
 
+The line that each request writes has a level of its own, `ACCESS_LOG_LEVEL`, `debug` without the key. Set it to `info`
+to keep one line per request in production.
+
 ## What Orbel logs for you
 
 | When | Record |
 | --- | --- |
 | An error of `500` or more, or a panic | `level=ERROR msg="internal error" error="disk is full" method=GET path=/v1/users request_id=...`, with the `stack` of a panic |
-| Each request, at the `debug` level | `level=DEBUG msg=request method=GET path=/v1/users status=200 duration=3.1ms request_id=...` |
+| Each request, at the [`ACCESS_LOG_LEVEL`](#log-levels) | `level=DEBUG msg=request method=GET path=/v1/users status=200 duration=3.1ms request_id=...` |
 | The API starts | `level=INFO msg=serving name="Orbel API" address=http://127.0.0.1:8000` |
 | The API starts to stop | `level=INFO msg="shutting down" timeout=10s` |
 

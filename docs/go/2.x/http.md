@@ -10,13 +10,13 @@ on purpose, so you know exactly what a client of your API can rely on.
 | Topic | Behavior |
 | --- | --- |
 | Errors | Problem details (RFC 9457), `application/problem+json`, described in the OpenAPI document |
-| `ETag` | A strong tag on each `200` answer to `GET` and `HEAD`, where `If-None-Match` answers `304`, and on a `201`, a `PUT` or a `PATCH` that shows the resource |
+| `ETag` | A strong tag on each `200` answer to `GET` and `HEAD`, where `If-None-Match` answers `304`, on a `201`, a `PUT` or a `PATCH` that shows the resource, and on an [action](#a-version-of-your-own) that names its version |
 | `If-Match` | On a write, a tag that no longer matches answers `412`, see [below](#concurrent-changes-with-if-match) |
 | Compression | `gzip` for a JSON or text body of 1 KB or more, when the client accepts it |
 | `Cache-Control` | `no-cache`; `private, no-cache` with a token or a session cookie; `no-store` on `401` and on an answer that sets a cookie; `max-age` on a route with `Cache` |
 | Security headers | `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'`, `Referrer-Policy: no-referrer`, `X-Content-Type-Options: nosniff` |
 | `401`, `405` | `WWW-Authenticate: Bearer` (RFC 6750), `Allow` with the methods of the path |
-| `415` | On a body that is not JSON, in `application/merge-patch+json` or `application/json-patch+json`, or with a `Content-Encoding` |
+| `415` | On a body that is not JSON, in `application/merge-patch+json` or `application/json-patch+json`, with a `Content-Encoding`, or in another charset than UTF-8 |
 | `RateLimit`, `RateLimit-Policy` | The [limit](./rate-limiting#the-responses) of the client, and what is left of it |
 | `201` | The `Location` of what was created |
 | `503` | When the database is busy or down, with `Retry-After` when nothing was changed |
@@ -97,6 +97,10 @@ version, isSent, err := orbel.IfMatchVersion[int](r)
 `isSent` is false for a request without the header, and for `If-Match: *`, which any version matches. The use case
 compares the version with the stored one, on the row that it holds. [Domains in layers](./layers) shows the whole
 example.
+
+From 2.1, the `200` of an action, such as `POST /v1/orders/7/pay`, carries the `ETag` of the new version when its
+response has a `ResourceVersion`. The client sends it with its next change, without a `GET` in between. Without a
+`ResourceVersion`, the answer of an action has no `ETag`: its body may not be the one that a `GET` shows.
 
 ## What Orbel leaves out
 

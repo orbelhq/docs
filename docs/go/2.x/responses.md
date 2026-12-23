@@ -65,6 +65,9 @@ func (r Response) ResourceVersion() string {
 }
 ```
 
+The `200` of an action that returns this response, such as `POST /v1/orders/7/pay`, then carries the `ETag` of the new
+version.
+
 ### Status codes
 
 A response answers `200`. For a creation, return `orbel.Created`, which answers `201` with a `Location` header such as
@@ -228,3 +231,10 @@ throttled, nor asked for a session:
 | --- | --- |
 | `GET /health` | `200` while the process runs, with `{"data": {"status": "ok"}}` |
 | `GET /ready` | `200` while the database answers too, `503` otherwise |
+
+An API that needs another service, such as a queue, adds its check in `bootstrap/app.go`. The server then does not start
+without that service, and `GET /ready` answers `503` while it is down:
+
+```go
+app.Checks(queue.Ping) // func(ctx context.Context) error
+```
