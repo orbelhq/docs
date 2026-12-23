@@ -3,7 +3,7 @@
 ## Versioning scheme
 
 Orbel follows Semantic Versioning. The core (`orbel/framework`), the skeleton (`orbel/php`) and Capsule
-(`orbel/capsule`) are released separately; a 3.x project requires `orbel/framework` ^3.0.
+(`orbel/capsule`) are released separately; a new 3.x project requires `orbel/framework` ^3.1.
 
 | Change | Example | What it holds |
 | --- | --- | --- |
