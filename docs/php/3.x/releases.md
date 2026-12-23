@@ -18,7 +18,7 @@ version. Until then, it keeps working.
 
 | Version | PHP | Bug fixes until | Security fixes until |
 | --- | --- | --- | --- |
-| 3.x | 8.4 or later | 18 months after 3.0.0 | 2 years after 3.0.0 |
+| 3.x | 8.4 or later | 2028-06-23 | 2028-12-23 |
 | 2.x | 8.4 or later | 2028-06-21 | 2028-12-21 |
 | 1.x | 8.4 or later | 2028-06-20 | 2028-12-20 |
 

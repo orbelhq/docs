@@ -7,7 +7,7 @@ weigh more than the storage, such as an order with its lines, its states and its
 four layers, so that its rules know neither the database nor HTTP.
 
 This page follows the domain `Orders` of the [example of the
-skeleton](https://github.com/orbelhq/php/tree/main/examples/layered), which holds the whole code and its tests.
+skeleton](https://github.com/orbelhq/php/tree/3.x/examples/layered), which holds the whole code and its tests.
 
 ## The four folders
 

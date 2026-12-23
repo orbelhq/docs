@@ -61,7 +61,7 @@ curl -X POST http://localhost:8000/v1/products \
 ```
 
 A new project is empty: `src/` holds your domains and nothing else, and only `GET /health` and `GET /ready` answer before
-you add one. The [examples](https://github.com/orbelhq/php/tree/main/examples) of the skeleton show two finished domains.
+you add one. The [examples](https://github.com/orbelhq/php/tree/3.x/examples) of the skeleton show two finished domains.
 
 > [!TIP]
 > Without the `orbel` command, Composer creates the same project: `composer create-project orbel/php my-api`. Its
