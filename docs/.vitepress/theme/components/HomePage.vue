@@ -31,8 +31,8 @@ const ai = [
 const langs = [
   { name: 'PHP', state: 'Available', ok: true, text: `The framework, its skeleton and Capsule, at version ${latest('php')}.`, code: 'composer create-project orbel/php', link: `/php/${latest('php')}/installation` },
   { name: 'Go', state: 'Available', ok: true, text: `The core and its skeleton at version ${latest('go')}, built on the standard library.`, code: 'orbel new my-api --lang=go', link: `/go/${latest('go')}/installation` },
-  { name: 'Rust', state: 'Available', ok: true, text: 'The core and its skeleton at version 1.x, built on Axum.', code: 'orbel new my-api --lang=rust', link: 'https://github.com/orbelhq/rust#readme' },
-  { name: 'Node.js', state: 'Available', ok: true, text: 'The core and its skeleton at version 1.x, in TypeScript, with Zod and Kysely.', code: 'orbel new my-api --lang=node', link: 'https://github.com/orbelhq/node-framework/blob/1.x/docs/guide.md' },
+  { name: 'Rust', state: 'Available', ok: true, text: `The core and its skeleton at version ${latest('rust')}, built on Axum.`, code: 'orbel new my-api --lang=rust', link: `/rust/${latest('rust')}/installation` },
+  { name: 'Node.js', state: 'Available', ok: true, text: `The core and its skeleton at version ${latest('node')}, in TypeScript, with Zod and Kysely.`, code: 'orbel new my-api --lang=node', link: `/node/${latest('node')}/installation` },
 ]
 
 
@@ -63,7 +63,7 @@ async function copyInstall() {
         </div>
         <ul class="facts">
           <li>Open source, MIT</li>
-          <li>PHP 8.4 and up, Go 1.26 and up</li>
+          <li>PHP, Go, Rust and Node.js</li>
           <li>OpenAPI 3.1 and MCP built in</li>
         </ul>
       </section>
