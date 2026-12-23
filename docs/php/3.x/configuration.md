@@ -38,6 +38,7 @@ Orbel reads the following keys:
 | `SESSION_COOKIE` | [Sessions](./sessions#cookies-for-browsers) kept in a cookie too, for a browser | `false` |
 | `TRUSTED_PROXIES` | The proxies trusted for the client address and the scheme, see [Rate limiting](./rate-limiting#behind-a-proxy) | none |
 | `LOG_LEVEL` | The lowest level written to the [log](./logging) | `info` |
+| `ACCESS_LOG_LEVEL` | The level of the [line of each request](./logging#what-orbel-logs-for-you) in the log | `debug` |
 | `MAX_REQUESTS` | The number of requests after which a FrankenPHP worker restarts, `0` for never | `0` |
 
 The [Docker](./docker) environment also reads `PHP_VERSION`, the version of its image, and `APP_PORT`, the port of the

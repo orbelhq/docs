@@ -57,6 +57,7 @@ orbel routes --json
 | `orbel make resource Product name:string price:number` | Create a domain, its table, its test and its place in `bootstrap/routes.php`, see [Your first endpoint](./first-endpoint) |
 | `orbel make api openapi.json` | Create the domains of an OpenAPI document, see [Design first](./openapi#design-first) |
 | `orbel make migration create_orders` | Create the next SQL file of `database/migrations` |
+| `orbel make migration idempotency` | Create the table of the [idempotent routes](./idempotency#creating-the-table) |
 
 The code of a new domain passes `orbel check` without a change.
 

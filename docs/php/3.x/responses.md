@@ -98,6 +98,29 @@ public function create(CreateUserParams $params): Created
 The type `Created` does not say what it holds, so the route does, with
 `->returns(UserResponse::class)`. A method that returns nothing, such as a delete, answers `204 No Content`.
 
+What was created may live elsewhere than under the path of the request. Then give its path:
+
+```php
+return new Created(PaymentResponse::of($payment), location: '/v1/payments/' . $payment->id);
+```
+
+### Work that ends later
+
+A long work, such as an export, starts in the request and ends after it. Return `Orbel\Http\Accepted`, which answers `202`
+with the path where the client reads how the work goes, and the seconds to wait before it asks:
+
+```php
+public function create(CreateExportParams $params): Accepted
+{
+    $export = $this->service->start($params);
+
+    return new Accepted(ExportResponse::of($export), '/v1/exports/' . $export->id, 5);
+}
+```
+
+The path is sent in `Location` and the seconds in `Retry-After`. Both may be left out. The route names the response, as for
+a creation: `->returns(ExportResponse::class)`. Orbel has no queue: your service hands the work to the one that you chose.
+
 ## Pagination
 
 A list asks for `Orbel\Data\PageRequest`, which Orbel reads from `?page=2&per_page=20`: 20 rows by default, 100 at most.
@@ -205,7 +228,8 @@ $app->problems([
 ]);
 ```
 
-The client reads the message of the error in `detail`. A class also answers for those that extend it.
+The client reads the message of the error in `detail`. A class also answers for those that extend it. Each class is listed
+once: a second answer for the same one stops the start.
 
 ### Problem details
 
@@ -217,9 +241,12 @@ response, of type `application/problem+json`:
   "type": "about:blank",
   "title": "Not Found",
   "status": 404,
-  "detail": "Nothing in users has the id 9."
+  "detail": "Nothing in users has the id 9.",
+  "instance": "urn:orbel:request:9f2c1ab3e4d5f607"
 }
 ```
+
+The `instance` ends with the [id of the request](#request-ids), the one to search in the log.
 
 Any other exception becomes a `500`, and so does a PHP warning. Its message is only shown when
 [debug mode](./configuration#debug-mode) is on.
@@ -245,4 +272,14 @@ throttled, nor asked for a session:
 | Address | Answers |
 | --- | --- |
 | `GET /health` | `200` while the process runs, with `{"data": {"status": "ok"}}` |
-| `GET /ready` | `200` while the database answers too, `503` otherwise |
+| `GET /ready` | `200` while the database and your own checks answer too, `503` otherwise |
+
+An API may need more than its database. Say so in `bootstrap/app.php`, with a function that throws when the service does
+not answer. Orbel gives it the services that it names by their type:
+
+```php
+return static fn(Application $app): Application => $app
+    ->checks(static fn(PaymentGateway $payments) => $payments->ping());
+```
+
+While one of them throws, `GET /ready` answers `503` and the load balancer sends no request to this instance.

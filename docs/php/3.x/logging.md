@@ -72,7 +72,14 @@ LOG_LEVEL=warning
 | When | Line |
 | --- | --- |
 | An error of `500` or more | `ERROR Request failed: RuntimeException: Disk is full {"exception":{...},"method":"POST","path":"/v1/users","request_id":"..."}` |
-| Each request, with debug on | `INFO GET /v1/users 200 3.1 ms {"request_id":"9f2c1ab3e4d5f607"}` |
+| Each request | `DEBUG GET /v1/users 200 3.1 ms {"request_id":"9f2c1ab3e4d5f607"}` |
+
+The line of each request has the level `debug`, so it is written when `LOG_LEVEL=debug`, as in the `.env.example` of a new
+project. To write it on a server, whose level is `info`, raise the level of this line alone:
+
+```dotenv
+ACCESS_LOG_LEVEL=info
+```
 
 A `404`, a `422` or any other error below `500` is an answer to the client, not an error of the API, so it is not
 logged.

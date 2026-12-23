@@ -23,7 +23,8 @@ agents always know where a piece of code goes.
 | `phpstan.neon.dist` | The [modules](#several-domains) of your code, and the domains that stay [pure](./layers#a-pure-domain) |
 | `AGENTS.md`, `.ai/skills/`, `.mcp.json` | Instructions and tools for [AI coding agents](./ai-agents) |
 
-There is no `config/` folder. What changes from one server to another is in `.env`, and what does not is code.
+There is no `config/` folder. What changes from one server to another is in `.env`, and what does not is code. `orbel check`
+refuses a PHP file out of `bootstrap/`, `database/`, `public/`, `src/` and `tests/`.
 
 ## The `bootstrap` directory
 
@@ -49,7 +50,7 @@ return static fn(Application $app): Application => $app
 
 | Path | Holds |
 | --- | --- |
-| `bootstrap/app.php` | The [middleware](./middleware), the [limit](./rate-limiting) of each client, the answers to [your own errors](./responses#naming-a-problem) |
+| `bootstrap/app.php` | The [middleware](./middleware), the [limit](./rate-limiting) of each client, the answers to [your own errors](./responses#naming-a-problem), the [checks](./responses#health) of `GET /ready` |
 | `bootstrap/routes.php` | The domains of each [version](./routing#the-routes-file), then the seeds |
 | `bootstrap/Middleware/` | The middleware of your project, when it has some |
 | `bootstrap/Console/` | The [commands](./command-line#writing-commands) of your project, when it has some |

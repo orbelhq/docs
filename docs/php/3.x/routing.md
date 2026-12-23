@@ -69,6 +69,7 @@ application takes these calls. The ones about the domains go in `bootstrap/route
 | `use(...)` | `app.php` | Runs [middleware](./middleware) around every route |
 | `throttle(requests: 60, seconds: 60)` | `app.php` | Limits the requests of each client, see [Rate limiting](./rate-limiting) |
 | `problems([...])` | `app.php` | Says how [errors of your own](./responses#naming-a-problem) are answered |
+| `checks(...)` | `app.php` | Adds to `GET /ready` what the API needs [besides its database](./responses#health) |
 
 ### Available methods
 
@@ -139,9 +140,10 @@ Route::post('/users', [UserController::class, 'create'])
 | Option | Effect |
 | --- | --- |
 | `summary` | What the endpoint does, shown in OpenAPI and to MCP clients |
-| `returns` | The response that a page or a creation holds, which the type of the method cannot say |
+| `returns` | The response that a page, a creation or an `Accepted` holds, which the type of the method cannot say |
 | `requireSession` | Answers `401` without a valid [session](./sessions) |
 | `requirePrecondition` | Answers `428` to a write without [`If-Match`](./http#requiring-the-header) |
+| `cache` | Lets the client keep the answer of a `GET` for some seconds, see [Keeping an answer](./http#keeping-an-answer) |
 | `idempotent` | Runs a request once, however many times it is sent, see [Idempotent requests](./idempotency) |
 | `header` | Describes a header of the response in OpenAPI: `->header('X-Total', 'How many rows')` |
 | `use` | Runs [middleware](./middleware) around this route only |

@@ -91,6 +91,7 @@ change without breaking the clients. What the method returns decides the status:
 | `UserResponse` | `200` with `{"data": {...}}` |
 | `Page<UserResponse>` | `200` with `data` and `meta` |
 | `Created` | `201` with `{"data": {...}}` and `Location: /v1/users/3` |
+| `Accepted` | `202`, for a [work that ends later](./responses#work-that-ends-later) |
 | Nothing, `void` | `204 No Content` |
 | A PSR-7 `ResponseInterface` | Sent as it is |
 
