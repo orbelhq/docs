@@ -43,7 +43,7 @@ const guides = [
       <h1>Documentation and guides for building APIs with Orbel.</h1>
       <p>
         Build your API in PHP or Go. Each guide takes you from installation to testing, with the same chapters in both
-        languages. Rust and Node.js are in alpha.
+        languages. Rust and Node.js are stable too: their guides are in their repositories for now.
       </p>
     </section>
 
