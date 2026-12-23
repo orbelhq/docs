@@ -199,6 +199,8 @@ public function pay(string $id, Precondition $condition, PayOrder $payOrder): Or
 ```
 
 `OrderResponse::of` names the version of the order in its `ETag`, with `->etag($model->revision->version)`.
+From 3.1, the answer of `pay` has it too: the client sends it back in its next `If-Match`, without reading the order
+again.
 
 ## The module
 

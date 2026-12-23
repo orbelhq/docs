@@ -10,7 +10,7 @@ on purpose, so you know exactly what a client of your API can rely on.
 | Topic | Behavior |
 | --- | --- |
 | Errors | Problem details (RFC 9457), `application/problem+json`, described in the OpenAPI document |
-| `ETag` | A strong tag on each `200` answer to `GET` and `HEAD`, where `If-None-Match` answers `304`, and on a `201`, a `PUT` or a `PATCH` that shows the resource |
+| `ETag` | A strong tag on each `200` answer to `GET` and `HEAD`, where `If-None-Match` answers `304`, on a `201`, a `PUT` or a `PATCH` that shows the resource, and on a `200` to a `POST` that [names its version](#a-version-of-your-own) |
 | `If-Match` | On a write, a tag that no longer matches answers `412`, see [below](#concurrent-changes-with-if-match) |
 | Compression | `gzip` for a JSON or text body of 1 KB or more, when the client accepts it |
 | `Cache-Control` | `no-cache`; `private, no-cache` with a token or a session cookie; `no-store` on `401` and on an answer that sets a cookie |
