@@ -201,7 +201,7 @@ and `title`:
 ```php
 $app->problems([
     OrderNotFound::class => 404,
-    OrderConfirmed::class => new Problem(409, 'https://example.com/problems/order-confirmed', 'Order confirmed'),
+    OrderClosed::class => new Problem(409, 'https://example.com/problems/order-closed', 'The order is closed'),
 ]);
 ```
 

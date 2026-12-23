@@ -67,8 +67,8 @@ A write without `If-Match` is not checked. To refuse it, ask for the header on t
 `Precondition`:
 
 ```php
-Route::put('/orders/{id:uuid}', [OrderController::class, 'update'])
-    ->summary('Replace the lines of an open order')
+Route::post('/orders/{id:uuid}/pay', [OrderController::class, 'pay'])
+    ->summary('Pay an order')
     ->requirePrecondition();
 ```
 
@@ -84,10 +84,10 @@ checks it on the row that it holds, in the [rule of a change](./tables#business-
 return OrderResponse::of($order)->etag($order->version);
 
 // in the service, where $check is $condition->version(...)
-$this->table->change($id, static function (Order $order) use ($lines, $check): array {
+$this->table->change($id, static function (Order $order) use ($check): array {
     $check($order->version);
 
-    return $order->withLines($lines);
+    return $order->pay();
 });
 ```
 
