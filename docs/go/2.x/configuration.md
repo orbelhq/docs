@@ -85,19 +85,15 @@ handler := NewHandler(NewService(app.Storage(), env.Get("MAIL_SENDER", "api@exam
 
 ## Changing the configuration in code
 
-`orbel.LoadConfig` gives the settings as an `orbel.Config`, which `cmd/api/main.go` hands to `orbel.New`. Two fields
-have no key, because they are values of your program: `Logger`, see [Logging](./logging#using-another-handler), and
-`RateCounter`, see [Rate limiting](./rate-limiting#several-servers). Set them between the two calls:
+`cmd/api/main.go` starts the API with `orbel.Serve`, which reads `.env` and the environment. Two fields of the
+configuration have no key, because they are values of your program: `Logger`, see [Logging](./logging#using-another-handler),
+and `RateCounter`, see [Rate limiting](./rate-limiting#several-servers). Set them in a function that `orbel.Serve` calls
+before it builds the API:
 
 ```go
-cfg, err := orbel.LoadConfig(".env")
-if err != nil {
-	return nil, err
-}
-
-cfg.Logger = slog.New(slog.NewJSONHandler(os.Stderr, nil))
-
-return orbel.New(cfg, bootstrap.API)
+err := orbel.Serve(bootstrap.API, func(cfg *orbel.Config) {
+	cfg.Logger = slog.New(slog.NewJSONHandler(os.Stderr, nil))
+})
 ```
 
 > [!NOTE]

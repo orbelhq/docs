@@ -88,8 +88,8 @@ error or in a path.
 
 ## Using another handler
 
-Set the `Logger` of the configuration in `cmd/api/main.go`, before `orbel.New`, with any `slog.Handler`. Its records
-carry the `request_id` too:
+Set the `Logger` of the configuration in [`cmd/api/main.go`](./configuration#changing-the-configuration-in-code), with any
+`slog.Handler`. Its records carry the `request_id` too:
 
 ```go
 cfg.Logger = slog.New(slog.NewJSONHandler(os.Stderr, nil))

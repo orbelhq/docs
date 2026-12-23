@@ -136,6 +136,6 @@ and every request shares them, so they never keep the data of a request. `orbel 
 field of its handler, of its service or of its use case. Everything a request needs reaches your code through its
 arguments, starting with the context.
 
-`app.Run` serves until the program gets an interrupt or a `SIGTERM`. It then lets the requests in flight finish, for
+`orbel.Serve` runs the API until the program gets an interrupt or a `SIGTERM`. It then lets the requests in flight finish, for
 `SHUTDOWN_TIMEOUT` seconds at most, and closes the database. Every hour, a running API deletes the expired entries of
 its cache and the expired idempotency keys.
