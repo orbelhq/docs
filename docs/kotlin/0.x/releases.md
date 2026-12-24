@@ -2,7 +2,7 @@
 
 ## Versioning scheme
 
-Orbel for Kotlin is an alpha: its first version is `0.1.0-alpha.1`. Its API may still change, and it is not ready for
+Orbel for Kotlin is an alpha: its last version is `0.1.0-alpha.2`. Its API may still change, and it is not ready for
 production. Use it to try Orbel, and tell us what you miss.
 
 The core (`com.orbelhq:orbel`, on Maven Central) and the skeleton
@@ -38,7 +38,7 @@ The version of Orbel is one line of `build.gradle.kts`. Change it, then run `orb
 
 ```kotlin
 plugins {
-    id("com.orbelhq.orbel") version "0.1.0-alpha.1"
+    id("com.orbelhq.orbel") version "0.1.0-alpha.2"
 }
 ```
 

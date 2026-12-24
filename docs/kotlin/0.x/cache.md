@@ -42,7 +42,7 @@ The cache has a method for each other need:
 | --- | --- |
 | `get<Total>(key)` | Reads a value, `null` when there is none |
 | `set(key, value, 5.minutes)` | Keeps a value for a time |
-| `delete(key)` | Removes a value, and tells whether its file was there, even when its time was over |
+| `delete(key)` | Removes a value, and tells whether it was there, its time not over |
 
 ### Values used once
 
@@ -53,15 +53,11 @@ such as a code sent by email. Keep it under the email and the code:
 app.cache.set("codes.$email.$code", true, 5.minutes)
 ```
 
-To check a code, read it first, then delete it:
+To check a code, delete it. A code that is wrong, already used or too old gives `false`:
 
 ```kotlin
-val key = "codes.$email.$code"
-val isRight = app.cache.get<Boolean>(key) != null && app.cache.delete(key)
+val isRight = app.cache.delete("codes.$email.$code")
 ```
-
-> [!WARNING]
-> `delete` alone would accept a code whose time is over, until the server removes its file. `get` checks the time.
 
 ## Caching in the client
 
