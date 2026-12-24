@@ -69,11 +69,11 @@ A boolean is `true` or `false`, and an integer is written with digits only. Any 
 ## Reading a setting
 
 Your code may have settings of its own, such as the address that sends the mails. Add the key to `.env` and to
-`.env.example`, then read it from `process.env` in the routes of the domain that needs it, and give the value to a
-constructor:
+`.env.example`, then read it from the variables of the configuration, in the routes of the domain that needs it or in
+the [module](./layers#the-module) of a domain in layers, and give the value to a constructor:
 
 ```ts
-const sender = process.env['MAIL_SENDER'] ?? 'api@example.com';
+const sender = app.config.variables['MAIL_SENDER'] ?? 'api@example.com';
 const users = new UserController(new UserService(app.storage, sender));
 ```
 
@@ -81,8 +81,13 @@ A variable is always a text. For a number, or a value that must be there, check 
 start:
 
 ```ts
-const mail = z.object({ MAIL_SENDER: z.email(), MAIL_PORT: z.coerce.number().int() }).parse(process.env);
+const mail = z
+  .object({ MAIL_SENDER: z.email(), MAIL_PORT: z.coerce.number().int() })
+  .parse(app.config.variables);
 ```
+
+A [test](./testing) gives its own variables, `testClient(api, { variables: { MAIL_SENDER: 'ada@example.com' } })`, and
+has none otherwise.
 
 > [!NOTE]
 > Node.js reads the `.env` file itself, before your code runs: the commands of the project start it with

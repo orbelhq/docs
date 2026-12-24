@@ -114,14 +114,13 @@ exception or in a path.
 
 ## Using another logger
 
-Put any PSR-3 logger in the container in `bootstrap/app.php`, and Orbel writes to it too:
+Set any PSR-3 logger among the [services](./configuration#choosing-a-service) in `bootstrap/app.php`, and Orbel writes
+to it too:
 
 ```php
-return static function (Application $app): Application {
-    $app->container->instance(LoggerInterface::class, new JsonLogger());
-
-    return $app->throttle(requests: 60, seconds: 60);
-};
+return static fn(Application $app): Application => $app
+    ->services([LoggerInterface::class => JsonLogger::class])
+    ->throttle(requests: 60, seconds: 60);
 ```
 
 `JsonLogger` stands for a class of your project, in `bootstrap/`. The lines of Orbel give it the exception in `exception`, and the id of the request in `request_id`. To add

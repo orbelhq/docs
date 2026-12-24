@@ -103,7 +103,7 @@ final readonly class DeactivateUserCommand implements Command
     #[Override]
     public function run(Arguments $arguments, Output $output): int
     {
-        $service = Application::open($this->basePath)->container->make(UserService::class);
+        $service = Application::open($this->basePath)->service(UserService::class);
         $user = $service->deactivate((int) $arguments->first());
         $output->result($arguments, ['id' => $user->id], sprintf('User %d is deactivated.', $user->id));
 

@@ -85,6 +85,35 @@ final readonly class Mailer
 | `int($name, $default)` | An integer |
 | `path($name, $default)` | The absolute path of a file or a folder; a relative one starts at the project |
 
+## Choosing a service
+
+The container gives each constructor what its types name, and builds a class by itself. An interface has no code to
+build: say in [`bootstrap/app.php`](./structure#the-bootstrap-directory), or in the [module](./layers#the-module) of a
+domain in layers, which class answers it.
+
+```php
+return static fn(Application $app): Application => $app->services([
+    SessionStore::class => DatabaseSessions::class,
+    LoggerInterface::class => new JsonLogger(),
+    PaymentGateway::class => static fn(Env $env): PaymentGateway => new HttpPayments($env->get('PAYMENTS_URL')),
+]);
+```
+
+| Value | When |
+| --- | --- |
+| A class | The container can build it from the types of its constructor |
+| A function | It needs a setting. The function receives the services that its parameters name, and runs once, at the first use |
+| An object | It is ready, such as the double of a [test](./testing) |
+
+Set a service before anything uses it: `services` refuses to replace one in use, whose old object would stay in the
+others. So a `Counter` goes before `throttle`.
+
+A class never asks the container for a service: its constructor names it. A [command](./command-line) and a test, which
+start from the application, read one with `$app->service(UserService::class)`.
+
+> [!NOTE]
+> Before 3.5, the same was written with `$app->container`, which is deprecated: 4.0 makes it internal.
+
 ## Debug mode
 
 `APP_DEBUG` decides how much an unexpected error tells the client. With debug on, the response holds

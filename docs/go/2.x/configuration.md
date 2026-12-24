@@ -69,12 +69,12 @@ A value that is neither, such as `APP_DEBUG=flase` or `SESSION_LIFETIME=2h`, sto
 ## Reading a setting
 
 Your code may have settings of its own, such as the address that sends the mails. Add the key to `.env` and to
-`.env.example`, then read it with the package `github.com/orbelhq/go-framework/v2/config`, in the `Routes` of the domain
-that needs it, and give the value to a constructor:
+`.env.example`, then read it from the variables of the configuration, in the `Routes` of the domain that needs it or in
+the [module](./layers#the-module) of a domain in layers, and give the value to a constructor:
 
 ```go
-env, _ := config.Load(".env") // the start of the API has read this file already, without an error
-handler := NewHandler(NewService(app.Storage(), env.Get("MAIL_SENDER", "api@example.com")))
+sender := app.Config().Variables.Get("MAIL_SENDER", "api@example.com")
+handler := NewHandler(NewService(app.Storage(), sender))
 ```
 
 | Method | Gives |
@@ -82,6 +82,9 @@ handler := NewHandler(NewService(app.Storage(), env.Get("MAIL_SENDER", "api@exam
 | `Get(name, fallback)` | The text |
 | `Bool(name, fallback)` | A boolean, or an error |
 | `Int(name, fallback)` | An integer, or an error |
+
+A [test](./testing) sets a variable with `t.Setenv`. The variables may hold secrets, so the text of a `Config` in a log
+never shows them.
 
 ## Changing the configuration in code
 

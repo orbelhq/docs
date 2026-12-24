@@ -203,17 +203,13 @@ CREATE INDEX sessions_expires_at ON sessions (expires_at);
 Then give the application its store, `DatabaseSessions`, in `bootstrap/app.php`:
 
 ```php
-use Orbel\Database\Database;
 use Orbel\Foundation\Application;
 use Orbel\Session\DatabaseSessions;
 use Orbel\Session\SessionStore;
 
-return static function (Application $app): Application {
-    $database = $app->container->make(Database::class);
-    $app->container->instance(SessionStore::class, new DatabaseSessions($database));
-
-    return $app->throttle(requests: 60, seconds: 60);
-};
+return static fn(Application $app): Application => $app
+    ->services([SessionStore::class => DatabaseSessions::class])
+    ->throttle(requests: 60, seconds: 60);
 ```
 
 An expired session opens nothing, and a worker [deletes its row](./cache#deleting-the-expired-entries). For another store, write a class that implements
