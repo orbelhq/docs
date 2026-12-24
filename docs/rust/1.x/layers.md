@@ -222,6 +222,30 @@ impl From<OrderError> for Problem {
 A domain in layers reaches another one behind a port of its own. The adapter, in `infrastructure`, calls the service of
 the other domain, which `module.rs` gives it. This one is a convention, which `orbel check` does not hold.
 
+When another domain calls this one, `service.rs` stands beside `module.rs`, with the use cases that the others may call.
+It builds the adapters, so that nobody else has to: `orbel check` refuses the `infrastructure` of another domain.
+
+```rust
+/// What another domain may ask of the orders.
+#[derive(Clone)]
+pub(crate) struct OrderService {
+    orders: SqlOrders,
+}
+
+impl OrderService {
+    pub(crate) fn new(storage: &Storage) -> Self {
+        Self { orders: SqlOrders::new(storage) }
+    }
+
+    pub(crate) async fn find(&self, id: &str) -> Result<Order, OrderError> {
+        show_order(&self.orders, id).await
+    }
+}
+```
+
+`src/orders.rs` exports it, and the other domain holds it as it holds the service of a flat domain:
+`OrderService::new(app.storage())`.
+
 ## Testing the rules
 
 The rules need neither a request nor a database, so their tests sit beside them, in the file of the model:

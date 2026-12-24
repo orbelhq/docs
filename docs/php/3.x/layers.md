@@ -244,6 +244,25 @@ return static fn(Application $app): Application => OrderModule::register($app)
 A domain in layers reaches another one behind a port of its own. The adapter, in `Infrastructure`, calls the service of
 the other domain, and the map of `phpstan.neon.dist` allows it, `App\Orders: [App\Products]`.
 
+When another domain calls this one, `OrderService` stands beside `OrderModule`, with the use cases that the others may
+call. No other domain reads the layers of this one:
+
+```php
+namespace App\Orders;
+
+final readonly class OrderService
+{
+    public function __construct(private ShowOrder $showOrder) {}
+
+    public function find(string $id): Order
+    {
+        return ($this->showOrder)($id);
+    }
+}
+```
+
+The other domain names `OrderService` in the constructor of its service or of its adapter, and the container builds it.
+
 ## Testing the rules
 
 The rules need neither a request nor a database, so their tests are plain PHPUnit, in `tests/Unit`:

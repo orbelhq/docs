@@ -209,6 +209,26 @@ const v1 = [usersRoutes, ordersModule];
 A domain in layers reaches another one behind a port of its own. The adapter, in `infrastructure`, calls the service of
 the other domain, which `module.ts` gives it. This one is a convention, which `orbel check` does not hold.
 
+When another domain calls this one, `service.ts` stands beside `module.ts`, with the use cases that the others may call.
+It builds the adapters, so that nobody else has to: `orbel check` refuses the `infrastructure` of another domain.
+
+```ts
+/** What another domain may ask of the orders. */
+export class OrderService {
+  readonly #show: ShowOrder;
+
+  constructor(storage: Storage) {
+    this.#show = new ShowOrder(new SqlOrders(storage));
+  }
+
+  find(id: string): Promise<Order> {
+    return this.#show.run(id);
+  }
+}
+```
+
+The other domain receives it as it receives the service of a flat domain: `new OrderService(app.storage)`.
+
 ## Testing the rules
 
 The rules need neither a request nor a database, so their tests build an order and call it, in `tests/unit`:
