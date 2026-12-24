@@ -25,6 +25,7 @@ const framed = computed(() => frontmatter.value.layout === 'page')
           <a :href="withBase(`/go/${latest('go')}/installation`)">Go guide</a>
           <a :href="withBase(`/rust/${latest('rust')}/installation`)">Rust guide</a>
           <a :href="withBase(`/node/${latest('node')}/installation`)">Node.js guide</a>
+          <a :href="withBase(`/kotlin/${latest('kotlin')}/installation`)">Kotlin guide</a>
           <a :href="withBase('/llms.txt')">llms.txt</a>
         </div>
         <div>
@@ -40,6 +41,7 @@ const framed = computed(() => frontmatter.value.layout === 'page')
           <a :href="`https://github.com/orbelhq/go-framework/blob/${latest('go')}/CHANGELOG.md`">Go changelog</a>
           <a :href="`https://github.com/orbelhq/rust-framework/blob/${latest('rust')}/CHANGELOG.md`">Rust changelog</a>
           <a :href="`https://github.com/orbelhq/node-framework/blob/${latest('node')}/CHANGELOG.md`">Node.js changelog</a>
+          <a :href="`https://github.com/orbelhq/kotlin-framework/blob/${latest('kotlin')}/CHANGELOG.md`">Kotlin changelog</a>
         </div>
         <div>
           <h4>Community</h4>
@@ -48,7 +50,7 @@ const framed = computed(() => frontmatter.value.layout === 'page')
           <a href="https://github.com/orbelhq/.github/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
         </div>
       </div>
-      <div class="legal"><span>© 2026 Orbel</span><span>PHP {{ latest('php') }} · Go {{ latest('go') }} · Rust {{ latest('rust') }} · Node.js {{ latest('node') }}</span></div>
+      <div class="legal"><span>© 2026 Orbel</span><span>PHP {{ latest('php') }} · Go {{ latest('go') }} · Rust {{ latest('rust') }} · Node.js {{ latest('node') }} · Kotlin {{ latest('kotlin') }}</span></div>
     </footer>
   </div>
 </template>
