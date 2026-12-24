@@ -13,7 +13,7 @@ A controller is a class that holds its service. Each method answers an endpoint:
 ```ts
 import type { ById, Context } from '@orbel/framework';
 
-import type { UserService } from './service.ts';
+import type { UserService } from './user.service.ts';
 import type { User } from './user.ts';
 
 /** Answers the routes of the users. An unknown id answers 404 by itself. */

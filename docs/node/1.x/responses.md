@@ -13,7 +13,7 @@ breaking the clients, and a stored field that it does not declare is never sent.
 
 ### Writing responses
 
-A response is a Zod schema, in the `response.ts` of its domain:
+A response is a Zod schema, in a file of its domain, such as `user.response.ts`:
 
 ```ts
 import { z } from 'zod';

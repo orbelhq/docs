@@ -31,7 +31,7 @@ orbel version new
 that changes, write what differs beside the first version. Here, version 2 says `status` in place of `active`:
 
 ```ts
-// src/users/response.ts
+// src/users/user.response.ts
 
 /** The JSON of a user in version 2, which says `status` in place of `active`. */
 export const UserResponseV2 = z.object({
@@ -52,7 +52,7 @@ export function shownV2({ active, ...user }: User): UserResponseV2 {
 The controller answers it with a method of its own:
 
 ```ts
-// src/users/controller.ts
+// src/users/user.controller.ts
 
 /** Shows a user in version 2. */
 readonly showV2 = async ({ params }: Context<{ params: ById }>): Promise<UserResponseV2> =>
@@ -62,7 +62,7 @@ readonly showV2 = async ({ params }: Context<{ params: ById }>): Promise<UserRes
 And the routes of the domain have a second function:
 
 ```ts
-// src/users/routes.ts
+// src/users/user.routes.ts
 
 /** The routes of the users in version 2. */
 export function usersRoutesV2(app: App): RouteList {

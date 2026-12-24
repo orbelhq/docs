@@ -98,7 +98,7 @@ service of a domain. This one, `src/deactivate.ts`, deactivates a user:
 import { type App, loadConfig } from '@orbel/framework';
 
 import { api } from '../bootstrap/routes.ts';
-import { UserService } from './users/service.ts';
+import { UserService } from './users/user.service.ts';
 
 /** Deactivates a user, then closes the database. */
 export async function deactivate(app: App, id: number): Promise<void> {

@@ -13,10 +13,10 @@ A route is a value. The routes of a domain are a list, which a function named af
 ```ts
 import { type App, pageOf, route, type RouteList } from '@orbel/framework';
 
-import { UserController } from './controller.ts';
-import { CreateUserParams, ListUsersParams } from './params.ts';
-import { UserResponse } from './response.ts';
-import { UserService } from './service.ts';
+import { UserController } from './user.controller.ts';
+import { CreateUserParams, ListUsersParams } from './user.params.ts';
+import { UserResponse } from './user.response.ts';
+import { UserService } from './user.service.ts';
 
 /** The routes of the users: `bootstrap/routes.ts` lists them in a version. */
 export function usersRoutes(app: App): RouteList {

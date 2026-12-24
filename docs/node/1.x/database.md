@@ -181,7 +181,7 @@ domain, which creates its rows through the service:
 ```ts
 import type { Seeder } from '@orbel/framework/data';
 
-import { UserService } from '../../src/users/service.ts';
+import { UserService } from '../../src/users/user.service.ts';
 
 /** Adds 20 fake users. */
 export async function seedUsers(seeder: Seeder): Promise<void> {

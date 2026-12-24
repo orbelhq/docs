@@ -12,7 +12,7 @@ the contract is written once.
 
 ### Writing the params
 
-The inputs of a domain are in its `params.ts`, a schema per route and its type of the same name:
+The inputs of a domain are in one file, such as `user.params.ts`, a schema per route and its type of the same name:
 
 ```ts
 import { z } from 'zod';
