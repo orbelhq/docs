@@ -113,7 +113,7 @@ export function reserved(product: Product, quantity: number): Pick<Product, 'sto
 A rule with an argument is called in a function:
 
 ```ts
-// src/products/service.ts
+// src/products/product.service.ts
 
 /** Takes a quantity of the product out of its stock, in one step. */
 reserve(id: number, quantity: number): Promise<Product> {
@@ -171,7 +171,7 @@ To show the users of a whole page of orders, read them all at once with `findMan
 table belongs to the users, so their service has a method that calls it:
 
 ```ts
-// src/users/service.ts
+// src/users/user.service.ts
 
 /** The users of these ids, by id. */
 findMany(ids: readonly number[]): Promise<ReadonlyMap<number, User>> {

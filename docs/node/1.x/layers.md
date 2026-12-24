@@ -19,7 +19,7 @@ src/orders/
 ├── application/            the use cases, one class each
 ├── infrastructure/         the adapters of the ports: SQL, the clients of other APIs
 ├── http/                   the routes, the controller, the params and the responses
-└── module.ts               ties them together
+└── order.module.ts         ties them together
 ```
 
 `orbel check` holds each folder to its role:
@@ -179,7 +179,7 @@ export const OrderResponse = versioned(shown, (order) => order.version);
 
 ## The module
 
-`module.ts` binds each port to its adapter, says how each error of the domain is answered, and gives the routes:
+`order.module.ts` binds each port to its adapter, says how each error of the domain is answered, and gives the routes:
 
 ```ts
 /** The orders: gives the errors of the domain a status, binds its port to its adapter, and declares its routes. */
@@ -207,10 +207,11 @@ const v1 = [usersRoutes, ordersModule];
 ## Calling another domain
 
 A domain in layers reaches another one behind a port of its own. The adapter, in `infrastructure`, calls the service of
-the other domain, which `module.ts` gives it. This one is a convention, which `orbel check` does not hold.
+the other domain, which `order.module.ts` gives it. This one is a convention, which `orbel check` does not hold.
 
-When another domain calls this one, `service.ts` stands beside `module.ts`, with the use cases that the others may call.
-It builds the adapters, so that nobody else has to: `orbel check` refuses the `infrastructure` of another domain.
+When another domain calls this one, `order.service.ts` stands beside `order.module.ts`, with the use cases that the
+others may call. It builds the adapters, so that nobody else has to: `orbel check` refuses the `infrastructure` of
+another domain.
 
 ```ts
 /** What another domain may ask of the orders. */

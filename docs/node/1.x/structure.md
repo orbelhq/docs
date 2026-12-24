@@ -59,20 +59,23 @@ export function api(config: Config): App {
 ## The `src` directory
 
 The `src` directory holds one folder per business domain, such as `src/users`. A folder is plural, and the name of a
-file is its role:
+file is the model, then its role:
 
 ```text
 src/users/
-├── routes.ts       the list of its endpoints
-├── controller.ts   what answers each endpoint
-├── params.ts       what a client sends, a schema per route
-├── response.ts     the JSON of a user, the public contract
-├── service.ts      the use cases, on the table of the users
-└── user.ts         the model: what is stored, and its business rules
+├── user.routes.ts       the list of its endpoints
+├── user.controller.ts   what answers each endpoint
+├── user.params.ts       what a client sends, a schema per route
+├── user.response.ts     the JSON of a user, the public contract
+├── user.service.ts      the use cases, on the table of the users
+└── user.ts              the model: what is stored, and its business rules
 ```
 
 `orbel make resource` and `orbel make api` write these files. A domain may add a file of its own beside them, such as
 the client of another API, `src/orders/payments.ts`.
+
+A project that names these files by their role alone, `service.ts`, as versions 1.0 and 1.1 wrote them, changes nothing:
+`orbel check` holds both names to the same rules.
 
 ### The role of each file
 
@@ -84,11 +87,11 @@ read, tested and called without either.
 
 | File | Holds | Never uses |
 | --- | --- | --- |
-| `routes.ts` | `usersRoutes`, the list of its endpoints | SQL |
-| `controller.ts` | `UserController`, what answers each endpoint | SQL |
-| `params.ts` | The input, with its rules | HTTP, the storage, any other role |
-| `response.ts` | `UserResponse`, the public JSON | The storage, the service |
-| `service.ts` | `UserService`, the use cases | HTTP, the response |
+| `user.routes.ts` | `usersRoutes`, the list of its endpoints | SQL |
+| `user.controller.ts` | `UserController`, what answers each endpoint | SQL |
+| `user.params.ts` | The input, with its rules | HTTP, the storage, any other role |
+| `user.response.ts` | `UserResponse`, the public JSON | The storage, the service |
+| `user.service.ts` | `UserService`, the use cases | HTTP, the response |
 | `user.ts` | What is stored, and its business rules | HTTP, the storage, any other role |
 
 The same names run through the whole project:
@@ -97,6 +100,7 @@ The same names run through the whole project:
 | --- | --- | --- |
 | Folder | Plural, kebab-case | `src/users`, `src/order-lines` |
 | Model | Singular | `User` |
+| File | Model + role, kebab-case | `user.service.ts`, `order-line.controller.ts` |
 | Service, controller, response | Model + role | `UserService`, `UserController`, `UserResponse` |
 | Routes | Folder + `Routes` | `usersRoutes` |
 | Params | Verb + model + `Params` | `CreateUserParams`, `ListUsersParams` |
@@ -136,7 +140,7 @@ const orders = new OrderController(new OrderService(app.storage, new ProductServ
 
 Node.js removes the types and runs the rest. So a project uses only the TypeScript that has nothing to generate: the
 compiler refuses an `enum`, a `namespace` and a parameter property. An import names its file with its extension,
-`./service.ts`, and a type is imported with `import type`.
+`./user.service.ts`, and a type is imported with `import type`.
 
 A schema and its type have the same name. Zod checks the values, and TypeScript reads the type:
 

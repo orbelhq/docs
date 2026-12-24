@@ -20,11 +20,11 @@ The first command writes the folder `src/products`, with one file per role:
 
 | File | Role |
 | --- | --- |
-| `routes.ts` | The list of the endpoints |
-| `controller.ts` | What answers each endpoint |
-| `params.ts` | What a client sends, with its rules |
-| `response.ts` | The JSON of a product: the public contract of the API |
-| `service.ts` | The use cases: list, find, create, update, delete |
+| `product.routes.ts` | The list of the endpoints |
+| `product.controller.ts` | What answers each endpoint |
+| `product.params.ts` | What a client sends, with its rules |
+| `product.response.ts` | The JSON of a product: the public contract of the API |
+| `product.service.ts` | The use cases: list, find, create, update, delete |
 | `product.ts` | The model: what is stored |
 
 It also writes the migration of the table, `database/migrations/0001_create_products.sql`, which `orbel migrate`
@@ -108,7 +108,7 @@ export function published(product: Product): Pick<Product, 'published'> {
 The service applies the rule to the stored row, in one step:
 
 ```ts
-// src/products/service.ts
+// src/products/product.service.ts
 
 /** Publishes a product. */
 publish(id: number): Promise<Product> {
@@ -119,13 +119,13 @@ publish(id: number): Promise<Product> {
 The controller answers the product:
 
 ```ts
-// src/products/controller.ts
+// src/products/product.controller.ts
 
 /** Publishes a product, once: the second time answers 409. */
 readonly publish = ({ params }: Context<{ params: ById }>): Promise<Product> => this.#service.publish(params.id);
 ```
 
-And the route joins the list of `src/products/routes.ts`:
+And the route joins the list of `src/products/product.routes.ts`:
 
 ```ts
 route
