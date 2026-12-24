@@ -38,7 +38,6 @@ pub fn api(config: Config) -> App {
     app(config)
         .version(1, users::routes)
         .version(1, products::routes)
-        .seeds(seeds::users)
 }
 ```
 
@@ -52,7 +51,7 @@ in `src/bootstrap/app.rs`:
 | `.deprecate(1, since, sunset)` | `routes.rs` | Announces the end of a version |
 | `.deprecation_link(1, "https://...")` | `routes.rs` | Links the page that explains it |
 | `.routes(webhooks::routes)` | `routes.rs` | Serves routes outside every version, such as the webhook of a provider |
-| `.seeds(seeds::users)` | `routes.rs` | Adds a [seed](./database#seeding) that `orbel db seed` runs, in order |
+| `.seeds(seeds::users)` | `app.rs` | Adds a [seed](./database#seeding) that `orbel db seed` runs, in order |
 | `.layer(...)` | `app.rs` | Runs a [middleware](./middleware) around every route |
 | `.session_store(...)` | `app.rs` | Keeps the [sessions](./sessions#several-servers) in a store that several servers share |
 

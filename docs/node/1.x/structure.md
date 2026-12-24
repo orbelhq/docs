@@ -14,7 +14,7 @@ know where a piece of code goes.
 | `src/` | Your domains, a folder each |
 | `src/main.ts`, `src/orbel.ts` | The program of the API, and the command line of the project |
 | `database/migrations/` | The tables, one `.sql` file per change |
-| `database/seeds/` | Fake rows to load in development |
+| `database/seeds/` | [Fake rows](./database#seeding) to load in development, a numbered file per domain |
 | `tests/feature/`, `tests/unit/` | The tests that call the API without a server, a file per domain, and those of the rules of a domain |
 | `.env` | The [configuration](./configuration) of your machine |
 | `storage/` | The SQLite database, the cache and the uploads |
@@ -42,18 +42,16 @@ export function createApp(config: Config): App {
 /** Version 1 of the API, served under /v1: the routes of each domain, that `orbel make resource` adds. */
 const v1: readonly Routes[] = [usersRoutes];
 
-/** The API: the domains of each version, then the seeds. */
+/** The API: the domains of each version. */
 export function api(config: Config): App {
-  return createApp(config)
-    .version(1, ...v1)
-    .seeds(seedUsers);
+  return createApp(config).version(1, ...v1);
 }
 ```
 
 | Path | Holds |
 | --- | --- |
 | `bootstrap/app.ts` | The [middleware](./middleware), the [limit](./rate-limiting) of each client, the driver of the [database](./database) |
-| `bootstrap/routes.ts` | The domains of each [version](./routing#the-routes-file), then the seeds |
+| `bootstrap/routes.ts` | The domains of each [version](./routing#the-routes-file) |
 | `bootstrap/middleware/` | The middleware of your project, when it has some |
 
 ## The `src` directory

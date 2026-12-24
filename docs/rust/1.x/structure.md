@@ -30,31 +30,30 @@ There is no `config/` folder. What changes from one server to another is in `.en
 The module `bootstrap` holds the plumbing of the API. `app.rs` says what every domain shares:
 
 ```rust
-/// What every domain shares: the middlewares, the first one outermost, and the migrations.
+/// What every domain shares: the middlewares, the first one outermost, the migrations and the seeds.
 pub(super) fn app(config: Config) -> App {
     App::new(config)
         // Each client, by its IP address, makes 60 requests a minute at most: 429 with Retry-After beyond.
         .layer(Throttle::new(60, Duration::from_mins(1)))
         .migrations(sqlx::migrate!("src/database/migrations"))
+        .seeds(seeds::users)
 }
 ```
 
 `routes.rs` lists the domains of each version:
 
 ```rust
-/// The API: the domains of each version, served under `/v1`, that `orbel make resource` adds, then the seeds.
+/// The API: the domains of each version, served under `/v1`, that `orbel make resource` adds.
 #[must_use]
 pub fn api(config: Config) -> App {
-    app(config)
-        .version(1, users::routes)
-        .seeds(seeds::users)
+    app(config).version(1, users::routes)
 }
 ```
 
 | Path | Holds |
 | --- | --- |
-| `src/bootstrap/app.rs` | The [middleware](./middleware), the [limit](./rate-limiting) of each client, the migrations of the [database](./database) |
-| `src/bootstrap/routes.rs` | The domains of each [version](./routing#the-routes-file), then the seeds |
+| `src/bootstrap/app.rs` | The [middleware](./middleware), the [limit](./rate-limiting) of each client, the migrations and the [seeds](./database#seeding) of the [database](./database) |
+| `src/bootstrap/routes.rs` | The domains of each [version](./routing#the-routes-file) |
 | `src/bootstrap/<name>.rs` | A [middleware](./middleware) of your project, when it has some |
 
 ## The `src` directory

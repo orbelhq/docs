@@ -171,8 +171,8 @@ opened inside another one joins it.
 
 ## Seeding
 
-Seeds fill the tables with fake rows, for development and demos. Each file of `database/seeds` returns a function that
-receives the `Seeder`, and the services that create the rows:
+Seeds fill the tables with fake rows, for development and demos. Each file of `database/seeds`, such as
+`0001_users.php`, returns a function that receives the `Seeder`, and the services that create the rows:
 
 ```php
 <?php
@@ -193,14 +193,16 @@ return static function (Seeder $seeder, UserService $users): void {
 };
 ```
 
-A seed goes through the service, so its rows keep the rules of the business and of the params. `bootstrap/routes.php` names
-the seeds in the order that they run, and the `db seed` command runs them:
+A seed goes through the service, so its rows keep the rules of the business and of the params.
 
-```php
-return static fn(Application $app): Application => $app
-    ->version(1, UserRoutes::all(), ProductRoutes::all())
-    ->seeds('users', 'products');
+The next command writes a seed that you complete, here `0002_products.php`:
+
+```bash
+orbel make seed products
 ```
+
+The `db seed` command runs every file of the folder in the order of the numbers, so a seed comes after those whose rows
+it needs:
 
 ```bash
 orbel db seed
@@ -212,4 +214,20 @@ number of the row, from 1.
 
 > [!NOTE]
 > `orbel db seed` adds its rows on each run. When one is refused, such as an email already taken, none is stored: run it
-> on a database that `orbel migrate` just created.
+> after `orbel db reset`.
+
+> [!NOTE]
+> A project that names its seeds with `$app->seeds('users')`, as before 3.5, still runs only those. Remove the call to run
+> every file.
+
+### Starting again
+
+`orbel db reset` erases every table, then applies the migrations again. The seeds then fill an empty database:
+
+```bash
+orbel db reset
+orbel db seed
+```
+
+It runs only when `APP_ENV` is `local`, `development` or `testing`. Without `APP_ENV`, the environment is `production`: it
+refuses, and nothing is erased.

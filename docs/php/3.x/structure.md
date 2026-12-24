@@ -13,7 +13,7 @@ agents always know where a piece of code goes.
 | `bootstrap/` | What [every domain shares](#the-bootstrap-directory), and the list of the domains |
 | `src/` | Your domains, in the `App\` namespace, one folder each |
 | `database/migrations/` | The tables, one `.sql` file per change |
-| `database/seeds/` | Fake rows to load in development |
+| `database/seeds/` | [Fake rows](./database#seeding) to load in development, a numbered file per table |
 | `tests/Feature/`, `tests/Unit/` | The tests that call the API without a server, one file per domain, and those of the rules of a domain |
 | `.env` | The [configuration](./configuration) of your machine |
 | `public/index.php` | The HTTP entry point |
@@ -51,7 +51,7 @@ return static fn(Application $app): Application => $app
 | Path | Holds |
 | --- | --- |
 | `bootstrap/app.php` | The [middleware](./middleware), the [limit](./rate-limiting) of each client, the answers to [your own errors](./responses#naming-a-problem), the [checks](./responses#health) of `GET /ready` |
-| `bootstrap/routes.php` | The domains of each [version](./routing#the-routes-file), then the seeds |
+| `bootstrap/routes.php` | The domains of each [version](./routing#the-routes-file) |
 | `bootstrap/Middleware/` | The middleware of your project, when it has some |
 | `bootstrap/Console/` | The [commands](./command-line#writing-commands) of your project, when it has some |
 

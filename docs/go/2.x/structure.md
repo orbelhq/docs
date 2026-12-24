@@ -29,10 +29,11 @@ There is no `config/` folder. What changes from one server to another is in `.en
 The `bootstrap` package holds the plumbing of the API. `app.go` says what every domain shares:
 
 ```go
-// API declares the API: the middlewares, the first one outermost, then the routes.
+// API declares the API: the middlewares, the first one outermost, the seeds, then the routes.
 func API(app *orbel.App) {
 	// Each client, by IP address, makes 60 requests a minute at most: 429 with Retry-After beyond.
 	app.Use(app.Throttle(60, time.Minute))
+	app.Seeds(seeds.Users)
 	routes(app)
 }
 ```
@@ -40,17 +41,16 @@ func API(app *orbel.App) {
 `routes.go` lists the domains of each version:
 
 ```go
-// routes lists the domains of each version, served under /v1, that orbel make resource adds, then the seeds.
+// routes lists the domains of each version, served under /v1, that orbel make resource adds.
 func routes(app *orbel.App) {
 	app.Version(1, users.Routes(app))
-	app.Seeds(seeds.Users)
 }
 ```
 
 | Path | Holds |
 | --- | --- |
-| `bootstrap/app.go` | The [middleware](./middleware), the [limit](./rate-limiting) of each client, the driver of the [database](./database) |
-| `bootstrap/routes.go` | The domains of each [version](./routing#the-routes-file), then the seeds |
+| `bootstrap/app.go` | The [middleware](./middleware), the [limit](./rate-limiting) of each client, the driver of the [database](./database), the [seeds](./database#seeding) |
+| `bootstrap/routes.go` | The domains of each [version](./routing#the-routes-file) |
 | `bootstrap/middleware/` | The middleware of your project, when it has some |
 
 ## The `internal` directory

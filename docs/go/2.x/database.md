@@ -207,12 +207,19 @@ func Users(ctx context.Context, seeder *store.Seeder) error {
 }
 ```
 
-A seed goes through the service, so its rows keep the rules of the business. `bootstrap/routes.go` names the seeds in
-the order that they run, and the `db seed` command runs them:
+A seed goes through the service, so its rows keep the rules of the business.
+
+The next command writes a seed that you complete, and adds it to `app.Seeds` in `bootstrap/app.go`:
+
+```bash
+orbel make seed products
+```
 
 ```go
 app.Seeds(seeds.Users, seeds.Products)
 ```
+
+The `db seed` command runs them in that order, so a seed comes after those whose rows it needs:
 
 ```bash
 orbel db seed
@@ -224,4 +231,16 @@ number of the row, from 1.
 
 > [!NOTE]
 > `orbel db seed` adds its rows on each run. When one is refused, such as an email already taken, none is stored: run it
-> on a database that `orbel migrate` just created.
+> after `orbel db reset`.
+
+### Starting again
+
+`orbel db reset` erases every table, then applies the migrations again. The seeds then fill an empty database:
+
+```bash
+orbel db reset
+orbel db seed
+```
+
+It runs only when `APP_ENV` is `local`, `development` or `testing`. Without `APP_ENV`, the environment is `production`: it
+refuses, and nothing is erased.

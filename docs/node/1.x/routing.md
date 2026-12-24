@@ -43,9 +43,7 @@ export function usersRoutes(app: App): RouteList {
 const v1: readonly Routes[] = [usersRoutes, productsRoutes];
 
 export function api(config: Config): App {
-  return createApp(config)
-    .version(1, ...v1)
-    .seeds(seedUsers, seedProducts);
+  return createApp(config).version(1, ...v1);
 }
 ```
 
@@ -58,7 +56,6 @@ application takes these calls. The ones about the domains go in `bootstrap/route
 | `.version(1, usersRoutes, ...)` | `routes.ts` | Serves the routes of these domains under `/v1`, see [Versioning](./versioning) |
 | `.deprecate(1, { since, sunset, link })` | `routes.ts` | Announces the end of a version, and links the page that explains it |
 | `.routes(webhooksRoutes)` | `routes.ts` | Serves routes outside every version, such as the webhook of a provider |
-| `.seeds(seedUsers)` | `routes.ts` | Names the [seeds](./database#seeding) that `orbel db seed` runs, in order |
 | `.use(...)` | `app.ts` | Runs [middleware](./middleware) around every route |
 | `.sessionStore(...)` | `app.ts` | Keeps the [sessions](./sessions#several-servers) in a store that several servers share |
 
