@@ -72,6 +72,39 @@ PostgreSQL, wins over `DATABASE_TIMEOUT`.
 The database applies this limit itself. When it no longer answers at all, the request ends with its
 [own deadline](./configuration#timeouts).
 
+### Reading a replica
+
+A replica is a copy of the database, that its server keeps up to date. When the reads are too many for one server, send
+some of them there. `DATABASE_READ_URL`, optional, is its address, on a server of the same kind, PostgreSQL or MySQL:
+
+```ini
+DATABASE_READ_URL=postgres://user:password@replica.example.com:5432/name
+```
+
+Nothing goes to the replica by itself: your code chooses, table by table:
+
+```go
+products := store.NewTable[Product](app.Storage())
+reports := store.NewTable[Report](app.Storage().Replica())
+```
+
+`app.Storage().Replica().Connection(ctx)` does the same for a [query](#running-sql-queries).
+
+A replica is late by a moment. Read there what may be a little old, such as a report or an export, and never what the
+client has just written.
+
+- Without `DATABASE_READ_URL`, `Replica()` reads the database itself: the same code runs on your computer.
+- Inside a transaction, it reads in the transaction, and sees its changes.
+- It refuses to write, with or without the setting. SQL that writes inside a `QueryContext`, such as `INSERT ...
+  RETURNING`, is refused by the server of the replica only: not without the setting, nor inside a transaction.
+- While the replica is down, the routes that read it answer `503`. The others go on, and `/ready` stays `200`.
+- It has as many [connections](#connections) of its own as the database, and the same limit on its [slow
+  statements](#slow-statements).
+
+> [!WARNING]
+> The connections to a replica are set to only read. Behind a PgBouncer that shares a connection between transactions,
+> give the replica a database of its own in PgBouncer: the main one would get connections that refuse to write.
+
 ## Migrations
 
 A migration is a plain SQL file of `database/migrations`. The files are applied in the order of their names:

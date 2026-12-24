@@ -31,6 +31,7 @@ Orbel reads the following keys:
 | `APP_ENV`, `APP_DEBUG` | [Debug mode](#debug-mode) | `production`, `false` |
 | `APP_HOSTS` | The [hosts](./http#host-and-production) that the API answers, separated by commas | any host; only `localhost` in debug |
 | `DATABASE_URL` | The address of the [database](./database) | `sqlite:storage/database.sqlite` |
+| `DATABASE_READ_URL` | The address of a [replica](./database#reading-a-replica) that your code may read | None |
 | `DATABASE_TIMEOUT` | How long a [statement of a request](./database#limiting-the-time-of-a-statement) may run, in seconds, `0` for no limit | `30` |
 | `CACHE_PATH` | The folder of the [cache](./cache), which holds the sessions too | `storage/cache` |
 | `UPLOAD_PATH` | The folder of the [files](./uploads) that clients send | `storage/uploads` |

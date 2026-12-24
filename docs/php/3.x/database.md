@@ -31,6 +31,48 @@ DATABASE_URL="postgres://user:password@db.example.com:5432/name?sslmode=verify-f
 
 For MySQL, the option is `?ssl-ca=ca.pem`.
 
+### Reading a replica
+
+A replica is a copy of the database, that its server keeps up to date. When the reads are too many for one server, send
+some of them there. `DATABASE_READ_URL`, optional, is its address, on a server of the same kind, PostgreSQL or MySQL:
+
+```dotenv
+DATABASE_READ_URL=postgres://user:password@replica.example.com:5432/name
+```
+
+Nothing goes to the replica by itself: your code chooses, table by table:
+
+```php
+final readonly class ReportService
+{
+    public function __construct(private Tables $tables) {}
+
+    /**
+     * @return Page<Report>
+     */
+    public function page(PageRequest $page): Page
+    {
+        return $this->tables->replica()->of(Report::class)->paginate($page);
+    }
+}
+```
+
+`$database->replica()->select(...)` does the same for a [query](#running-sql-queries).
+
+A replica is late by a moment. Read there what may be a little old, such as a report or an export, and never what the
+client has just written.
+
+- Without `DATABASE_READ_URL`, `replica()` reads the database itself: the same code runs on your computer.
+- Inside a transaction, it reads in the transaction, and sees its changes.
+- It refuses to write, with or without the setting. SQL that writes inside a `select`, such as `INSERT ... RETURNING`, is
+  refused by the server of the replica only: not without the setting, nor inside a transaction.
+- While the replica is down, the routes that read it answer `503`. The others go on, and `/ready` stays `200`.
+- Each PHP worker opens at most one connection to the replica, and `DATABASE_TIMEOUT` limits its statements too.
+
+> [!WARNING]
+> The connections to a replica are set to only read. Behind a PgBouncer that shares a connection between transactions,
+> give the replica a database of its own in PgBouncer: the main one would get connections that refuse to write.
+
 ## Migrations
 
 A migration is a plain SQL file of `database/migrations`. The files are applied in the order of their names:
