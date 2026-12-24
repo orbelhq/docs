@@ -51,6 +51,27 @@ import _ "github.com/go-sql-driver/mysql"
 The API keeps up to `DATABASE_MAX_CONNECTIONS` connections open, 25 by default, and a request waits for a free one. This
 number times the servers of your API must stay under the `max_connections` of the database.
 
+### Slow statements
+
+A statement that runs for too long holds a connection that other requests wait for. `DATABASE_TIMEOUT` gives it a limit,
+30 seconds by default, and the request then answers `503`:
+
+```ini
+DATABASE_TIMEOUT=10
+```
+
+| Database | What the limit stops |
+| --- | --- |
+| PostgreSQL | Any statement |
+| MySQL | A `SELECT`, and the wait for a row that another transaction holds |
+| SQLite | Nothing |
+
+`0` sets no limit, and a migration never has one. A limit in `DATABASE_URL`, such as `?statement_timeout=5000` for
+PostgreSQL, wins over `DATABASE_TIMEOUT`.
+
+The database applies this limit itself. When it no longer answers at all, the request ends with its
+[own deadline](./configuration#timeouts).
+
 ## Migrations
 
 A migration is a plain SQL file of `database/migrations`. The files are applied in the order of their names:
@@ -100,6 +121,28 @@ Never change a file that was applied: write another one.
 > [!WARNING]
 > MySQL commits by itself on `CREATE`, `ALTER` and `DROP`, so a failing file may leave its first statements
 > applied there. Keep one change per file.
+
+### Migrating while the API runs
+
+A migration that changes a table waits for the transactions that use it, and every new query on that table waits behind
+the migration. On PostgreSQL and MySQL, it therefore gives up after 5 seconds: the API goes on, and the file stays
+pending. Run `orbel migrate` again once the long transaction is over.
+
+A file that must wait longer says so in its first line:
+
+::: code-group
+
+```sql [PostgreSQL]
+SET LOCAL lock_timeout = '30s';
+ALTER TABLE products ADD COLUMN stock INTEGER;
+```
+
+```sql [MySQL]
+SET SESSION lock_wait_timeout = 30;
+ALTER TABLE products ADD COLUMN stock INTEGER;
+```
+
+:::
 
 ## Running SQL queries
 

@@ -33,6 +33,7 @@ Orbel reads the following keys:
 | `HOST`, `PORT` | The address that the API listens on; `0.0.0.0` answers every network | `127.0.0.1`, `8000` |
 | `DATABASE_URL` | The address of the [database](./database) | `sqlite:storage/database.sqlite` |
 | `DATABASE_MAX_CONNECTIONS` | The most [connections](./database#connections) that the API keeps open | `25` |
+| `DATABASE_TIMEOUT` | How long PostgreSQL or MySQL runs a [statement](./database#slow-statements), in seconds; `0` for no limit | `30` |
 | `CACHE_PATH` | The folder of the [cache](./cache), which holds the sessions too | `storage/cache` |
 | `UPLOAD_PATH` | The folder of the [files](./uploads) that clients send | `storage/uploads` |
 | `IDEMPOTENCY_LIFETIME` | How long the answer of an [idempotent route](./idempotency) is kept, in seconds | `86400` |
@@ -53,6 +54,15 @@ A server that waits for ever may be held by a slow client, so each wait has an e
 | `WRITE_TIMEOUT` | For the handler and its answer | `60` |
 | `IDLE_TIMEOUT` | For the next request of a connection | `120` |
 | `SHUTDOWN_TIMEOUT` | For the requests in flight, once the API stops | `10` |
+
+The context of a request ends 2 seconds before `WRITE_TIMEOUT`, or at half of it when it is under 4 seconds. A handler
+that still waits, for a database that no longer answers or for another service, then stops, and the client gets a `503`.
+This works for each call that takes the context of the request, `r.Context()`: always give it. Raise `WRITE_TIMEOUT` for a
+route that needs longer.
+
+> [!NOTE]
+> A [standard handler](./routing#standard-handlers) keeps its context, as it may stream: give its queries a deadline of
+> their own.
 
 ### Comments, quotes and types
 

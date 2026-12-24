@@ -19,6 +19,12 @@ orbel down    # stops the services
 machine only, and `PORT`, in `.env`, changes it. `storage/` is a volume, so the database, the cache and the uploads
 survive `orbel down`. The image holds a compiled program: run `orbel up` again after a change of the code or of `.env`.
 
+### Health of the container
+
+The image checks the API every 10 seconds with `orbel ready`, which asks `GET /ready`. `docker ps` shows the container as
+`healthy`, then as `unhealthy` after three failures in a row, such as when its database is down. The image needs no shell
+and no `curl` for it.
+
 ## Adding a database server
 
 The project does not come with PostgreSQL or MySQL. [Database](./database#using-postgresql-or-mysql) says what the code

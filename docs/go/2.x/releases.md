@@ -35,6 +35,15 @@ Update the module, then run `orbel check`:
 go get github.com/orbelhq/go-framework/v2@latest
 ```
 
+From 2.4, three limits may concern a project:
+
+- A [standard handler](./routing#standard-handlers) reads a body of 1 MiB at most, even inside a larger
+  `http.MaxBytesReader` of its own: raise it with `MaxBody`.
+- A request answers `503` [2 seconds before `WRITE_TIMEOUT`](./configuration#timeouts), 58 seconds by default, and its
+  context ends.
+- PostgreSQL stops a statement of more than 30 seconds, and MySQL a `SELECT`: [`DATABASE_TIMEOUT`](./database#slow-statements)
+  changes it.
+
 From 2.1, an error listed twice in `app.Problems` stops the start, and a JSON body in another charset than UTF-8 answers
 `415`.
 
