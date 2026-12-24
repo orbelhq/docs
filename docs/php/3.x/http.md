@@ -19,7 +19,7 @@ on purpose, so you know exactly what a client of your API can rely on.
 | `415` | On a body that is not JSON, in `application/merge-patch+json` or `application/json-patch+json`, in another charset than UTF-8, or with a `Content-Encoding` |
 | `RateLimit`, `RateLimit-Policy` | The [limit](./rate-limiting#the-responses) of the client, and what is left of it |
 | `201` | The `Location` of what was created |
-| `503` | When the database is busy or down, with `Retry-After` when nothing was changed |
+| `503` | When the database is busy, down or too slow, with `Retry-After` when nothing was changed |
 | Versions | `Deprecation` and `Sunset` on every response of a deprecated version, its errors included, and `Link` to the page that explains it |
 | Limits | A JSON body up to 128 KiB (`413`) that nests up to 32 arrays or objects (`400`) |
 
@@ -31,6 +31,8 @@ Route::post('/imports', [ImportController::class, 'create'])
     ->summary('Import products')
     ->maxBody(1_048_576); // 1 MiB
 ```
+
+The server of the `Dockerfile` has a [limit of its own](./docker#going-to-production), 1 MiB by default.
 
 ## Keeping an answer
 

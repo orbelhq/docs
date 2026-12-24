@@ -77,6 +77,17 @@ Each file runs in a transaction and is recorded in the `migrations` table, so it
 is rolled back and stays pending: fix it, then run `orbel migrate` again. Never change a file that was applied: write
 another one.
 
+A statement that waits for a table for more than 5 seconds fails its file, so that a busy table never blocks the whole API
+behind a migration: run `orbel migrate` again.
+
+PostgreSQL refuses some statements in a transaction, such as `CREATE INDEX CONCURRENTLY`. Give them a file of their own, with
+one statement, whose first line says so:
+
+```sql
+-- orbel:no-transaction
+CREATE INDEX CONCURRENTLY products_name ON products (name);
+```
+
 > [!WARNING]
 > MySQL commits by itself on `CREATE`, `ALTER` and `DROP`, so a failing file may leave its first statements
 > applied there. Keep one change per file.
@@ -121,6 +132,24 @@ text of the query:
 The placeholders are `?` with a list of values, or names with an array: `WHERE price < :most` with `['most' => 50]`. To turn
 a row into a model, call `Model::make(Order::class, $row)`: each column fills the property of the same name, converted to
 its type.
+
+`select` and `run` take one statement.
+
+### Limiting the time of a statement
+
+A statement of a request stops after 30 seconds, and the request answers `503`. `DATABASE_TIMEOUT` changes this limit, in
+seconds, and `0` removes it:
+
+```dotenv
+DATABASE_TIMEOUT=10
+```
+
+The commands, the migrations and the seeds have no limit. MySQL stops a `SELECT` and the wait for a row, not a change that
+runs, and SQLite stops nothing.
+
+> [!NOTE]
+> Behind a PgBouncer that shares a connection between transactions, set `DATABASE_TIMEOUT=0` and give the limit to the user
+> of the database: `ALTER ROLE app SET statement_timeout = '30s'`.
 
 ## Transactions
 

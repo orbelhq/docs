@@ -31,6 +31,7 @@ Orbel reads the following keys:
 | `APP_ENV`, `APP_DEBUG` | [Debug mode](#debug-mode) | `production`, `false` |
 | `APP_HOSTS` | The [hosts](./http#host-and-production) that the API answers, separated by commas | any host; only `localhost` in debug |
 | `DATABASE_URL` | The address of the [database](./database) | `sqlite:storage/database.sqlite` |
+| `DATABASE_TIMEOUT` | How long a [statement of a request](./database#limiting-the-time-of-a-statement) may run, in seconds, `0` for no limit | `30` |
 | `CACHE_PATH` | The folder of the [cache](./cache), which holds the sessions too | `storage/cache` |
 | `UPLOAD_PATH` | The folder of the [files](./uploads) that clients send | `storage/uploads` |
 | `IDEMPOTENCY_LIFETIME` | How long the answer of an [idempotent route](./idempotency) is kept, in seconds | `86400` |
@@ -38,11 +39,12 @@ Orbel reads the following keys:
 | `SESSION_COOKIE` | [Sessions](./sessions#cookies-for-browsers) kept in a cookie too, for a browser | `false` |
 | `TRUSTED_PROXIES` | The proxies trusted for the client address and the scheme, see [Rate limiting](./rate-limiting#behind-a-proxy) | none |
 | `LOG_LEVEL` | The lowest level written to the [log](./logging) | `info` |
+| `LOG_FORMAT` | `text`, or [`json`](./logging#writing-json) for a tool that collects the logs | `text` |
 | `ACCESS_LOG_LEVEL` | The level of the [line of each request](./logging#what-orbel-logs-for-you) in the log | `debug` |
 | `MAX_REQUESTS` | The number of requests after which a FrankenPHP worker restarts, `0` for never | `0` |
 
 The [Docker](./docker) environment also reads `PHP_VERSION`, the version of its image, and `APP_PORT`, the port of the
-API on your machine.
+API on your machine. The settings of its server are in [Going to production](./docker#going-to-production).
 
 ### Comments, quotes and types
 

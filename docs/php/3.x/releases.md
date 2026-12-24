@@ -3,7 +3,7 @@
 ## Versioning scheme
 
 Orbel follows Semantic Versioning. The core (`orbel/framework`), the skeleton (`orbel/php`) and Capsule
-(`orbel/capsule`) are released separately; a new 3.x project requires `orbel/framework` ^3.1.
+(`orbel/capsule`) are released separately; a new 3.x project requires `orbel/framework` ^3.4.
 
 | Change | Example | What it holds |
 | --- | --- | --- |
@@ -23,6 +23,20 @@ version. Until then, it keeps working.
 | 1.x | 8.4 or later | 2028-06-20 | 2028-12-20 |
 
 The 0.x versions are no longer supported.
+
+## Upgrading from 3.3
+
+3.4 prepares the API for production. No signature breaks, and some defaults change:
+
+- A statement of a request stops after [30 seconds](./database#limiting-the-time-of-a-statement): set `DATABASE_TIMEOUT` for
+  a longer one. `max_execution_time` of PHP stays above it by 10 seconds or more.
+- A migration that waits for a table for more than 5 seconds fails: run `orbel migrate` again.
+- `maxBody` counts for a handler that reads the request itself.
+- A handler that calls `exit()` answers `500`: return a response instead.
+- On MySQL, `select()` and `run()` take one statement.
+- A path that starts with `//` answers `404`, and `?page[]=1` answers `400`.
+- Under PHP-FPM, run `orbel cache prune` every 5 minutes. A command of yours that calls `deleteExpired()` is no longer needed.
+- Copy the `Dockerfile` of a new project: its server has [new limits](./docker#going-to-production).
 
 ## Upgrading from 3.0
 
