@@ -215,6 +215,28 @@ app.Version(1, orders.Module(app))
 A domain in layers reaches another one behind a port of its own. The adapter, in `infrastructure`, calls the service of
 the other domain, which `module.go` gives it. This one is a convention, which `orbel check` does not hold.
 
+When another domain calls this one, `service.go` stands beside `module.go`, with the use cases that the others may call.
+It builds the adapters, so that nobody else has to: `orbel check` refuses the `infrastructure` of another domain.
+
+```go
+// Service is what another domain may ask of the orders.
+type Service struct {
+	show *application.ShowOrder
+}
+
+// NewService serves the orders of this storage.
+func NewService(storage *store.Storage) *Service {
+	return &Service{show: application.NewShowOrder(infrastructure.NewSQLOrders(storage))}
+}
+
+// Find is the order of the id, or an error when there is none.
+func (s *Service) Find(ctx context.Context, id string) (domain.Order, error) {
+	return s.show.Run(ctx, id)
+}
+```
+
+The other domain receives it as it receives the service of a flat domain: `orders.NewService(app.Storage())`.
+
 ## Testing the rules
 
 The rules need neither a request nor a database, so their tests are plain Go, in `tests/unit`:
