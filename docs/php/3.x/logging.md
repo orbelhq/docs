@@ -67,6 +67,22 @@ The `LOG_LEVEL` key of `.env` sets the lowest level written, `info` by default:
 LOG_LEVEL=warning
 ```
 
+## Writing JSON
+
+A tool that collects the logs reads JSON more easily. Set `LOG_FORMAT`, `text` by default:
+
+```dotenv
+LOG_FORMAT=json
+```
+
+Each line is then one JSON object:
+
+```json
+{"time":"2026-12-19T21:00:01.042Z","level":"info","message":"User 3 created","request_id":"9f2c1ab3e4d5f607","context":{"id":3}}
+```
+
+The context has a field of its own, and so does the `trace_id` of the request when it has one.
+
 ## What Orbel logs for you
 
 | When | Line |
@@ -90,6 +106,8 @@ Orbel leaves the query string, the headers, the body and the arguments of the ca
 breaks and control characters of a value as escapes, so that a client cannot forge a line. Give what a client sent as a
 value of the context, `['name' => $name]`, never inside the message. A value can still contain text that looks like
 `{"request_id":"..."}`: within a request, only the last `request_id` of a line is the real one.
+
+The values that a database quotes in its errors, such as the email address that another row has, are hidden too.
 
 The rest is up to you: never log a password, a token or a whole input, and never put a secret in the message of an
 exception or in a path.

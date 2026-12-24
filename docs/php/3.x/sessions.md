@@ -216,10 +216,8 @@ return static function (Application $app): Application {
 };
 ```
 
-An expired session opens nothing, but its row stays: call `deleteExpired()` of `DatabaseSessions` once a day, from a
-[command](./command-line#writing-commands) of your own. For another store, write a class that implements
+An expired session opens nothing, and a worker [deletes its row](./cache#deleting-the-expired-entries). For another store, write a class that implements
 `Orbel\Session\SessionStore`.
 
-The [rate limits](./rate-limiting) are still counted by each server. To count them together, put a class that implements
-`Orbel\Cache\Counter` in the container, before `throttle`. Its one method adds one to a key, keeps it for a number of
-seconds and returns the new count.
+The [rate limits](./rate-limiting) are still counted by each server:
+[Several servers](./rate-limiting#several-servers) shows how to count them together.

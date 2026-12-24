@@ -77,11 +77,14 @@ orbel cache clear
 
 ## Deleting the expired entries
 
-A FrankenPHP worker deletes the expired entries by itself, once every 15 minutes. Under PHP-FPM, nothing does it for you:
+A FrankenPHP worker deletes the expired entries by itself, once every 5 minutes. Under PHP-FPM, nothing does it for you:
 run `cache prune` from cron, at the same pace:
 
 ```bash
-*/15 * * * * cd /srv/my-api && php orbel cache prune
+*/5 * * * * cd /srv/my-api && php orbel cache prune
 ```
 
-The command also deletes the expired [idempotency keys](./idempotency).
+The worker and the command also delete what has expired in the database: the [idempotency keys](./idempotency), the
+[sessions](./sessions#several-servers) and the [counts of the limits](./rate-limiting#several-servers).
+
+A worker prunes for one second at a time and serves requests in between, so a large cache never holds it.

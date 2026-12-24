@@ -77,6 +77,44 @@ RateLimit: "60-per-60s";a=59;w=42
 A route with a limit of its own lists both limits. Beyond one of them, the answer is `429 Too Many Requests`, with a
 `Retry-After` header that tells the client when to try again.
 
+## A flood of addresses
+
+The number of clients counted one by one is bounded, so that a flood of addresses fills neither the disk nor the database.
+Beyond 10,000 clients in a window, those already counted keep their own count, and the new ones share one by network: `/16`
+in IPv4, `/32` in IPv6. Beyond 10,000 networks, all the others share a single count. No request passes uncounted.
+
+## Several servers
+
+Each server counts for itself, in its cache. Several servers count together through the database. Create the table with a
+migration:
+
+```sql
+CREATE TABLE counters (id VARCHAR(64) PRIMARY KEY, hits BIGINT NOT NULL, expires_at BIGINT NOT NULL);
+CREATE INDEX counters_expires_at ON counters (expires_at);
+```
+
+Then give the application its counter, `DatabaseCounter`, in `bootstrap/app.php`, before `throttle`:
+
+```php
+use Orbel\Cache\Counter;
+use Orbel\Cache\DatabaseCounter;
+use Orbel\Database\Database;
+use Orbel\Foundation\Application;
+
+return static function (Application $app): Application {
+    $database = $app->container->make(Database::class);
+    $app->container->instance(Counter::class, new DatabaseCounter($database));
+
+    return $app->throttle(requests: 60, seconds: 60);
+};
+```
+
+Each request then writes a row, and a worker [deletes](./cache#deleting-the-expired-entries) those whose window is over.
+While the counter does not answer, `GET /ready` answers `503`.
+
+For another store, write a class that implements `Orbel\Cache\Counter`. Its one method adds one to a key, keeps it for a
+number of seconds and returns the new count. When it takes no new key, it throws a `CounterFullException`.
+
 ## Behind a proxy
 
 Behind a load balancer or a proxy, every request seems to come from the proxy. List the addresses of your proxies

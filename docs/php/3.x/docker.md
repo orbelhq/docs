@@ -79,4 +79,35 @@ not root. It needs no Capsule:
 docker build --target prod --build-arg PHP_VERSION=8.4 -t my-api .
 ```
 
-The `Dockerfile` belongs to your project: add to it the PHP extensions and the files that your API needs.
+The image holds what the API runs, without a compiler or Composer. The `Dockerfile` belongs to your project: add to it the PHP extensions and the files that your API needs.
+
+## Going to production
+
+In the image, Caddy stands between the clients and the workers. It reads each request before a worker takes it, and keeps
+each answer for a client that reads it slowly, so a slow client never holds a worker. These variables of the environment
+of the container set its limits:
+
+| Key | What it sets | Default |
+| --- | --- | --- |
+| `FRANKENPHP_WORKERS` | How many requests the API runs at once | `2` |
+| `REQUEST_BODY_MAX` | The largest body, `413` beyond. An API that takes files raises it, up to `post_max_size` of PHP | `1MiB` |
+| `RESPONSE_BUFFER_MAX` | The largest answer that Caddy keeps. A larger one holds its worker until the client has read the rest | `1MiB` |
+| `REQUEST_WAIT_MAX` | How long a request waits for a worker, `503` beyond | `5s` |
+| `REQUEST_BODY_TIMEOUT` | How long a client has to send its body | `30s` |
+| `RESPONSE_TIMEOUT` | How long a client has to read its answer: raise it to send large files | `60s` |
+
+A client sends the length of its body, in `Content-Length`: a body without it answers `411`.
+
+### Before you go online
+
+- **Memory**: count some 3 MiB for each body of 1 MiB that clients send at once. A container of 512 MB holds 150 of them, and
+  stops at 300. Give the container a limit of memory that fits, and let it restart.
+- **Connections**: Caddy does not limit them. Put a load balancer in front, which limits those of each address, and name it
+  in [`TRUSTED_PROXIES`](./rate-limiting#behind-a-proxy).
+- **Large lists**: [paginate](./responses#pagination) them, so that no answer is larger than `RESPONSE_BUFFER_MAX`.
+- **A frozen PostgreSQL**: a server that neither stops nor answers holds the workers that wait for it. Put PgBouncer in
+  between, with a `query_timeout` just above [`DATABASE_TIMEOUT`](./database#limiting-the-time-of-a-statement), or probe
+  `GET /health` and restart the container when it fails.
+- **Storage**: `/app/storage` is a volume. It holds the database of SQLite, the cache and the files of the clients.
+- **Several servers**: share the [sessions](./sessions#several-servers) and the
+  [limits](./rate-limiting#several-servers) through the database.

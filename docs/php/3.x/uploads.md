@@ -31,7 +31,8 @@ claims. Leave it out to take any file.
 
 > [!NOTE]
 > PHP has limits of its own for a form, `upload_max_filesize` and `post_max_size` of `php.ini`: raise them to take larger
-> files.
+> files. The server of the `Dockerfile` also refuses a body larger than `REQUEST_BODY_MAX`, 1 MiB by default, see
+> [Going to production](./docker#going-to-production). A form that is too large answers `413`.
 
 ## Storing files
 
