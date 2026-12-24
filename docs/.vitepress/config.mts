@@ -5,12 +5,19 @@ import { describePage, newestPages, pageTags } from './seo'
 import { guides, latest, type GuideLanguage } from './theme/guides'
 
 // The sidebar of one guide. Its sections fold; the section of the open page unfolds.
-// The pages that differ between the guides are passed in: PHP and Node.js have controllers, Go and Rust handlers, then all
-// have tables, in place of the services of Go 1.x and of the repositories of PHP until 2.x.
-const sidebar = (base: string, language: { controllers: Item; models: Item[]; repository: string; branch: string }) =>
-  sections(base, language).map((section) => ({ ...section, collapsed: true }))
+// The pages that differ between the guides are passed in: PHP, Node.js and Kotlin have controllers, Go and Rust handlers,
+// then all have tables, in place of the services of Go 1.x and of the repositories of PHP until 2.x. `missing` names the
+// pages that a guide does not have yet; a section left without a page is not shown.
+const sidebar = (base: string, language: Guide) =>
+  sections(base, language)
+    .map((section) => ({
+      ...section,
+      collapsed: true,
+      items: section.items.filter(({ link }) => !language.missing?.some((page) => link === `${base}/${page}`)),
+    }))
+    .filter(({ items }) => items.length > 0)
 
-const sections = (base: string, language: { controllers: Item; models: Item[]; repository: string; branch: string }) => [
+const sections = (base: string, language: Guide) => [
   {
     text: 'Prologue',
     items: [
@@ -72,6 +79,7 @@ const sections = (base: string, language: { controllers: Item; models: Item[]; r
 ]
 
 type Item = { text: string; link: string }
+type Guide = { controllers: Item; models: Item[]; repository: string; branch: string; missing?: string[] }
 
 // The guide of one version of the PHP framework, read from its branch: a new version copies the folder of the last.
 const guide = (base: string, branch: string, models: Item[]) =>
@@ -115,7 +123,17 @@ const nodeGuide = (base: string, branch: string) =>
     branch,
   })
 
-// The pages of the models since PHP 3.x and Go 2.x, and from the first version of Rust and Node.js.
+// The guide of one version of the Kotlin framework, read from its branch.
+const kotlinGuide = (base: string, branch: string) =>
+  sidebar(base, {
+    controllers: { text: 'Controllers', link: `${base}/controllers` },
+    models: tables(base),
+    repository: 'kotlin-framework',
+    branch,
+    missing: ['uploads', 'mcp'],
+  })
+
+// The pages of the models since PHP 3.x and Go 2.x, and from the first version of Rust, Node.js and Kotlin.
 const tables = (base: string): Item[] => [
   { text: 'Models and tables', link: `${base}/tables` },
   { text: 'Domains in layers', link: `${base}/layers` },
@@ -124,7 +142,7 @@ const tables = (base: string): Item[] => [
 
 export default defineConfig({
   title: 'Orbel',
-  description: 'Orbel is an open source, API-first framework for JSON APIs in production, in PHP, Go, Rust and Node.js. Write a route and its rules: validation, versions, OpenAPI and MCP come with it.',
+  description: 'Orbel is an open source, API-first framework for JSON APIs in production, in PHP, Go, Rust and Node.js, with Kotlin in alpha. Write a route and its rules: validation, versions, OpenAPI and MCP come with it.',
   base: '/',
   cleanUrls: true,
   lastUpdated: true,
@@ -179,6 +197,7 @@ export default defineConfig({
       ]),
       '/rust/1.x/': rustGuide('/rust/1.x', '1.x'),
       '/node/1.x/': nodeGuide('/node/1.x', '1.x'),
+      '/kotlin/0.x/': kotlinGuide('/kotlin/0.x', '0.x'),
     },
     socialLinks: [{ icon: 'github', link: 'https://github.com/orbelhq' }],
     search: {

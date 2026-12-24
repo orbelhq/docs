@@ -64,6 +64,21 @@ const guides = [
       ['MCP', 'mcp'],
     ],
   },
+  {
+    name: 'Orbel Kotlin (alpha)',
+    slug: 'kotlin' as const,
+    language: 'Kotlin',
+    line: 'The same contract on coroutines, with value classes for the ids and sealed classes for the errors. Not for production yet.',
+    needs: `com.orbelhq:orbel ${latest('kotlin')} · JDK 21`,
+    pages: [
+      ['Installation', 'installation'],
+      ['Routing', 'routing'],
+      ['Validation', 'validation'],
+      ['Controllers', 'controllers'],
+      ['Models and tables', 'tables'],
+      ['What is missing', 'releases'],
+    ],
+  },
 ]
 </script>
 
@@ -72,8 +87,8 @@ const guides = [
     <section class="hero">
       <h1>Documentation and guides for building APIs with Orbel.</h1>
       <p>
-        Build your API in PHP, Go, Rust or Node.js. Each guide takes you from installation to testing, with the same
-        chapters in every language.
+        Build your API in PHP, Go, Rust, Node.js or Kotlin. Each guide takes you from installation to testing, in the same
+        order in every language.
       </p>
     </section>
 
@@ -156,6 +171,11 @@ const guides = [
   border-left: 1px solid var(--vp-c-divider);
 }
 
+/* The last card of an odd number takes the whole row. */
+.card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .card:nth-child(n + 3) {
   border-top: 1px solid var(--vp-c-divider);
 }
@@ -170,13 +190,15 @@ const guides = [
 }
 
 .band.php,
-.band.node {
+.band.node,
+.band.kotlin {
   background: #11131a;
 }
 
 /* In the dark theme the cards stay calm: a raised grey, a deeper orange. */
 .dark .band.php,
-.dark .band.node {
+.dark .band.node,
+.dark .band.kotlin {
   background: #1f232d;
 }
 

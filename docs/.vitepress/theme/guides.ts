@@ -6,6 +6,7 @@ export const guides = {
   go: { name: 'Go', versions: ['2.x', '1.x'] },
   rust: { name: 'Rust', versions: ['1.x'] },
   node: { name: 'Node.js', versions: ['1.x'] },
+  kotlin: { name: 'Kotlin', versions: ['0.x'] },
 } as const
 
 export type GuideLanguage = keyof typeof guides
@@ -21,6 +22,7 @@ export function isGuidePage(path: string): boolean {
 }
 
 // The pages that carry another name in a guide than in the others; every other page has the same name in all of them.
+// A subject that Kotlin does not cover yet leads to its releases, which list what is missing.
 const php2 = {
   handlers: 'controllers',
   services: 'repositories',
@@ -42,6 +44,14 @@ const names: Record<string, Record<string, string>> = {
   },
   'rust/1.x': { controllers: 'handlers', services: 'tables', repositories: 'tables', resources: 'first-endpoint' },
   'node/1.x': { handlers: 'controllers', services: 'tables', repositories: 'tables', resources: 'first-endpoint' },
+  'kotlin/0.x': {
+    handlers: 'controllers',
+    services: 'tables',
+    repositories: 'tables',
+    resources: 'first-endpoint',
+    uploads: 'releases',
+    mcp: 'releases',
+  },
 }
 
 // The page of a guide, such as `php/3.x`, that covers the subject of a page of another guide.
