@@ -51,6 +51,38 @@ orbel-console = { version = "=1.0.0", features = ["mcp", "mysql"] }
 The API keeps up to `DATABASE_MAX_CONNECTIONS` connections open, 25 by default, and a request waits for a free one. This
 number times the servers of your API must stay under the `max_connections` of the database.
 
+### Reading a replica
+
+A replica is a copy of the database, that its server keeps up to date. When the reads are too many for one server, send
+some of them there. `DATABASE_READ_URL`, optional, is its address, on a server of the same kind, PostgreSQL or MySQL:
+
+```dotenv
+DATABASE_READ_URL=postgres://user:password@replica.example.com:5432/name
+```
+
+Nothing goes to the replica by itself: your code chooses, table by table:
+
+```rust
+let products = Table::<Product>::new(app.storage());
+let reports = Table::<Report>::new(&app.storage().replica());
+```
+
+`app.storage().replica().pool()` does the same for a [query](#running-sql-queries).
+
+A replica is late by a moment. Read there what may be a little old, such as a report or an export, and never what the
+client has just written.
+
+- Without `DATABASE_READ_URL`, `replica()` reads the database itself: the same code runs on your computer.
+- Inside a transaction, it reads in the transaction, and sees its changes.
+- It refuses to write, with or without the setting. SQL that writes, sent to its `pool()`, is refused by the server of the
+  replica only: not without the setting.
+- While the replica is down, the routes that read it answer `503`. The others go on, and `/ready` stays `200`.
+- It has as many [connections](#connections) of its own as the database.
+
+> [!WARNING]
+> The connections to a replica ask PostgreSQL to only read, as they open. A PgBouncer in front of the replica needs
+> `ignore_startup_parameters = options`.
+
 ## Migrations
 
 A migration is a plain SQL file of `src/database/migrations`. The files are applied in the order of their names:

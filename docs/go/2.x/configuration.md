@@ -32,6 +32,7 @@ Orbel reads the following keys:
 | `APP_HOSTS` | The [hosts](./http#host-and-production) that the API answers, separated by commas | any host; only `localhost` in debug |
 | `HOST`, `PORT` | The address that the API listens on; `0.0.0.0` answers every network | `127.0.0.1`, `8000` |
 | `DATABASE_URL` | The address of the [database](./database) | `sqlite:storage/database.sqlite` |
+| `DATABASE_READ_URL` | The address of a [replica](./database#reading-a-replica) that your code may read | None |
 | `DATABASE_MAX_CONNECTIONS` | The most [connections](./database#connections) that the API keeps open | `25` |
 | `DATABASE_TIMEOUT` | How long PostgreSQL or MySQL runs a [statement](./database#slow-statements), in seconds; `0` for no limit | `30` |
 | `CACHE_PATH` | The folder of the [cache](./cache), which holds the sessions too | `storage/cache` |

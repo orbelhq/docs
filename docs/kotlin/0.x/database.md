@@ -51,6 +51,39 @@ The API keeps up to `DATABASE_MAX_CONNECTIONS` connections open, 25 by default, 
 without holding a thread. This number times the servers of your API must stay under the `max_connections` of the
 database.
 
+### Reading a replica
+
+A replica is a copy of the database, that its server keeps up to date. When the reads are too many for one server, send
+some of them there. `DATABASE_READ_URL`, optional, is its address, on a server of the same kind, PostgreSQL, MySQL or
+MariaDB:
+
+```dotenv
+DATABASE_READ_URL=postgres://user:password@replica.example.com:5432/name
+```
+
+Nothing goes to the replica by itself: your code chooses, table by table:
+
+```kotlin
+private val products = app.table<Product, ProductId>("products")
+private val reports = app.replica.table<Report, ReportId>("reports")
+```
+
+`app.replica.database.query(...)` does the same for a [query](#running-sql-queries).
+
+A replica is late by a moment. Read there what may be a little old, such as a report or an export, and never what the
+client has just written.
+
+- Without `DATABASE_READ_URL`, `app.replica` reads the database itself: the same code runs on your computer.
+- Inside a transaction, it reads in the transaction, and sees its changes.
+- It refuses to write, with or without the setting. SQL that writes inside a `query`, such as `INSERT ... RETURNING`, is
+  refused by the server of the replica only: not without the setting, nor inside a transaction.
+- While the replica is down, the routes that read it answer `503`. The others go on, and `/ready` stays `200`.
+- It has as many [connections](#connections) of its own as the database.
+
+> [!WARNING]
+> The connections to a replica are set to only read. Behind a PgBouncer that shares a connection between transactions,
+> give the replica a database of its own in PgBouncer: the main one would get connections that refuse to write.
+
 ## Migrations
 
 A migration is a plain SQL file of `database/migrations`. The files are applied in the order of their names:
