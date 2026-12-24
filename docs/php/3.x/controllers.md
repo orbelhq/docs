@@ -79,7 +79,7 @@ public function create(CreateUserParams $params, LoggerInterface $log): Created
 ```
 
 The container builds the services in turn from the types of their own constructors: there is no provider and no
-configuration to write.
+configuration to write. An interface alone needs a line, which [names its class](./configuration#choosing-a-service).
 
 ## Return values
 

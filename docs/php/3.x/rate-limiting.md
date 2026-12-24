@@ -98,15 +98,11 @@ Then give the application its counter, `DatabaseCounter`, in `bootstrap/app.php`
 ```php
 use Orbel\Cache\Counter;
 use Orbel\Cache\DatabaseCounter;
-use Orbel\Database\Database;
 use Orbel\Foundation\Application;
 
-return static function (Application $app): Application {
-    $database = $app->container->make(Database::class);
-    $app->container->instance(Counter::class, new DatabaseCounter($database));
-
-    return $app->throttle(requests: 60, seconds: 60);
-};
+return static fn(Application $app): Application => $app
+    ->services([Counter::class => DatabaseCounter::class])
+    ->throttle(requests: 60, seconds: 60);
 ```
 
 Each request then writes a row, and a worker [deletes](./cache#deleting-the-expired-entries) those whose window is over.

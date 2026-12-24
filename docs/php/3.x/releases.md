@@ -38,6 +38,13 @@ The 0.x versions are no longer supported.
 - Under PHP-FPM, run `orbel cache prune` every 5 minutes. A command of yours that calls `deleteExpired()` is no longer needed.
 - Copy the `Dockerfile` of a new project: its server has [new limits](./docker#going-to-production).
 
+## Upgrading from 3.4
+
+Nothing to change, but for a route that never worked: a worker no longer starts when a class behind a route names an
+interface that [no service answers](./configuration#choosing-a-service). That route answered `500`.
+
+Write `$app->services([...])` and `$app->service(...)` in place of `$app->container`, which 4.0 makes internal.
+
 ## Upgrading from 3.0
 
 3.1 changes nothing in the classes that you use, but `orbel check` and some answers are stricter:

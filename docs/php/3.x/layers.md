@@ -216,10 +216,7 @@ final class OrderModule
 {
     public static function register(Application $app): Application
     {
-        $orders = static fn(Container $container): OrderRepository => $container->make(SqlOrderRepository::class);
-        $app->container->factory(OrderRepository::class, $orders);
-
-        return $app->problems([
+        return $app->services([OrderRepository::class => SqlOrderRepository::class])->problems([
             OrderNotFound::class => 404,
             OrderClosed::class => new Problem(
                 409,
@@ -232,7 +229,11 @@ final class OrderModule
 }
 ```
 
-`bootstrap/routes.php` calls it, then lists the routes:
+A port that no line binds stops a worker when it starts, with the name of the port and of the class that needs it, before
+a client meets the error. Under PHP-FPM, which starts the API again for each request, the route answers `500`. An adapter
+that needs more than its types say is [built by a function](./configuration#choosing-a-service).
+
+`bootstrap/routes.php` calls the module, then lists the routes:
 
 ```php
 return static fn(Application $app): Application => OrderModule::register($app)
