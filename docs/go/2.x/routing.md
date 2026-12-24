@@ -34,7 +34,6 @@ func Routes(app *orbel.App) orbel.Routes {
 ```go
 func routes(app *orbel.App) {
 	app.Version(1, users.Routes(app), products.Routes(app))
-	app.Seeds(seeds.Users, seeds.Products)
 }
 ```
 
@@ -48,7 +47,7 @@ application takes these calls. The ones about the domains go in `bootstrap/route
 | `app.Deprecate(1, since, sunset)` | `routes.go` | Announces the end of a version |
 | `app.DeprecationLink(1, "https://...")` | `routes.go` | Links the page that explains it |
 | `app.Routes(webhooks.Routes(app))` | `routes.go` | Serves routes outside every version, such as the webhook of a provider |
-| `app.Seeds(seeds.Users)` | `routes.go` | Names the [seeds](./database#seeding) that `orbel db seed` runs, in order |
+| `app.Seeds(seeds.Users)` | `app.go` | Names the [seeds](./database#seeding) that `orbel db seed` runs, in order |
 | `app.Use(...)` | `app.go` | Runs [middleware](./middleware) around every route |
 | `app.SessionStore(...)` | `app.go` | Keeps the [sessions](./sessions#several-servers) in a store that several servers share |
 

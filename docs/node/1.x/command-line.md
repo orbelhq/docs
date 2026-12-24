@@ -50,7 +50,8 @@ A command exits with `0` when it succeeds, `1` when it fails and `2` when it is 
 | --- | --- |
 | `orbel migrate` | Apply the new migrations |
 | `orbel migrate status` | List the migrations, applied or pending |
-| `orbel db seed` | Add the rows of the seeds that `bootstrap/routes.ts` names |
+| `orbel db seed` | Run the seeds of `database/seeds`, in the order of their numbers, see [Seeding](./database#seeding) |
+| `orbel db reset` | Erase the whole database, then apply the migrations again, on a development machine only |
 | `orbel cache clear` | Empty the cache, with the sessions unless they have [another store](./sessions#several-servers) |
 | `orbel cache prune` | Delete the expired entries of the cache and the expired idempotency keys, see [Cache](./cache#deleting-the-expired-entries) |
 
@@ -62,6 +63,7 @@ A command exits with `0` when it succeeds, `1` when it fails and `2` when it is 
 | `orbel make api openapi.json` | Create the domains of an OpenAPI document, see [Design first](./openapi#design-first) |
 | `orbel make migration add_stock_to_products` | Create the next SQL file of `database/migrations` |
 | `orbel make migration idempotency` | Create the table of the [idempotent routes](./idempotency) |
+| `orbel make seed orders` | Create the next file of `database/seeds` |
 
 The code of a new domain passes `orbel check` without a change.
 

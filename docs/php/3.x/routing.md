@@ -51,8 +51,7 @@ use App\Users\UserRoutes;
 use Orbel\Foundation\Application;
 
 return static fn(Application $app): Application => $app
-    ->version(1, UserRoutes::all(), OrderRoutes::all())
-    ->seeds('users');
+    ->version(1, UserRoutes::all(), OrderRoutes::all());
 ```
 
 Every route of a version is served under its prefix, so the `/users` route above answers on `/v1/users`. The
@@ -65,7 +64,6 @@ application takes these calls. The ones about the domains go in `bootstrap/route
 | `deprecate(1, '2027-01-01', '2027-07-01')` | `routes.php` | Announces the end of a version |
 | `deprecationLink(1, 'https://...')` | `routes.php` | Links the page that explains it |
 | `routes([...])` | `routes.php` | Serves routes outside every version, such as the webhook of a provider |
-| `seeds('users')` | `routes.php` | Names the [seeds](./database#seeding) that `orbel db seed` runs, in order |
 | `use(...)` | `app.php` | Runs [middleware](./middleware) around every route |
 | `throttle(requests: 60, seconds: 60)` | `app.php` | Limits the requests of each client, see [Rate limiting](./rate-limiting) |
 | `problems([...])` | `app.php` | Says how [errors of your own](./responses#naming-a-problem) are answered |

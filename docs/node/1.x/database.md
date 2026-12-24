@@ -175,8 +175,8 @@ transaction opened inside another one joins it.
 
 ## Seeding
 
-Seeds fill the tables with fake rows, for development and demos. Each file of `database/seeds` holds the function of a
-domain, which creates its rows through the service:
+Seeds fill the tables with fake rows, for development and demos. Each file of `database/seeds`, such as `0001_users.ts`,
+exports by default a function that creates the rows of a domain through its service:
 
 ```ts
 import type { Seeder } from '@orbel/framework/data';
@@ -184,7 +184,7 @@ import type { Seeder } from '@orbel/framework/data';
 import { UserService } from '../../src/users/service.ts';
 
 /** Adds 20 fake users. */
-export async function seedUsers(seeder: Seeder): Promise<void> {
+export default async function seedUsers(seeder: Seeder): Promise<void> {
   const users = new UserService(seeder.storage);
 
   await seeder.add('users', 20, (fake, number) =>
@@ -193,14 +193,16 @@ export async function seedUsers(seeder: Seeder): Promise<void> {
 }
 ```
 
-A seed goes through the service, so its rows keep the rules of the business. `bootstrap/routes.ts` names the seeds in
-the order that they run, and the `db seed` command runs them:
+A seed goes through the service, so its rows keep the rules of the business.
 
-```ts
-return createApp(config)
-  .version(1, ...v1)
-  .seeds(seedUsers, seedProducts);
+The next command writes a seed that you complete, here `0002_products.ts`:
+
+```bash
+orbel make seed products
 ```
+
+The `db seed` command runs every file of the folder in the order of the numbers, so a seed comes after those whose rows
+it needs:
 
 ```bash
 orbel db seed
@@ -212,4 +214,20 @@ number of the row, from 1.
 
 > [!NOTE]
 > `orbel db seed` adds its rows on each run. When one is refused, such as an email already taken, none is stored: run it
-> on a database that `orbel migrate` just created.
+> after `orbel db reset`.
+
+> [!NOTE]
+> A project that names its seeds with `.seeds(seedUsers)`, as before 1.2, still runs only those. To run every file, export
+> each seed by default and remove the call.
+
+### Starting again
+
+`orbel db reset` erases every table, then applies the migrations again. The seeds then fill an empty database:
+
+```bash
+orbel db reset
+orbel db seed
+```
+
+It runs only when `APP_ENV` is `local`, `development` or `testing`. Without `APP_ENV`, the environment is `production`: it
+refuses, and nothing is erased.
