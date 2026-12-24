@@ -145,6 +145,9 @@ func (s *Service) List(ctx context.Context, page store.PageRequest, in ListParam
 field equals the value, and a `-` before a field sorts in descending order. Any other `sort` answers `422`, so only what
 the params declare reaches the database.
 
+A list counts its rows, and the database reads those before the page. On a large table, index the fields that filter and
+sort.
+
 ## Errors
 
 ### Refusing in a business rule

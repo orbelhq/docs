@@ -73,16 +73,32 @@ client cannot forge its address.
 The counts live in the memory of the program, so they are exact for one server. The memory keeps 100,000 clients in a
 window. Beyond, a new client is counted with those of its network: `/16` in IPv4, `/48` in IPv6.
 
-For several servers, give the configuration a counter on a store that they share, such as Redis, in
-[`cmd/api/main.go`](./configuration#changing-the-configuration-in-code). `counter` is a type of yours, with one method:
+Several servers count together in the database that they share. Create the table of the counts with a
+[migration](./database#writing-migrations), the same for SQLite, PostgreSQL and MySQL:
+
+```sql
+CREATE TABLE counters (id VARCHAR(64) PRIMARY KEY, hits BIGINT NOT NULL, expires_at BIGINT NOT NULL);
+CREATE INDEX counters_expires_at ON counters (expires_at);
+```
+
+Then name the counter in `bootstrap/app.go`, before the first `app.Throttle`:
 
 ```go
-cfg.RateCounter = counter
+app.RateCounter(orbel.NewDatabaseCounter(app))
+app.Use(app.Throttle(60, time.Minute))
 ```
+
+Each request that is counted writes a row. The API deletes those of the windows that ended every hour, and
+`orbel cache prune` does it too. The API does not start while the counter fails, such as without its table, and
+[`GET /ready`](./responses#health) answers `503`.
+
+### A counter of your own
+
+A counter on another store, such as Redis, is a type of yours with one method:
 
 ```go
 Hit(ctx context.Context, key string, window time.Duration) (int, error)
 ```
 
-`Hit` adds one to a key for the current window, and gives the new count. When it fails, the request answers `500`.
-`orbel serve` and the other `orbel` commands build the application from `.env` alone, so they count in memory.
+`Hit` adds one to a key for the current window, and gives the new count. When it fails, the request answers `500`. Give
+the counter to `app.RateCounter` in the same way.

@@ -83,6 +83,9 @@ Orbel leaves the query string, the headers and the body out of the log, and `log
 control characters of a value, so that a client cannot forge a record. Give what a client sent as an attribute,
 `slog.String("name", name)`, never inside the message.
 
+The values that PostgreSQL and MySQL quote in their errors, such as the email that another row has, are written
+`[hidden]`. Orbel knows their messages in English, the default of both.
+
 The rest is up to you: never log a password, a token or a whole input, and never put a secret in the message of an
 error or in a path.
 

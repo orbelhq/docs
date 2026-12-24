@@ -76,6 +76,10 @@ A client may also call a path without its prefix and choose the version with the
 curl http://localhost:8000/users/1 -H 'Accept-Version: 1'
 ```
 
+> [!NOTE]
+> A proxy sees the path without its version, `/users/1`. When a rule of your proxy matches `/v1/...`, remove
+> `Accept-Version` at the proxy, or guard the routes in the API.
+
 ## Deprecating a version
 
 When a version is about to go away, announce it with the `version deprecate` command:

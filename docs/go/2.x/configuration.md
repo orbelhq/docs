@@ -98,10 +98,9 @@ never shows them.
 
 ## Changing the configuration in code
 
-`cmd/api/main.go` starts the API with `orbel.Serve`, which reads `.env` and the environment. Two fields of the
-configuration have no key, because they are values of your program: `Logger`, see [Logging](./logging#using-another-handler),
-and `RateCounter`, see [Rate limiting](./rate-limiting#several-servers). Set them in a function that `orbel.Serve` calls
-before it builds the API:
+`cmd/api/main.go` starts the API with `orbel.Serve`, which reads `.env` and the environment. The `Logger`
+has no key, because it is a value of your program: see [Logging](./logging#using-another-handler). Set it in a function
+that `orbel.Serve` calls before it builds the API:
 
 ```go
 err := orbel.Serve(bootstrap.API, func(cfg *orbel.Config) {
@@ -111,8 +110,7 @@ err := orbel.Serve(bootstrap.API, func(cfg *orbel.Config) {
 
 > [!NOTE]
 > This is the program of the API: the image of Docker, a binary, or `go run ./cmd/api`. `orbel serve` and the other
-> `orbel` commands build the application from `.env` alone: they keep the default logger, and count the requests in
-> memory.
+> `orbel` commands build the application from `.env` alone: they keep the default logger.
 
 ## Debug mode
 

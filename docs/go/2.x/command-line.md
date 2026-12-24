@@ -52,7 +52,7 @@ A command exits with `0` when it succeeds, `1` when it fails and `2` when it is 
 | `orbel db seed` | Run the seeds that `bootstrap/app.go` names, see [Seeding](./database#seeding) |
 | `orbel db reset` | Erase the whole database, then apply the migrations again, on a development machine only |
 | `orbel cache clear` | Empty the cache, with the sessions unless they have [another store](./sessions#several-servers) |
-| `orbel cache prune` | Delete the expired entries of the cache and the expired idempotency keys, see [Cache](./cache#deleting-the-expired-entries) |
+| `orbel cache prune` | Delete the expired entries of the cache, idempotency keys and [counts of requests](./rate-limiting#several-servers), see [Cache](./cache#deleting-the-expired-entries) |
 
 ### Generating code
 
