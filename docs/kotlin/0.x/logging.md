@@ -71,16 +71,12 @@ A `404`, a `422` or any other `HttpProblem`, whatever its status, is an answer t
 
 ## Keeping the log safe
 
-Orbel leaves the headers and the body out of the log, and JSON escapes the line breaks and
+Orbel leaves the query string, the headers and the body out of the log, and JSON escapes the line breaks and
 control characters of a value, so that a client cannot forge a record. Give what a client sent as a field,
 `"name" to name`, never inside the message.
 
-> [!WARNING]
-> The line of a request and the one of an internal error leave the query string out, but `request cancelled`, `no answer`
-> and `response cut after WRITE_TIMEOUT` hold it. Never put a secret in a query string or in a path.
-
 The rest is up to you: never log a password, a token or a whole input, and never put a secret in the message of an
-error.
+error or in a path.
 
 ## Using another logger
 
