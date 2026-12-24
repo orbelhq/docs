@@ -29,6 +29,7 @@ A command exits with `0` when it succeeds, `1` when it fails and `2` when it is 
 | `orbel serve` | Serve the API on `http://127.0.0.1:8000` (`HOST`, `PORT`) |
 | `orbel up` | Build and start the API with Docker, in the background |
 | `orbel down`, `orbel logs` | Stop the services, follow their logs |
+| `orbel ready` | Ask `GET /ready` of the API of this machine, for the [health of a container](./docker#health-of-the-container): `0` when it is ready, `1` otherwise |
 | `orbel about` | Versions, environment, debug, database and number of routes |
 | `orbel check` | Style, vet, lint, strict rules and tests: the work is done when it passes |
 | `orbel self-update` | Update the `orbel` command itself |
