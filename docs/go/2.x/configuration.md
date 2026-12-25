@@ -34,7 +34,7 @@ Orbel reads the following keys:
 | `DATABASE_URL` | The address of the [database](./database) | `sqlite:storage/database.sqlite` |
 | `DATABASE_READ_URL` | The address of a [replica](./database#reading-a-replica) that your code may read | None |
 | `DATABASE_MAX_CONNECTIONS` | The most [connections](./database#connections) that the API keeps open | `25` |
-| `DATABASE_TIMEOUT` | How long PostgreSQL or MySQL runs a [statement](./database#slow-statements), in seconds; `0` for no limit | `30` |
+| `DATABASE_TIMEOUT` | How long PostgreSQL, MySQL or MariaDB runs a [statement](./database#slow-statements), in seconds; `0` for no limit | `30` |
 | `CACHE_PATH` | The folder of the [cache](./cache), which holds the sessions too | `storage/cache` |
 | `UPLOAD_PATH` | The folder of the [files](./uploads) that clients send | `storage/uploads` |
 | `IDEMPOTENCY_LIFETIME` | How long the answer of an [idempotent route](./idempotency) is kept, in seconds | `86400` |
@@ -43,6 +43,7 @@ Orbel reads the following keys:
 | `TRUSTED_PROXIES` | The proxies trusted for the address of the client, see [Rate limiting](./rate-limiting#behind-a-proxy) | none |
 | `MAX_CONNECTIONS_PER_CLIENT` | The most [connections](./rate-limiting#limiting-connections) that a client keeps open, `0` for no limit | `0` |
 | `LOG_LEVEL` | The lowest level written to the [log](./logging): `debug`, `info`, `warn` or `error` | `info` |
+| `LOG_FORMAT` | `text`, or [`json`](./logging#writing-json) for a tool that collects the logs | `text` |
 | `ACCESS_LOG_LEVEL` | The level of the line that each request writes in the log | `debug` |
 
 ### Timeouts

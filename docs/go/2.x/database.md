@@ -3,8 +3,8 @@
 ## Introduction
 
 An Orbel project stores its data in a SQL database. It starts on SQLite, a file of the project with nothing to install,
-and moves to PostgreSQL or MySQL with one setting and one driver. Your domains read and write [typed tables](./tables),
-and any other query is the SQL that you write: there are no hidden queries and no lazy loading.
+and moves to PostgreSQL, MySQL or MariaDB with one setting and one driver. Your domains read and write
+[typed tables](./tables), and any other query is the SQL that you write: there are no hidden queries and no lazy loading.
 
 ## Configuration
 
@@ -18,7 +18,7 @@ DATABASE_URL=sqlite:storage/database.sqlite
 | --- | --- |
 | SQLite | `sqlite:storage/database.sqlite`, a path from the folder of the project |
 | PostgreSQL | `postgres://user:password@localhost:5432/name` |
-| MySQL | `mysql://user:password@localhost:3306/name` |
+| MySQL, or MariaDB from 11.4 | `mysql://user:password@localhost:3306/name` |
 
 Percent-encode a special character of the user, the password or the name, as in any URL: `p@ss` is written `p%40ss`.
 
@@ -28,7 +28,7 @@ The framework needs nothing but the standard library, so the project imports the
 domains stays the same:
 
 1. Install the driver, `go get github.com/jackc/pgx/v5` for PostgreSQL or `go get github.com/go-sql-driver/mysql` for
-   MySQL.
+   MySQL and MariaDB.
 2. Import it in `bootstrap/app.go`, in place of that of SQLite. Then run `go mod tidy` and `gofmt -w bootstrap/app.go`,
    which sorts the imports.
 3. Set `DATABASE_URL`, and write the [migrations](#writing-migrations) in the SQL of the database.
@@ -40,7 +40,7 @@ domains stays the same:
 import _ "github.com/jackc/pgx/v5/stdlib"
 ```
 
-```go [MySQL]
+```go [MySQL, MariaDB]
 import _ "github.com/go-sql-driver/mysql"
 ```
 
@@ -64,6 +64,7 @@ DATABASE_TIMEOUT=10
 | --- | --- |
 | PostgreSQL | Any statement |
 | MySQL | A `SELECT`, and the wait for a row that another transaction holds |
+| MariaDB | Any statement |
 | SQLite | Nothing |
 
 `0` sets no limit, and a migration never has one. A limit in `DATABASE_URL`, such as `?statement_timeout=5000` for
@@ -97,9 +98,10 @@ client has just written.
 - Inside a transaction, it reads in the transaction, and sees its changes.
 - It refuses to write, with or without the setting. SQL that writes inside a `QueryContext`, such as `INSERT ...
   RETURNING`, is refused by the server of the replica only: not without the setting, nor inside a transaction.
-- While the replica is down, the routes that read it answer `503`. The others go on, and `/ready` stays `200`.
+- While the replica is down, the routes that read it answer `503`. The others go on, and `/ready` stays `200`. The
+  [log](./logging) names the replica in its errors, and has a warning when it does not answer as the API starts.
 - It has as many [connections](#connections) of its own as the database, and the same limit on its [slow
-  statements](#slow-statements).
+  statements](#slow-statements). `app.ReplicaDB().Stats()` gives the state of those connections, for your metrics.
 
 > [!WARNING]
 > The connections to a replica are set to only read. Behind a PgBouncer that shares a connection between transactions,
@@ -147,7 +149,7 @@ By default, a table has an integer `id` that the database gives itself:
 | --- | --- |
 | SQLite | `id INTEGER PRIMARY KEY AUTOINCREMENT` |
 | PostgreSQL | `id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY` |
-| MySQL | `id BIGINT AUTO_INCREMENT PRIMARY KEY` |
+| MySQL, MariaDB | `id BIGINT AUTO_INCREMENT PRIMARY KEY` |
 
 A model may also choose [its own id](./tables#ids-that-the-domain-gives), such as a UUID.
 
@@ -168,6 +170,24 @@ Never change a file that was applied: write another one.
 > [!WARNING]
 > MySQL commits by itself on `CREATE`, `ALTER` and `DROP`, so a failing file may leave its first statements
 > applied there. Keep one change per file.
+
+### Making an index on a large table
+
+On PostgreSQL, `CREATE INDEX` stops the writes to its table until it ends. `CREATE INDEX CONCURRENTLY` does not, but
+PostgreSQL refuses it in a transaction. Give it a file of its own, with one statement, whose first line says so:
+
+```sql
+-- orbel:no-transaction
+CREATE INDEX CONCURRENTLY products_name ON products (name);
+```
+
+An index made, dropped or built again `CONCURRENTLY` waits as long as it needs. Any other statement gives up after 5
+seconds behind a transaction that holds its table, as in the other files. When the file fails, it may leave its work
+half done, such as an invalid index: undo it, then run `orbel migrate` again. MySQL and SQLite ignore the first line.
+
+> [!WARNING]
+> Run such a file on PostgreSQL itself, not through a PgBouncer that shares a connection between transactions: the lock
+> that keeps two runs apart would stay after the run.
 
 ### Migrating while the API runs
 
