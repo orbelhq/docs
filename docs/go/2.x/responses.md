@@ -235,6 +235,9 @@ throttled, nor asked for a session:
 | `GET /health` | `200` while the process runs, with `{"data": {"status": "ok"}}` |
 | `GET /ready` | `200` while the database answers too, `503` otherwise |
 
+While the database answers but [refuses the writes](./database#changing-the-main-server), `GET /ready` stays `200` and
+says it: `{"data": {"status": "ok", "database": "read_only"}}`.
+
 An API that needs another service, such as a queue, adds its check in `bootstrap/app.go`. The server then does not start
 without that service, and `GET /ready` answers `503` while it is down:
 

@@ -68,6 +68,18 @@ TRUSTED_PROXIES=10.0.0.0/8,192.168.1.10
 The address of the client is then read from `X-Forwarded-For`. Without the key, the header is never read, so a
 client cannot forge its address.
 
+## Limiting connections
+
+`MAX_CONNECTIONS_PER_CLIENT`, optional, is the most connections that a client keeps open at once. The API closes at once
+the ones beyond:
+
+```ini
+MAX_CONNECTIONS_PER_CLIENT=100
+```
+
+A client is counted as above: by its IP address, or its `/64` network in IPv6. The proxies of `TRUSTED_PROXIES` have no
+limit, as each one carries the connections of many clients: list yours there before you set this key.
+
 ## Several servers
 
 The counts live in the memory of the program, so they are exact for one server. The memory keeps 100,000 clients in a
