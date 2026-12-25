@@ -156,7 +156,7 @@ app.Handle("GET", "/metrics", metrics)
 ```
 
 It runs inside the middleware of `app.Use`, and reads a parameter of its path with `r.PathValue("id")`. The rest is its
-own: it has no session, no validation, no [deadline](./configuration#timeouts), and no place in the OpenAPI document.
+own: it has no session, no validation and no place in the OpenAPI document.
 
 It reads a body of 1 MiB at most. `MaxBody` sets another limit, in bytes, such as 10 MiB for a webhook:
 
@@ -165,6 +165,14 @@ app.Handle("POST", "/webhooks/payments", payments).MaxBody(10 << 20)
 ```
 
 Past the limit, reading the body gives an `*http.MaxBytesError`: answer it with a `413`.
+
+It has no [deadline](./configuration#timeouts) either, so that it may stream. Give it one with `Deadline`, before `MaxBody`, when it
+reads the database: its context then ends 2 seconds before `WRITE_TIMEOUT`, and it has the time to answer `503` while the
+database is frozen.
+
+```go
+app.Handle("POST", "/webhooks/payments", payments).Deadline().MaxBody(10 << 20)
+```
 
 > [!WARNING]
 > Anyone reaches a route of `app.Handle`: guard it yourself, or at your proxy.

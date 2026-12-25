@@ -64,6 +64,32 @@ LOG_LEVEL=warn
 The line that each request writes has a level of its own, `ACCESS_LOG_LEVEL`, `debug` without the key. Set it to `info`
 to keep one line per request in production.
 
+## Writing JSON
+
+A tool that collects the logs reads JSON more easily. Set `LOG_FORMAT`, `text` by default:
+
+```ini
+LOG_FORMAT=json
+```
+
+Each line is then a JSON object, with its `time` in UTC:
+
+```json
+{"time":"2026-12-25T06:51:56.107Z","level":"INFO","msg":"request","method":"GET","path":"/ready","status":200,"duration":1121000,"request_id":"..."}
+```
+
+The `duration` is in nanoseconds.
+
+The driver of MySQL writes lines of its own, in text. Send them to the same log in
+[`cmd/api/main.go`](./configuration#changing-the-configuration-in-code), which then imports `log/slog` and
+`github.com/go-sql-driver/mysql`:
+
+```go
+err := orbel.Serve(bootstrap.API, func(cfg *orbel.Config) {
+	_ = mysql.SetLogger(slog.NewLogLogger(cfg.Logger.Handler(), slog.LevelWarn))
+})
+```
+
 ## What Orbel logs for you
 
 | When | Record |
@@ -71,6 +97,7 @@ to keep one line per request in production.
 | An error of `500` or more, or a panic | `level=ERROR msg="internal error" error="disk is full" method=GET path=/v1/users request_id=...`, with the `stack` of a panic |
 | Each request, at the [`ACCESS_LOG_LEVEL`](#log-levels) | `level=DEBUG msg=request method=GET path=/v1/users status=200 duration=3.1ms request_id=...` |
 | The API starts | `level=INFO msg=serving name="Orbel API" address=http://127.0.0.1:8000` |
+| The API starts, and its replica does not answer | `level=WARN msg="the replica does not answer" error="the replica of DATABASE_READ_URL: ..."` |
 | The API starts to stop | `level=INFO msg="shutting down" timeout=10s` |
 
 A `404`, a `422` or any other error below `500` is an answer to the client, not an error of the API, so it is not
@@ -98,5 +125,6 @@ Set the `Logger` of the configuration in [`cmd/api/main.go`](./configuration#cha
 cfg.Logger = slog.New(slog.NewJSONHandler(os.Stderr, nil))
 ```
 
-This logger has a level of its own, so `LOG_LEVEL` no longer applies. `orbel serve` and the other `orbel` commands build
-the application from `.env` alone, so they keep the text: start the API with `go run ./cmd/api` to see yours.
+This logger has a level and a format of its own, so `LOG_LEVEL` and `LOG_FORMAT` no longer apply. `orbel serve` and the
+other `orbel` commands build the application from `.env` alone, so they keep its log: start the API with
+`go run ./cmd/api` to see yours.
