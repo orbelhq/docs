@@ -98,6 +98,24 @@ of the container set its limits:
 
 A client sends the length of its body, in `Content-Length`: a body without it answers `411`.
 
+### Reserving workers for the replica
+
+A replica of [`DATABASE_READ_URL`](./database#reading-a-replica) may stop to answer without being down. Give the routes
+that read it workers of their own, and the others never wait for it:
+
+```dotenv
+REPLICA_POOL=reserved
+REPLICA_PATHS=/v1/reports* /v1/statistics*
+```
+
+| Key | What it sets | Default |
+| --- | --- | --- |
+| `REPLICA_POOL` | `reserved` gives these routes their own workers | `shared` |
+| `REPLICA_PATHS` | The paths of every route that reads the replica, with a space between them | |
+| `REPLICA_WORKERS` | How many workers they have, at least 1, beside those of `FRANKENPHP_WORKERS` | `2` |
+
+End each path with `*`, so that it holds what follows too, such as `/v1/reports/5`.
+
 ### Before you go online
 
 - **Memory**: count some 3 MiB for each body of 1 MiB that clients send at once. A container of 512 MB holds 150 of them, and

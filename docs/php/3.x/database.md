@@ -65,13 +65,27 @@ client has just written.
 - Without `DATABASE_READ_URL`, `replica()` reads the database itself: the same code runs on your computer.
 - Inside a transaction, it reads in the transaction, and sees its changes.
 - It refuses to write, with or without the setting. SQL that writes inside a `select`, such as `INSERT ... RETURNING`, is
-  refused by the server of the replica only: not without the setting, nor inside a transaction.
+  refused by the server of the replica only: not without the setting, nor inside a transaction. The route then answers
+  `500`, as the code is wrong.
 - While the replica is down, the routes that read it answer `503`. The others go on, and `/ready` stays `200`.
+- A replica that is frozen, neither stopped nor answering, holds the workers that wait for it. On a server,
+  [reserve workers](./docker#reserving-workers-for-the-replica) for these routes, so that the others go on.
+- Give the replica a user that has the right to `SELECT` and no other.
 - Each PHP worker opens at most one connection to the replica, and `DATABASE_TIMEOUT` limits its statements too.
 
 > [!WARNING]
 > The connections to a replica are set to only read. Behind a PgBouncer that shares a connection between transactions,
 > give the replica a database of its own in PgBouncer: the main one would get connections that refuse to write.
+
+### When the main server changes
+
+After a failover, another server takes the place of the main one, at the same address. The workers find it by
+themselves, without a restart: before each request, a worker checks that its server takes the writes, and tries
+another connection, once a second at most, while it does not. Meanwhile:
+
+- a write answers `503`, with `Retry-After`;
+- the reads go on, on the server that only reads;
+- `GET /ready` stays `200`, and says `"database": "read_only"`.
 
 ## Migrations
 
