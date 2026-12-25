@@ -105,6 +105,20 @@ client has just written.
 > The connections to a replica are set to only read. Behind a PgBouncer that shares a connection between transactions,
 > give the replica a database of its own in PgBouncer: the main one would get connections that refuse to write.
 
+### Changing the main server
+
+When another server of PostgreSQL or MySQL takes the role of the main one, behind the same address, the API follows it
+without a restart:
+
+- While the server that it reaches refuses the writes, they answer `503` with `Retry-After`. The reads go on.
+- `GET /ready` stays `200` and adds `"database": "read_only"` to its body. A change that it sees writes a warning in the
+  [log](./logging).
+- Once the address leads to a server that takes the writes, they pass again. The API opens its connections anew, at most
+  once a second.
+
+A request whose connection breaks before the answer gives `503` without `Retry-After`: its change may be made. Read what
+is stored before you send it again.
+
 ## Migrations
 
 A migration is a plain SQL file of `database/migrations`. The files are applied in the order of their names:
@@ -222,6 +236,26 @@ func readTotals(rows *sql.Rows) ([]Total, error) {
 The values always go through the placeholders, never into the text of the query. A placeholder is `?` on SQLite and
 MySQL, and `$1` on PostgreSQL. `Connection` takes the context because it knows the transaction that runs in it: a query
 inside a transaction is part of it.
+
+### Using the driver
+
+For what only the driver does, such as the `COPY` of PostgreSQL, take a connection with `Conn`, and ask
+`database.DriverConn` for the one of the driver:
+
+```go
+conn, err := app.DB().Conn(ctx)
+if err != nil {
+	return err
+}
+defer conn.Close()
+
+return conn.Raw(func(driverConn any) error {
+	connection := database.DriverConn(driverConn).(*stdlib.Conn).Conn()
+	_, err := connection.CopyFrom(ctx, pgx.Identifier{"products"}, []string{"name"}, pgx.CopyFromRows(rows))
+
+	return err
+})
+```
 
 ## Transactions
 
