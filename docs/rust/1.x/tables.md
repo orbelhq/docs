@@ -27,6 +27,7 @@ impl Model for User {
     type Id = i64;
 
     const TABLE: &'static str = "users";
+    const COLUMNS: &'static [&'static str] = &["email", "name", "active"];
 
     fn id(&self) -> &i64 {
         &self.id
@@ -38,8 +39,16 @@ impl Model for User {
 }
 ```
 
-`values` leaves the `id` out. When you add a field to a model, add its column here too. A column that accepts `NULL` is
-an `Option`, and a moment is an `orbel::DateTime`.
+`COLUMNS` and `values` leave the `id` out. When you add a field to a model, add its column to both. A column that accepts
+`NULL` is an `Option`, and a moment is an `orbel::DateTime`.
+
+### Naming the columns
+
+`COLUMNS` names the columns that the table reads. A [migration](./database#migrating-while-the-api-runs) can then add a
+column, or remove one that the model does not name, while the API runs.
+
+It is optional, and `make resource` writes it. A model without it reads every column: such a migration then makes some
+requests of the running API fail, once for each open connection. Add it to the models of a project older than 1.5.
 
 ## Opening a table
 
@@ -153,6 +162,7 @@ impl Model for OrderRow {
     type Id = String;
 
     const TABLE: &'static str = "orders";
+    const COLUMNS: &'static [&'static str] = &["customer", "lines", "status", "version"];
 
     fn id(&self) -> &String {
         &self.id
