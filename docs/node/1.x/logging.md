@@ -74,6 +74,7 @@ to keep one line per request in production.
 | When | Record |
 | --- | --- |
 | An error of `500` | `"level":"error","message":"internal error"`, with the `error`, its `stack`, the method, the path and the `request_id` |
+| A service that does not answer, such as the database | `"level":"error","message":"outage"`, with the same fields, and `"database":"primary"` or `"replica"` when the error comes from a database |
 | Each request, at the [`ACCESS_LOG_LEVEL`](#log-levels) | `"level":"debug","message":"request","method":"GET","path":"/v1/users","status":200,"milliseconds":4` |
 | The API starts | `"level":"info","message":"serving","url":"http://127.0.0.1:8000"` |
 | The API starts to stop | `"level":"info","message":"shutting down"` |
