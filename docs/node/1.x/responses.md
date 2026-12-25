@@ -130,6 +130,10 @@ The body carries the rows in `data` and the pagination in `meta`:
 }
 ```
 
+A page counts the rows of its list, and the database reads those that come before it. On a large table, filter and sort
+by columns that have an [index](./database#making-an-index-on-a-large-table), and put a
+[rate limit](./rate-limiting) on the route.
+
 ### Filtering and sorting
 
 The filters of a list are the fields of its params, and `sort` lists the orders that it accepts:

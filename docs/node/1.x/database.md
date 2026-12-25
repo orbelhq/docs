@@ -144,6 +144,24 @@ Never change a file that was applied: write another one.
 > MySQL commits by itself on `CREATE`, `ALTER` and `DROP`, so a failing file may leave its first statements
 > applied there. Keep one change per file.
 
+When another process is already applying the migrations, `orbel migrate` waits for it for a minute at most, then fails:
+run it again.
+
+### Making an index on a large table
+
+On PostgreSQL, `CREATE INDEX` stops the writes to its table until it ends. `CREATE INDEX CONCURRENTLY` does not, but
+PostgreSQL refuses it in a transaction. Give it a file of its own, with one statement, whose first line says so:
+
+```sql
+-- orbel:no-transaction
+CREATE INDEX CONCURRENTLY products_name ON products (name);
+```
+
+An index made, dropped or built again `CONCURRENTLY` waits for the transactions that started before it, for as long as
+they last. Any other statement gives up after 5 seconds behind a transaction that holds its table, as in the other
+files. When the file fails, it may leave its work half done, such as an invalid index: undo it, then run `orbel migrate`
+again. SQLite ignores the first line.
+
 ## Running SQL queries
 
 A [table](./tables) reads and writes the rows of one model. For anything else, such as a sum or a join, the service

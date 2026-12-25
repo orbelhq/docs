@@ -137,6 +137,10 @@ production, and only `localhost` in [debug](./configuration#debug-mode).
 
 Put the API behind a proxy that provides TLS, and list it in [`TRUSTED_PROXIES`](./rate-limiting#behind-a-proxy).
 
+Leave the compression of the proxy off for the API, which compresses its answers itself: with nginx, `gzip off;` in its
+`location`. A proxy or a CDN that compresses JSON makes the `ETag` of the small answers weak, `W/"..."`, and the
+[`If-Match`](#concurrent-changes-with-if-match) that sends it back is answered `412`.
+
 ## Compression and secrets
 
 A compressed answer has a size that depends on its content. When one answer holds both a secret and a text that the
