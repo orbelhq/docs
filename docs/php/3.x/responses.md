@@ -274,6 +274,10 @@ throttled, nor asked for a session:
 | `GET /health` | `200` while the process runs, with `{"data": {"status": "ok"}}` |
 | `GET /ready` | `200` while the database and your own checks answer too, `503` otherwise |
 
+While the database answers and refuses the writes, as [during a failover](./database#when-the-main-server-changes),
+`GET /ready` stays `200`, since the reads go on, and answers
+`{"data": {"status": "ok", "database": "read_only"}}`.
+
 An API may need more than its database. Say so in `bootstrap/app.php`, with a function that throws when the service does
 not answer. Orbel gives it the services that it names by their type:
 

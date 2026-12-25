@@ -3,7 +3,7 @@
 ## Versioning scheme
 
 Orbel follows Semantic Versioning. The core (`orbel/framework`), the skeleton (`orbel/php`) and Capsule
-(`orbel/capsule`) are released separately; a new 3.x project requires `orbel/framework` ^3.5.
+(`orbel/capsule`) are released separately; a new 3.x project requires `orbel/framework` ^3.7.
 
 | Change | Example | What it holds |
 | --- | --- | --- |
@@ -44,6 +44,15 @@ Nothing to change, but for a route that never worked: a worker no longer starts 
 interface that [no service answers](./configuration#choosing-a-service). That route answered `500`.
 
 Write `$app->services([...])` and `$app->service(...)` in place of `$app->container`, which 4.0 makes internal.
+
+## Upgrading from 3.6
+
+Copy the `Dockerfile` of a new project, or its Caddyfile alone if yours has changes: the socket between its two sites now
+has no limit of time of its own, so a long request leaves those that wait behind it whole. The workers
+[reserved for the replica](./docker#reserving-workers-for-the-replica) are there too. `composer update` does not change
+this file, which belongs to your project.
+
+The rest needs nothing: the workers [follow the main server](./database#when-the-main-server-changes) after a failover.
 
 ## Upgrading from 3.0
 
