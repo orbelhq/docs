@@ -297,10 +297,10 @@ app.session_store(sessions)
     .migrations(sqlx::migrate!("src/database/migrations"))
 ```
 
-An expired session opens nothing, but its row stays, even after `orbel cache prune`. Delete these rows once a day, from
-a [command of your own](./command-line#writing-commands), with
-`DatabaseSessions::new(app.storage()).delete_expired().await`. The store implements the trait `orbel::SessionStore`, the
-one of [tower-sessions](https://docs.rs/tower-sessions-core), so its other stores work too, such as the one for Redis.
+The API deletes the rows of the expired sessions every hour, and
+[`orbel cache prune`](./cache#deleting-the-expired-entries) does it too. The store implements the trait
+`orbel::SessionStore`, the one of [tower-sessions](https://docs.rs/tower-sessions-core), so its other stores work too,
+such as the one for Redis.
 
 The [rate limits](./rate-limiting#several-servers) are still counted by each server, unless you give them a counter to
 share.

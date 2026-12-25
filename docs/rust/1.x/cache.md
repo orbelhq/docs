@@ -93,4 +93,5 @@ A running API deletes the expired entries by itself, every hour. For an API that
 ```
 
 Here `orbel` is the second program of the project, which `cargo build --release` writes in `target/release`. The command
-also deletes the expired [idempotency keys](./idempotency).
+also deletes the expired [idempotency keys](./idempotency), and the expired [sessions](./sessions#several-servers) kept in
+the database.

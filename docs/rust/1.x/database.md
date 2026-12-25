@@ -35,13 +35,13 @@ stays the same:
 ::: code-group
 
 ```toml [PostgreSQL]
-orbel = { version = "=1.0.0", features = ["docs", "postgres"] }
-orbel-console = { version = "=1.0.0", features = ["mcp", "postgres"] }
+orbel = { version = "=1.5.1", features = ["docs", "postgres"] }
+orbel-console = { version = "=1.5.1", features = ["mcp", "postgres"] }
 ```
 
 ```toml [MySQL]
-orbel = { version = "=1.0.0", features = ["docs", "mysql"] }
-orbel-console = { version = "=1.0.0", features = ["mcp", "mysql"] }
+orbel = { version = "=1.5.1", features = ["docs", "mysql"] }
+orbel-console = { version = "=1.5.1", features = ["mcp", "mysql"] }
 ```
 
 :::
@@ -50,6 +50,35 @@ orbel-console = { version = "=1.0.0", features = ["mcp", "mysql"] }
 
 The API keeps up to `DATABASE_MAX_CONNECTIONS` connections open, 25 by default, and a request waits for a free one. This
 number times the servers of your API must stay under the `max_connections` of the database.
+
+### Slow statements
+
+A statement that runs for too long holds a connection that other requests wait for. `DATABASE_TIMEOUT` gives it a limit,
+30 seconds by default, and the request then answers `503`:
+
+```ini
+DATABASE_TIMEOUT=10
+```
+
+| Database | What the limit stops |
+| --- | --- |
+| PostgreSQL | Any statement |
+| MySQL | A `SELECT`, and the wait for a row that another transaction holds |
+| MariaDB | Any statement |
+| SQLite | Nothing |
+
+`0` sets no limit, and a migration never has one. A limit in `DATABASE_URL`, such as `?statement_timeout=5000` for
+PostgreSQL, wins over `DATABASE_TIMEOUT`.
+
+The database applies this limit itself. When it no longer answers at all, such as a server that froze, the API gives up
+5 seconds later, and the request answers `503`. On MySQL, this stops a write of a table that runs for that long too.
+
+A query of your own, on `pool` or `connection()`, has the limit of the database, but not these 5 seconds: it ends with
+[`WRITE_TIMEOUT`](./configuration#timeouts) when the database no longer answers.
+
+> [!WARNING]
+> A PgBouncer refuses a setting that it does not know. Behind one, set `DATABASE_TIMEOUT=0` and give the limit to the
+> role in PostgreSQL: `ALTER ROLE name SET statement_timeout = '30s'`.
 
 ### Reading a replica
 
@@ -77,11 +106,26 @@ client has just written.
 - It refuses to write, with or without the setting. SQL that writes, sent to its `pool()`, is refused by the server of the
   replica only: not without the setting.
 - While the replica is down, the routes that read it answer `503`. The others go on, and `/ready` stays `200`.
-- It has as many [connections](#connections) of its own as the database.
+- It has as many [connections](#connections) of its own as the database, and the same limit on its [slow
+  statements](#slow-statements).
 
 > [!WARNING]
 > The connections to a replica ask PostgreSQL to only read, as they open. A PgBouncer in front of the replica needs
 > `ignore_startup_parameters = options`.
+
+### Changing the main server
+
+When another server of PostgreSQL or MySQL takes the role of the main one, behind the same address, the API follows it
+without a restart:
+
+- While the server that it reaches refuses the writes, they answer `503` with `Retry-After`. The reads go on.
+- `GET /ready` stays `200` and adds `"database": "read_only"` to its body. The [log](./logging) has a line when this
+  begins and when it ends.
+- Once the address leads to a server that takes the writes, they pass again. The API closes the connections to the old
+  server after their use.
+
+A request whose connection breaks before the answer gives `503` without `Retry-After`: its change may be made. Read what
+is stored before you send it again.
 
 ## Migrations
 
@@ -135,6 +179,40 @@ starts: a deployment chooses when its tables change.
 > [!WARNING]
 > MySQL commits by itself on `CREATE`, `ALTER` and `DROP`, so a failing file may leave its first statements
 > applied there. Keep one change per file.
+
+### Making an index on a large table
+
+On PostgreSQL, `CREATE INDEX` stops the writes to its table until it ends. `CREATE INDEX CONCURRENTLY` does not, but
+PostgreSQL refuses it in a transaction. Give it a file of its own, with one statement, whose first line says so:
+
+```sql
+-- no-transaction
+CREATE INDEX CONCURRENTLY products_name ON products (name);
+```
+
+An index made, dropped or built again `CONCURRENTLY` waits as long as it needs. Any other statement gives up after 5
+seconds behind a transaction that holds its table, as in the other files. When the file fails, it may leave its work
+half done, such as an invalid index: undo it, then run `orbel migrate` again.
+
+> [!WARNING]
+> Run the migrations on PostgreSQL itself, not through a PgBouncer that shares a connection between transactions: the
+> lock that keeps two runs apart belongs to a connection.
+
+### Migrating while the API runs
+
+A migration that changes a table waits for the transactions that use it, and every new query on that table waits behind
+the migration. On PostgreSQL, it therefore gives up after 5 seconds: the API goes on, and the file stays pending. Run
+`orbel migrate` again once the long transaction is over. A file that must wait longer says so in its first line:
+
+```sql
+SET LOCAL lock_timeout = '30s';
+ALTER TABLE products ADD COLUMN stock INTEGER;
+```
+
+On MySQL, the migration waits without this limit: run it when no long transaction uses the table.
+
+The API that runs meanwhile reads [the columns that its models name](./tables#naming-the-columns), so a new column does
+not disturb it. To remove a column, first deploy a version whose models no longer name it, then apply the migration.
 
 ## Running SQL queries
 

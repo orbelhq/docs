@@ -34,9 +34,9 @@ A project names the exact version of the three crates, so that the rules never c
 after each `=` of `Cargo.toml`:
 
 ```toml
-orbel = { version = "=1.0.0", features = ["docs"] }
-orbel-check = "=1.0.0"
-orbel-console = { version = "=1.0.0", features = ["mcp"] }
+orbel = { version = "=1.5.1", features = ["docs"] }
+orbel-check = "=1.5.1"
+orbel-console = { version = "=1.5.1", features = ["mcp"] }
 ```
 
 Then update them, and run `orbel check`:
@@ -44,6 +44,16 @@ Then update them, and run `orbel check`:
 ```bash
 cargo update -p orbel -p orbel-check -p orbel-console
 ```
+
+Four changes may concern a project:
+
+- From 1.5, name the columns of each model in [`COLUMNS`](./tables#naming-the-columns), so that a migration can add one
+  while the API runs.
+- From 1.5.1, a write of a table on MySQL answers `503` 5 seconds after [`DATABASE_TIMEOUT`](./database#slow-statements).
+- From 1.2, PostgreSQL stops a statement of more than 30 seconds, and MySQL a `SELECT`: `DATABASE_TIMEOUT` changes it. A
+  PgBouncer [needs a setting](./database#slow-statements).
+- From 1.2, a handler that reads the body from the `Request` is held to the limit of its route, 128 KiB: raise it with
+  `.max_body(20 << 20)`.
 
 ## Upgrading from 0.x
 

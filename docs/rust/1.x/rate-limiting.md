@@ -93,5 +93,17 @@ impl RateCounter for Hits {
 ```
 
 The count ends at `until`, in seconds since the Unix epoch: another `until` is another count. When `hit` fails, the
-request answers `500`. [Its documentation](https://docs.rs/orbel/latest/orbel/trait.RateCounter.html) shows one on
-PostgreSQL.
+request answers `503`, as when it takes more than 5 seconds.
+[Its documentation](https://docs.rs/orbel/latest/orbel/trait.RateCounter.html) shows one on PostgreSQL.
+
+Add the limit to the [checks](./responses#health) of the API, so that `GET /ready` answers `503` while the counter does
+not count:
+
+```rust
+let limit = Throttle::new(60, Duration::from_mins(1)).shared("api", Arc::new(counter));
+let checked = limit.clone();
+
+App::new(config).checks(move || checked.clone().check()).layer(limit)
+```
+
+The API then does not start while its counter fails.

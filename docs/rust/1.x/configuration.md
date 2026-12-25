@@ -34,6 +34,7 @@ Orbel reads the following keys:
 | `DATABASE_URL` | The address of the [database](./database) | `sqlite:storage/database.sqlite` |
 | `DATABASE_READ_URL` | The address of a [replica](./database#reading-a-replica) that your code may read | None |
 | `DATABASE_MAX_CONNECTIONS` | The most [connections](./database#connections) that the API keeps open | `25` |
+| `DATABASE_TIMEOUT` | How long PostgreSQL, MySQL or MariaDB runs a [statement](./database#slow-statements), in seconds; `0` for no limit | `30` |
 | `CACHE_PATH` | The folder of the [cache](./cache), which holds the sessions too | `storage/cache` |
 | `UPLOAD_PATH` | The folder of the [files](./uploads) that clients send | `storage/uploads` |
 | `IDEMPOTENCY_LIFETIME` | How long the answer of an [idempotent route](./idempotency) is kept, in seconds | `86400` |

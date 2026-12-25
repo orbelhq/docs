@@ -46,7 +46,7 @@ First, enable the feature `mcp` of
 `orbel` in `Cargo.toml`:
 
 ```toml
-orbel = { version = "=1.0.0", features = ["docs", "mcp"] }
+orbel = { version = "=1.5.1", features = ["docs", "mcp"] }
 ```
 
 Then add `mcp` to a route, and it becomes a tool of the `POST /mcp` endpoint:
