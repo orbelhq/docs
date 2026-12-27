@@ -60,7 +60,29 @@ export function createApp(config: Config): App {
 ### Connections
 
 The API keeps up to `DATABASE_MAX_CONNECTIONS` connections open, 25 by default, and a request waits for a free one. This
-number times the servers of your API must stay under the `max_connections` of the database.
+number times the servers of your API must stay under the `max_connections` of the database. After
+`DATABASE_ACQUIRE_TIMEOUT` seconds without one, 5 by default, the request answers `503`.
+
+### Slow queries
+
+A query that runs for too long holds a connection that other requests wait for. `DATABASE_TIMEOUT` gives it a limit, 30
+seconds by default, and the request then answers `503`:
+
+```ini
+DATABASE_TIMEOUT=10
+```
+
+A transaction that waits as long between two queries is cut too. A migration has no such limit.
+
+- MySQL limits a `SELECT` alone. A write that lasts answers `503` 2 seconds after the limit, and may still be stored:
+  read what is stored before you send it again.
+- SQLite has no such limit.
+
+> [!WARNING]
+> A PgBouncer refuses a setting that it does not know. Name `statement_timeout` and
+> `idle_in_transaction_session_timeout` in its `ignore_startup_parameters`, and give the limit to the role in
+> PostgreSQL: `ALTER ROLE app SET statement_timeout = '30s'`. When you cannot, end `DATABASE_URL` with
+> `?statement_timeout=&idle_in_transaction_session_timeout=`, which sends neither.
 
 ### Reading a replica
 
@@ -203,6 +225,50 @@ A query inside a [transaction](#transactions) is part of it.
 > [!NOTE]
 > A query gives what the driver reads: PostgreSQL gives a sum as a text, and SQLite a boolean as `0` or `1`. The tables
 > of the models convert these values for you.
+
+### Using an ORM
+
+An ORM that opens its own connections writes outside of your transactions. On PostgreSQL and MySQL,
+`app.database.connection` lends it the connection of the open transaction, that of the driver. This service receives
+`app.database`, a `Database` of `@orbel/framework/database`, and uses Objection:
+
+```ts
+import knex from 'knex';
+import { DBError, Model } from 'objection';
+import type { PoolClient } from 'pg';
+
+const orm = knex({ client: 'pg' }); // no address: it only builds the queries
+
+class Order extends Model {
+  static override readonly tableName = 'orders';
+  declare readonly id: number;
+  declare readonly total: number;
+}
+
+
+async function insertOrder(client: PoolClient, order: NewOrder): Promise<void> {
+  try {
+    await Order.query(orm)
+      .onBuildKnex((query) => void query.connection(client))
+      .insert(order);
+  } catch (error) {
+    throw error instanceof DBError ? new Error('The order was not added.', { cause: error.nativeError }) : error;
+  }
+}
+
+await this.#database.transaction(() => this.#database.connection((client: PoolClient) => insertOrder(client, order)));
+```
+
+On MySQL, the connection is a `PoolConnection` of `mysql2`, and the client of Knex is `mysql2`. Keep these rules in mind:
+
+- `connection` works inside a transaction only, and Orbel starts and ends this transaction, never the ORM.
+- Await every query inside the function: the connection is refused after it.
+- Give the error of the driver as the `cause` of yours. A duplicate then answers `409`, and a database that is down
+  `503`.
+- An ORM belongs to the service of a flat domain or to a file that it calls, and to `infrastructure/` in layers. `orbel
+  check` refuses it elsewhere, but in the tests.
+- `orbel check` compiles the types of your packages too. Those of Objection 4.4 pass. Those of Drizzle 0.45.4, MikroORM
+  7.2 and Sequelize 6.37 do not.
 
 ## Transactions
 

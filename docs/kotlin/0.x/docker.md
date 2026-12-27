@@ -104,6 +104,9 @@ docker run --rm --env-file server.env -v my-api:/app/storage my-api orbel migrat
 docker run --env-file server.env -v my-api:/app/storage -p 127.0.0.1:8000:8000 my-api
 ```
 
+Java takes a quarter of the memory of a container by itself. The image sets `JAVA_OPTS=-XX:MaxRAMPercentage=50`, which
+gives it half.
+
 The volume keeps `storage/`: the SQLite database, and the cache, which holds the sessions. Without it, they are lost with
 the container. The port is open to the machine only, for the proxy that provides TLS. Behind it, set
 [`TRUSTED_PROXIES`](./rate-limiting#behind-a-proxy), or all clients share one rate limit, and list the names of the API

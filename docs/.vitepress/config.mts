@@ -6,8 +6,8 @@ import { guides, latest, type GuideLanguage } from './theme/guides'
 
 // The sidebar of one guide. Its sections fold; the section of the open page unfolds.
 // The pages that differ between the guides are passed in: PHP, Node.js and Kotlin have controllers, Go and Rust handlers,
-// then all have tables, in place of the services of Go 1.x and of the repositories of PHP until 2.x. `missing` names the
-// pages that a guide does not have yet; a section left without a page is not shown.
+// then all have tables, in place of the services of Go 1.x and of the repositories of PHP until 2.x. Node.js alone has
+// `jobs`. `missing` names the pages that a guide does not have yet; a section left without a page is not shown.
 const sidebar = (base: string, language: Guide) =>
   sections(base, language)
     .map((section) => ({
@@ -21,7 +21,8 @@ const sections = (base: string, language: Guide) => [
   {
     text: 'Prologue',
     items: [
-      { text: 'Releases and upgrades', link: `${base}/releases` },
+      { text: 'Releases', link: `${base}/releases` },
+      { text: 'Upgrade guide', link: `${base}/upgrading` },
       { text: 'Contribution guide', link: `https://github.com/orbelhq/${language.repository}/blob/${language.branch}/CONTRIBUTING.md` },
     ],
   },
@@ -55,6 +56,7 @@ const sections = (base: string, language: Guide) => [
     items: [
       { text: 'Command line', link: `${base}/command-line` },
       { text: 'Cache', link: `${base}/cache` },
+      ...(language.jobs ? [language.jobs] : []),
       { text: 'Rate limiting', link: `${base}/rate-limiting` },
       { text: 'CORS', link: `${base}/cors` },
       { text: 'File uploads', link: `${base}/uploads` },
@@ -79,7 +81,7 @@ const sections = (base: string, language: Guide) => [
 ]
 
 type Item = { text: string; link: string }
-type Guide = { controllers: Item; models: Item[]; repository: string; branch: string; missing?: string[] }
+type Guide = { controllers: Item; models: Item[]; repository: string; branch: string; jobs?: Item; missing?: string[] }
 
 // The guide of one version of the PHP framework, read from its branch: a new version copies the folder of the last.
 const guide = (base: string, branch: string, models: Item[]) =>
@@ -121,6 +123,7 @@ const nodeGuide = (base: string, branch: string) =>
     models: tables(base),
     repository: 'node-framework',
     branch,
+    jobs: { text: 'Background jobs', link: `${base}/jobs` },
   })
 
 // The guide of one version of the Kotlin framework, read from its branch.
@@ -142,7 +145,7 @@ const tables = (base: string): Item[] => [
 
 export default defineConfig({
   title: 'Orbel',
-  description: 'Orbel is an open source, API-first framework for JSON APIs in production, in PHP, Go, Rust and Node.js, with Kotlin in alpha. Write a route and its rules: validation, versions, OpenAPI and MCP come with it.',
+  description: 'Orbel is an open source, API-first framework for JSON APIs in production, in PHP, Go, Rust and Node.js, with Kotlin as a release candidate. Write a route and its rules: validation, versions, OpenAPI and MCP come with it.',
   base: '/',
   cleanUrls: true,
   lastUpdated: true,

@@ -34,11 +34,13 @@ Orbel reads the following keys:
 | `DATABASE_URL` | The address of the [database](./database) | `sqlite:storage/database.sqlite` |
 | `DATABASE_READ_URL` | The address of a [replica](./database#reading-a-replica) that your code may read | None |
 | `DATABASE_MAX_CONNECTIONS` | The most [connections](./database#connections) that the API keeps open | `25` |
+| `DATABASE_TIMEOUT` | How long the database runs a [query](./database#slow-queries), in seconds | `30` |
 | `CACHE_PATH` | The folder of the [cache](./cache), which holds the sessions too | `storage/cache` |
 | `IDEMPOTENCY_LIFETIME` | How long the answer of an [idempotent route](./idempotency) is kept, in seconds | `86400` |
 | `SESSION_LIFETIME` | How long a [session](./sessions) lasts, in seconds | `7200` |
 | `SESSION_COOKIE` | [Sessions](./sessions#cookies-for-browsers) kept in a cookie too, for a browser | `false` |
 | `TRUSTED_PROXIES` | The proxies trusted for the address of the client, see [Rate limiting](./rate-limiting#behind-a-proxy) | none |
+| `MAX_CONNECTIONS` | The most connections that the API keeps open with its clients; a client takes a fourth of them at most | What the memory and the open files allow |
 | `LOG_LEVEL` | The lowest level written to the [log](./logging): `debug`, `info`, `warn` or `error` | `info` |
 | `ACCESS_LOG_LEVEL` | The level of the line that each request writes in the log | `debug` |
 
@@ -53,6 +55,9 @@ A server that waits for ever may be held by a slow client, so each wait has an e
 | `WRITE_TIMEOUT` | For the handler and its answer | `60` |
 | `IDLE_TIMEOUT` | For the next request of a connection | `120` |
 | `SHUTDOWN_TIMEOUT` | For the requests in flight, once the API stops | `10` |
+
+A request that lasts answers `503` 2 seconds before `WRITE_TIMEOUT`, and its handler is cancelled. Raise `WRITE_TIMEOUT`
+for a route that needs longer.
 
 ### Comments, quotes and types
 

@@ -36,8 +36,11 @@ a file is then the one of its folder:
 | `bootstrap/` | `app.bootstrap` |
 | `database/seeds/` | `app.database.seeds` |
 
-To give your project a name of its own, change the `group` and the packages together: `orbel check` names the files that
-are left.
+To give your project a name of its own, run the `package` command. It renames the `group`, the sources and the tests:
+
+```bash
+orbel package com.acme.shop
+```
 
 ## The `bootstrap` directory
 
@@ -96,6 +99,8 @@ A request goes down one path: the routes name the method of the controller, the 
 service reads and writes the model. HTTP stays in the controller and SQL stays in the service, so a business rule can be
 read, tested and called without either.
 
+`orbel check` holds each file to its role, and names the line that leaves it:
+
 | File | Holds | Never uses |
 | --- | --- | --- |
 | `UserRoutes.kt` | `userRoutes`, the list of its endpoints | The tables |
@@ -103,11 +108,15 @@ read, tested and called without either.
 | `UserParams.kt` | The input, with its rules | HTTP, the tables, any other role |
 | `UserResponse.kt` | The public JSON | HTTP, the tables, the service |
 | `UserService.kt` | The use cases, which every other domain goes through | HTTP, the response |
-| `User.kt` | What is stored, and its business rules | HTTP, any other role |
+| `User.kt` | What is stored, and its business rules | HTTP, the tables, any other role |
 
-> [!NOTE]
-> In this version, these roles are a convention that `orbel check` does not hold yet. It does hold the
-> [layers](./layers), and it refuses two domains that use each other.
+Only the service, and a file of queries that it calls, such as `UserSearch.kt`, open a table. Three rules keep it there:
+
+- What holds a table or the application is private, `private val table`.
+- A public function writes the type that it gives, `fun find(id: UserId): User`, and never gives a table.
+- `bootstrap/` and the routes only give `app` to the service.
+
+`orbel check` also refuses two domains that use each other.
 
 The same names run through the whole project:
 
@@ -125,7 +134,7 @@ The same names run through the whole project:
 ### When a domain grows
 
 Start flat. When the rules of a domain weigh more than its storage, it may hold four folders instead, `domain`,
-`application`, `infrastructure` and `http`: see [Domains in layers](./layers). Both forms live side by side in one
+`application`, `infrastructure` and `interfaces`: see [Domains in layers](./layers). Both forms live side by side in one
 project.
 
 ## Several domains

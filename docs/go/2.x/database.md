@@ -277,6 +277,24 @@ return conn.Raw(func(driverConn any) error {
 })
 ```
 
+### Writes of SQLite in order
+
+SQLite makes one write at a time. The writes of the tables already wait for their turn, in the order in which they came.
+If the project writes on `app.DB()` itself, give the whole write to `InTurn`, up to its commit:
+
+```go
+db := app.DB()
+
+err := db.InTurn(ctx, func() error {
+	_, err := db.ExecContext(ctx, "DELETE FROM visits WHERE seen_at < ?", limit)
+
+	return err
+})
+```
+
+A write that waits for more than 5 seconds fails, with an error that `db.IsBusy(err)` tells. Never open a turn inside
+another one, nor call a table there: it would wait for its own end. On PostgreSQL and MySQL, the write runs at once.
+
 ## Transactions
 
 Each write of a table is a transaction by itself. To group the writes of several tables, open one in the service:

@@ -35,13 +35,13 @@ stays the same:
 ::: code-group
 
 ```toml [PostgreSQL]
-orbel = { version = "=1.5.1", features = ["docs", "postgres"] }
-orbel-console = { version = "=1.5.1", features = ["mcp", "postgres"] }
+orbel = { version = "=1.7.0", features = ["docs", "postgres"] }
+orbel-console = { version = "=1.7.0", features = ["mcp", "postgres"] }
 ```
 
 ```toml [MySQL]
-orbel = { version = "=1.5.1", features = ["docs", "mysql"] }
-orbel-console = { version = "=1.5.1", features = ["mcp", "mysql"] }
+orbel = { version = "=1.7.0", features = ["docs", "mysql"] }
+orbel-console = { version = "=1.7.0", features = ["mcp", "mysql"] }
 ```
 
 :::
@@ -126,6 +126,11 @@ without a restart:
 
 A request whose connection breaks before the answer gives `503` without `Retry-After`: its change may be made. Read what
 is stored before you send it again.
+
+### Writes on SQLite
+
+SQLite makes one write at a time. The writes wait for their turn in the order in which they came, without holding a
+connection, so the reads go on meanwhile.
 
 ## Migrations
 

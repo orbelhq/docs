@@ -1,4 +1,4 @@
-# Releases and upgrades
+# Releases
 
 ## Versioning scheme
 
@@ -28,13 +28,6 @@ The 0.x versions are no longer supported.
 
 ## Upgrading
 
-To upgrade a project, update the module:
-
-```bash
-go get github.com/orbelhq/go-framework@v1.0.0
-```
-
-Then read the matching section of the
-[upgrade guide](https://github.com/orbelhq/go-framework/blob/1.x/UPGRADE.md) and run `orbel check`. From 0.12,
-nothing else changes. Every change of every release is listed in the
+The [upgrade guide](./upgrading) says what to change in a project, from one version to the next. A 1.x project moves to
+2.x with [the upgrade guide of 2.x](/go/2.x/upgrading#from-1-x-to-2-0). Every change of every release is listed in the
 [changelog](https://github.com/orbelhq/go-framework/blob/1.x/CHANGELOG.md).

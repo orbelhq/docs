@@ -31,6 +31,9 @@ internal/orders/
 | `infrastructure` | `domain`, `application`, the storage, the service of another domain |
 | `http` | `application`, `domain` |
 
+`http` calls a use case, never a port, even one that `domain` declares. `module.go` gives each adapter to the use cases,
+and calls none of its methods.
+
 ## The domain
 
 The model is a plain struct that keeps its rules by itself. It changes until it is closed, and counts its versions:

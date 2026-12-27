@@ -19,6 +19,8 @@ orbel down    # stops the services
 machine only, and `PORT`, in `.env`, changes it. `storage/` is a volume, so the database, the cache and the uploads
 survive `orbel down`. The image holds a copy of the code: run `orbel up` again after a change of the code or of `.env`.
 
+A project with [background jobs](./jobs) also starts a worker: write `COMPOSE_PROFILES=jobs` in `.env`.
+
 ## Adding a database server
 
 The project does not come with PostgreSQL or MySQL. [Database](./database#using-postgresql-or-mysql) says what the code

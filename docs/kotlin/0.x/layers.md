@@ -23,7 +23,7 @@ src/main/kotlin/orders/
 ├── domain/                 the order, its values, its errors and its ports
 ├── application/            the use cases, one class each
 ├── infrastructure/         the adapters of the ports: SQL, the clients of other APIs
-├── http/                   the routes, the controller, the params and the responses
+├── interfaces/             the routes, the controller, the params and the responses
 └── OrderModule.kt          ties them together
 ```
 
@@ -33,8 +33,8 @@ src/main/kotlin/orders/
 | --- | --- |
 | `domain` | Its own files, Kotlin, `java.time`, `java.math` and `java.util` |
 | `application` | `domain`, the same Kotlin, and `kotlinx.coroutines` |
-| `infrastructure` | Everything but `http` |
-| `http` | Everything but `infrastructure`, SQL and `OrbelApp` |
+| `infrastructure` | Everything but `interfaces` |
+| `interfaces` | Everything but `infrastructure`, SQL and `OrbelApp` |
 
 ## The domain
 
@@ -168,7 +168,7 @@ class SqlOrders(
 for an unknown id, or `Changed.Refused` with an error that the rule gives. The row is held between the read and the
 write, so of two changes at once, the second one sees what the first one stored.
 
-## The HTTP layer
+## The interfaces
 
 The controller calls the use cases, and reads the version that the client saw from
 [`If-Match`](./http#a-version-of-your-own):
@@ -227,6 +227,9 @@ app.version(1, userRoutes(app), orderModule(app))
 
 A domain in layers reaches another one behind a port of its own. The adapter, in `infrastructure`, calls the service of
 the other domain, which `OrderModule.kt` gives it. `orbel check` refuses two domains that use each other.
+
+When another domain calls this one, `OrderService.kt` stands beside `OrderModule.kt`, with the use cases that the others
+may call.
 
 ## Testing the rules
 

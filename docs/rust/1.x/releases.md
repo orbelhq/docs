@@ -1,4 +1,4 @@
-# Releases and upgrades
+# Releases
 
 ## Versioning scheme
 
@@ -24,39 +24,11 @@ replaces it.
 
 | Version | Rust | Bug fixes until | Security fixes until |
 | --- | --- | --- | --- |
-| 1.x | 1.97 or later | 2028-06-23 | 2028-12-23 |
+| 1.x | 1.98 or later | 2028-06-23 | 2028-12-23 |
 
 A minor version may require a newer Rust. The 0.x versions are no longer supported.
 
-## Upgrading within 1.x
+## Upgrading
 
-A project names the exact version of the three crates, so that the rules never change by surprise. Write the new one
-after each `=` of `Cargo.toml`:
-
-```toml
-orbel = { version = "=1.5.1", features = ["docs"] }
-orbel-check = "=1.5.1"
-orbel-console = { version = "=1.5.1", features = ["mcp"] }
-```
-
-Then update them, and run `orbel check`:
-
-```bash
-cargo update -p orbel -p orbel-check -p orbel-console
-```
-
-Four changes may concern a project:
-
-- From 1.5, name the columns of each model in [`COLUMNS`](./tables#naming-the-columns), so that a migration can add one
-  while the API runs.
-- From 1.5.1, a write of a table on MySQL answers `503` 5 seconds after [`DATABASE_TIMEOUT`](./database#slow-statements).
-- From 1.2, PostgreSQL stops a statement of more than 30 seconds, and MySQL a `SELECT`: `DATABASE_TIMEOUT` changes it. A
-  PgBouncer [needs a setting](./database#slow-statements).
-- From 1.2, a handler that reads the body from the `Request` is held to the limit of its route, 128 KiB: raise it with
-  `.max_body(20 << 20)`.
-
-## Upgrading from 0.x
-
-The 0.x versions were previews. From `0.1.0-alpha.10`, there is nothing to change in the code. For an older one, the
-[upgrade guide](https://github.com/orbelhq/rust-framework/blob/1.x/UPGRADE.md) lists the changes of each version. Every
-change of every release is in the [changelog](https://github.com/orbelhq/rust-framework/blob/1.x/CHANGELOG.md).
+The [upgrade guide](./upgrading) says what to change in a project, from one version to the next. Every change of every
+release is listed in the [changelog](https://github.com/orbelhq/rust-framework/blob/1.x/CHANGELOG.md).

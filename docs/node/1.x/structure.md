@@ -85,12 +85,18 @@ read, tested and called without either.
 
 | File | Holds | Never uses |
 | --- | --- | --- |
-| `user.routes.ts` | `usersRoutes`, the list of its endpoints | SQL |
-| `user.controller.ts` | `UserController`, what answers each endpoint | SQL |
+| `user.routes.ts` | `usersRoutes`, the list of its endpoints | SQL; it only gives the storage to the service |
+| `user.controller.ts` | `UserController`, what answers each endpoint | The storage |
 | `user.params.ts` | The input, with its rules | HTTP, the storage, any other role |
 | `user.response.ts` | `UserResponse`, the public JSON | The storage, the service |
 | `user.service.ts` | `UserService`, the use cases | HTTP, the response |
 | `user.ts` | What is stored, and its business rules | HTTP, the storage, any other role |
+| `receipt.job.ts` | A [background job](./jobs): its name and its payload | HTTP, the storage, the response |
+| `user.jobs.ts` | The handlers of the jobs, which call the service | HTTP, the storage, the response |
+
+Only the service, and a file of queries that it calls, read the tables. The service gives neither its table nor its
+storage: it answers the model, with a method for each need. Kysely, a driver such as `pg` and an
+[ORM](./database#using-an-orm) follow the same rule.
 
 The same names run through the whole project:
 

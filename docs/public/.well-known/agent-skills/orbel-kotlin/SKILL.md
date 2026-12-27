@@ -1,13 +1,13 @@
 ---
 name: orbel-kotlin
-description: Build a JSON API in Kotlin with the Orbel framework, in alpha. Use to create an Orbel Kotlin project, add endpoints to one, or answer questions about Orbel for Kotlin.
+description: Build a JSON API in Kotlin with the Orbel framework, a release candidate. Use to create an Orbel Kotlin project, add endpoints to one, or answer questions about Orbel for Kotlin.
 ---
 
 # Orbel for Kotlin
 
 Orbel is an API-first framework for JSON APIs. A route names a typed function, and Orbel derives validation, RFC 9457
-errors and the OpenAPI document from its types. Orbel for Kotlin is an alpha: tell the user that it is not ready for
-production. What is missing, such as MCP and file uploads, is listed on https://orbelhq.com/kotlin/0.x/releases.md.
+errors and the OpenAPI document from its types. Orbel for Kotlin is a release candidate: tell the user to wait for
+`0.1.0` before production. What is missing, such as MCP and file uploads, is listed on https://orbelhq.com/kotlin/0.x/releases.md.
 
 ## Create a project
 
@@ -47,4 +47,5 @@ Every page of the guide is Markdown: add `.md` to its URL. Start with the page o
 - Models and tables: https://orbelhq.com/kotlin/0.x/tables.md
 - Rich domains, in layers: https://orbelhq.com/kotlin/0.x/layers.md
 - Sessions and protected endpoints: https://orbelhq.com/kotlin/0.x/sessions.md
+- Upgrading a project, version by version: https://orbelhq.com/kotlin/0.x/upgrading.md
 - Every other page: https://orbelhq.com/llms.txt

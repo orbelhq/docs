@@ -32,7 +32,7 @@ src/Orders/
 | `Http` | `Application`, `Domain` |
 
 `Application` calls no function of the system either, such as `getenv()` or `file_get_contents()`: a port gives it what it
-needs.
+needs. `Http` calls a use case, never a port, even one that `Domain` declares.
 
 ## The domain
 
@@ -94,15 +94,17 @@ interface OrderRepository
 
 ### A pure domain
 
-List the namespace in `orbel.pure` of `phpstan.neon.dist`. `orbel check` then refuses Orbel, SQL, a file or HTTP in it:
+There is nothing to configure: `orbel check` refuses Orbel, a library, SQL, a file or HTTP in a folder `Domain`. A
+namespace with another name may be held to the same rule, with a line in `orbel.pure` of `phpstan.neon.dist`:
 
 ```yaml
 parameters:
     orbel:
         modules:
-            App\Orders: []
+            App\Money: []
+            App\Orders: [App\Money]
         pure:
-            - App\Orders\Domain
+            - App\Money
 ```
 
 ## The use cases

@@ -55,6 +55,15 @@ A command exits with `0` when it succeeds, `1` when it fails and `2` when it is 
 | `orbel cache clear` | Empty the cache, with the sessions unless they have [another store](./sessions#several-servers) |
 | `orbel cache prune` | Delete the expired entries of the cache and the expired idempotency keys, see [Cache](./cache#deleting-the-expired-entries) |
 
+### Background jobs
+
+| Command | What it does |
+| --- | --- |
+| `orbel jobs work` | Run the [background jobs](./jobs), beside the API |
+| `orbel jobs status` | Count the jobs, and list the workers, the regular jobs and the errors |
+| `orbel jobs retry <id>` | Run a failed job again |
+| `orbel jobs delete <id>` | Delete a failed job |
+
 ### Generating code
 
 | Command | What it does |
@@ -63,6 +72,7 @@ A command exits with `0` when it succeeds, `1` when it fails and `2` when it is 
 | `orbel make api openapi.json` | Create the domains of an OpenAPI document, see [Design first](./openapi#design-first) |
 | `orbel make migration add_stock_to_products` | Create the next SQL file of `database/migrations` |
 | `orbel make migration idempotency` | Create the table of the [idempotent routes](./idempotency) |
+| `orbel make migration jobs` | Create the migration of the [background jobs](./jobs) |
 | `orbel make seed orders` | Create the next file of `database/seeds` |
 
 The code of a new domain passes `orbel check` without a change.

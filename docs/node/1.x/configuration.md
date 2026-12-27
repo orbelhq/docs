@@ -34,12 +34,17 @@ Orbel reads the following keys:
 | `DATABASE_URL` | The address of the [database](./database) | `sqlite:storage/database.sqlite` |
 | `DATABASE_READ_URL` | The address of a [replica](./database#reading-a-replica) that your code may read | None |
 | `DATABASE_MAX_CONNECTIONS` | The most [connections](./database#connections) that the API keeps open | `25` |
+| `DATABASE_ACQUIRE_TIMEOUT` | How long a request waits for a [connection](./database#connections), in seconds | `5` |
+| `DATABASE_TIMEOUT` | How long a [query](./database#slow-queries) runs, in seconds | `30` |
 | `CACHE_PATH` | The folder of the [cache](./cache), which holds the sessions too | `storage/cache` |
 | `UPLOAD_PATH` | The folder of the [files](./uploads) that clients send | `storage/uploads` |
 | `IDEMPOTENCY_LIFETIME` | How long the answer of an [idempotent route](./idempotency) is kept, in seconds | `86400` |
 | `SESSION_LIFETIME` | How long a [session](./sessions) lasts, in seconds | `7200` |
 | `SESSION_COOKIE` | [Sessions](./sessions#cookies-for-browsers) kept in a cookie too, for a browser | `false` |
 | `TRUSTED_PROXIES` | The proxies trusted for the address of the client, see [Rate limiting](./rate-limiting#behind-a-proxy) | none |
+| `JOB_MAX_ATTEMPTS` | How many times a [background job](./jobs) is tried | `10` |
+| `JOB_LEASE` | How long a run of a job may last before another worker takes it, in seconds | `300` |
+| `JOB_POLL_INTERVAL` | How long a worker without a job sleeps at most, in milliseconds | `250` |
 | `LOG_LEVEL` | The lowest level written to the [log](./logging): `debug`, `info`, `warn` or `error` | `info` |
 | `ACCESS_LOG_LEVEL` | The level of the line that each request writes in the log | `debug` |
 

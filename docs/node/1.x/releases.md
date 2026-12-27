@@ -1,4 +1,4 @@
-# Releases and upgrades
+# Releases
 
 ## Versioning scheme
 
@@ -28,16 +28,7 @@ editor shows with the name that replaces it.
 
 A minor version may require a newer Node.js. The 0.x versions are no longer supported.
 
-## Upgrading within 1.x
+## Upgrading
 
-Update the package, then run `orbel check`:
-
-```bash
-npm install @orbel/framework@latest
-```
-
-## Upgrading from 0.x
-
-The 0.x versions were previews. From `0.1.0-alpha.9`, there is nothing to change in the code. For an older one, the
-[upgrade guide](https://github.com/orbelhq/node-framework/blob/1.x/UPGRADE.md) lists the changes of each version. Every
-change of every release is in the [changelog](https://github.com/orbelhq/node-framework/blob/1.x/CHANGELOG.md).
+The [upgrade guide](./upgrading) says what to change in a project, from one version to the next. Every change of every
+release is listed in the [changelog](https://github.com/orbelhq/node-framework/blob/1.x/CHANGELOG.md).

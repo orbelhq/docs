@@ -86,10 +86,28 @@ client cannot forge its address.
 ## Several servers
 
 The counts live in the memory of the process, so they are exact for one server. The memory keeps 100,000 clients in a
-window. Beyond, the new clients share one count.
+window. Beyond, the new clients are counted by network, then all together.
 
-For several servers, give the limit a counter on a store that they share, such as Redis. A `RateCounter` is one function,
-which adds one to the count of a client and gives the new count:
+For several servers, count in the database that they share. Create the table with a migration:
+
+```sql
+CREATE TABLE counters (id VARCHAR(64) PRIMARY KEY, hits BIGINT NOT NULL, expires_at BIGINT NOT NULL);
+CREATE INDEX counters_expires_at ON counters (expires_at);
+```
+
+Then give the limit its counter, `app.counter`, with a name of its own:
+
+```kotlin
+use(throttle(requests = 5, window = 1.minutes, counter = app.counter("sign-in")))
+```
+
+Each request then writes in the database, a refused one too. Keep this counter for the few routes that need one exact
+count, such as a sign-in.
+
+### A counter of your own
+
+For another store, such as Redis, write a `RateCounter`. It is one function, which adds one to the count of a client and
+gives the new count:
 
 ```kotlin
 val counter = RateCounter { client, until -> redis.countOf("api:$client:$until") }
@@ -98,5 +116,7 @@ use(throttle(requests = 60, window = 1.minutes, counter = counter))
 ```
 
 Here `redis.countOf` is a function of yours. The count ends at `until`, in seconds since the Unix epoch: another `until`
-is another count. When the counter fails, the request answers `500`. Two limits that share a store each need a name of
-their own in its keys, such as `api` above.
+is another count. Two limits that share a store each need a name of their own in its keys, such as `api` above.
+
+When a counter fails, or does not answer within 5 seconds, the request answers `503`: a store that is down lifts no
+limit.

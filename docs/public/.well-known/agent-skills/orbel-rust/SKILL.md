@@ -21,7 +21,7 @@ orbel serve
 ```
 
 Without it, clone https://github.com/orbelhq/rust, copy `.env.example` to `.env` and run `cargo orbel serve`. Orbel for
-Rust needs Rust 1.97 or later. The API answers on http://localhost:8000. A new project is empty: `src/` holds the
+Rust needs Rust 1.98 or later. The API answers on http://localhost:8000. A new project is empty: `src/` holds the
 business domains and the few files that start the project.
 
 ## Work in a project
@@ -48,4 +48,5 @@ Every page of the guide is Markdown: add `.md` to its URL. Start with the page o
 - Models and tables: https://orbelhq.com/rust/1.x/tables.md
 - Rich domains, in layers: https://orbelhq.com/rust/1.x/layers.md
 - Sessions and protected endpoints: https://orbelhq.com/rust/1.x/sessions.md
+- Upgrading a project, version by version: https://orbelhq.com/rust/1.x/upgrading.md
 - Every other page: https://orbelhq.com/llms.txt

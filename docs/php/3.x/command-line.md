@@ -74,12 +74,12 @@ The code of a new domain passes `orbel check` without a change.
 
 You may add your own commands to a project. A command implements `Orbel\Console\Command`: a name, a description, and a
 `run` that returns `0` when it succeeds. It is built with the path of the project, from which it opens the application
-and takes a service. It starts a use case and belongs to no domain, so write it in `bootstrap/Console`:
+and takes a service. It starts a use case, so write it in the folder of the domain, here
+`src/Users/DeactivateUserCommand.php`:
 
 ```php
-namespace Bootstrap\Console;
+namespace App\Users;
 
-use App\Users\UserService;
 use Orbel\Console\Arguments;
 use Orbel\Console\Command;
 use Orbel\Console\Output;
@@ -121,7 +121,7 @@ under `extra.orbel.commands`:
 {
     "extra": {
         "orbel": {
-            "commands": ["Bootstrap\\Console\\DeactivateUserCommand"]
+            "commands": ["App\\Users\\DeactivateUserCommand"]
         }
     }
 }

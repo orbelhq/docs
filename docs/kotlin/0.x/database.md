@@ -51,6 +51,28 @@ The API keeps up to `DATABASE_MAX_CONNECTIONS` connections open, 25 by default, 
 without holding a thread. This number times the servers of your API must stay under the `max_connections` of the
 database.
 
+### Slow queries
+
+A query that runs for too long holds a connection that other requests wait for. `DATABASE_TIMEOUT` gives it a limit, 30
+seconds by default. PostgreSQL and MySQL then stop the query, and the request answers `503`:
+
+```ini
+DATABASE_TIMEOUT=10
+```
+
+When the server no longer answers at all, the API gives up 5 seconds later.
+
+### Large reads
+
+What the requests in flight read of the database, and their answers, share an eighth of the memory of Java. Beyond, a
+request answers `503`. Keep the pages short,
+and read a large export page by page.
+
+### Writes on SQLite
+
+SQLite makes one write at a time. The writes wait for their turn in the order in which they came, and the reads go on
+meanwhile.
+
 ### Reading a replica
 
 A replica is a copy of the database, that its server keeps up to date. When the reads are too many for one server, send
@@ -83,6 +105,17 @@ client has just written.
 > [!WARNING]
 > The connections to a replica are set to only read. Behind a PgBouncer that shares a connection between transactions,
 > give the replica a database of its own in PgBouncer: the main one would get connections that refuse to write.
+
+### Changing the main server
+
+When another server takes the role of the main one, behind the same address, the API follows it without a restart. While
+the server that it reaches only reads:
+
+- a write answers `503`, with `Retry-After`;
+- the reads go on;
+- `GET /ready` stays `200`, and adds `"database": "read_only"` to its body.
+
+The API then closes its connections, and the next ones follow `DATABASE_URL` to the new server.
 
 ## Migrations
 
@@ -133,6 +166,22 @@ Never change a file that was applied: write another one. The API never applies a
 > [!WARNING]
 > MySQL commits by itself on `CREATE`, `ALTER` and `DROP`, so a failing file may leave its first statements
 > applied there. Keep one change per file.
+
+A migration that waits for a table for more than 2 seconds fails, so that a busy table never blocks the whole API behind
+it: run `orbel migrate` again.
+
+### Making an index on a large table
+
+On PostgreSQL, `CREATE INDEX` stops the writes to its table until it ends. `CREATE INDEX CONCURRENTLY` does not, but
+PostgreSQL refuses it in a transaction. Give it a file of its own, with one statement, whose first line says so:
+
+```sql
+-- orbel:no-transaction
+CREATE INDEX CONCURRENTLY products_name ON products (name);
+```
+
+An index made `CONCURRENTLY` may last for a day. When the file fails, it may leave an invalid index: drop it, then run
+`orbel migrate` again.
 
 ## Running SQL queries
 
