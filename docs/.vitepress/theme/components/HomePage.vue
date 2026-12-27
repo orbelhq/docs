@@ -33,7 +33,7 @@ const langs = [
   { name: 'Go', state: 'Available', ok: true, text: `The core and its skeleton at version ${latest('go')}, built on the standard library.`, code: 'orbel new my-api --lang=go', link: `/go/${latest('go')}/installation` },
   { name: 'Rust', state: 'Available', ok: true, text: `The core and its skeleton at version ${latest('rust')}, built on Axum.`, code: 'orbel new my-api --lang=rust', link: `/rust/${latest('rust')}/installation` },
   { name: 'Node.js', state: 'Available', ok: true, text: `The core and its skeleton at version ${latest('node')}, in TypeScript, with Zod and Kysely.`, code: 'orbel new my-api --lang=node', link: `/node/${latest('node')}/installation` },
-  { name: 'Kotlin', state: 'Alpha', ok: false, text: `The core and its skeleton at version ${latest('kotlin')}, on coroutines and the JVM. Not for production yet.`, code: 'orbel new my-api --lang=kotlin', link: `/kotlin/${latest('kotlin')}/installation` },
+  { name: 'Kotlin', state: 'Release candidate', ok: false, text: `The core and its skeleton at version ${latest('kotlin')}, on coroutines and the JVM. Wait for 0.1.0 before production.`, code: 'orbel new my-api --lang=kotlin', link: `/kotlin/${latest('kotlin')}/installation` },
 ]
 
 
@@ -64,7 +64,7 @@ async function copyInstall() {
         </div>
         <ul class="facts">
           <li>Open source, MIT</li>
-          <li>PHP, Go, Rust and Node.js, Kotlin in alpha</li>
+          <li>PHP, Go, Rust and Node.js, Kotlin as a release candidate</li>
           <li>OpenAPI 3.1 and MCP built in</li>
         </ul>
       </section>
@@ -119,7 +119,7 @@ async function copyInstall() {
         <div class="o-sh">
           <div>
             <h2>One approach, every language.</h2>
-            <p>The same HTTP contract, checks and JSON output in every language. PHP, Go, Rust and Node.js today, Kotlin in alpha.</p>
+            <p>The same HTTP contract, checks and JSON output in every language. PHP, Go, Rust and Node.js today, Kotlin as a release candidate.</p>
           </div>
         </div>
         <div class="langs">

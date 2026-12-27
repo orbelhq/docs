@@ -20,7 +20,7 @@ agents always know where a piece of code goes.
 | `orbel` | The command line of the project |
 | `storage/` | The SQLite database, the cache and the uploads |
 | `Dockerfile`, `compose.yaml`, `.devcontainer/` | The [Docker](./docker) image and environment |
-| `phpstan.neon.dist` | The [modules](#several-domains) of your code, and the domains that stay [pure](./layers#a-pure-domain) |
+| `phpstan.neon.dist` | The [modules](#several-domains) of your code, each with those it may use |
 | `AGENTS.md`, `.ai/skills/`, `.mcp.json` | Instructions and tools for [AI coding agents](./ai-agents) |
 
 There is no `config/` folder. What changes from one server to another is in `.env`, and what does not is code. `orbel check`
@@ -53,7 +53,6 @@ return static fn(Application $app): Application => $app
 | `bootstrap/app.php` | The [middleware](./middleware), the [limit](./rate-limiting) of each client, the answers to [your own errors](./responses#naming-a-problem), the [checks](./responses#health) of `GET /ready` |
 | `bootstrap/routes.php` | The domains of each [version](./routing#the-routes-file) |
 | `bootstrap/Middleware/` | The middleware of your project, when it has some |
-| `bootstrap/Console/` | The [commands](./command-line#writing-commands) of your project, when it has some |
 
 ## The `src` directory
 
@@ -73,7 +72,7 @@ src/Users/
 ```
 
 `orbel make resource` and `orbel make api` write these files. A domain may add a class of its own beside them, such as
-an enum, a query or the client of another API, `src/Orders/Payments.php`.
+an enum, a query, a [command](./command-line#writing-commands) or the client of another API, `src/Orders/Payments.php`.
 
 ### The role of each file
 
@@ -91,6 +90,10 @@ called without either.
 | `UserResponse` | The public JSON | HTTP, the storage, the params, the service |
 | `UserService` | The use cases | HTTP, the response |
 | `User` | What is stored, and its business rules | HTTP, the storage, any other role |
+| `UserJobs` | The jobs of the domain, if it has some: they call the service | HTTP, the storage |
+
+Only the service, and a class of queries that it calls, such as `UserSearch`, hold a table. No other file holds one,
+even one that the service gives: it asks the service for the model. `bootstrap/` and `public/` hold none either.
 
 The same names run through the whole project:
 
@@ -163,7 +166,7 @@ With RoadRunner, install its PHP client, which needs the `sockets` extension of 
 composer require spiral/roadrunner-http
 ```
 
-The worker, `worker.php` at the root of the project, gives `serve` two functions, one that waits for a request and one
+The worker, `bootstrap/worker.php`, gives `serve` two functions, one that waits for a request and one
 that sends the response:
 
 ```php
@@ -173,12 +176,12 @@ use Orbel\Foundation\WorkerRunner;
 use Spiral\RoadRunner\Http\PSR7Worker;
 use Spiral\RoadRunner\Worker;
 
-require __DIR__ . '/vendor/autoload.php';
+require dirname(__DIR__) . '/vendor/autoload.php';
 
 $factory = new Psr17Factory();
 $psr7 = new PSR7Worker(Worker::create(), $factory, $factory, $factory);
 
-new WorkerRunner(Application::open(__DIR__))->serve($psr7->waitRequest(...), $psr7->respond(...));
+new WorkerRunner(Application::open(dirname(__DIR__)))->serve($psr7->waitRequest(...), $psr7->respond(...));
 ```
 
 RoadRunner starts it from `.rr.yaml`, and restarts a worker after `max_jobs` requests; `MAX_REQUESTS` does not apply:
@@ -186,7 +189,7 @@ RoadRunner starts it from `.rr.yaml`, and restarts a worker after `max_jobs` req
 ```yaml
 version: "3"
 server:
-  command: "php worker.php"
+  command: "php bootstrap/worker.php"
 http:
   address: 0.0.0.0:8080
   pool:

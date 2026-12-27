@@ -22,27 +22,48 @@ export function isGuidePage(path: string): boolean {
 }
 
 // The pages that carry another name in a guide than in the others; every other page has the same name in all of them.
-// A subject that Kotlin does not cover yet leads to its releases, which list what is missing.
+// A subject that Kotlin does not cover yet leads to its releases, which list what is missing. The background jobs of Node.js
+// lead to the responses of the others, which say how to answer before a long work ends.
 const php2 = {
   handlers: 'controllers',
   services: 'repositories',
   tables: 'repositories',
   layers: 'structure',
   idempotency: 'http',
+  jobs: 'responses',
 }
 const names: Record<string, Record<string, string>> = {
-  'php/3.x': { handlers: 'controllers', services: 'tables', repositories: 'tables', resources: 'first-endpoint' },
+  'php/3.x': {
+    handlers: 'controllers',
+    services: 'tables',
+    repositories: 'tables',
+    resources: 'first-endpoint',
+    jobs: 'responses',
+  },
   'php/2.x': php2,
   'php/1.x': php2,
-  'go/2.x': { controllers: 'handlers', services: 'tables', repositories: 'tables', resources: 'first-endpoint' },
+  'go/2.x': {
+    controllers: 'handlers',
+    services: 'tables',
+    repositories: 'tables',
+    resources: 'first-endpoint',
+    jobs: 'responses',
+  },
   'go/1.x': {
     controllers: 'handlers',
     repositories: 'services',
     tables: 'services',
     layers: 'structure',
     idempotency: 'http',
+    jobs: 'responses',
   },
-  'rust/1.x': { controllers: 'handlers', services: 'tables', repositories: 'tables', resources: 'first-endpoint' },
+  'rust/1.x': {
+    controllers: 'handlers',
+    services: 'tables',
+    repositories: 'tables',
+    resources: 'first-endpoint',
+    jobs: 'responses',
+  },
   'node/1.x': { handlers: 'controllers', services: 'tables', repositories: 'tables', resources: 'first-endpoint' },
   'kotlin/0.x': {
     handlers: 'controllers',
@@ -51,6 +72,7 @@ const names: Record<string, Record<string, string>> = {
     resources: 'first-endpoint',
     uploads: 'releases',
     mcp: 'releases',
+    jobs: 'releases',
   },
 }
 

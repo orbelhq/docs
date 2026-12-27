@@ -13,8 +13,8 @@ Orbel uses what Kotlin gives: coroutines for what waits, value classes for the i
 `kotlinx.serialization` for the JSON, without reflection at run time.
 
 > [!WARNING]
-> Orbel for Kotlin is an alpha. Its API may still change, and it is not ready for production. [Releases and
-> upgrades](./releases#what-is-not-there-yet) lists what is missing.
+> Orbel for Kotlin is a release candidate. Try it on a real project, and wait for `0.1.0` before production.
+> [Releases](./releases#what-is-not-there-yet) lists what is missing.
 
 ## Creating an Orbel project
 
@@ -67,6 +67,13 @@ curl -X POST http://localhost:8000/v1/products \
 
 ```json
 {"data": {"id": 1, "name": "Lamp", "price": 49.9}}
+```
+
+The sources of a new project start with the package `app`. Give it [a name of your own](./structure#packages) before you
+add domains:
+
+```bash
+orbel package com.acme.shop
 ```
 
 A new project is empty: `src/main/kotlin/` holds your domains and the file that starts the program, and only
@@ -128,7 +135,7 @@ command also refuses `!!`, `runCatching` around code that may suspend, and a cyc
 
 ## Before going online
 
-An alpha has no place in production yet. When you show your API to others, on a test server for example:
+Wait for `0.1.0` before production. When you show your API to others, on a test server for example:
 
 - Protect the routes that change data with a [session](./sessions): those that `orbel make resource` writes are open to
   anyone.

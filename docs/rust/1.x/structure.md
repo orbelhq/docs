@@ -85,12 +85,15 @@ called without either.
 
 | File | Holds | Never uses |
 | --- | --- | --- |
-| `routes.rs` | `routes`, the list of its endpoints | The storage, but to build the service |
+| `routes.rs` | `routes`, the list of its endpoints | The storage, but to give it to the service |
 | `handlers.rs` | A function per endpoint, which answers it | The storage |
 | `params.rs` | The input, with its rules | HTTP, the storage, any other role |
 | `response.rs` | `UserResponse`, the public JSON | HTTP, the storage, the service |
 | `service.rs` | `UserService`, the use cases | HTTP, the response |
-| `user.rs` | What is stored, and its business rules | HTTP, any other role |
+| `user.rs` | What is stored, and its business rules | HTTP, the storage, any other role |
+
+Only the service, and a file of queries that it calls, such as `src/users/rows.rs`, use a table. The service gives
+neither its table nor its pool: it answers the model, with a method for each need. A middleware reads no table either.
 
 The same names run through the whole project:
 

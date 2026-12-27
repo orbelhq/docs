@@ -1,4 +1,4 @@
-# Releases and upgrades
+# Releases
 
 ## Versioning scheme
 
@@ -24,14 +24,8 @@ The 0.x versions are no longer supported.
 
 ## Upgrading
 
-To upgrade a project, update the packages together:
+The [upgrade guide](./upgrading) says what to change in a project, from one version to the next. A 1.x project moves to
+2.x with [the upgrade guide of 2.x](/php/2.x/upgrading#from-1-x-to-2-0).
 
-```bash
-composer require orbel/framework:^1.0
-composer require --dev orbel/capsule:^1.0
-```
-
-Then read the matching section of the
-[upgrade guide](https://github.com/orbelhq/php-framework/blob/1.x/UPGRADE.md) and run `orbel check`. Every change
-of every release is listed in the
+Every change of every release is listed in the
 [changelog](https://github.com/orbelhq/php-framework/blob/1.x/CHANGELOG.md).

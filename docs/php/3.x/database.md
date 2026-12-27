@@ -65,8 +65,8 @@ client has just written.
 - Without `DATABASE_READ_URL`, `replica()` reads the database itself: the same code runs on your computer.
 - Inside a transaction, it reads in the transaction, and sees its changes.
 - It refuses to write, with or without the setting. SQL that writes inside a `select`, such as `INSERT ... RETURNING`, is
-  refused by the server of the replica only: not without the setting, nor inside a transaction. The route then answers
-  `500`, as the code is wrong.
+  refused by the server of the replica and by SQLite only: not by a main server of PostgreSQL or MySQL, nor inside a
+  transaction. The route then answers `500`, as the code is wrong.
 - While the replica is down, the routes that read it answer `503`. The others go on, and `/ready` stays `200`.
 - A replica that is frozen, neither stopped nor answering, holds the workers that wait for it. On a server,
   [reserve workers](./docker#reserving-workers-for-the-replica) for these routes, so that the others go on.
@@ -143,6 +143,9 @@ one statement, whose first line says so:
 -- orbel:no-transaction
 CREATE INDEX CONCURRENTLY products_name ON products (name);
 ```
+
+An index made or dropped `CONCURRENTLY` waits as long as it needs, as nobody waits behind it. Any other statement there
+fails after 5 seconds too.
 
 > [!WARNING]
 > MySQL commits by itself on `CREATE`, `ALTER` and `DROP`, so a failing file may leave its first statements
@@ -224,6 +227,13 @@ public function create(CreateOrderParams $params): Order
 
 When the closure throws, everything it wrote is rolled back: an order refused leaves the stock as it was. A transaction
 opened inside another one joins it.
+
+### Writes on SQLite
+
+SQLite makes one write at a time. The writes of all the workers and commands of a machine take turns, nearly in the
+order in which they came, and the reads go on meanwhile. Two files beside the database, whose names end with `-turn` and
+`-bell`, hold these turns: Orbel creates them, and the `.gitignore` of a new project ignores them. The `posix` extension of PHP, which
+its images have, wakes the next write at once.
 
 ## Seeding
 

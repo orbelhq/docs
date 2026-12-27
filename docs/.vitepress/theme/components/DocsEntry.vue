@@ -39,7 +39,7 @@ const guides = [
     slug: 'rust' as const,
     language: 'Rust',
     line: 'The same contract on Axum and serde: a handler that Orbel cannot describe does not compile.',
-    needs: `orbel ${latest('rust')} · Rust 1.97 or later`,
+    needs: `orbel ${latest('rust')} · Rust 1.98 or later`,
     pages: [
       ['Installation', 'installation'],
       ['Routing', 'routing'],
@@ -65,10 +65,10 @@ const guides = [
     ],
   },
   {
-    name: 'Orbel Kotlin (alpha)',
+    name: 'Orbel Kotlin (release candidate)',
     slug: 'kotlin' as const,
     language: 'Kotlin',
-    line: 'The same contract on coroutines, with value classes for the ids and sealed classes for the errors. Not for production yet.',
+    line: 'The same contract on coroutines, with value classes for the ids and sealed classes for the errors. Wait for 0.1.0 before production.',
     needs: `com.orbelhq:orbel ${latest('kotlin')} · JDK 21`,
     pages: [
       ['Installation', 'installation'],

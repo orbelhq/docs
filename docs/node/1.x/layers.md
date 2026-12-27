@@ -31,6 +31,9 @@ src/orders/
 | `infrastructure` | `domain`, `application`, the storage, the service of another domain |
 | `http` | `application`, `domain` |
 
+`http` calls a use case, never a port, even one that `domain` declares. `order.module.ts` gives the storage to the
+adapters, and calls none of their methods.
+
 ## The domain
 
 The model is a class that keeps its rules by itself. An order never changes: a rule gives the next version of it, or

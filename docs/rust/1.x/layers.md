@@ -33,6 +33,8 @@ each layer to its role:
 | `infrastructure` | `domain`, `application`, the storage, the service of another domain |
 | `http` | `application`, `domain` |
 
+`http` calls a use case, never a port, even one that `domain` declares. `module.rs` gives the storage to the adapters.
+
 The example needs two crates, `cargo add uuid thiserror --features uuid/v4`.
 
 ## The domain

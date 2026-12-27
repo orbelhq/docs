@@ -56,6 +56,7 @@ A command exits with `0` when it succeeds, `1` when it fails and `2` when it is 
 | `orbel make domain Order customer:string --layered` | Create a domain [in layers](./layers), with its table and its tests |
 | `orbel make migration add_stock_to_products` | Create the next SQL file of `database/migrations` |
 | `orbel make migration idempotency` | Create the table of the [idempotent routes](./idempotency) |
+| `orbel package com.acme.shop` | Rename the [package](./structure#packages) of the project |
 
 A field is a `string`, an `email`, a `url`, a `uuid`, a `datetime`, an `integer`, a `number` or a `boolean`. The code of a
 new domain passes `orbel check` without a change.
@@ -70,7 +71,7 @@ starting: run the command again until it passes. Gradle also runs each one alone
 | --- | --- |
 | `./gradlew ktlintCheck` | The official style of Kotlin. `./gradlew ktlintFormat` corrects the files |
 | `./gradlew detektCheck` | The complexity, the nesting and the parameters of the functions |
-| `./gradlew rulesCheck` | The rules of Orbel: sizes, layers, cycles, a check turned off |
+| `./gradlew rulesCheck` | The rules of Orbel: sizes, the role of each file, layers, cycles, a check turned off |
 | `./gradlew test` | The [tests](./testing) |
 
 To run the tests of one class, name it:

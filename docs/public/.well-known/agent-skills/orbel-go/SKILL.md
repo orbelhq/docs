@@ -48,6 +48,7 @@ Every page of the guide is Markdown: add `.md` to its URL. Start with the page o
 - Models and tables: https://orbelhq.com/go/2.x/tables.md
 - Rich domains, in layers: https://orbelhq.com/go/2.x/layers.md
 - Sessions and protected endpoints: https://orbelhq.com/go/2.x/sessions.md
+- Upgrading a project, version by version: https://orbelhq.com/go/2.x/upgrading.md
 - Every other page: https://orbelhq.com/llms.txt
 
 A project on Orbel 1.x follows https://orbelhq.com/go/1.x/installation.md and the pages next to it.

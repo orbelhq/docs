@@ -276,5 +276,5 @@ val sessions = app.sessions<SignedIn>(DatabaseSessions(app.database))
 A running API deletes the expired sessions by itself, every hour. For another store, write a class with the methods of
 `SessionStore`: `read`, `write`, `delete` and `prune`.
 
-The [rate limits](./rate-limiting#several-servers) are still counted by each server, unless you give them a counter to
-share.
+The [rate limits](./rate-limiting#several-servers) are still counted by each server, unless you give them a counter that
+they share, such as `app.counter`.

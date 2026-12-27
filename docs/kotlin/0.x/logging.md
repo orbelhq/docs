@@ -62,7 +62,8 @@ to keep one line per request on a server.
 
 | When | Record |
 | --- | --- |
-| An exception that is no answer to the client: a `500`, or the `503` of a database that does not answer | `"level":"error","message":"internal error"`, with the `error` and its stack, the method, the path and the `request_id` |
+| An error of `500` | `"level":"error","message":"internal error"`, with the `error` and its stack, the method, the path and the `request_id` |
+| A database that does not answer, a `503` | `"level":"error","message":"outage"`, with the causes of the `error` on one line |
 | Each request, at the [`ACCESS_LOG_LEVEL`](#log-levels) | `"level":"debug","message":"request","method":"GET","path":"/v1/users","status":200,"milliseconds":4` |
 | The API starts | `"level":"info","message":"serving","url":"http://127.0.0.1:8000"` |
 | The API starts to stop | `"level":"info","message":"shutting down"` |
@@ -71,9 +72,9 @@ A `404`, a `422` or any other `HttpProblem`, whatever its status, is an answer t
 
 ## Keeping the log safe
 
-Orbel leaves the query string, the headers and the body out of the log, and JSON escapes the line breaks and
-control characters of a value, so that a client cannot forge a record. Give what a client sent as a field,
-`"name" to name`, never inside the message.
+Orbel leaves the query string, the headers, the body and the values that a database quotes in its errors out of the log,
+and JSON escapes the line breaks and control characters of a value, so that a client cannot forge a record. Give what a
+client sent as a field, `"name" to name`, never inside the message.
 
 The rest is up to you: never log a password, a token or a whole input, and never put a secret in the message of an
 error or in a path.

@@ -81,12 +81,16 @@ called without either.
 
 | File | Holds | Never uses |
 | --- | --- | --- |
-| `routes.go` | `Routes`, the list of its endpoints | `net/http`, SQL |
-| `handler.go` | `Handler`, what answers each endpoint | SQL |
+| `routes.go` | `Routes`, the list of its endpoints | `net/http`, SQL; it only gives the storage to the service |
+| `handler.go` | `Handler`, what answers each endpoint | The storage, the `*orbel.App` |
 | `params.go` | The input, with its rules | HTTP, the storage, any other role |
 | `response.go` | `Response`, the public JSON | HTTP, SQL, the service |
 | `service.go` | `Service`, the use cases | HTTP, the response |
 | `user.go` | What is stored, and its business rules | HTTP, the storage, any other role |
+
+Only the service, and a file of queries that it calls, such as `search.go`, hold a table. No other file holds one, even
+one that the service gives: it asks the service for the model. A library that reaches a database, such as `pgx`, has no
+place either where the tables have none, and `bootstrap/` only imports the driver as `_`.
 
 The package already says the domain, so a name never repeats it: `users.Service`, `users.CreateParams`, `users.User`.
 The same names run through the whole project:
