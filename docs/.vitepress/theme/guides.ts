@@ -2,7 +2,7 @@
 
 // Each guide with its versions, newest first. A version is a branch of the framework (2.x, 3.x), never a minor.
 export const guides = {
-  php: { name: 'PHP', versions: ['3.x', '2.x', '1.x'] },
+  php: { name: 'PHP', versions: ['4.x', '3.x', '2.x', '1.x'] },
   go: { name: 'Go', versions: ['2.x', '1.x'] },
   rust: { name: 'Rust', versions: ['1.x'] },
   node: { name: 'Node.js', versions: ['1.x'] },
@@ -33,6 +33,13 @@ const php2 = {
   jobs: 'responses',
 }
 const names: Record<string, Record<string, string>> = {
+  'php/4.x': {
+    handlers: 'controllers',
+    services: 'tables',
+    repositories: 'tables',
+    resources: 'first-endpoint',
+    jobs: 'responses',
+  },
   'php/3.x': {
     handlers: 'controllers',
     services: 'tables',
