@@ -1,5 +1,5 @@
-// The page where a sponsor signs up. Leave it empty until the profile is public: the page then says that it opens soon.
-export const sponsorLink = ''
+// The page where a sponsor signs up.
+export const sponsorLink = 'https://github.com/sponsors/orbelhq'
 
 // The four levels of support on GitHub Sponsors, by month. Keep them equal to the ones published there.
 export const levels = [
