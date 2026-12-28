@@ -23,6 +23,7 @@ src/orders/
                              order-view.ts
   infrastructure/            sql-order-repository.ts
                              sql-order-queries.ts
+                             sql-product-gateway.ts
   api/                       order-routes.ts
 test/orders/domain/          order.test.ts
 ```

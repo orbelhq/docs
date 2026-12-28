@@ -23,6 +23,7 @@ src/orders/
                              gateway.rs  queries.rs  order_view.rs
   infrastructure/            sql_order_repository.rs
                              sql_order_queries.rs
+                             sql_product_gateway.rs
   api/                       routes.rs
 ```
 

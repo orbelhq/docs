@@ -20,9 +20,11 @@ src/Orders/
     Events/                  OrderPlaced.php
   Application/               PlaceOrder.php  PlaceOrderInput.php
                              CancelOrder.php  ShipOrder.php
+                             ProductGateway.php
                              OrderQueries.php  OrderView.php
   Infrastructure/            SqlOrderRepository.php
                              SqlOrderQueries.php
+                             SqlProductGateway.php
   Api/                       OrderRoutes.php
 tests/Orders/Domain/         OrderTest.php
 ```

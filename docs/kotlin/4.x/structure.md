@@ -23,6 +23,7 @@ src/main/kotlin/orders/
                              OrderView.kt
   infrastructure/            SqlOrderRepository.kt
                              SqlOrderQueries.kt
+                             SqlProductGateway.kt
   api/                       OrderRoutes.kt
 src/test/kotlin/orders/domain/      OrderTest.kt
 ```
