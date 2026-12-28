@@ -11,6 +11,9 @@ category: Product
 
 # Capsule: the Docker environment of an Orbel project
 
+> [!WARNING]
+> Capsule is being rebuilt, and cannot be added to a project for now. This post describes its first versions.
+
 An API is rarely just code. It runs on a version of PHP, behind a web server, next to a database, and everyone who
 works on it needs the same set. Capsule writes that environment for an [Orbel PHP](/blog/orbel-php) project. You
 name a PHP version and the services you want, and you get a `compose.yaml` that you can read, commit and share.

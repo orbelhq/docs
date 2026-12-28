@@ -27,7 +27,7 @@ const framed = computed(() => frontmatter.value.layout === 'page')
         <div>
           <h4>Products</h4>
           <a href="https://github.com/orbelhq/capsule">Capsule</a>
-          <a href="https://github.com/orbelhq/station/releases">Station</a>
+          <a href="https://github.com/orbelhq/station">Station</a>
           <a href="https://github.com/orbelhq/cli">CLI</a>
         </div>
         <div>
