@@ -562,7 +562,7 @@ h4 {
 
   .VPDoc:not(.has-sidebar) .content-container {
     display: grid;
-    grid-template-columns: var(--o-side) minmax(0, 688px);
+    grid-template-columns: var(--o-side) minmax(0, 640px);
     column-gap: var(--o-gap);
   }
 
