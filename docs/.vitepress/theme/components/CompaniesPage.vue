@@ -21,7 +21,7 @@ const moments = [
 ]
 
 const questions = [
-  { ask: 'Is Orbel ready for a real project?', answer: 'Not for everything yet. Version 4.0 is in preparation, and no company runs Orbel in production today. This is why we start with one small part, and the people who make Orbel work on it with you.' },
+  { ask: 'Is Orbel ready for a real project?', answer: 'Not for everything yet. No company runs Orbel in production today. This is why we start with one small part, and the people who make Orbel work on it with you.' },
   { ask: 'An agency made our website. Can it take part?', answer: 'Yes. We build the first part with the people who look after your software, in your company or in your agency.' },
   { ask: 'We have no developer. Can we work together?', answer: 'Yes, but the project will need someone to keep it alive. We will talk about it first, because a project left alone helps nobody.' },
   { ask: 'What will it cost?', answer: 'It depends on the first part we choose. You will know the price before we begin.' },

@@ -13,6 +13,9 @@ const people = [
   { name: 'You write the code', text: 'Sign-in, access rights and messages are already there. You work on what makes your product different.' },
   { name: 'You work with AI agents', text: 'They write fast. Orbel checks each change against the rules you have written, and stops the ones that break them. You still decide what goes online.' },
 ]
+
+// The status page says where the framework stands: here, its row is an invitation.
+const rows = offers.slice(0, 4).map(({ name, text, state, link }) => ({ name, text, link, state: name === 'Framework' ? undefined : state }))
 </script>
 
 <template>
@@ -32,7 +35,7 @@ const people = [
     </section>
     <section class="o-page o-chapter">
       <h2>What is open, and what is coming</h2>
-      <RowList class="offers" :rows="offers.slice(0, 4)" large />
+      <RowList class="offers" :rows="rows" large />
       <p class="o-text all"><a :href="withBase('/status')">See everything we are preparing</a></p>
     </section>
     <NextStep title="Your software keeps losing a rule? Tell us which one." action="Write to us" :link="contact" />

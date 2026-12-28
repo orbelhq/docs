@@ -18,7 +18,7 @@ const program = [
 ]
 
 const questions = [
-  { ask: 'When do the courses open?', answer: 'After Orbel 4.0. The documentation will come first, and it is free.' },
+  { ask: 'When do the courses open?', answer: 'No date is set. The documentation comes first, and it is free.' },
   { ask: 'Do I need to know how to code?', answer: 'Not for the business part. It is made for the people who decide: a manager, a product owner, the person who answers customers.' },
   { ask: 'Can we train on our own project?', answer: 'Yes, that is what we plan for companies. The person who knows the business and the person who writes the code will work on it together.' },
 ]
@@ -39,7 +39,7 @@ const words = [
 
 <template>
   <div>
-    <SiteHero shape="steps" :title="['Orbel', 'Training']" lead="Learn to build with Orbel. The courses open after version 4.0.">
+    <SiteHero shape="steps" :title="['Orbel', 'Training']" lead="Learn to build with Orbel. Coming next.">
       <a class="o-btn" :href="withBase('/docs')">Start with the documentation</a>
     </SiteHero>
     <section class="o-page o-chapter">

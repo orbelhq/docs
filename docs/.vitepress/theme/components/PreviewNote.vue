@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { useRoute } from 'vitepress'
 import { isPreviewPage, previewNote } from '../guides'
 
-// On each page of a guide that is written before its version is released.
+// On the page that tells how to install, while its version is not released.
 const route = useRoute()
 const shown = computed(() => isPreviewPage(route.path.slice(1)))
 </script>

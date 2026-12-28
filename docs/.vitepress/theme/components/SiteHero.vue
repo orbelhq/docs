@@ -127,7 +127,7 @@ const views = {
   width: min(40vw, 460px);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 53.75em) {
   .hero {
     --radius: 74vw;
     --side: 0px;

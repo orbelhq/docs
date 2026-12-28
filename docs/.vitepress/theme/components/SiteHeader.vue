@@ -2,9 +2,10 @@
 import { computed, ref, watch } from 'vue'
 import { useData, useRoute, withBase } from 'vitepress'
 import { isGuidePage } from '../guides'
-import { groups, products } from '../menu'
+import { cloud, framework, groups } from '../menu'
 
 // The header of the site. The documentation keeps the navigation of VitePress, with its search and its languages.
+const menu = [framework, cloud, ...groups]
 const { page } = useData()
 const route = useRoute()
 const shown = computed(() => !isGuidePage(page.value.relativePath))
@@ -48,19 +49,19 @@ watch(() => route.path, close)
       <button class="burger" :aria-expanded="open" aria-controls="site-menu" @click="open = !open">{{ open ? 'Close' : 'Menu' }}</button>
       <nav id="site-menu" :class="{ open }" aria-label="Site">
         <ul>
-          <li v-for="{ name, link } in products" :key="name">
-            <a :href="withBase(link)" :aria-current="current(link)" @click="close">{{ name }}</a>
-          </li>
-          <li v-for="{ name, items } in groups" :key="name" class="group">
-            <button :class="{ here: items.some(({ link }) => current(link)) }" :aria-expanded="group === name" :aria-controls="`menu-${name}`" @click="group = group === name ? '' : name">
-              {{ name }}
-              <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
-            </button>
-            <ul :id="`menu-${name}`">
-              <li v-for="item in items" :key="item.name">
-                <a :href="withBase(item.link)" :aria-current="current(item.link)" @click="close">{{ item.name }}<small>{{ item.text }}</small></a>
-              </li>
-            </ul>
+          <li v-for="entry in menu" :key="entry.name" :class="{ group: 'items' in entry }">
+            <a v-if="'link' in entry" :href="withBase(entry.link)" :aria-current="current(entry.link)" @click="close">{{ entry.name }}</a>
+            <template v-else>
+              <button :class="{ here: entry.items.some(({ link }) => current(link)) }" :aria-expanded="group === entry.name" :aria-controls="`menu-${entry.name}`" @click="group = group === entry.name ? '' : entry.name">
+                {{ entry.name }}
+                <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
+              </button>
+              <ul :id="`menu-${entry.name}`">
+                <li v-for="item in entry.items" :key="item.name">
+                  <a :href="withBase(item.link)" :aria-current="current(item.link)" @click="close">{{ item.name }}<small v-if="item.text">{{ item.text }}</small></a>
+                </li>
+              </ul>
+            </template>
           </li>
         </ul>
         <a class="docs" :href="withBase('/docs')" :aria-current="current('/docs')">Documentation</a>
@@ -208,7 +209,7 @@ small {
   line-height: 1.5;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 53.75em) {
   .bar {
     height: 72px;
   }
@@ -249,6 +250,10 @@ small {
     line-height: 1.5;
     text-decoration: none;
     pointer-events: none;
+  }
+
+  .group + li:not(.group) {
+    margin-top: 10px;
   }
 
   li:not(.group) + .group {

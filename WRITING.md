@@ -11,7 +11,8 @@ Before you send it, check that `npm run build` passes. Everything that reaches `
 - **Start with the reason.** A page opens with an `## Introduction` that says what the feature is for.
 - **From simple to advanced.** Each block of code follows a sentence that introduces it.
 - **Only what exists.** Describe what the released version does, without comparing Orbel to other tools. Until 4.0 is
-  released, the guides are a preview: they show only what is decided, and each page says so by itself.
+  released, the guides are a preview: they show only what is decided. Only the page "The command
+  line", where someone would install Orbel, says that 4.0 is not out, and it does so by itself.
 - **Tables are for reference.** `> [!TIP]`, `> [!NOTE]` and `> [!WARNING]` mark what a reader must not miss.
 
 The guide of a language lives in `docs/<language>/<version>/`. A new version, or a new page of the sidebar,
@@ -37,6 +38,18 @@ The site and the guides use six sizes of one font, Schibsted Grotesk. They live 
 - **A line holds 85 letters at most**, and a description about 40.
 - **Ink for titles, gray for descriptions.** Any text keeps a contrast of 4.5 to 1.
 - **Nothing under 14 px, except code**: a block of code is 13 px in Geist Mono, which looks larger.
+
+The top of a page of the site has rules of its own:
+
+- **Three things**: a title of two lines at most, a description of three lines at most, and one or two buttons.
+- **The buttons are in the first screen**, on a phone too, and they are at least 44 px high.
+- **The next section shows**: on a computer, the top takes less than two thirds of the screen, and 540 px at most.
+- **No text on the drawing.** The drawing goes under the text when the screen is narrow.
+- **It follows the visitor.** Sizes are in rem and the widths where the layout changes in em, so the page still reads with
+  a text twice as large, and on a screen of 320 px.
+
+The contrast, the text twice as large and the screen of 320 px come from the level AA of the
+[Web Content Accessibility Guidelines](https://www.w3.org/TR/WCAG22/). The other numbers are our choice.
 
 ## Writing a Blog Post
 

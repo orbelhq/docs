@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
-import { firstPage, guides } from '../guides'
+import { languagePages } from '../languages'
 import FactGrid from './FactGrid.vue'
 import NextStep from './NextStep.vue'
 import QuestionList from './QuestionList.vue'
+import RowList from './RowList.vue'
 import SiteHero from './SiteHero.vue'
 
 // The same week in the example shop, told twice.
@@ -21,10 +22,7 @@ const week = [
   { day: 'A month later', without: 'The owner checks the accounts. The money is missing.', withOrbel: 'The accounts match the rule.' },
 ]
 
-const languages = Object.entries(guides).map(([language, { name, versions }]) => ({
-  name,
-  link: `/${language}/${versions[0]}/${firstPage}`,
-}))
+const languages = languagePages.map(({ name, line, link }) => ({ name, text: line, link }))
 
 const uses = [
   { name: 'A booking service', text: 'Customers reserve, change and cancel. You decide what happens when two people want the same place.' },
@@ -52,18 +50,18 @@ const exchange = [
 ]
 
 const questions = [
-  { ask: 'Can I use it today?', answer: 'Version 4.0, the first official one, is in preparation. No company runs it in production yet. We are opening a first project to a few companies before it is out.' },
+  { ask: 'Can I use it today?', answer: 'Not yet. The first official version, 4.0, is being built. We are opening a first project to a few companies before it is out.' },
   { ask: 'Do I need to know how to code?', answer: 'You need someone who does. You bring the rules of your business. A developer writes the code, alone or with an AI agent.' },
   { ask: 'What does Orbel not catch?', answer: 'A rule that nobody has written. Orbel checks the rules of your project, not the ones you have in mind. Your team still reads what matters before it goes online.' },
-  { ask: 'What does it cost?', answer: 'The framework is free, under an open source licence. You pay for your developer and your server. We plan to earn our living with hosting and with the help we give to companies.' },
+  { ask: 'What does it cost?', answer: 'The framework is free, under an open source licence, and what you build with it belongs to you. You pay for your developer and your server. We plan to earn our living with hosting and with the help we give to companies.' },
 ]
 </script>
 
 <template>
   <div>
-    <SiteHero shape="dome" :title="['Orbel', 'Framework']" lead="Build JSON APIs for production. Free and open source. Version 4.0 is in preparation.">
-      <a class="o-btn" :href="withBase('/docs')">Documentation</a>
-      <a class="o-btn line" href="https://github.com/orbelhq">GitHub</a>
+    <SiteHero shape="dome" :title="['Orbel', 'Framework']" lead="Build JSON APIs for production. Free and open source.">
+      <a class="o-btn" href="#languages">Choose your language</a>
+      <a class="o-btn line" :href="withBase('/docs')">Documentation</a>
     </SiteHero>
     <section class="o-page o-chapter">
       <h2 class="o-say">Your business runs on rules. <span>Your software changes every week, and one change is enough to lose one.</span> Orbel helps you keep the ones you have written.</h2>
@@ -103,12 +101,9 @@ const questions = [
         </div>
       </dl>
     </section>
-    <section class="o-page o-chapter">
+    <section id="languages" class="o-page o-chapter">
       <h2>In the language your team knows</h2>
-      <ul class="languages">
-        <li v-for="language in languages" :key="language.name"><a :href="withBase(language.link)">{{ language.name }}</a></li>
-      </ul>
-      <p class="o-text own">What you build with Orbel belongs to you. <a :href="withBase('/docs')">Read the documentation</a></p>
+      <RowList class="languages" :rows="languages" />
     </section>
     <QuestionList title="Before you start" :questions="questions" />
     <NextStep title="Start with one rule of your business." action="Read the documentation" link="/docs" />
@@ -218,25 +213,7 @@ h3 {
 }
 
 .languages {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.45em;
-  margin: 20px 0 16px;
-  font-size: var(--t-5);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-  list-style: none;
-}
-
-.languages a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.12em;
-}
-
-.own {
-  max-width: 58ch;
+  margin-top: 16px;
 }
 
 @media (max-width: 760px) {

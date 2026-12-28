@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Partners
-description: For the agencies and the studios that build APIs for their clients.
+description: The agencies that will build with Orbel, for the companies that need a team, and for agencies that want to join.
 ---
 
 <PartnersPage />

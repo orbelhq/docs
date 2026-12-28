@@ -7,7 +7,7 @@ import type { DefaultTheme, SiteConfig } from 'vitepress'
 import { publishedPosts, site } from './blog'
 import { guides, isPreviewPage, latest, previewNote, type GuideLanguage } from './theme/guides'
 
-const intro = '# Orbel\n\n> Orbel is an open source, API-first framework for JSON APIs in production, in PHP, Go, Rust, Node.js and Kotlin: code organised by business domain, one line per endpoint, versioned routes, validation, RFC 9457 errors, OpenAPI, MCP, strict checks with `orbel check`. The first official version, 4.0, is in preparation: the guides are a preview of it, and nothing can be installed yet.\n'
+const intro = '# Orbel\n\n> Orbel is an open source, API-first framework for JSON APIs in production, in PHP, Go, Rust, Node.js and Kotlin: code organised by business domain, one line per endpoint, versioned routes, validation, RFC 9457 errors, OpenAPI, MCP, strict checks with `orbel check`. It cannot be installed yet: the first official version is 4.0.\n'
 
 type Skill = { name: string; title: string; description: string; url: string; digest: string }
 type GuidePage = { path: string; title: string; summary: string; body: string }
@@ -51,7 +51,7 @@ export async function writeAgentFiles(config: SiteConfig): Promise<void> {
 // The pages that sell Orbel are made of components, so their Markdown is read back from the HTML of the build.
 function sitePages(config: SiteConfig): GuidePage[] {
   return config.pages
-    .filter((page) => /^layout: page$/m.test(readFileSync(join(config.srcDir, page), 'utf8')) && !page.includes('/') && !['index.md', 'docs.md'].includes(page))
+    .filter((page) => /^layout: page$/m.test(readFileSync(join(config.srcDir, page), 'utf8')) && !['index.md', 'docs.md', 'blog/index.md'].includes(page))
     .map((path) => {
       const source = readFileSync(join(config.srcDir, path), 'utf8')
       const body = fromHtml(readFileSync(join(config.outDir, path.replace(/md$/, 'html')), 'utf8'))

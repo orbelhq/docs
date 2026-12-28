@@ -39,7 +39,7 @@ const care = [
 ]
 
 const questions = [
-  { ask: 'When does it open?', answer: 'After Orbel 4.0. No date is set yet.' },
+  { ask: 'When does it open?', answer: 'After the framework. No date is set yet.' },
   { ask: 'What will it cost?', answer: 'The prices will be announced at the opening.' },
   { ask: 'Do we have to use it?', answer: 'No. An Orbel project runs on the server you choose. Nothing in the framework is kept for Cloud customers.' },
 ]
@@ -210,6 +210,7 @@ th,
 td {
   width: 25%;
   padding: 14px 16px 14px 0;
+  overflow-wrap: anywhere;
   border-bottom: 1px solid var(--vp-c-divider);
   font-size: var(--t-2);
   font-weight: 400;
