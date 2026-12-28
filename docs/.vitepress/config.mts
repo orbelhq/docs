@@ -184,12 +184,13 @@ export default defineConfig({
         text: 'Community',
         items: [
           { text: 'GitHub', link: 'https://github.com/orbelhq' },
-          { text: 'Contributing', link: 'https://github.com/orbelhq/php-framework/blob/3.x/CONTRIBUTING.md' },
+          { text: 'Contributing', link: 'https://github.com/orbelhq/php-framework/blob/4.x/CONTRIBUTING.md' },
           { text: 'Code of conduct', link: 'https://github.com/orbelhq/.github/blob/main/CODE_OF_CONDUCT.md' },
         ],
       },
     ],
     sidebar: {
+      '/php/4.x/': guide('/php/4.x', '4.x', tables('/php/4.x')),
       '/php/3.x/': guide('/php/3.x', '3.x', tables('/php/3.x')),
       '/php/2.x/': guide('/php/2.x', '2.x', repositories('/php/2.x')),
       '/php/1.x/': guide('/php/1.x', '1.x', repositories('/php/1.x')),
