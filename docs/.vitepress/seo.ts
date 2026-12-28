@@ -53,7 +53,7 @@ export function pageTags({ pageData, siteConfig, title: fullTitle }: TransformCo
     ['meta', { property: 'og:image', content: image }],
     ['meta', { property: 'og:image:width', content: '1200' }],
     ['meta', { property: 'og:image:height', content: '630' }],
-    ['meta', { property: 'og:image:alt', content: 'Orbel: production APIs, domain by domain' }],
+    ['meta', { property: 'og:image:alt', content: 'Orbel: you write the rules, your API keeps them' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
   ]
 
