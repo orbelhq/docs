@@ -34,7 +34,6 @@ export default defineConfig({
       {
         text: 'Products',
         items: [
-          { text: 'Capsule', link: 'https://github.com/orbelhq/capsule' },
           { text: 'Station', link: 'https://github.com/orbelhq/station' },
           { text: 'CLI', link: 'https://github.com/orbelhq/cli' },
         ],
