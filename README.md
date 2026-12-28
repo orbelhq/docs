@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/orbelhq/.github/main/profile/art/orbel-logotype-reverse.svg">
-    <img src="https://raw.githubusercontent.com/orbelhq/.github/main/profile/art/orbel-logotype.svg" alt="Orbel" width="260">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/orbelhq/art/main/logo/products/orbel-docs-reverse.svg">
+    <img src="https://raw.githubusercontent.com/orbelhq/art/main/logo/products/orbel-docs.svg" alt="Orbel Docs" width="350">
   </picture>
 </p>
 

@@ -1,5 +1,6 @@
 /* Orbel theme: white pages (60), ink text and code (30), orange for the main action only (10). */
 :root {
+  --vp-nav-logo-height: 34px;
   --o-bg: #ffffff;
   --o-ink: #11131a;
   --o-deep: #11131a;
