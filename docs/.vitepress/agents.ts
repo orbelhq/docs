@@ -1,13 +1,13 @@
 // What AI agents read, written after each build: every page as Markdown next to its HTML, llms.txt, llms-full.txt
 // and the two catalogs of the skills in docs/public/.well-known/agent-skills.
 import { createHash } from 'node:crypto'
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, posix } from 'node:path'
 import type { DefaultTheme, SiteConfig } from 'vitepress'
 import { publishedPosts, site } from './blog'
 import { guides, latest, type GuideLanguage } from './theme/guides'
 
-const intro = '# Orbel\n\n> Orbel is an open source, API-first framework for JSON APIs in production, in PHP, Go, Rust and Node.js, with Kotlin as a release candidate, without MCP yet: code organised by business domain, one line per endpoint, versioned routes, validation, RFC 9457 errors, OpenAPI, MCP, strict checks with `orbel check`.\n'
+const intro = '# Orbel\n\n> Orbel is an open source, API-first framework for JSON APIs in production, in PHP, Go, Rust, Node.js and Kotlin: code organised by business domain, one line per endpoint, versioned routes, validation, RFC 9457 errors, OpenAPI, MCP, strict checks with `orbel check`. The guides come with the first official version, 4.0.\n'
 
 type Skill = { name: string; title: string; description: string; url: string; digest: string }
 type GuidePage = { path: string; title: string; summary: string; body: string }
@@ -46,7 +46,7 @@ export async function writeAgentFiles(config: SiteConfig): Promise<void> {
   write('.well-known/ai-catalog.json', resourceCatalog(skills))
 }
 
-// The Markdown file of a page: `php/2.x/routing.md` is served at `/php/2.x/routing.md`, next to `/php/2.x/routing`.
+// The Markdown file of a page: `blog/station.md` is served at `/blog/station.md`, next to `/blog/station`.
 export function markdownUrl(page: string): string {
   return `${site}/${page}`
 }
@@ -112,6 +112,8 @@ async function blogSection(): Promise<string> {
 }
 
 function readSkills(folder: string): Skill[] {
+  if (!existsSync(folder)) return []
+
   return readdirSync(folder, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map(({ name }) => {
     const source = readFileSync(join(folder, name, 'SKILL.md'))
     const title = source.toString().match(/^# (.+)$/m)?.[1]

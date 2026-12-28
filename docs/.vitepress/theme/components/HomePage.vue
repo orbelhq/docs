@@ -1,22 +1,17 @@
 <script setup lang="ts">
-import { ref } from 'vue'
 import { withBase } from 'vitepress'
-import { latest } from '../guides'
 import { data as posts } from '../blog.data'
-
-const copied = ref(false)
-
 
 // The framework bento: the wide cell and Validation carry an example, the others a title and a sentence.
 const capabilities = [
-  { title: 'Routes and versions', text: 'One line per version. Deprecated versions send the Sunset header.', page: 'versioning', size: 'big', detail: ['GET   /v1/users/{id:int}', 'POST  /v1/users', 'GET   /v2/users/{id:int}', 'Sunset on v1, Jan 1 2027'] },
-  { title: 'Validation', text: 'The input is a class, a rule per attribute. A wrong request gets a 422 with every field in error.', page: 'validation', detail: ['422  The price field must be a number.'] },
-  { title: 'Errors', text: 'RFC 9457, the same shape everywhere.', page: 'responses' },
-  { title: 'Domains', text: 'A flat folder per business domain, a file per role, held by orbel check.', page: 'structure' },
-  { title: 'Database', text: 'Typed tables, business rules in the model, .sql migrations.', page: 'database' },
-  { title: 'OpenAPI 3.1', text: 'Built from your routes with orbel openapi.', page: 'openapi' },
-  { title: 'Sessions, limits, CORS', text: 'Bearer sessions, RateLimit headers, a PSR-16 cache.', page: 'sessions' },
-  { title: 'Command line', text: 'make resource, serve and migrate, all with \u2011\u2011json.', page: 'command-line' },
+  { title: 'Routes and versions', text: 'One line per version. Deprecated versions send the Sunset header.', size: 'big', detail: ['GET   /v1/users/{id:int}', 'POST  /v1/users', 'GET   /v2/users/{id:int}', 'Sunset on v1, Jan 1 2027'] },
+  { title: 'Validation', text: 'The input is a class, a rule per attribute. A wrong request gets a 422 with every field in error.', detail: ['422  The price field must be a number.'] },
+  { title: 'Errors', text: 'RFC 9457, the same shape everywhere.' },
+  { title: 'Domains', text: 'A flat folder per business domain, a file per role, held by orbel check.' },
+  { title: 'Database', text: 'Typed tables, business rules in the model, .sql migrations.' },
+  { title: 'OpenAPI 3.1', text: 'Built from your routes with orbel openapi.' },
+  { title: 'Sessions, limits, CORS', text: 'Bearer sessions, RateLimit headers, a PSR-16 cache.' },
+  { title: 'Command line', text: 'make resource, serve and migrate, all with \u2011\u2011json.' },
 ]
 
 // What an agent does with an Orbel project, in order: each step is one file or command.
@@ -27,26 +22,18 @@ const ai = [
   ['->mcp()', 'Ships your API as tools', 'Exposed on POST /mcp, with the same validation.'],
 ]
 
-
 const langs = [
-  { name: 'PHP', state: 'Available', ok: true, text: `The framework, its skeleton and Capsule, at version ${latest('php')}.`, code: 'composer create-project orbel/php', link: `/php/${latest('php')}/installation` },
-  { name: 'Go', state: 'Available', ok: true, text: `The core and its skeleton at version ${latest('go')}, built on the standard library.`, code: 'orbel new my-api --lang=go', link: `/go/${latest('go')}/installation` },
-  { name: 'Rust', state: 'Available', ok: true, text: `The core and its skeleton at version ${latest('rust')}, built on Axum.`, code: 'orbel new my-api --lang=rust', link: `/rust/${latest('rust')}/installation` },
-  { name: 'Node.js', state: 'Available', ok: true, text: `The core and its skeleton at version ${latest('node')}, in TypeScript, with Zod and Kysely.`, code: 'orbel new my-api --lang=node', link: `/node/${latest('node')}/installation` },
-  { name: 'Kotlin', state: 'Release candidate', ok: false, text: `The core and its skeleton at version ${latest('kotlin')}, on coroutines and the JVM. Wait for 0.1.0 before production.`, code: 'orbel new my-api --lang=kotlin', link: `/kotlin/${latest('kotlin')}/installation` },
+  { name: 'PHP', text: 'The framework and its skeleton, on the PSR standards.', link: 'https://github.com/orbelhq/php-framework' },
+  { name: 'Go', text: 'The core and its skeleton, built on the standard library.', link: 'https://github.com/orbelhq/go-framework' },
+  { name: 'Rust', text: 'The core and its skeleton, built on Axum.', link: 'https://github.com/orbelhq/rust-framework' },
+  { name: 'Node.js', text: 'The core and its skeleton, in TypeScript.', link: 'https://github.com/orbelhq/node-framework' },
+  { name: 'Kotlin', text: 'The core and its skeleton, on coroutines and the JVM.', link: 'https://github.com/orbelhq/kotlin-framework' },
 ]
-
 
 function format(date: string): string {
   return new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 }
 
-
-async function copyInstall() {
-  await navigator.clipboard.writeText('orbel new my-api')
-  copied.value = true
-  setTimeout(() => (copied.value = false), 2000)
-}
 </script>
 
 <template>
@@ -56,15 +43,12 @@ async function copyInstall() {
         <h1>Production APIs,<br />domain by domain.</h1>
         <p class="intro">An API-first framework for JSON APIs in production, organised by business domain. Write a route and its rules: validation, versions, OpenAPI and MCP come with it.</p>
         <div class="ctas">
-          <a class="o-btn main" :href="withBase('/docs')">Get started →</a>
-          <div class="install">
-            <span class="c">$</span> orbel new my-api
-            <button :aria-label="copied ? 'Copied' : 'Copy the command'" @click="copyInstall">{{ copied ? '✓' : '⧉' }}</button>
-          </div>
+          <a class="o-btn main" href="https://github.com/orbelhq">Follow on GitHub →</a>
         </div>
         <ul class="facts">
           <li>Open source, MIT</li>
-          <li>PHP, Go, Rust and Node.js, Kotlin as a release candidate</li>
+          <li>PHP, Go, Rust, Node.js and Kotlin</li>
+          <li>First official version, 4.0, in preparation</li>
           <li>OpenAPI 3.1 and MCP built in</li>
         </ul>
       </section>
@@ -77,14 +61,13 @@ async function copyInstall() {
             <h2>The parts an API needs, in one framework.</h2>
             <p>PSR standards, PHP 8.4 and up, worker mode by default, PHPStan at the maximum level in a blocking CI.</p>
           </div>
-          <a class="o-link" :href="withBase(`/php/${latest('php')}/installation`)">Read the docs →</a>
         </div>
         <div class="bento">
-          <a v-for="cap in capabilities" :key="cap.title" class="cell" :class="cap.size" :href="withBase(`/php/${latest('php')}/${cap.page}`)">
+          <div v-for="cap in capabilities" :key="cap.title" class="cell" :class="cap.size">
             <h3>{{ cap.title }}</h3>
             <p>{{ cap.text }}</p>
             <span v-if="cap.detail" class="ex"><span v-for="line in cap.detail" :key="line">{{ line }}</span></span>
-          </a>
+          </div>
         </div>
       </section>
     </div>
@@ -98,7 +81,6 @@ async function copyInstall() {
               <h2>Built for the agents that write your code.</h2>
               <p>An agent finds the rules, the recipes and the real state of the application. Your API speaks MCP too.</p>
             </div>
-            <a class="o-link" :href="withBase(`/php/${latest('php')}/ai-agents`)">AI guide →</a>
           </div>
           <ol class="loop">
             <li v-for="([code, title, text], index) in ai" :key="code">
@@ -119,15 +101,14 @@ async function copyInstall() {
         <div class="o-sh">
           <div>
             <h2>One approach, every language.</h2>
-            <p>The same HTTP contract, checks and JSON output in every language. PHP, Go, Rust and Node.js today, Kotlin as a release candidate.</p>
+            <p>The same HTTP contract, checks and JSON output in every language. They reach their first official version, 4.0, together.</p>
           </div>
         </div>
         <div class="langs">
           <div v-for="lang in langs" :key="lang.name" class="lang">
-            <div class="top"><h3>{{ lang.name }}</h3><span class="st"><i class="dot" :class="{ ok: lang.ok }" />{{ lang.state }}</span></div>
+            <h3>{{ lang.name }}</h3>
             <p>{{ lang.text }}</p>
-            <code>{{ lang.code }}</code>
-            <a v-if="lang.link" class="o-link" :href="withBase(lang.link)">Read the docs →</a>
+            <a class="o-link" :href="lang.link">See the code →</a>
           </div>
         </div>
       </section>
@@ -152,9 +133,8 @@ async function copyInstall() {
 
 
       <section class="o-sec final">
-        <h2>Start your next API in one command.</h2>
+        <h2>Orbel 4.0 is on its way.</h2>
         <div class="ctas">
-          <a class="o-btn main" :href="withBase('/docs')">Get started →</a>
           <a class="o-btn line" href="https://github.com/orbelhq/php-framework">Star on GitHub</a>
         </div>
       </section>
@@ -231,30 +211,6 @@ async function copyInstall() {
   content: '';
 }
 
-.install {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  height: 44px;
-  padding: 0 4px 0 14px;
-  border-radius: 8px;
-  background: var(--vp-c-bg-elv);
-  box-shadow: inset 0 0 0 1px var(--vp-c-divider);
-  font: 13.5px var(--vp-font-family-mono);
-}
-
-.install .c {
-  color: var(--vp-c-text-3);
-}
-
-.install button {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  color: var(--vp-c-text-3);
-}
-
 .bento {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -269,11 +225,6 @@ async function copyInstall() {
   border: 1px solid var(--vp-c-divider);
   border-radius: 12px;
   transition: background 0.15s, border-color 0.15s;
-}
-
-.cell:hover {
-  border-color: var(--vp-c-text-3);
-  background: var(--vp-c-bg-elv);
 }
 
 .cell p {
@@ -435,12 +386,6 @@ like the path of an orbit. */
   grid-column: 1 / -1;
 }
 
-.lang .top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
 .lang h3 {
   font-size: 24px;
   font-weight: 600;
@@ -449,33 +394,6 @@ like the path of an orbit. */
 
 .lang p {
   color: var(--vp-c-text-2);
-}
-
-.st {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--vp-c-text-2);
-  font-size: 13.5px;
-}
-
-.dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #c4c4c8;
-}
-
-.dot.ok {
-  background: var(--o-ion);
-}
-
-.lang code {
-  margin-top: auto;
-  padding-top: 8px;
-  color: var(--vp-c-text-2);
-  font-size: 12.5px;
 }
 
 .posts {

@@ -30,7 +30,7 @@ npm run build    # the static site and the files for AI agents, in docs/.vitepre
 | Path | Content |
 | --- | --- |
 | `docs/index.md` | Home page |
-| `docs/php/3.x/*.md`, `docs/php/2.x/*.md`, `docs/php/1.x/*.md`, `docs/go/2.x/*.md`, `docs/go/1.x/*.md`, `docs/rust/1.x/*.md`, `docs/node/1.x/*.md`, `docs/kotlin/0.x/*.md` | The guide of each language and version: one page per concept |
+| `docs/<language>/<version>/*.md` | From the first official version, the guide of each language and version: one page per concept |
 | `docs/.vitepress/theme/guides.ts` | The versions of each guide, newest first: the site opens and searches the newest |
 | `docs/.vitepress/config.mts` | Navigation and the sidebar shared by the guides: add every new page there |
 | `docs/.vitepress/theme/` | Orbel colors and fonts |
@@ -38,7 +38,7 @@ npm run build    # the static site and the files for AI agents, in docs/.vitepre
 | `docs/.vitepress/seo.ts` | The title, description, preview tags and structured data of each page |
 | `docs/public/og.png` | The image shown with a shared link |
 | `docs/public/robots.txt` | What search engines and AI agents may do with the content |
-| `docs/public/.well-known/agent-skills/` | The skills that teach an agent to use Orbel, one `SKILL.md` per folder |
+| `docs/public/.well-known/agent-skills/` | From the first official version, the skills that teach an agent to use Orbel, one `SKILL.md` per folder |
 
 ## Writing Rules
 
@@ -90,7 +90,7 @@ The build writes these files by itself from the pages, the sidebar and the blog:
 
 | URL | Content |
 | --- | --- |
-| `/php/3.x/routing.md`, `/blog/orbel-php.md`... | Every page as Markdown, at its URL with `.md`; each HTML page points to it |
+| `/docs.md`, `/blog/orbel-php.md`... | Every page as Markdown, at its URL with `.md`; each HTML page points to it |
 | `/llms.txt` | The list of the pages of the newest guides and of the blog posts, with a summary |
 | `/llms-full.txt` | The newest guides in one file |
 | `/sitemap.xml` | Every page of the newest guides and of the blog, for crawlers |
