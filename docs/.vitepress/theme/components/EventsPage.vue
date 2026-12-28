@@ -1,8 +1,6 @@
 <script setup lang="ts">
-import { data as posts } from '../blog.data'
 import { contact } from '../contact'
 import FactGrid from './FactGrid.vue'
-import PostList from './PostList.vue'
 import SiteHero from './SiteHero.vue'
 
 const kinds = [
@@ -22,7 +20,9 @@ const evening = [
 <!-- No event has a date yet. When one does, it takes the place of the sentence in the gray panel. -->
 <template>
   <div>
-    <SiteHero shape="cheer" :title="['Orbel', 'Events']" lead="Meet the people who make Orbel, and the people who build with it." />
+    <SiteHero shape="cheer" :title="['Orbel', 'Events']" lead="Meet the people who make Orbel, and the people who build with it.">
+      <a class="o-btn" :href="contact">Invite us</a>
+    </SiteHero>
     <section class="o-page o-chapter come">
       <h2 class="o-say">Come with a rule from your own work.</h2>
       <div class="o-text">
@@ -53,18 +53,10 @@ const evening = [
         <a class="o-btn" :href="contact">Write to us</a>
       </div>
     </section>
-    <section class="o-page o-chapter">
-      <h2>While you wait, the blog</h2>
-      <PostList class="news" :posts="posts.slice(0, 3)" />
-    </section>
   </div>
 </template>
 
 <style scoped>
-.news {
-  margin-top: 24px;
-}
-
 .next {
   display: grid;
   align-content: space-between;
@@ -73,9 +65,9 @@ const evening = [
 }
 
 .next h2 {
-  font-size: clamp(36px, 5.4vw, 76px);
-  letter-spacing: -0.05em;
-  line-height: 1.02;
+  font-size: var(--t-6);
+  letter-spacing: -0.036em;
+  line-height: 1.06;
 }
 
 .come {

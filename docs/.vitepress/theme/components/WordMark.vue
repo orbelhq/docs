@@ -4,7 +4,7 @@ const letters = 'M305.5 12Q225 12 164.8 -22.5Q104.5 -57 71.2 -120Q38 -183 38 -26
 </script>
 
 <template>
-  <svg viewBox="38 -710 2372 711" aria-hidden="true"><path :d="letters" fill="currentColor" /></svg>
+  <svg viewBox="38 -710 2372 722" aria-hidden="true"><path :d="letters" fill="currentColor" /></svg>
 </template>
 
 <style scoped>

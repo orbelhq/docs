@@ -73,7 +73,9 @@ label {
   gap: 16px;
   padding-bottom: 8px;
   color: var(--vp-c-text-2);
-  font-size: 16px;
+  font-size: var(--t-1);
+  letter-spacing: 0;
+  line-height: 1.5;
   cursor: pointer;
 }
 
@@ -109,8 +111,10 @@ label:has(:focus-visible) .dot {
   bottom: calc(100% + 2px);
   left: 50%;
   padding-bottom: 6px;
-  font-size: 16px;
+  font-size: var(--t-1);
   font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.5;
   transform: translateX(-50%);
 }
 
@@ -126,10 +130,10 @@ label:has(:focus-visible) .dot {
 
 .answer {
   margin-top: clamp(40px, 5vw, 64px);
-  font-size: clamp(24px, 3vw, 40px);
+  font-size: var(--t-5);
   font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 1.2;
+  letter-spacing: -0.028em;
+  line-height: 1.15;
 }
 
 .work:has(.late:checked) .yes,
@@ -164,7 +168,9 @@ label:has(:focus-visible) .dot {
     justify-items: start;
     min-height: 64px;
     padding: 0;
-    font-size: 18px;
+    font-size: var(--t-2);
+    letter-spacing: 0;
+    line-height: 1.55;
   }
 
   .limit {

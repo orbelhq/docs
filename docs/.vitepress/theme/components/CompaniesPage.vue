@@ -20,16 +20,8 @@ const moments = [
   { name: 'Each team works its own way', text: 'You want one way of building that a person can carry from one team to another.' },
 ]
 
-// What stays in the company after the first project.
-const results = [
-  { name: 'A part of your API, online', text: 'Used by your customers or your teams, on your own server.' },
-  { name: 'Your rules, written down', text: 'The ones everybody knew, and the ones that only one person had in mind.' },
-  { name: 'A team that can go on', text: 'Your developers build it with us, so that they can do the next part themselves.' },
-]
-
 const questions = [
   { ask: 'Is Orbel ready for a real project?', answer: 'Not for everything yet. Version 4.0 is in preparation, and no company runs Orbel in production today. This is why we start with one small part, and the people who make Orbel work on it with you.' },
-  { ask: 'Do we have to replace what we have?', answer: 'No. The new part works beside your current software, and you decide what comes next.' },
   { ask: 'An agency made our website. Can it take part?', answer: 'Yes. We build the first part with the people who look after your software, in your company or in your agency.' },
   { ask: 'We have no developer. Can we work together?', answer: 'Yes, but the project will need someone to keep it alive. We will talk about it first, because a project left alone helps nobody.' },
   { ask: 'What will it cost?', answer: 'It depends on the first part we choose. You will know the price before we begin.' },
@@ -91,10 +83,6 @@ const later = [
       </div>
     </section>
     <section class="o-page o-chapter">
-      <h2>What stays with you at the end</h2>
-      <FactGrid :facts="results" />
-    </section>
-    <section class="o-page o-chapter">
       <div class="o-panel">
         <h2>What your security team will want to know</h2>
         <dl class="trust">
@@ -142,15 +130,17 @@ h2 + .o-text {
 }
 
 .meeting dt {
-  font-size: 16px;
+  font-size: var(--t-1);
+  letter-spacing: 0;
+  line-height: 1.5;
 }
 
 .meeting dd {
   margin: 0;
-  font-size: clamp(26px, 3.6vw, 48px);
+  font-size: var(--t-5);
   font-weight: 500;
-  letter-spacing: -0.04em;
-  line-height: 1.12;
+  letter-spacing: -0.028em;
+  line-height: 1.15;
   text-wrap: balance;
 }
 
@@ -162,7 +152,8 @@ h2 + .o-text {
 .found p {
   grid-column: 2;
   max-width: 44ch;
-  font-size: clamp(18px, 1.6vw, 21px);
+  font-size: var(--t-2);
+  letter-spacing: 0;
   line-height: 1.55;
 }
 
@@ -188,17 +179,18 @@ h2 + .o-text {
 }
 
 .trust dt {
-  font-size: clamp(22px, 2.1vw, 28px);
+  font-size: var(--t-3);
   font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
+  letter-spacing: -0.012em;
+  line-height: 1.35;
 }
 
 .trust dd {
   max-width: 34ch;
   margin: 8px 0 0;
-  font-size: 18px;
-  line-height: 1.5;
+  font-size: var(--t-2);
+  letter-spacing: 0;
+  line-height: 1.55;
 }
 
 .later {
@@ -222,10 +214,10 @@ h3 {
   margin-bottom: 12px;
   padding-top: 20px;
   border-top: 1px solid var(--vp-c-text-1);
-  font-size: clamp(22px, 2.1vw, 28px);
+  font-size: var(--t-3);
   font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
+  letter-spacing: -0.012em;
+  line-height: 1.35;
 }
 
 @media (max-width: 760px) {

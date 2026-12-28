@@ -34,10 +34,10 @@ defineProps<{ rows: Row[]; large?: boolean }>()
 }
 
 h3 {
-  font-size: 21px;
+  font-size: var(--t-3);
   font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.3;
+  letter-spacing: -0.012em;
+  line-height: 1.35;
 }
 
 li:first-child .row {
@@ -49,20 +49,23 @@ li:first-child .row {
 }
 
 .large h3 {
-  font-size: clamp(30px, 3.6vw, 52px);
-  letter-spacing: -0.045em;
-  line-height: 1.1;
+  font-size: var(--t-5);
+  letter-spacing: -0.028em;
+  line-height: 1.15;
 }
 
 p,
 span {
   color: var(--vp-c-text-2);
-  font-size: 17px;
+  font-size: var(--t-2);
+  letter-spacing: 0;
   line-height: 1.55;
 }
 
 span {
-  font-size: 16px;
+  font-size: var(--t-1);
+  letter-spacing: 0;
+  line-height: 1.5;
   text-align: right;
 }
 

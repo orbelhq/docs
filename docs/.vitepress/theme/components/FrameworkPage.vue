@@ -31,22 +31,17 @@ const languages = [
 const uses = [
   { name: 'A booking service', text: 'Customers reserve, change and cancel. You decide what happens when two people want the same place.' },
   { name: 'An online shop', text: 'Orders, payments with the service you choose, and a stock that follows each sale.' },
-  { name: 'A mobile app', text: 'Your customers sign in, receive notifications and send photos. The app and the website show the same thing.' },
   { name: 'A tool for your teams', text: 'Each person sees and changes what concerns their work, and nothing else.' },
   { name: 'A service for other companies', text: 'Each company that pays you works in its own space, with its own data.' },
-  { name: 'A connection for your partners', text: 'You give a partner a key. You know what they do with it, and you can take it back.' },
 ]
 
 const ready = [
   { name: 'Sign-in', text: 'A password, a one-time code, a fingerprint, Google or Apple. You choose what to offer.' },
   { name: 'Who can do what', text: 'A customer, an employee and a manager do not have the same rights.' },
   { name: 'Messages', text: 'By email, by SMS or as a notification on the phone.' },
-  { name: 'Files', text: 'Photos, invoices and contracts, kept and shown only to the right people.' },
   { name: 'What happens later', text: 'A reminder the day before, a report every Monday morning.' },
-  { name: 'Other services', text: 'You decide what your customers see when the payment service is down.' },
   { name: 'Protection', text: 'Someone who tries a thousand passwords is stopped.' },
   { name: 'A guide for partners', text: 'Orbel writes it from your project, so it says what your API really does.' },
-  { name: 'What went wrong', text: 'You can find what happened, when, and which customer it touched.' },
 ]
 
 // A change asked to an AI agent, and what Orbel does with it.
@@ -58,18 +53,10 @@ const exchange = [
   { who: 'Orbel', words: 'Accepted.' },
 ]
 
-const growth = [
-  { name: 'The first day', text: 'One small server is enough. You put a first part online and your customers use it.' },
-  { name: 'When customers arrive', text: 'You can add servers without starting the project again.' },
-  { name: 'When your business changes', text: 'You add a part next to the others. The rules you have already written are checked again.' },
-]
-
 const questions = [
   { ask: 'Can I use it today?', answer: 'Version 4.0, the first official one, is in preparation. No company runs it in production yet. We are opening a first project to a few companies before it is out.' },
   { ask: 'Do I need to know how to code?', answer: 'You need someone who does. You bring the rules of your business. A developer writes the code, alone or with an AI agent.' },
   { ask: 'What does Orbel not catch?', answer: 'A rule that nobody has written. Orbel checks the rules of your project, not the ones you have in mind. Your team still reads what matters before it goes online.' },
-  { ask: 'Which language should we choose?', answer: 'The one your team already knows. Orbel gives the same result in PHP, Go, Rust, Node.js and Kotlin.' },
-  { ask: 'Does it replace our website or our app?', answer: 'No. They keep their design and ask your API for what they need. Orbel does not draw pages.' },
   { ask: 'What does it cost?', answer: 'The framework is free, under an open source licence. You pay for your developer and your server. We plan to earn our living with hosting and with the help we give to companies.' },
 ]
 </script>
@@ -119,15 +106,6 @@ const questions = [
       </dl>
     </section>
     <section class="o-page o-chapter">
-      <h2>Start small, add the rest later</h2>
-      <ol>
-        <li v-for="step in growth" :key="step.name">
-          <h3>{{ step.name }}</h3>
-          <p>{{ step.text }}</p>
-        </li>
-      </ol>
-    </section>
-    <section class="o-page o-chapter">
       <h2>In the language your team knows</h2>
       <ul class="languages">
         <li v-for="language in languages" :key="language.name"><a :href="language.link">{{ language.name }}</a></li>
@@ -163,7 +141,9 @@ const questions = [
 .week .head {
   border: 0;
   padding-block: 0 16px;
-  font-size: 16px;
+  font-size: var(--t-1);
+  letter-spacing: 0;
+  line-height: 1.5;
 }
 
 .week .head:first-child {
@@ -171,15 +151,16 @@ const questions = [
 }
 
 h3 {
-  font-size: 16px;
+  font-size: var(--t-1);
   font-weight: 500;
-  line-height: 32px;
+  letter-spacing: 0;
+  line-height: 1.5;
 }
 
 .week p {
   color: var(--vp-c-text-2);
-  font-size: clamp(20px, 1.9vw, 24px);
-  letter-spacing: -0.02em;
+  font-size: var(--t-3);
+  letter-spacing: -0.012em;
   line-height: 1.35;
   text-wrap: pretty;
 }
@@ -218,14 +199,16 @@ h3 {
 }
 
 .agents dt {
-  font-size: 16px;
+  font-size: var(--t-1);
+  letter-spacing: 0;
+  line-height: 1.5;
 }
 
 .agents dd {
   margin: 0;
-  font-size: clamp(20px, 2.1vw, 28px);
-  letter-spacing: -0.03em;
-  line-height: 1.25;
+  font-size: var(--t-3);
+  letter-spacing: -0.012em;
+  line-height: 1.35;
 }
 
 .agents .orbel {
@@ -236,42 +219,15 @@ h3 {
   font-weight: 500;
 }
 
-ol {
-  margin-top: 32px;
-  padding: 0;
-  list-style: none;
-}
-
-ol li {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 8px var(--o-gutter);
-  align-items: baseline;
-  padding: 24px 0;
-  border-bottom: 1px solid var(--vp-c-divider);
-}
-
-ol h3 {
-  font-size: clamp(28px, 4vw, 54px);
-  letter-spacing: -0.045em;
-  line-height: 1.08;
-}
-
-ol p {
-  color: var(--vp-c-text-2);
-  font-size: 18px;
-  line-height: 1.5;
-}
-
 .languages {
   display: flex;
   flex-wrap: wrap;
   gap: 0 0.45em;
   margin: 32px 0 28px;
-  font-size: clamp(44px, 8.2vw, 112px);
+  font-size: var(--t-6);
   font-weight: 500;
-  letter-spacing: -0.055em;
-  line-height: 1.12;
+  letter-spacing: -0.036em;
+  line-height: 1.06;
   list-style: none;
 }
 
@@ -286,8 +242,7 @@ ol p {
 }
 
 @media (max-width: 760px) {
-  .agents,
-  ol li {
+  .agents {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -310,10 +265,10 @@ ol p {
 
   .week p::before {
     display: block;
-    font-size: 16px;
+    font-size: var(--t-1);
     font-weight: 400;
     letter-spacing: 0;
-    line-height: 1.6;
+    line-height: 1.5;
     content: 'Without Orbel';
   }
 

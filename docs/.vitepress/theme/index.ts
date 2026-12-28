@@ -1,6 +1,7 @@
 import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 import { h } from 'vue'
+import { followAppearance } from './appearance'
 import BlogIndex from './components/BlogIndex.vue'
 import CopyPage from './components/CopyPage.vue'
 import CloudPage from './components/CloudPage.vue'
@@ -25,6 +26,7 @@ import './style.css'
 
 export default {
   extends: DefaultTheme,
+  setup: followAppearance,
   Layout: () =>
     h(DefaultTheme.Layout, null, {
       'layout-top': () => [h(SiteHeader), h(DocSwitcher, { place: 'bar' })],

@@ -32,9 +32,9 @@ summary {
   justify-content: space-between;
   gap: 24px;
   padding: 22px 0;
-  font-size: clamp(20px, 1.9vw, 25px);
-  letter-spacing: -0.025em;
-  line-height: 1.3;
+  font-size: var(--t-3);
+  letter-spacing: -0.012em;
+  line-height: 1.35;
   list-style: none;
   cursor: pointer;
 }
