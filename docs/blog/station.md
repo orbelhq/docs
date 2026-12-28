@@ -80,14 +80,10 @@ write the new domain in the hosts file.
 ## When the project needs a database
 
 The built-in runtime fits a project that stores its data in JSON files or SQLite. When a project needs PostgreSQL,
-MySQL or Redis, describe them with [Capsule](/blog/capsule):
-
-```bash
-orbel capsule:install --with=postgres
-```
+MySQL or Redis, describe them in a `compose.yaml`.
 
 Once the project has a `compose.yaml`, Station shows a choice of engine. **Native** keeps the built-in runtime.
-**Docker (Capsule)** runs the containers of the project instead, with the port and the PHP version set in Station.
+**Docker** runs the containers of the project instead, with the port and the PHP version set in Station.
 Docker must be installed for that engine only.
 
 ## In the background

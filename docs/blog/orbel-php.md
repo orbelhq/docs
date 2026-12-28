@@ -28,8 +28,8 @@ cd my-api
 orbel up
 ```
 
-The API answers on `http://localhost:8000`. The containers come from [Capsule](/blog/capsule). Without Docker,
-`orbel serve` runs the API on the built-in server of PHP.
+The API answers on `http://localhost:8000`, in Docker containers. Without Docker, `orbel serve` runs the API on the
+built-in server of PHP.
 
 ## Start with one line
 
