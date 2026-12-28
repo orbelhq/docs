@@ -17,7 +17,7 @@ const people = [
 
 <template>
   <div>
-    <SiteHero shape="quarter" :title="['You write the rules.', 'Your API keeps them.']" lead="The open source framework for production APIs, in PHP, Go, Rust, Node.js and Kotlin.">
+    <SiteHero shape="quarter" :title="['Easy to build.', 'Hard to break.']" lead="The open source framework for production APIs, in PHP, Go, Rust, Node.js and Kotlin.">
       <a class="o-btn" :href="withBase('/framework')">Discover the framework</a>
       <a class="o-btn line" href="https://github.com/orbelhq">GitHub</a>
     </SiteHero>

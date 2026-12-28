@@ -62,12 +62,6 @@ const views = {
   line-height: 1;
 }
 
-.quarter h1 {
-  font-size: clamp(34px, 4.9vw, 70px);
-  line-height: 1.04;
-  white-space: nowrap;
-}
-
 .lead {
   max-width: 34ch;
   text-wrap: balance;
@@ -154,10 +148,6 @@ const views = {
 
   .hero h1 {
     font-size: clamp(44px, 13.5vw, 88px);
-  }
-
-  .quarter h1 {
-    font-size: clamp(28px, 8.8vw, 64px);
   }
 
   .hero .shape {
