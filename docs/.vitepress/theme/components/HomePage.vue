@@ -4,42 +4,30 @@ import { data as posts } from '../blog.data'
 import { languagePages } from '../languages'
 import { partner } from '../users'
 import BuiltWith from './BuiltWith.vue'
-import JumpBar from './JumpBar.vue'
 import MoreLink from './MoreLink.vue'
 import SiteHero from './SiteHero.vue'
 
 // The home page sells the whole house: each part of Orbel has its place here, its own form, and one link to its page.
 // What the framework does inside is for the pages of the languages.
 const ways = [
-  { need: 'I have an idea to build.', name: 'The framework', link: '#framework' },
-  { need: 'I have software to improve.', name: 'A project with us', link: '/companies' },
-  { need: 'I have a team to train.', name: 'Training', link: '/training' },
-  { need: 'I have clients to serve.', name: 'Partners', link: '/partners' },
-]
-
-const places = [
-  { id: 'framework', name: 'Framework' },
-  { id: 'companies', name: 'Companies' },
-  { id: 'partners', name: 'Partners' },
-  { id: 'cloud', name: 'Cloud' },
-  { id: 'training', name: 'Training' },
-  { id: 'blog', name: 'Blog' },
-  { id: 'community', name: 'Community' },
+  { need: 'I have an idea to build.', name: 'A free framework, in five languages', link: '#framework' },
+  { need: 'I have software to improve.', name: 'A first project with us, open now', link: '#companies' },
+  { need: 'I have clients to serve.', name: 'A partner program, open now', link: '#partners' },
+  { need: 'I have a team to train.', name: 'Two courses, in preparation', link: '#training' },
 ]
 
 const promises = ['One part at a time.', 'A price before we start.', 'You work with the people who make Orbel.']
-const hosting = [
-  { name: 'Going online', text: 'We will put your project online for you.' },
-  { name: 'Servers', text: 'You will have none to look after.' },
-  { name: 'Database', text: 'It will come with your project.' },
-  { name: 'Changes', text: 'You will try each one before your customers see it.' },
-]
+// What Orbel Cloud will carry, under the product of the customer.
+const carried = ['Going online', 'Servers', 'Database', 'Updates']
+// Each course by its result.
 const courses = [
-  { word: 'Decide', text: 'For the people who choose what to build. No code.' },
-  { word: 'Code', text: 'For the people who write it, with Orbel.' },
+  { result: 'Say exactly what you want.', who: 'For the people who decide. No code.' },
+  { result: 'Build it, and put it online.', who: 'For the people who write the code.' },
 ]
 
-const [first, ...others] = posts
+const [latest, ...others] = posts
+
+const evening = ['Someone gives an idea.', 'An AI agent builds it, live.', 'Everyone tries to break it.']
 
 function format(date: string): string {
   return new Date(date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
@@ -53,13 +41,12 @@ function format(date: string): string {
       <a class="o-btn line" :href="withBase('/companies')">Start a project with us</a>
     </SiteHero>
     <BuiltWith />
-    <JumpBar :places="places" />
 
     <section class="o-page part">
       <h2 class="o-say">Where are you starting from?</h2>
       <ul class="ways">
         <li v-for="way in ways" :key="way.need">
-          <a :href="withBase(way.link)"><strong>{{ way.need }}</strong><span>{{ way.name }}<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" /></svg></span></a>
+          <a :href="way.link"><strong>{{ way.need }}</strong><span>{{ way.name }}<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" /></svg></span></a>
         </li>
       </ul>
     </section>
@@ -90,45 +77,45 @@ function format(date: string): string {
       <div class="o-title">
         <h2 class="o-say">Find a team that builds with Orbel.</h2>
         <div>
-          <p class="o-text">You run an agency? We welcome the first partners now, and your name can join this list.</p>
+          <p class="o-text">Agencies build with Orbel for their own clients. The first ones are welcome now.</p>
           <a class="o-btn line" :href="withBase('/partners')">Become a partner</a>
         </div>
       </div>
       <ul class="partners">
         <li><strong class="big">{{ partner.name }}</strong><span class="o-text">The team behind Orbel</span></li>
-        <li><a :href="withBase('/partners')"><strong class="big next">Your agency</strong><span class="o-text">The next name could be yours</span></a></li>
+        <li><a :href="withBase('/partners')"><strong class="big next">Your agency</strong></a></li>
       </ul>
     </section>
 
     <section id="cloud" class="o-night part">
-      <div class="o-page">
-        <div class="o-title">
+      <div class="o-page halves">
+        <div>
           <h2 class="o-say">You will build. We will host.</h2>
+          <p class="o-text">You will keep your product, and Orbel Cloud will carry what is under it. It is not open yet: today, Orbel runs on the server you choose.</p>
+          <MoreLink link="/cloud" name="See what we are preparing" />
+        </div>
+        <div class="stack">
+          <p>Your product</p>
           <div>
-            <p class="o-text">Orbel Cloud is not open yet. Today, Orbel runs on the server you choose.</p>
-            <MoreLink link="/cloud" name="See what we are preparing" />
+            <h3>Orbel Cloud</h3>
+            <ul>
+              <li v-for="layer in carried" :key="layer">{{ layer }}</li>
+            </ul>
           </div>
         </div>
-        <ul class="hosting">
-          <li v-for="work in hosting" :key="work.name"><h3>{{ work.name }}</h3><p class="o-text">{{ work.text }}</p></li>
-        </ul>
       </div>
     </section>
 
-    <section id="training" class="o-page part">
-      <div class="o-title">
-        <h2 class="o-say">Your team will learn to build with Orbel.</h2>
-        <div>
-          <p class="o-text">Two courses are in preparation, one for each side of the table. They are not open yet.</p>
-          <MoreLink link="/training" name="See the two courses" />
-        </div>
+    <section id="training" class="o-page part learn">
+      <div>
+        <h2 class="o-say">One team. Two courses.</h2>
+        <p class="o-text">Both are in preparation.</p>
+        <MoreLink link="/training" name="See the courses" />
       </div>
-      <ul class="courses">
-        <li v-for="course in courses" :key="course.word">
-          <h3>{{ course.word }}</h3>
-          <p class="o-text">{{ course.text }}</p>
-        </li>
-      </ul>
+      <div v-for="course in courses" :key="course.result" class="course">
+        <h3>{{ course.result }}</h3>
+        <p class="o-text">{{ course.who }}</p>
+      </div>
     </section>
 
     <section id="blog" class="o-page part">
@@ -137,29 +124,43 @@ function format(date: string): string {
         <MoreLink link="/blog/" name="Read the blog" />
       </div>
       <div class="blog">
-        <a class="first o-night" :href="withBase(first.url)">
-          <h3>{{ first.title }}</h3>
-          <p class="o-text">{{ first.excerpt }}</p>
-          <time class="o-note" :datetime="first.date">{{ format(first.date) }}</time>
+        <a class="latest" :href="withBase(latest.url)">
+          <h3>{{ latest.title }}</h3>
+          <p class="o-text">{{ latest.excerpt }}</p>
+          <time class="o-note" :datetime="latest.date">{{ format(latest.date) }}</time>
         </a>
         <ul>
           <li v-for="post in others" :key="post.url">
-            <a :href="withBase(post.url)"><h3>{{ post.title }}</h3><p class="o-text">{{ post.excerpt }}</p><time class="o-note" :datetime="post.date">{{ format(post.date) }}</time></a>
+            <a :href="withBase(post.url)"><h3>{{ post.title }}</h3><time class="o-note" :datetime="post.date">{{ format(post.date) }}</time></a>
           </li>
         </ul>
       </div>
     </section>
 
-    <section id="community" class="o-page part halves">
-      <img class="orbi" :src="withBase('/orbi-cheer.svg')" alt="" />
+    <section id="events" class="o-page part halves">
       <div>
         <h2 class="o-say">Bring an idea. Watch it get built.</h2>
-        <p class="o-text">Invite us to your city. An AI agent will build an idea from the room, live, with Orbel.</p>
-        <a class="o-btn line" :href="withBase('/events')">Invite us</a>
-        <dl>
-          <div><dt><a :href="withBase('/jobs')">Jobs</a></dt><dd class="o-text">You are hiring? Your offer can be the first.</dd></div>
-          <div><dt><a :href="withBase('/sponsors')">Sponsors</a></dt><dd class="o-text">Help Orbel stay free, from $5 a month.</dd></div>
-        </dl>
+        <p class="o-text">An evening with Orbel, for people who code and people who do not. The first one could be in your city.</p>
+        <a class="o-btn" :href="withBase('/events')">Invite us</a>
+      </div>
+      <div class="moments">
+        <img :src="withBase('/orbi-cheer.svg')" alt="" />
+        <ol>
+          <li v-for="moment in evening" :key="moment">{{ moment }}</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="o-page part also">
+      <div>
+        <h2>You are hiring?</h2>
+        <p class="o-text">Reach people who know Orbel. Your offer can be the first.</p>
+        <a class="o-btn line" :href="withBase('/jobs')">Publish an offer</a>
+      </div>
+      <div>
+        <h2>You like what we make?</h2>
+        <p class="o-text">Help us keep Orbel free, from $5 a month.</p>
+        <a class="o-btn line" :href="withBase('/sponsors')">Become a sponsor</a>
       </div>
     </section>
 
@@ -174,14 +175,14 @@ function format(date: string): string {
 
 <style scoped>
 ul,
-dl {
+ol {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .part {
-  padding-block: var(--o-space);
+  padding-block: calc(var(--o-space) * 0.8);
   scroll-margin-top: 58px;
 }
 
@@ -325,38 +326,80 @@ dl {
   padding-bottom: 0;
 }
 
-.hosting,
-.courses {
-  display: grid;
-  gap: 0 var(--o-gutter);
-  margin-top: 56px;
+.halves .more {
+  margin-top: 12px;
 }
 
-.hosting {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.courses {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.hosting li,
-.courses li {
-  padding-top: 20px;
-  border-top: 1px solid var(--vp-c-text-1);
-}
-
-.hosting h3,
-.courses h3 {
-  font-size: var(--t-4);
+/* The product of the customer stands on what Orbel Cloud carries. */
+.stack > p {
+  padding: 32px 28px;
+  border-radius: var(--o-radius) var(--o-radius) 0 0;
+  background: var(--vp-c-text-1);
+  color: var(--vp-c-bg);
+  font-size: var(--t-5);
   font-weight: 500;
-  letter-spacing: -0.028em;
-  line-height: 1.3;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
 }
 
-.hosting .o-text,
-.courses .o-text {
+.stack > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 12px 28px;
+  border: 1px solid var(--vp-c-text-1);
+  border-radius: 0 0 var(--o-radius) var(--o-radius);
+}
+
+.stack h3 {
+  padding: 14px 0;
+  font-size: var(--t-3);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.4;
+}
+
+.stack li {
+  padding: 14px 0;
+  border-top: 1px solid var(--vp-c-divider);
+  font-size: var(--t-3);
+  letter-spacing: -0.012em;
+  line-height: 1.4;
+}
+
+.stack li:first-child {
+  border: 0;
+}
+
+.learn {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.learn .o-text {
+  margin-top: 16px;
+}
+
+.learn .more {
   margin-top: 8px;
+}
+
+.course {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 220px;
+  padding: 28px;
+  border: 1px solid var(--vp-c-text-1);
+  border-radius: var(--o-radius);
+}
+
+.course h3 {
+  max-width: 14ch;
+  font-size: var(--t-5);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
 }
 
 .partners {
@@ -403,20 +446,11 @@ dl {
 
 .blog {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 40px var(--o-gutter);
   margin-top: 40px;
-}
-
-.first {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: 380px;
-  padding: clamp(24px, 3vw, 40px);
-  border-radius: var(--o-radius);
-  background: var(--vp-c-bg);
-  color: var(--vp-c-text-1);
+  padding-top: 28px;
+  border-top: 1px solid var(--vp-c-text-1);
 }
 
 .blog h3 {
@@ -427,26 +461,26 @@ dl {
   text-wrap: balance;
 }
 
-.blog .first h3 {
+.latest h3 {
   max-width: 18ch;
   font-size: var(--t-5);
   letter-spacing: -0.03em;
   line-height: 1.2;
 }
 
-.blog .o-text {
-  max-width: 56ch;
-  margin-top: 8px;
+.latest .o-text {
+  max-width: 46ch;
+  margin-top: 16px;
 }
 
-.blog time {
+.latest time {
   display: block;
-  margin-top: 12px;
+  margin-top: 16px;
 }
 
 .blog li a {
   display: block;
-  padding: 28px 0;
+  padding: 24px 0;
   border-top: 1px solid var(--vp-c-divider);
 }
 
@@ -455,47 +489,64 @@ dl {
   border: 0;
 }
 
-.blog a:hover h3 {
-  text-decoration: underline;
-  text-decoration-color: var(--o-earth);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
-}
-
-.orbi {
-  width: min(100%, 480px);
-}
-
-dl {
-  margin-top: 48px;
-}
-
-dl > div {
-  display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr);
-  gap: 4px 24px;
-  align-items: baseline;
-  padding: 18px 0;
-  border-top: 1px solid var(--vp-c-divider);
-}
-
-dl > div:last-child {
+.blog li:last-child a {
   padding-bottom: 0;
 }
 
-dt a {
-  font-size: var(--t-3);
-  font-weight: 500;
-  letter-spacing: -0.012em;
-  line-height: 1.4;
-  text-decoration: underline;
-  text-decoration-color: var(--o-control);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
+.blog li time {
+  display: block;
+  margin-top: 4px;
 }
 
-dl dd.o-text {
-  margin: 0;
+.blog a:hover h3 {
+  color: var(--o-earth);
+}
+
+/* The mascot walks on the first line. */
+.moments img {
+  width: 200px;
+  margin: 0 32px -4px auto;
+  transform: scaleX(-1);
+}
+
+.moments li {
+  padding: 24px 0;
+  border-top: 1px solid var(--vp-c-text-1);
+  font-size: var(--t-4);
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 1.3;
+}
+
+.moments li:last-child {
+  padding-bottom: 0;
+}
+
+.also {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px var(--o-gutter);
+  padding-top: 0;
+}
+
+.also > div {
+  padding-top: 28px;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.also h2 {
+  font-size: var(--t-4);
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 1.3;
+}
+
+.also .o-text {
+  margin-top: 8px;
+}
+
+.also .o-btn {
+  margin-top: 20px;
 }
 
 .end {
@@ -528,7 +579,9 @@ dl dd.o-text {
 
 @media (max-width: 860px) {
   .halves,
-  .blog {
+  .learn,
+  .blog,
+  .also {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -548,20 +601,17 @@ dl dd.o-text {
     justify-content: flex-start;
   }
 
-  .hosting,
-  .courses {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    margin-top: 40px;
+  .course {
+    min-height: 180px;
   }
 
   .partners {
     margin-top: 40px;
   }
 
-  .orbi {
-    order: 1;
-    width: 220px;
+  .moments img {
+    width: 150px;
+    margin-right: 16px;
   }
 }
 </style>
