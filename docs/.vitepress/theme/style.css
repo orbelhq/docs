@@ -4,8 +4,8 @@
   --o-control: #7a7b80;
   --o-band: #9a9ba0;
   --o-shell-hover: #2c2c30;
-  --o-space: clamp(80px, 9.5vw, 144px);
-  --o-gutter: clamp(32px, 4vw, 56px);
+  --o-space: clamp(64px, 6.7vw, 96px);
+  --o-gutter: clamp(28px, 3vw, 40px);
   --o-scroll: #d4d4d8;
   --o-scroll-hover: #a1a1aa;
   --o-radius: 12px;
@@ -13,14 +13,15 @@
   --o-edge: clamp(20px, 5vw, 40px);
   --o-side: 280px;
   --o-gap: 48px;
-  /* The seven sizes of the site: a note, a text, a line that counts, a small title, a title, a statement, the first words. */
-  --t-1: 16px;
-  --t-2: clamp(18px, 1.4vw, 19px);
-  --t-3: clamp(20px, 1.7vw, 23px);
-  --t-4: clamp(24px, 2.3vw, 31px);
-  --t-5: clamp(28px, 3vw, 42px);
-  --t-6: clamp(38px, 5vw, 68px);
-  --t-7: clamp(48px, 5.9vw, 84px);
+  /* The seven sizes of the site: a note, a text, a line that counts, a small title, a title, a statement, the first words.
+     Small and close to each other: weight, colour and space make the order, more than size does. */
+  --t-1: 14px;
+  --t-2: 16px;
+  --t-3: 18px;
+  --t-4: 20px;
+  --t-5: 24px;
+  --t-6: clamp(28px, 2.4vw, 32px);
+  --t-7: clamp(36px, 2.9vw, 40px);
   --vp-font-family-base: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
   --vp-font-family-mono: 'Geist Mono', ui-monospace, monospace;
   --vp-c-brand-1: #0c0c0d;
@@ -290,7 +291,12 @@ h4 {
 }
 
 .VPSidebarItem .text {
-  font-size: 14px !important;
+  font-size: 13px !important;
+  line-height: 20px !important;
+}
+
+.VPSidebarItem.level-0 > .item .text {
+  font-size: var(--t-1) !important;
 }
 
 .VPSidebarItem.collapsible > .item .caret {
@@ -319,8 +325,8 @@ h4 {
 /* The first paragraph says what the page is for. */
 .vp-doc h1 + p {
   color: var(--vp-c-text-2);
-  font-size: 19px;
-  line-height: 1.6;
+  font-size: var(--t-3);
+  line-height: 28px;
 }
 
 .vp-doc strong,
@@ -332,21 +338,21 @@ h4 {
 }
 
 .vp-doc h1 {
-  font-size: clamp(32px, 4vw, 44px);
-  font-weight: 600;
-  letter-spacing: -0.04em;
+  font-size: var(--t-7);
+  font-weight: 500;
+  letter-spacing: -0.03em;
   line-height: 1.1;
 }
 
 /* A section starts after a wide space, without a line. */
 .vp-doc h2 {
-  margin-top: 64px;
+  margin: 56px 0 20px;
   padding-top: 0;
   border-top: 0;
-  font-size: 26px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.3;
+  font-size: var(--t-5);
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 32px;
 }
 
 .vp-doc h2 .header-anchor {
@@ -354,20 +360,21 @@ h4 {
 }
 
 .vp-doc h3 {
-  margin-top: 48px;
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  margin: 40px 0 20px;
+  font-size: var(--t-3);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 28px;
 }
 
 .vp-doc p,
 .vp-doc li {
-  font-size: 16px;
-  line-height: 1.75;
+  font-size: var(--t-2);
+  line-height: 28px;
 }
 
 .vp-doc p {
-  margin: 20px 0;
+  margin: 24px 0;
 }
 
 .vp-doc a {
@@ -414,8 +421,8 @@ h4 {
 
 .vp-doc div[class*='language-'] code {
   padding: 0 24px;
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: 13px;
+  line-height: 26px;
 }
 
 .vp-doc div[class*='language-'] > span.lang {
@@ -585,11 +592,12 @@ h4 {
 .vp-doc th {
   color: var(--vp-c-text-3);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .vp-doc td {
-  font-size: 15px;
+  font-size: var(--t-1);
+  line-height: 24px;
 }
 
 .vp-doc th:first-child,
@@ -692,8 +700,8 @@ h4 {
 .o-page h1 {
   font-size: var(--t-6);
   font-weight: 500;
-  letter-spacing: -0.036em;
-  line-height: 1.06;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
   text-wrap: balance;
 }
 
@@ -701,7 +709,7 @@ h4 {
   font-size: var(--t-5);
   font-weight: 500;
   letter-spacing: -0.028em;
-  line-height: 1.15;
+  line-height: 1.3;
   text-wrap: balance;
 }
 
@@ -723,8 +731,8 @@ h4 {
 .o-page .o-say {
   font-size: var(--t-6);
   font-weight: 500;
-  letter-spacing: -0.036em;
-  line-height: 1.06;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
   text-wrap: balance;
 }
 
@@ -732,7 +740,7 @@ h4 {
   color: var(--vp-c-text-2);
   font-size: var(--t-2);
   letter-spacing: 0;
-  line-height: 1.55;
+  line-height: 1.5;
   text-wrap: pretty;
 }
 
@@ -758,7 +766,7 @@ h4 {
   --vp-c-divider: rgb(12 12 13 / 32%);
   --o-control: #0c0c0d;
 
-  padding: clamp(24px, 4.4vw, 64px);
+  padding: clamp(24px, 3.4vw, 48px);
   border-radius: var(--o-radius);
   background: var(--o-band);
   color: var(--vp-c-text-1);
@@ -775,11 +783,11 @@ h4 {
 .o-steps li {
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr);
-  padding: 20px 0;
+  padding: 16px 0;
   border-bottom: 1px solid var(--vp-c-divider);
-  font-size: var(--t-3);
+  font-size: var(--t-2);
   letter-spacing: -0.012em;
-  line-height: 1.35;
+  line-height: 1.4;
   counter-increment: step;
 }
 
@@ -830,7 +838,7 @@ h4 {
 
 /* The title of an index page, with the end of the page as wide as its start. */
 .o-top {
-  padding: clamp(56px, 8vw, 112px) 0 clamp(40px, 5vw, 64px);
+  padding: clamp(56px, 6.7vw, 96px) 0 48px;
 }
 
 .o-page:has(> .o-top) {
@@ -839,11 +847,11 @@ h4 {
 
 .o-lead {
   max-width: 48ch;
-  margin-top: 20px;
+  margin-top: 16px;
   color: var(--vp-c-text-2);
   font-size: var(--t-2);
   letter-spacing: 0;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 .o-head {
@@ -876,16 +884,16 @@ h4 {
   align-items: center;
   justify-content: center;
   flex: none;
-  min-height: 54px;
-  padding: 0 28px;
+  min-height: 44px;
+  padding: 0 20px;
   border: 1px solid var(--vp-c-text-1);
   border-radius: 999px;
   background: var(--vp-c-text-1);
   color: var(--vp-c-bg);
-  font-size: var(--t-2);
+  font-size: var(--t-1);
   font-weight: 500;
   letter-spacing: 0;
-  line-height: 1.55;
+  line-height: 1.5;
   transition: background-color 0.16s ease-out, border-color 0.16s ease-out, color 0.16s ease-out, transform 0.16s ease-out;
 }
 
@@ -911,14 +919,6 @@ h4 {
 
 .o-btn:active {
   transform: scale(0.97);
-}
-
-@media (max-width: 480px) {
-  .o-btn {
-    min-height: 50px;
-    padding: 0 22px;
-    font-size: var(--t-1);
-  }
 }
 
 .VPPage {

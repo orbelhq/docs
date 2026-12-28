@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import type { HeadConfig, PageData, SitemapItem, TransformContext, TransformPageContext } from 'vitepress'
 import { opening } from './agents'
 import { defaultAuthor, site } from './blog'
-import { guides, latest, type GuideLanguage } from './theme/guides'
+import { firstPage, guides, latest, type GuideLanguage } from './theme/guides'
 import { accounts } from './theme/social'
 
 type Schema = Record<string, unknown>
@@ -97,7 +97,7 @@ function structuredData({ frontmatter, relativePath }: PageData, page: { title: 
 
     return [
       { '@type': 'TechArticle', ...article, author: organization },
-      breadcrumb([['Documentation', `${site}/docs`], [name, `${site}/${guide.folder}/installation`], [page.title, page.url]]),
+      breadcrumb([['Documentation', `${site}/docs`], [name, `${site}/${guide.folder}/${firstPage}`], [page.title, page.url]]),
     ]
   }
 

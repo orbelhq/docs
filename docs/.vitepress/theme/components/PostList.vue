@@ -37,7 +37,7 @@ function format(date: string): string {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 10fr);
   gap: 8px var(--o-gutter);
-  padding: 28px 0;
+  padding: 20px 0;
 }
 
 .posts li:first-child {
@@ -57,7 +57,7 @@ time {
   font-size: var(--t-4);
   font-weight: 500;
   letter-spacing: -0.02em;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 .excerpt {

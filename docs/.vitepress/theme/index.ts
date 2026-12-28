@@ -17,6 +17,7 @@ import PartnersPage from './components/PartnersPage.vue'
 import StatusPage from './components/StatusPage.vue'
 import TrainingPage from './components/TrainingPage.vue'
 import OldVersion from './components/OldVersion.vue'
+import PreviewNote from './components/PreviewNote.vue'
 import PostHeader from './components/PostHeader.vue'
 import SidebarSearch from './components/SidebarSearch.vue'
 import SiteFooter from './components/SiteFooter.vue'
@@ -32,7 +33,7 @@ export default {
       'layout-top': () => [h(SiteHeader), h(DocSwitcher, { place: 'bar' })],
       'sidebar-nav-before': () => [h(SidebarSearch), h(DocSwitcher, { place: 'sidebar' })],
       'aside-outline-before': () => h(CopyPage),
-      'doc-before': () => [h(OldVersion), h(PostHeader)],
+      'doc-before': () => [h(OldVersion), h(PreviewNote), h(PostHeader)],
       'layout-bottom': () => h(SiteFooter),
     }),
   enhanceApp({ app }) {

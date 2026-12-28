@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
-import { isDocs } from '../guides'
+import { isGuidePage } from '../guides'
 import { menu } from '../menu'
 import { accounts } from '../social'
 import WordMark from './WordMark.vue'
 
 // The site footer, under every page of the site; the documentation has none.
 const { page } = useData()
-const shown = computed(() => !isDocs(page.value.relativePath))
+const shown = computed(() => !isGuidePage(page.value.relativePath))
 </script>
 
 <template>
@@ -55,14 +55,14 @@ const shown = computed(() => !isDocs(page.value.relativePath))
 }
 
 .foot .o-page {
-  padding-top: clamp(56px, 6vw, 96px);
+  padding-top: clamp(48px, 4.5vw, 64px);
 }
 
 .cols {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 48px var(--o-gutter);
-  margin-bottom: clamp(56px, 6vw, 96px);
+  margin-bottom: clamp(48px, 4.5vw, 64px);
 }
 
 /* Under the name: who signs, the pages about the site, the accounts. */
@@ -122,14 +122,14 @@ nav {
 }
 
 .foot h2 {
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 nav a {
   padding: 5px 0;
-  font-size: var(--t-2);
+  font-size: var(--t-1);
   letter-spacing: 0;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 nav a:hover {

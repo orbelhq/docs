@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
+import { firstPage, guides } from '../guides'
 import FactGrid from './FactGrid.vue'
 import NextStep from './NextStep.vue'
 import QuestionList from './QuestionList.vue'
@@ -20,13 +21,10 @@ const week = [
   { day: 'A month later', without: 'The owner checks the accounts. The money is missing.', withOrbel: 'The accounts match the rule.' },
 ]
 
-const languages = [
-  { name: 'PHP', link: 'https://github.com/orbelhq/php-framework' },
-  { name: 'Go', link: 'https://github.com/orbelhq/go-framework' },
-  { name: 'Rust', link: 'https://github.com/orbelhq/rust-framework' },
-  { name: 'Node.js', link: 'https://github.com/orbelhq/node-framework' },
-  { name: 'Kotlin', link: 'https://github.com/orbelhq/kotlin-framework' },
-]
+const languages = Object.entries(guides).map(([language, { name, versions }]) => ({
+  name,
+  link: `/${language}/${versions[0]}/${firstPage}`,
+}))
 
 const uses = [
   { name: 'A booking service', text: 'Customers reserve, change and cancel. You decide what happens when two people want the same place.' },
@@ -108,7 +106,7 @@ const questions = [
     <section class="o-page o-chapter">
       <h2>In the language your team knows</h2>
       <ul class="languages">
-        <li v-for="language in languages" :key="language.name"><a :href="language.link">{{ language.name }}</a></li>
+        <li v-for="language in languages" :key="language.name"><a :href="withBase(language.link)">{{ language.name }}</a></li>
       </ul>
       <p class="o-text own">What you build with Orbel belongs to you. <a :href="withBase('/docs')">Read the documentation</a></p>
     </section>
@@ -124,17 +122,17 @@ const questions = [
 
 .story {
   max-width: 58ch;
-  margin-top: 20px;
+  margin-top: 8px;
 }
 
 .week {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 5fr) minmax(0, 5fr);
-  margin-top: clamp(40px, 5vw, 64px);
+  margin-top: 40px;
 }
 
 .week > * {
-  padding: 28px var(--o-gutter) 28px 0;
+  padding: 20px var(--o-gutter) 20px 0;
   border-top: 1px solid var(--vp-c-divider);
 }
 
@@ -159,9 +157,9 @@ h3 {
 
 .week p {
   color: var(--vp-c-text-2);
-  font-size: var(--t-3);
-  letter-spacing: -0.012em;
-  line-height: 1.35;
+  font-size: var(--t-2);
+  letter-spacing: 0;
+  line-height: 1.5;
   text-wrap: pretty;
 }
 
@@ -178,7 +176,7 @@ h3 {
 }
 
 .agents .o-text {
-  margin-top: 16px;
+  margin-top: 8px;
 }
 
 .agents dl {
@@ -206,9 +204,9 @@ h3 {
 
 .agents dd {
   margin: 0;
-  font-size: var(--t-3);
-  letter-spacing: -0.012em;
-  line-height: 1.35;
+  font-size: var(--t-2);
+  letter-spacing: 0;
+  line-height: 1.5;
 }
 
 .agents .orbel {
@@ -223,11 +221,11 @@ h3 {
   display: flex;
   flex-wrap: wrap;
   gap: 0 0.45em;
-  margin: 32px 0 28px;
+  margin: 20px 0 16px;
   font-size: var(--t-6);
   font-weight: 500;
-  letter-spacing: -0.036em;
-  line-height: 1.06;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
   list-style: none;
 }
 

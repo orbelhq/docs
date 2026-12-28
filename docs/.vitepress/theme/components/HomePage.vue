@@ -46,7 +46,7 @@ const people = [
 
 .build .o-text {
   max-width: 58ch;
-  margin-top: 28px;
+  margin-top: 12px;
 }
 
 .all,

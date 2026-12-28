@@ -30,7 +30,7 @@ dl {
 }
 
 .o-beside {
-  padding: 32px 0;
+  padding: 24px 0;
   border-bottom: 1px solid var(--vp-c-divider);
 }
 
@@ -42,7 +42,7 @@ dt {
   font-size: var(--t-3);
   font-weight: 500;
   letter-spacing: -0.012em;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 dd {

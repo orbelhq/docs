@@ -82,15 +82,15 @@ const words = [
   margin: 0 auto;
   font-size: var(--t-2);
   letter-spacing: 0;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 .rule {
-  margin-top: clamp(48px, 6vw, 88px);
+  margin-top: clamp(32px, 4vw, 56px);
   font-size: var(--t-6);
   font-weight: 500;
-  letter-spacing: -0.036em;
-  line-height: 1.06;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
   text-wrap: balance;
 }
 
@@ -120,8 +120,8 @@ label:has(:focus-visible) {
 .found {
   display: grid;
   align-content: center;
-  min-height: 300px;
-  margin-top: clamp(40px, 5vw, 72px);
+  min-height: 220px;
+  margin-top: 40px;
 }
 
 .clear {
@@ -130,7 +130,7 @@ label:has(:focus-visible) {
   font-size: var(--t-5);
   font-weight: 500;
   letter-spacing: -0.028em;
-  line-height: 1.15;
+  line-height: 1.3;
   text-wrap: balance;
 }
 
@@ -166,11 +166,11 @@ ul {
 }
 
 li {
-  padding: 16px 0;
+  padding: 14px 0;
   border-bottom: 1px solid var(--vp-c-divider);
   font-size: var(--t-3);
   letter-spacing: -0.012em;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 @media (max-width: 760px) {

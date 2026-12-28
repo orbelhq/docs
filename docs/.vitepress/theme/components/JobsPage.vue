@@ -61,18 +61,18 @@ const offer = [
 }
 
 .sides > div {
-  min-height: clamp(240px, 23vw, 330px);
-  padding-block: clamp(24px, 4.4vw, 64px);
+  min-height: clamp(200px, 17vw, 240px);
+  padding-block: clamp(24px, 3.4vw, 48px);
 }
 
 .sides .o-text {
   max-width: 34ch;
-  margin-top: 16px;
+  margin-top: 8px;
 }
 
 .opening p {
   max-width: 44ch;
-  margin-top: 24px;
+  margin-top: 12px;
 }
 
 @media (max-width: 760px) {
