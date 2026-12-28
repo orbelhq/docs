@@ -43,13 +43,13 @@ Open http://localhost:5173: the page follows each change that you save.
 | The home page | `docs/.vitepress/theme/components/HomePage.vue` |
 | The colors and the fonts | `docs/.vitepress/theme/style.css` |
 
-The [contribution guide](CONTRIBUTING.md) explains how to write a page or a blog post, and what the site makes by
-itself.
+The [writing guide](WRITING.md) explains how to write a page or a blog post, and what the site makes by itself.
 
 ## Contributing
 
 Thank you for considering contributing to Orbel! A typo or an unclear sentence is a good first change. The
-[contribution guide](CONTRIBUTING.md) explains how to help, and how we write.
+[contribution guide](https://github.com/orbelhq/.github/blob/main/CONTRIBUTING.md) explains how to
+send it.
 
 ## Code of Conduct
 
