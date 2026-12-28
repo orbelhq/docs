@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
-import { isGuidePage, latest } from '../guides'
+import { isGuidePage } from '../guides'
 
 // The site footer, under every page that is not a documentation page.
 const { page, frontmatter } = useData()
@@ -21,36 +21,27 @@ const framed = computed(() => frontmatter.value.layout === 'page')
         </div>
         <div>
           <h4>Docs</h4>
-          <a :href="withBase(`/php/${latest('php')}/installation`)">PHP guide</a>
-          <a :href="withBase(`/go/${latest('go')}/installation`)">Go guide</a>
-          <a :href="withBase(`/rust/${latest('rust')}/installation`)">Rust guide</a>
-          <a :href="withBase(`/node/${latest('node')}/installation`)">Node.js guide</a>
-          <a :href="withBase(`/kotlin/${latest('kotlin')}/installation`)">Kotlin guide</a>
+          <a :href="withBase('/docs')">Documentation</a>
           <a :href="withBase('/llms.txt')">llms.txt</a>
         </div>
         <div>
           <h4>Products</h4>
-          <a :href="withBase(`/php/${latest('php')}/docker`)">Capsule</a>
+          <a href="https://github.com/orbelhq/capsule">Capsule</a>
           <a href="https://github.com/orbelhq/station/releases">Station</a>
           <a href="https://github.com/orbelhq/cli">CLI</a>
         </div>
         <div>
           <h4>Resources</h4>
           <a :href="withBase('/blog/')">Blog</a>
-          <a :href="`https://github.com/orbelhq/php-framework/blob/${latest('php')}/CHANGELOG.md`">PHP changelog</a>
-          <a :href="`https://github.com/orbelhq/go-framework/blob/${latest('go')}/CHANGELOG.md`">Go changelog</a>
-          <a :href="`https://github.com/orbelhq/rust-framework/blob/${latest('rust')}/CHANGELOG.md`">Rust changelog</a>
-          <a :href="`https://github.com/orbelhq/node-framework/blob/${latest('node')}/CHANGELOG.md`">Node.js changelog</a>
-          <a :href="`https://github.com/orbelhq/kotlin-framework/blob/${latest('kotlin')}/CHANGELOG.md`">Kotlin changelog</a>
         </div>
         <div>
           <h4>Community</h4>
           <a href="https://github.com/orbelhq">GitHub</a>
-          <a :href="`https://github.com/orbelhq/php-framework/blob/${latest('php')}/CONTRIBUTING.md`">Contributing</a>
+          <a href="https://github.com/orbelhq/php-framework/blob/HEAD/CONTRIBUTING.md">Contributing</a>
           <a href="https://github.com/orbelhq/.github/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
         </div>
       </div>
-      <div class="legal"><span>© 2026 Orbel</span><span>PHP {{ latest('php') }} · Go {{ latest('go') }} · Rust {{ latest('rust') }} · Node.js {{ latest('node') }} · Kotlin {{ latest('kotlin') }}</span></div>
+      <div class="legal"><span>© 2026 Orbel</span><span>PHP · Go · Rust · Node.js · Kotlin</span></div>
     </footer>
   </div>
 </template>

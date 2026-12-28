@@ -244,8 +244,8 @@ this binary in a minimal image and runs it without root rights, and `orbel up` s
 Orbel for Go is open source, under the MIT license. The 1.x line gets bug fixes until June 21, 2028 and security
 fixes until December 21, 2028.
 
-- [Install Orbel for Go](/go/1.x/installation) and create a project.
-- [Write your first endpoint](/go/1.x/first-endpoint), step by step.
+- Install Orbel for Go and create a project.
+- Write your first endpoint, step by step.
 - Read the code of the [framework](https://github.com/orbelhq/go-framework) and of the
   [project template](https://github.com/orbelhq/go).
 
