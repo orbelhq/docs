@@ -173,6 +173,7 @@ onBeforeUnmount(() => observer?.disconnect())
           <template v-if="chapter.id === 'rules'">
             <section id="agents">
               <AgentExchange
+                stacked
                 title="Now an agent changes the code."
                 text="It writes fast, and it does not know what nobody told it. The tests of the rule are there to tell it."
                 :lines="exchange"

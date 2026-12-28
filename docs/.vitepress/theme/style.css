@@ -817,6 +817,31 @@ h4 {
   }
 }
 
+/* An example on the page: what a person or a program would see, under its name. */
+.o-frame {
+  overflow: hidden;
+  align-self: start;
+  min-width: 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--o-radius);
+}
+
+.o-frame-name {
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  font-size: var(--t-1);
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .o-frame-name {
+    padding-inline: 20px;
+  }
+}
+
 /* A control drawn as something else: still there for the keyboard and for screen readers. */
 .o-choice {
   position: absolute;

@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
 import { contact, contactNote } from '../contact'
-import { languagePages } from '../languages'
 import AgentExchange from './AgentExchange.vue'
 import BuiltWith from './BuiltWith.vue'
 import FactGrid from './FactGrid.vue'
+import LanguageTabs from './LanguageTabs.vue'
 import NextStep from './NextStep.vue'
-import RowList from './RowList.vue'
 import RuleAtWork from './RuleAtWork.vue'
 import SiteHero from './SiteHero.vue'
 
@@ -25,7 +24,15 @@ const readers = [
   { name: 'You run an agency', text: 'Start each client project from the same base, and hand it over without losing what the client asked for.', link: '/partners' },
 ]
 
-const languages = languagePages.map(({ name, line, link }) => ({ name, text: line, link }))
+// What a project has from its first day.
+const included = [
+  { name: 'Sign-in', text: 'A password, a one-time code, a passkey, Google or Apple.' },
+  { name: 'Access', text: 'Closed by default. You decide who opens what.' },
+  { name: 'Clear refusals', text: 'Your website receives the reason, and a sentence it can show.' },
+  { name: 'Messages', text: 'By email, by SMS or as a notification on the phone.' },
+  { name: 'Work at night', text: 'Receipts, reminders and clean-up go on after the answer.' },
+  { name: 'Documentation', text: 'Written from your code, so it says what your API really does.' },
+]
 </script>
 
 <template>
@@ -45,8 +52,13 @@ const languages = languagePages.map(({ name, line, link }) => ({ name, text: lin
       />
     </section>
     <section id="languages" class="o-page o-chapter">
-      <h2>In the language your team knows</h2>
-      <RowList class="offers" :rows="languages" large />
+      <h2 class="o-say">Write it in the language your team knows.</h2>
+      <p class="o-text rule">Here is another rule, for a shop that delivers: a shipped order can no longer be cancelled.</p>
+      <LanguageTabs />
+    </section>
+    <section class="o-page o-chapter">
+      <h2 class="o-say">Start with the rest already done.</h2>
+      <FactGrid :facts="included" />
     </section>
     <section class="o-page o-chapter">
       <h2>Where do you start?</h2>
@@ -62,7 +74,7 @@ const languages = languagePages.map(({ name, line, link }) => ({ name, text: lin
   margin-top: 40px;
 }
 
-.offers {
-  margin-top: 24px;
+.rule {
+  margin-top: 12px;
 }
 </style>
