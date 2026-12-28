@@ -54,7 +54,7 @@ function sitePages(config: SiteConfig): GuidePage[] {
     .filter((page) => /^layout: page$/m.test(readFileSync(join(config.srcDir, page), 'utf8')) && !['index.md', 'docs.md', 'blog/index.md'].includes(page))
     .map((path) => {
       const source = readFileSync(join(config.srcDir, path), 'utf8')
-      const body = fromHtml(readFileSync(join(config.outDir, path.replace(/md$/, 'html')), 'utf8'))
+      const body = fromHtml(readFileSync(join(config.outDir, path.replace(/md$/, 'html')), 'utf8'), `${site}/${path.replace(/(index)?\.md$/, '')}`)
 
       return { path, body, title: field(source, 'title'), summary: field(source, 'description') }
     })
@@ -68,27 +68,35 @@ function field(source: string, name: string): string {
   return source.match(new RegExp(`^${name}: (.+)$`, 'm'))?.[1] ?? ''
 }
 
-// The titles, texts, lists and tables of a built page, without its header and footer.
-function fromHtml(html: string): string {
+// The titles, texts, buttons, lists and tables of a built page, without its header and footer.
+function fromHtml(html: string, address: string): string {
   const content = html.slice(html.indexOf('class="VPPage"'), html.indexOf('<footer'))
-  const blocks = [...content.matchAll(/<(h1|h2|h3|p|li|dt|dd|summary|tr)\b[^>]*>([\s\S]*?)<\/\1>/g)]
+  const blocks = [...content.matchAll(/<(h1|h2|h3|p|li|dt|dd|summary|tr|pre|a(?= class="o-btn))\b[^>]*>([\s\S]*?)<\/\1>/g)]
   const marks: Record<string, string> = { h1: '# ', h2: '## ', h3: '### ', summary: '### ', li: '- ', tr: '- ' }
 
   return `${blocks
-    .map(([, tag, inner]) => [marks[tag] ?? '', plain(tag === 'dt' ? `<strong>${inner}</strong>` : inner)])
+    .map(([block, tag, inner]) => [marks[tag] ?? '', tag === 'pre' ? codeOf(inner) : plain(tag === 'dt' ? `<strong>${inner}</strong>` : tag === 'a' ? block : inner, address)])
     .filter(([, text]) => text.length > 1) // The letters of a drawing say nothing alone.
     .map(([mark, text]) => mark + text)
     .join('\n\n')
     .replace(/(\n- .*)\n(?=\n- )/g, '$1')}\n`
 }
 
-function plain(html: string): string {
+// The code of a sample, whose lines and spaces matter.
+function codeOf(html: string): string {
+  return `\`\`\`\n${html.replace(/<[^>]+>/g, '').replaceAll(/&(lt|#x3C);/g, '<').replaceAll('&gt;', '>').replaceAll(/&(amp|#x26);/g, '&').trimEnd()}\n\`\`\``
+}
+
+function plain(html: string, address: string): string {
   return html
-    .replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g, (_, href, text) => `[${text}](${new URL(href, site)})`)
+    .replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g, (_, href, text) => `[${text}](${new URL(href, address)})`)
     .replace(/<strong[^>]*>/g, ' **')
     .replaceAll('</strong>', '**')
     .replace(/<\/t[dh]>\s*(?=<t)/g, ' | ')
     .replace(/<br[^>]*>/g, ' ')
+    .replace(/<\/h[23]>\s*(?=<)/g, ': ')
+    .replaceAll('</p>', ' ')
+    .replaceAll(')[', ') [')
     .replace(/<[^>]+>/g, '')
     .replaceAll('&#39;', "'")
     .replaceAll('&quot;', '"')

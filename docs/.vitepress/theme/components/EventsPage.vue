@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { contact } from '../contact'
+import { contact, contactNote } from '../contact'
 import FactGrid from './FactGrid.vue'
+import NextStep from './NextStep.vue'
 import SiteHero from './SiteHero.vue'
 
 const kinds = [
@@ -10,32 +11,19 @@ const kinds = [
 ]
 
 const evening = [
-  'Someone in the room gives a rule from their work.',
+  'Someone in the room gives a rule from their work: when a customer can cancel, who can refund, who gets the last item.',
   'We ask questions until everyone reads it the same way.',
   'An AI agent writes the code, on the screen, in front of you.',
   'You try to break the rule. We see what Orbel stops, and what it does not.',
 ]
 </script>
 
-<!-- No event has a date yet. When one does, it takes the place of the sentence in the gray panel. -->
+<!-- No event has a date yet. When one does, it takes the place of the last section. -->
 <template>
   <div>
-    <SiteHero shape="cheer" :title="['Orbel', 'Events']" lead="Meet the people who make Orbel, and the people who build with it.">
-      <a class="o-btn" :href="contact">Invite us</a>
+    <SiteHero shape="cheer" :title="['Bring a rule.', 'Try to break it.']" lead="We build it in front of you, with an AI agent. You attack it. We all see what Orbel stops, and what it does not.">
+      <a class="o-btn" href="#write">Invite us</a>
     </SiteHero>
-    <section class="o-page o-chapter come">
-      <h2 class="o-say">Come with a rule from your own work.</h2>
-      <div class="o-text">
-        <p>When a customer can cancel. Who can refund. What happens when two people buy the last item.</p>
-        <p>We will build it in front of you, try to break it, and answer your questions. People who do not code are welcome too.</p>
-      </div>
-    </section>
-    <section class="o-page o-chapter">
-      <div class="o-panel next">
-        <h2>The first date is not set yet.</h2>
-        <p class="o-text">It will be here first, with the place and the way to join.</p>
-      </div>
-    </section>
     <section class="o-page o-chapter o-beside">
       <h2>One rule, from the room to the screen</h2>
       <ol class="o-steps">
@@ -46,66 +34,6 @@ const evening = [
       <h2>Three ways to meet</h2>
       <FactGrid :facts="kinds" />
     </section>
-    <section class="o-page o-chapter meet">
-      <h2>You run a meetup or a conference</h2>
-      <div class="o-text">
-        <p>Invite us. We come to show how a company keeps its rules when AI agents write its software, in French or in English.</p>
-        <a class="o-btn" :href="contact">Write to us</a>
-      </div>
-    </section>
+    <NextStep id="write" title="The first date could be yours." text="No date is set yet. If you run a meetup, a conference or a school, invite us, in French or in English. People who do not code are welcome too." action="Invite us" :link="contact" :note="contactNote" />
   </div>
 </template>
-
-<style scoped>
-.next {
-  display: grid;
-  align-content: space-between;
-  gap: 48px;
-  min-height: clamp(200px, 17vw, 240px);
-}
-
-.next h2 {
-  font-size: var(--t-5);
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-}
-
-.come {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 32px var(--o-gutter);
-  align-items: end;
-}
-
-.meet {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 20px var(--o-gutter);
-}
-
-.meet h2 {
-  max-width: 20ch;
-}
-
-.meet .o-text {
-  max-width: 52ch;
-}
-
-.come p + p {
-  margin-top: 1em;
-}
-
-.meet .o-btn {
-  margin-top: 28px;
-  background: var(--vp-c-text-1);
-  color: var(--vp-c-bg);
-  text-decoration: none;
-}
-
-@media (max-width: 760px) {
-  .come,
-  .meet {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-</style>

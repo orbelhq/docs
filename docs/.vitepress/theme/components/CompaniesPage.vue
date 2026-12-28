@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { contact } from '../contact'
+import { contact, contactNote } from '../contact'
 import FactGrid from './FactGrid.vue'
 import NextStep from './NextStep.vue'
 import QuestionList from './QuestionList.vue'
@@ -14,23 +14,26 @@ const meeting = [
 ]
 
 const moments = [
-  { name: 'You are starting a new service', text: 'You know what it must do for your customers. You want a first part online, built so that the next ones are easy to add.' },
-  { name: 'Nobody dares to touch the old software', text: 'Each change breaks something else. We take one part out of it, write its rules down, and rebuild it beside the old one.' },
-  { name: 'Your teams now code with AI agents', text: 'They go faster than you can read. You want to know that what goes online is what was decided.' },
-  { name: 'Each team works its own way', text: 'You want one way of building that a person can carry from one team to another.' },
+  { name: '“Nobody dares to touch it.”', text: 'Each change breaks something else. We take one part out of it, write its rules down, and rebuild it beside the old one.' },
+  { name: '“The AI writes faster than we can read.”', text: 'You want what goes online to be what you decided. A change that breaks a written rule is stopped.' },
+  { name: '“Only one person knows how it works.”', text: 'The rule is in their head, or in a spreadsheet. We write it down with them, while they are here to explain it.' },
+  { name: '“We are starting from nothing.”', text: 'We begin with a first part that is useful by itself, built so that the next ones are easy to add.' },
 ]
 
 const questions = [
-  { ask: 'Is Orbel ready for a real project?', answer: 'Not for everything yet. No company runs Orbel in production today. This is why we start with one small part, and the people who make Orbel work on it with you.' },
+  { ask: 'Is Orbel ready for a real project?', answer: 'Not for everything yet. Nascent Tech, the team behind Orbel, builds its own products with it, but the first official version is not out. This is why we start with one small part, and the people who make Orbel work on it with you.' },
   { ask: 'An agency made our website. Can it take part?', answer: 'Yes. We build the first part with the people who look after your software, in your company or in your agency.' },
   { ask: 'We have no developer. Can we work together?', answer: 'Yes, but the project will need someone to keep it alive. We will talk about it first, because a project left alone helps nobody.' },
+  { ask: 'Why not wait?', answer: 'You can. The framework is free, and your team can try it alone. Starting with us makes sense when a part of your software already costs you time, or when the person who knows its rules may leave.' },
+  { ask: 'What will you offer later?', answer: 'Workshops before you build, training and reviews while you build, and priority support once it is live.' },
   { ask: 'What will it cost?', answer: 'It depends on the first part we choose. You will know the price before we begin.' },
 ]
 
 // How the first project goes.
 const steps = [
-  'You write to us, and tell us what your company does.',
-  'We choose the first part to build together: one that is useful by itself.',
+  'You tell us what your company does, and which part worries you. No technical words needed.',
+  'We talk, and choose one part to build. If Orbel is the wrong choice for it, we tell you.',
+  'You know the price before we begin.',
   'We build it with your developers or your agency, on your own server.',
 ]
 
@@ -42,21 +45,19 @@ const trust = [
   { name: 'If we part, or if Orbel stops', text: 'Your project stays on your server and keeps running. The licence lets any developer keep Orbel, change it and look after it.' },
 ]
 
-// The services that open after the first projects.
-const later = [
-  { name: 'Before you build', text: 'A workshop with the people who know the business, to write down how it works. Or a trial on one real case, to decide with something in front of you.' },
-  { name: 'While you build', text: 'Training for your team, on its own project. Then a review of the whole before it goes online, with what to correct first.' },
-  { name: 'Once it is live', text: 'Priority support, with an answer from the people who make Orbel. And servers kept for your company alone, if you need them.' },
-]
 </script>
 
 <template>
   <div>
-    <SiteHero shape="turned" :title="['Orbel for', 'companies']" lead="Build your APIs with the people who make Orbel. We start with a few companies.">
-      <a class="o-btn" :href="contact">Write to us</a>
+    <SiteHero shape="turned" :title="['Change your software.', 'Keep what works.']" lead="We build one useful part of it with your team, and write down the rules it must keep. Open to a few companies.">
+      <a class="o-btn" href="#write">Tell us about your project</a>
     </SiteHero>
     <section class="o-page o-chapter">
-      <h2>We start with a conversation</h2>
+      <h2>Does this sound like your company?</h2>
+      <FactGrid :facts="moments" wide />
+    </section>
+    <section class="o-page o-chapter">
+      <h2>It starts with a question nobody asked</h2>
       <p class="o-text">This is how one could go with a bike rental shop.</p>
       <dl class="meeting">
         <div v-for="line in meeting" :key="line.words" :class="{ shop: line.who !== 'Orbel' }">
@@ -65,21 +66,17 @@ const later = [
         </div>
       </dl>
       <div class="found">
-        <p>Nobody had ever written that hour down. Now it is a rule, and your API will keep it.</p>
+        <p>Nobody had ever written that hour down. Now it can be a rule, with two tests to keep it.</p>
       </div>
     </section>
-    <section class="o-page o-chapter">
-      <h2>When companies need us</h2>
-      <FactGrid :facts="moments" wide />
-    </section>
     <section class="o-page o-chapter first">
-      <h2>Your first project</h2>
+      <h2>What happens after you write</h2>
       <div>
         <ol class="o-steps">
           <li v-for="step in steps" :key="step">{{ step }}</li>
         </ol>
-        <p class="o-text">We are opening this to a few companies now.</p>
-        <a class="o-btn" :href="contact">Write to us</a>
+        <h3>What you keep at the end</h3>
+        <p class="o-text">One part of your software, running on your server. Its rules, written in the code, with two tests for each refusal. A team that has built it with us and can go on alone.</p>
       </div>
     </section>
     <section class="o-page o-chapter">
@@ -93,17 +90,8 @@ const later = [
         </dl>
       </div>
     </section>
-    <section class="o-page o-chapter">
-      <h2>What will come next</h2>
-      <ol class="later">
-        <li v-for="step in later" :key="step.name">
-          <h3>{{ step.name }}</h3>
-          <p class="o-text">{{ step.text }}</p>
-        </li>
-      </ol>
-    </section>
     <QuestionList title="Before you write to us" :questions="questions" />
-    <NextStep title="Which part of your software worries you most?" action="Write to us" :link="contact" />
+    <NextStep id="write" title="Which part of your software worries you most?" text="Two or three sentences are enough to begin: what your company does, and what goes wrong today." action="Write to us" :link="contact" :note="contactNote" />
   </div>
 </template>
 

@@ -8,13 +8,13 @@ import CloudPage from './components/CloudPage.vue'
 import CompaniesPage from './components/CompaniesPage.vue'
 import DocsIndex from './components/DocsIndex.vue'
 import DocSwitcher from './components/DocSwitcher.vue'
-import FrameworkPage from './components/FrameworkPage.vue'
 import HomePage from './components/HomePage.vue'
 import EventsPage from './components/EventsPage.vue'
 import JobsPage from './components/JobsPage.vue'
 import LanguagePage from './components/LanguagePage.vue'
 import LegalPage from './components/LegalPage.vue'
 import PartnersPage from './components/PartnersPage.vue'
+import SponsorsPage from './components/SponsorsPage.vue'
 import StatusPage from './components/StatusPage.vue'
 import TrainingPage from './components/TrainingPage.vue'
 import OldVersion from './components/OldVersion.vue'
@@ -41,12 +41,12 @@ export default {
     app.component('HomePage', HomePage)
     app.component('CloudPage', CloudPage)
     app.component('CompaniesPage', CompaniesPage)
-    app.component('FrameworkPage', FrameworkPage)
     app.component('EventsPage', EventsPage)
     app.component('JobsPage', JobsPage)
     app.component('PartnersPage', PartnersPage)
     app.component('LanguagePage', LanguagePage)
     app.component('LegalPage', LegalPage)
+    app.component('SponsorsPage', SponsorsPage)
     app.component('StatusPage', StatusPage)
     app.component('TrainingPage', TrainingPage)
     app.component('BlogIndex', BlogIndex)
