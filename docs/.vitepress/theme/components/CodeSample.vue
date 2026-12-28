@@ -23,9 +23,7 @@ figure {
 
 figcaption {
   overflow: hidden;
-  padding: 10px 20px;
-  border-bottom: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
+  padding: 16px 20px 0;
   color: var(--vp-c-text-2);
   font-family: var(--vp-font-family-mono);
   font-size: 13px;
@@ -37,7 +35,7 @@ figcaption {
 figure :deep(pre) {
   overflow-x: auto;
   margin: 0;
-  padding: 18px 0;
+  padding: 12px 0 18px;
   background: none !important;
   tab-size: 4;
 }

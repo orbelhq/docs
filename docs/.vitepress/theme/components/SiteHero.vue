@@ -4,7 +4,7 @@ import ShellDome from './ShellDome.vue'
 
 // The first screen of a page of the site: a few words on black, and one shape. Each page has its own view of the shell,
 // and a page shows it only once. Jobs and Events are about people, so Orbi stands there instead.
-const { title, lead, shape } = defineProps<{ title: string[]; lead: string; shape?: 'quarter' | 'dome' | 'horizon' | 'turned' | 'steps' | 'whole' | 'orbi' | 'cheer' }>()
+const { title, lead, shape } = defineProps<{ title: string[]; lead: string; shape?: 'quarter' | 'dome' | 'horizon' | 'turned' | 'steps' | 'whole' | 'cheer' }>()
 
 const views = {
   quarter: { bands: [170, 350, 530, 710], gray: 1 },
@@ -18,7 +18,7 @@ const views = {
 
 <template>
   <section class="hero o-night" :class="shape ?? 'bare'">
-    <img v-if="shape === 'orbi' || shape === 'cheer'" class="shape" :src="withBase(shape === 'orbi' ? '/orbi-hello-reverse.svg' : '/orbi-cheer-reverse.svg')" alt="" />
+    <img v-if="shape === 'cheer'" class="shape" :src="withBase('/orbi-cheer-reverse.svg')" alt="" />
     <ShellDome v-else-if="shape" class="shape" v-bind="views[shape]" />
     <div class="o-page">
       <h1><template v-for="(line, index) in title" :key="line"><br v-if="index" />{{ line }}</template></h1>
@@ -113,7 +113,7 @@ const views = {
 }
 
 .whole .shape,
-:is(.orbi, .cheer) .shape {
+.cheer .shape {
   right: max(var(--o-edge), calc((100vw - 1280px) / 2));
 }
 
@@ -122,7 +122,7 @@ const views = {
   transform: scaleX(-1);
 }
 
-:is(.orbi, .cheer) .shape {
+.cheer .shape {
   bottom: -4px;
   width: min(40vw, 460px);
 }
@@ -177,7 +177,7 @@ const views = {
     transform: none;
   }
 
-  :is(.orbi, .cheer) .shape {
+  .cheer .shape {
     width: 66vw;
     margin: 0 var(--o-edge) -2px 0;
   }

@@ -1,92 +1,219 @@
 <script setup lang="ts">
+import { withBase } from 'vitepress'
 import { contact, contactNote } from '../contact'
-import ExchangeFrame from './ExchangeFrame.vue'
-import FactGrid from './FactGrid.vue'
 import NextStep from './NextStep.vue'
-import QuestionList from './QuestionList.vue'
+import OpenQuestions from './OpenQuestions.vue'
 import SiteHero from './SiteHero.vue'
 
-// A first meeting with the example shop.
-const meeting = [
-  { who: 'Orbel', words: 'Until when can a customer cancel for free?' },
-  { who: 'The shop', words: 'The day before.' },
-  { who: 'Orbel', words: 'Even at midnight?' },
-  { who: 'The shop', words: 'No. After 6 pm, we cannot rent the bike to someone else.' },
-  { who: 'The rule', words: 'A customer can cancel for free until 6 pm the day before.', strong: true },
+const choice = [
+  { name: 'A good first part', signs: ['It already costs you time.', 'It is useful by itself.', 'Someone can still explain how it works.'] },
+  { name: 'Better left for later', signs: ['It works, and nobody complains.', 'Nobody can say what it should do.', 'Everything else must change with it.'] },
 ]
 
-const moments = [
-  { name: '“Nobody dares to touch it.”', text: 'Each change breaks something else. We take one part out of it, put its rules in the code, and rebuild it beside the old one.' },
-  { name: '“The AI writes faster than we can read.”', text: 'You want what goes online to be what you decided. A change that breaks a written rule is stopped.' },
-  { name: '“Only one person knows how it works.”', text: 'The rule is in their head, or in a spreadsheet. We put it in the software with them, while they are here to explain it.' },
-  { name: '“We are starting from nothing.”', text: 'We begin with a first part that is useful by itself, built so that the next ones are easy to add.' },
+const steps = [
+  { name: 'You write', text: 'What your company does, and what goes wrong today. No technical words needed.' },
+  { name: 'We choose one part', text: 'Together. If Orbel is the wrong choice for it, we tell you.' },
+  { name: 'You know the price', text: 'Before we begin. It depends on the part we have chosen.' },
+  { name: 'We build it', text: 'With your developers or your agency. Then you stop there, or choose the next part.' },
 ]
 
 const questions = [
-  { ask: 'Is Orbel ready for a real project?', answer: 'Not for everything yet. Nascent Tech, the team behind Orbel, builds its own products with it, but the first official version is not out. This is why we start with one small part, and the people who make Orbel work on it with you.' },
-  { ask: 'An agency made our website. Can it take part?', answer: 'Yes. We build the first part with the people who look after your software, in your company or in your agency.' },
-  { ask: 'We have no developer. Can we work together?', answer: 'Yes, but the project will need someone to keep it alive. We will talk about it first, because a project left alone helps nobody.' },
-  { ask: 'Why not wait?', answer: 'You can. The framework is free, and your team can try it alone. Starting with us makes sense when a part of your software already costs you time, or when the person who knows its rules may leave.' },
-  { ask: 'What will you offer later?', answer: 'Workshops before you build, training and reviews while you build, and priority support once it is live.' },
-  { ask: 'What will it cost?', answer: 'It depends on the first part we choose. You will know the price before we begin.' },
-]
-
-// How the first project goes.
-const steps = [
-  'You tell us what your company does, and which part worries you. No technical words needed.',
-  'We talk, and choose one part to build. If Orbel is the wrong choice for it, we tell you.',
-  'You know the price before we begin.',
-  'We build it with your developers or your agency, on your own server.',
-]
-
-// What the company has once the first part is built.
-const kept = [
-  { who: 'Software', words: 'One part of it, running on your server.' },
-  { who: 'Rules', words: 'Written in the code, with two tests for each refusal.' },
-  { who: 'Team', words: 'It has built the first part with us, and can go on alone.' },
-]
-
-// What a company asks before it trusts a tool. Each answer is true of the framework itself.
-const trust = [
-  { name: 'Who can reach your data', text: 'You decide who can see what, and who can change it. Your security team can check these rules before anything goes online.' },
-  { name: 'Where it lives', text: 'On the server you choose, in the country you choose.' },
-  { name: 'What the software does', text: 'Orbel is open source. Your experts can read all of it, and so can the ones you hire.' },
-  { name: 'If we part, or if Orbel stops', text: 'Your project stays on your server and keeps running. The licence lets any developer keep Orbel, change it and look after it.' },
+  { ask: 'We have no developer. Can we begin?', answer: 'Yes, but someone must look after the software once it is live. We will talk about it first.' },
+  { ask: 'We are starting from nothing. Is it for us?', answer: 'Yes. We begin with a part that is useful by itself, and the next ones join it.' },
+  { ask: 'Where will our data be?', answer: 'On your own server, in the country you choose. You decide who can see it, and who can change it.' },
+  { ask: 'What if Orbel stops one day?', answer: 'Your software keeps running. The licence lets any developer keep Orbel, change it and look after it.' },
 ]
 </script>
 
 <template>
   <div>
-    <SiteHero shape="turned" :title="['Change your software.', 'Keep what works.']" lead="We build one useful part of it with your team, and put the rules it must keep in the code. Open to a few companies.">
+    <SiteHero shape="turned" :title="['Keep what works.', 'Rebuild one part.']" lead="We do it with your team, beside your old software. Open to a few companies.">
       <a class="o-btn" href="#write">Start a project</a>
     </SiteHero>
     <section class="o-page o-chapter">
-      <h2>Does this sound like your company?</h2>
-      <FactGrid :facts="moments" wide />
+      <div class="old">
+        <div class="part">
+          <h2 class="o-say">One useful part, rebuilt.</h2>
+          <p class="o-text">The rest of your software keeps running around it, and your customers keep using it.</p>
+        </div>
+      </div>
     </section>
     <section class="o-page o-chapter">
-      <ExchangeFrame
-        title="It starts with a question nobody asked."
-        text="This is how a first meeting could go, with a bike rental shop."
-        note="Nobody had ever said that hour. Now it can be in the code, with two tests to keep it."
-        name="A first meeting"
-        :lines="meeting"
-      />
+      <h2>Which part should go first?</h2>
+      <div class="choice">
+        <div v-for="side in choice" :key="side.name">
+          <h3>{{ side.name }}</h3>
+          <ul>
+            <li v-for="sign in side.signs" :key="sign">{{ sign }}</li>
+          </ul>
+        </div>
+      </div>
     </section>
-    <section class="o-page o-chapter o-beside">
-      <h2>What happens after you write</h2>
-      <ol class="o-steps">
-        <li v-for="step in steps" :key="step">{{ step }}</li>
+    <section class="o-page o-chapter">
+      <h2 class="o-say">From your first message to the first part.</h2>
+      <ol class="steps">
+        <li v-for="step in steps" :key="step.name">
+          <h3>{{ step.name }}</h3>
+          <p class="o-text">{{ step.text }}</p>
+        </li>
       </ol>
     </section>
-    <section class="o-page o-chapter">
-      <ExchangeFrame title="What you keep at the end." text="The first part is useful by itself. You can stop there, or choose the next one." name="After the first project" :lines="kept" />
+    <section class="o-page o-chapter o-beside">
+      <h2>What you should know first</h2>
+      <div class="honest">
+        <p>The first official version of Orbel is not out yet. So we begin small, and the people who make Orbel do the work with you.</p>
+        <p class="o-text">Nascent Tech, the team behind it, already builds its own products with it. <a :href="withBase('/status')">See what is ready</a></p>
+      </div>
     </section>
-    <section class="o-page o-chapter">
-      <h2 class="o-say">What your security team will want to know.</h2>
-      <FactGrid :facts="trust" wide />
-    </section>
-    <QuestionList title="Before you write to us" :questions="questions" />
-    <NextStep id="write" title="Which part of your software worries you most?" text="Two or three sentences are enough to begin: what your company does, and what goes wrong today." action="Write to us" :link="contact" :note="contactNote" />
+    <OpenQuestions look="grid" title="Fair questions." :questions="questions" />
+    <NextStep id="write" title="Which part of your software worries you most?" text="Two sentences are enough to begin: what your company does, and what goes wrong today." action="Describe your software" :link="contact" :note="contactNote" />
   </div>
 </template>
+
+<style scoped>
+/* The old software, as lines close together, and the part that is taken out of it. */
+.old {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0 var(--o-gutter);
+  padding-block: 84px;
+  background: repeating-linear-gradient(var(--vp-c-divider) 0 1px, transparent 1px 12px);
+}
+
+.part {
+  grid-column: 4 / 12;
+  padding: 48px clamp(24px, 4vw, 56px);
+  border-left: 3px solid var(--o-earth);
+  background: var(--vp-c-bg);
+}
+
+.part .o-text {
+  max-width: 46ch;
+  margin-top: 12px;
+}
+
+.choice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 32px;
+}
+
+.choice > div + div {
+  padding-left: clamp(24px, 4vw, 56px);
+  border-left: 1px solid var(--vp-c-divider);
+  color: var(--vp-c-text-2);
+}
+
+h3 {
+  font-size: var(--t-3);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.4;
+}
+
+ul {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+ul li {
+  padding: 6px 0;
+  font-size: var(--t-2);
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One line goes through the steps, with a mark at each one. */
+.steps li {
+  position: relative;
+  padding: 28px var(--o-gutter) 0 0;
+  border-top: 1px solid var(--vp-c-text-1);
+}
+
+.steps li::before {
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--vp-c-text-1);
+  content: '';
+}
+
+.steps .o-text {
+  margin-top: 8px;
+}
+
+.honest {
+  max-width: 62ch;
+}
+
+.honest p:first-child {
+  font-size: var(--t-4);
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+.honest .o-text {
+  margin-top: 16px;
+}
+
+@media (max-width: 860px) {
+  .old {
+    padding-block: 60px;
+  }
+
+  .old {
+    display: block;
+  }
+
+  .part {
+    margin-left: 8%;
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 28px;
+  }
+
+  .steps li {
+    padding: 0 0 28px 28px;
+    border-top: 0;
+    border-left: 1px solid var(--vp-c-text-1);
+  }
+
+  .steps li:last-child {
+    padding-bottom: 0;
+  }
+
+  .steps li::before {
+    top: 7px;
+    left: -5px;
+  }
+}
+
+@media (max-width: 600px) {
+  .choice {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .choice > div + div {
+    margin-top: 24px;
+    padding: 24px 0 0;
+    border-top: 1px solid var(--vp-c-divider);
+    border-left: 0;
+  }
+}
+</style>

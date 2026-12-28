@@ -7,7 +7,7 @@ import { guides, isGuidePage, latest, sidebarOf, type GuideLanguage } from './th
 
 export default defineConfig({
   title: 'Orbel',
-  description: 'Orbel is an open source, API-first framework for JSON APIs in production, in PHP, Go, Rust, Node.js and Kotlin. Write a route and its rules: validation, versions, OpenAPI and MCP come with it.',
+  description: 'The open source framework for production APIs, in PHP, Go, Rust, Node.js and Kotlin. Sign-in, messages, background work and documentation come with it.',
   base: '/',
   cleanUrls: true,
   lastUpdated: true,

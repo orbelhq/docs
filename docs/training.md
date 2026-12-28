@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Training
-description: Learn to say a business rule clearly, then to build the API that keeps it. Courses open later.
+description: Two courses to come, one for the people who decide, one for the people who write the code.
 ---
 
 <TrainingPage />
