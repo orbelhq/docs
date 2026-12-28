@@ -21,6 +21,8 @@
   --t-3: 1.125rem;
   --t-4: 1.5rem;
   --t-5: clamp(1.75rem, 2.4vw, 2rem);
+  --o-earth: #a3451f; /* the two small colours of the site: the warm one of the logo, and the green of a yes */
+  --o-leaf: #0f7a4a;
   --t-6: clamp(2rem, 1.7rem + 0.9vw, 2.5rem);
   --vp-font-family-base: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
   --vp-font-family-mono: 'Geist Mono', ui-monospace, monospace;
@@ -763,34 +765,6 @@ h4 {
   line-height: 1.5;
 }
 
-/* Steps that follow each other: the number is their order. */
-.o-steps {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: step;
-}
-
-.o-steps li {
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
-  padding: 16px 0;
-  border-bottom: 1px solid var(--vp-c-divider);
-  font-size: var(--t-2);
-  letter-spacing: 0;
-  line-height: 1.5;
-  counter-increment: step;
-}
-
-.o-steps li:first-child {
-  padding-top: 0;
-}
-
-.o-steps li::before {
-  color: var(--vp-c-text-2);
-  content: counter(step);
-}
-
 /* A chapter with its title beside its content. */
 .o-beside {
   display: grid;
@@ -804,30 +778,13 @@ h4 {
   }
 }
 
-/* An example on the page: what a person or a program would see, under its name. */
+/* A light frame around a part of the page that changes with a choice. */
 .o-frame {
   overflow: hidden;
   align-self: start;
   min-width: 0;
   border: 1px solid var(--vp-c-divider);
   border-radius: var(--o-radius);
-}
-
-.o-frame .o-frame-name {
-  padding: 12px 24px;
-  border-bottom: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  color: var(--vp-c-text-2);
-  font-size: var(--t-1);
-  font-weight: 400;
-  letter-spacing: 0;
-  line-height: 1.5;
-}
-
-@media (max-width: 480px) {
-  .o-frame .o-frame-name {
-    padding-inline: 20px;
-  }
 }
 
 /* What became of a request, as a small shape in colour before its words, which say it too. */
@@ -847,14 +804,6 @@ h4 {
 
 .o-sign.no {
   --sign: url('./icons/alert-danger.svg');
-}
-
-.strong .o-sign.yes {
-  --sign: url('./icons/alert-success-reverse.svg');
-}
-
-.strong .o-sign.no {
-  --sign: url('./icons/alert-danger-reverse.svg');
 }
 
 /* A control drawn as something else: still there for the keyboard and for screen readers. */

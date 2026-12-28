@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Companies
-description: Rebuild one part of your software with the team behind Orbel, and put the rules it must keep in the code.
+description: Your old software works. Rebuild one useful part of it, beside the old one, with the team behind Orbel.
 ---
 
 <CompaniesPage />

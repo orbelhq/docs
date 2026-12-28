@@ -13,7 +13,7 @@ export interface Sample {
 const sources = {
   routes: ['routes', 0],
   action: ['actions', 0],
-  rule: ['write-a-rule', 0],
+  refusal: ['write-a-rule', 0],
   tests: ['write-a-rule', 1],
   answer: ['write-a-rule', 2],
   listeners: ['events', 0],
@@ -22,10 +22,19 @@ const sources = {
   project: ['structure', 0],
 } satisfies Record<string, [page: string, place: number]>
 
+// The one that the page of a language shows alone, because it exists only there.
+const own: Record<GuideLanguage, [page: string, place: number]> = {
+  php: ['routes', 1],
+  go: ['structure', 1],
+  rust: ['actions', 1],
+  node: ['routes', 1],
+  kotlin: ['routes', 1],
+}
+
 // The name above a sample that is not a file.
 const titles: Record<string, string> = { json: 'What the caller receives', bash: 'Terminal', text: 'shop' }
 
-export type SampleName = keyof typeof sources
+export type SampleName = keyof typeof sources | 'own'
 type Samples = Record<GuideLanguage, Record<SampleName, Sample>>
 
 declare const data: Samples
@@ -53,7 +62,7 @@ export default {
     return Object.fromEntries(
       (Object.keys(guides) as GuideLanguage[]).map((language) => [
         language,
-        Object.fromEntries(Object.entries(sources).map(([name, source]) => [name, sample(language, source as [string, number])])),
+        Object.fromEntries(Object.entries({ ...sources, own: own[language] }).map(([name, source]) => [name, sample(language, source as [string, number])])),
       ]),
     ) as Samples
   },
