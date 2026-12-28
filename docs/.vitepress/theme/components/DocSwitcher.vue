@@ -50,6 +50,7 @@ onBeforeUnmount(() => document.removeEventListener('click', close))
 <template>
   <div v-if="language" ref="root" class="switcher" :class="place" @keydown.esc="open = ''">
     <div class="menu">
+      <span class="label">Language</span>
       <button class="sel" :aria-expanded="open === 'language'" @click="toggle('language')">
         {{ language.name }}
         <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
@@ -65,8 +66,8 @@ onBeforeUnmount(() => document.removeEventListener('click', close))
         </a>
       </div>
     </div>
-    <span class="sep" />
-    <div class="menu">
+    <span v-if="versions.length > 1" class="sep" />
+    <div v-if="versions.length > 1" class="menu">
       <button class="sel mono" :aria-expanded="open === 'version'" @click="toggle('version')">
         {{ version }}
         <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
@@ -123,6 +124,9 @@ onBeforeUnmount(() => document.removeEventListener('click', close))
 
 .menu {
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .sel {
@@ -131,6 +135,12 @@ onBeforeUnmount(() => document.removeEventListener('click', close))
   gap: 6px;
   height: 32px;
   color: var(--vp-c-text-1);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.label {
+  color: var(--vp-c-text-2);
   font-size: 14px;
 }
 
@@ -157,13 +167,13 @@ onBeforeUnmount(() => document.removeEventListener('click', close))
 .list {
   position: absolute;
   top: 38px;
-  left: -12px;
+  left: 64px;
   z-index: 20;
   min-width: 160px;
   padding: 6px 0;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg);
-  box-shadow: 0 12px 32px -16px rgba(17, 19, 26, 0.25);
+  border: 1px solid var(--o-control);
+  background: var(--vp-c-bg-elv);
+  border-radius: var(--o-radius);
 }
 
 .list a {
@@ -182,13 +192,14 @@ onBeforeUnmount(() => document.removeEventListener('click', close))
 }
 
 .list .on {
-  color: var(--vp-c-brand-1);
+  color: var(--vp-c-text-1);
+  font-weight: 600;
 }
 
 .list small {
   margin-left: auto;
   padding-left: 16px;
-  color: var(--vp-c-text-3);
+  color: var(--vp-c-text-2);
   font-size: 12px;
 }
 </style>

@@ -5,6 +5,7 @@ import type { HeadConfig, PageData, SitemapItem, TransformContext, TransformPage
 import { opening } from './agents'
 import { defaultAuthor, site } from './blog'
 import { guides, latest, type GuideLanguage } from './theme/guides'
+import { accounts } from './theme/social'
 
 type Schema = Record<string, unknown>
 
@@ -14,7 +15,7 @@ const organization: Schema = {
   name: 'Orbel',
   url: `${site}/`,
   logo: `${site}/apple-touch-icon.png`,
-  sameAs: ['https://github.com/orbelhq'],
+  sameAs: accounts.map(({ link }) => link),
 }
 
 // A page without a description in its front matter is described by its first sentences, and the title of a guide page

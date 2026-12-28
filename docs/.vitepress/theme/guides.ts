@@ -18,6 +18,11 @@ export function isGuidePage(path: string): boolean {
   return path.split('/')[0] in guides
 }
 
+// Whether a page belongs to the documentation; every other page is the site, with its own header and footer.
+export function isDocs(path: string): boolean {
+  return path === 'docs.md' || isGuidePage(path)
+}
+
 // The pages that carry another name in a guide than in the others, by guide, such as `php/4.x`; every other page has the
 // same name in all of them.
 const names: Record<string, Record<string, string>> = {}

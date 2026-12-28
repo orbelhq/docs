@@ -11,26 +11,29 @@ const date = computed(() =>
 
 <template>
   <div v-if="isPost" class="post-header">
-    <a :href="withBase('/blog/')">← Blog</a>
-    <p><b>{{ frontmatter.category }}</b> · {{ date }} · {{ frontmatter.author ?? 'The Orbel team' }}</p>
+    <a :href="withBase('/blog/')">Blog</a>
+    <p>{{ date }}, {{ frontmatter.author ?? 'The Orbel team' }}</p>
   </div>
 </template>
 
 <style scoped>
 .post-header {
   display: grid;
-  gap: 28px;
-  margin-bottom: 20px;
-  font: 500 13px var(--vp-font-family-mono);
-  color: var(--vp-c-text-3);
+  gap: 32px;
+  margin-bottom: 16px;
+  color: var(--vp-c-text-2);
+  font-size: 15px;
+}
+
+a {
+  justify-self: start;
+  color: var(--vp-c-text-1);
+  text-decoration: underline;
+  text-decoration-color: var(--o-control);
+  text-underline-offset: 4px;
 }
 
 a:hover {
-  color: var(--vp-c-text-1);
-}
-
-b {
-  color: var(--vp-c-brand-1);
-  font-weight: 500;
+  text-decoration-color: currentColor;
 }
 </style>

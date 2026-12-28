@@ -1,8 +1,9 @@
 import { defineConfig } from 'vitepress'
 import { writeAgentFiles } from './agents'
 import { drafts, site, writeFeed } from './blog'
+import { codeTheme } from './code-theme'
 import { describePage, newestPages, pageTags } from './seo'
-import { guides, latest, type GuideLanguage } from './theme/guides'
+import { guides, isDocs, latest, type GuideLanguage } from './theme/guides'
 
 export default defineConfig({
   title: 'Orbel',
@@ -13,42 +14,29 @@ export default defineConfig({
   // A draft is left out of the published site; `npm run dev` shows it.
   srcExclude: ['README.md', ...(process.argv.includes('dev') ? [] : drafts())],
   sitemap: { hostname: site, transformItems: newestPages },
-  transformPageData: describePage,
+  // The site has its own header: the navigation of VitePress is the one of the documentation.
+  transformPageData(page, context) {
+    page.frontmatter.navbar ??= isDocs(page.relativePath)
+    return describePage(page, context)
+  },
   transformHead: pageTags,
   async buildEnd(config) {
     await writeFeed(config)
     await writeAgentFiles(config)
   },
-  markdown: { theme: { light: 'github-light', dark: 'github-dark' }, lineNumbers: true },
+  markdown: { theme: codeTheme, container: { infoLabel: 'To know', tipLabel: 'Good idea', warningLabel: 'Take care', dangerLabel: 'Danger' } },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
     ['link', { rel: 'ai-catalog', href: '/.well-known/ard.json' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
-    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap' }],
+    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap' }],
   ],
   themeConfig: {
-    logo: { light: '/logo-light.svg', dark: '/logo-dark.svg', alt: 'Orbel' },
+    logo: { light: '/docs-light.svg', dark: '/docs-dark.svg', alt: 'Orbel documentation' },
+    logoLink: '/docs',
     siteTitle: false,
-    nav: [
-      {
-        text: 'Products',
-        items: [
-          { text: 'Station', link: 'https://github.com/orbelhq/station' },
-          { text: 'CLI', link: 'https://github.com/orbelhq/cli' },
-        ],
-      },
-      { text: 'Docs', link: '/docs', activeMatch: `^/(${['docs', ...Object.keys(guides).map((guide) => `${guide}/`)].join('|')})` },
-      { text: 'Blog', link: '/blog/', activeMatch: '^/blog/' },
-      {
-        text: 'Community',
-        items: [
-          { text: 'GitHub', link: 'https://github.com/orbelhq' },
-          { text: 'Contributing', link: 'https://github.com/orbelhq/.github/blob/main/CONTRIBUTING.md' },
-          { text: 'Code of conduct', link: 'https://github.com/orbelhq/.github/blob/main/CODE_OF_CONDUCT.md' },
-        ],
-      },
-    ],
+    nav: [{ text: 'Back to orbelhq.com', link: '/' }],
     sidebar: {},
     socialLinks: [{ icon: 'github', link: 'https://github.com/orbelhq' }],
     search: {
