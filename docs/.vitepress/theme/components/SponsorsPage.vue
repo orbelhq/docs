@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { contact, contactNote } from '../contact'
 import { levels, sponsorLink, sponsors } from '../sponsors'
 import NextStep from './NextStep.vue'
 import QuestionList from './QuestionList.vue'
@@ -15,12 +14,12 @@ const questions = [
 <template>
   <div>
     <SiteHero shape="dome" :title="['Free to use.', 'Yours to support.']" lead="Orbel is open source, for everyone. Sponsors give the people who make it more time to work on it.">
-      <a v-if="sponsorLink" class="o-btn" :href="sponsorLink">Become a sponsor</a>
-      <a v-else class="o-btn" href="#levels">See the four levels</a>
+      <a class="o-btn" :href="sponsorLink">Become a sponsor</a>
+      <a class="o-btn line" href="#levels">See the four levels</a>
     </SiteHero>
     <section id="levels" class="o-page o-chapter">
       <h2 class="o-say">Four levels, by month</h2>
-      <p v-if="!sponsorLink" class="o-text soon">They will open on GitHub Sponsors.</p>
+      <p class="o-text soon">You choose one on GitHub Sponsors.</p>
       <ul class="levels">
         <li v-for="level in levels" :key="level.name">
           <h3>{{ level.name }}</h3>
@@ -41,8 +40,7 @@ const questions = [
       </div>
     </section>
     <QuestionList title="Before you support us" :questions="questions" />
-    <NextStep v-if="sponsorLink" title="Help Orbel move forward." action="Become a sponsor" :link="sponsorLink" />
-    <NextStep v-else title="Would you like to be the first?" text="Tell us now, and we will write to you when the levels open." action="Write to us" :link="contact" :note="contactNote" />
+    <NextStep title="Would you like to be the first?" action="Become a sponsor" :link="sponsorLink" />
   </div>
 </template>
 

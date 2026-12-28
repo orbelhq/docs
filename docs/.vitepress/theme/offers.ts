@@ -7,5 +7,5 @@ export const offers = [
   { name: 'Partners', text: 'For the agencies that build APIs for their clients.', state: 'Open to the first agencies', link: '/partners' },
   { name: 'Events', text: 'Meet the people who make Orbel.', state: 'In preparation', link: '/events' },
   { name: 'Jobs', text: 'Offers from the companies that build with Orbel.', state: 'In preparation', link: '/jobs' },
-  { name: 'Sponsors', text: 'Support the framework, by month.', state: 'In preparation', link: '/sponsors' },
+  { name: 'Sponsors', text: 'Support the framework, by month.', state: 'Open', link: '/sponsors' },
 ]
