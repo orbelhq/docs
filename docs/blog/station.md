@@ -11,6 +11,10 @@ category: Product
 
 # Station: run your Orbel projects from a desktop app
 
+> [!WARNING]
+> Station is being rebuilt for every language of Orbel, and cannot be downloaded for now. This post describes its first
+> version.
+
 Running a PHP project usually starts with everything except the project: a version of PHP, its extensions, Composer,
 a web server, sometimes Docker. Orbel Station replaces that list with one desktop app. You open a project, press
 **Start**, and the API answers in your browser.
@@ -20,15 +24,7 @@ what is still missing.
 
 ## Your first project in Station
 
-Download the app for your system from the [releases](https://github.com/orbelhq/station/releases/latest):
-
-| System | File |
-| --- | --- |
-| macOS, Apple silicon | `.dmg` |
-| Linux, x86_64 | `.AppImage` or `.deb` |
-| Windows, x86_64 | `-setup.exe` |
-
-Then press **Open a folder** and choose an Orbel project. Station recognizes it from its `composer.json`, which
+Press **Open a folder** and choose an Orbel project. Station recognizes it from its `composer.json`, which
 requires `orbel/framework`. Press **Start**, and Station does the rest:
 
 1. It downloads the PHP runtime of the project, the first time you use that version.
@@ -115,8 +111,6 @@ Station is in early development, and three limits of 0.1 are good to know:
 The first two are fixed in the code and will be part of the next release, along with a new interface: a page for each
 project, logs you can filter and download, a page to manage the runtimes, and keyboard shortcuts.
 
-## Get started
+## What comes next
 
-Download [Station](https://github.com/orbelhq/station/releases/latest), open a project and press **Start**. The code
-is on [GitHub](https://github.com/orbelhq/station). If you prefer the terminal, the
-[`orbel` command](/blog/orbel-command) creates and runs the same projects.
+Follow the next version on [GitHub](https://github.com/orbelhq/station).
