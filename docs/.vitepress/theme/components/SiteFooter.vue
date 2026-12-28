@@ -81,7 +81,7 @@ const framed = computed(() => frontmatter.value.layout === 'page')
 }
 
 .flogo {
-  height: 24px;
+  height: 34px;
 }
 
 .foot h4 {
