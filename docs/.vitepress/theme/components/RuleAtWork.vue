@@ -35,11 +35,11 @@ const moments = [
 
 <style scoped>
 h2 {
-  max-width: 17ch;
+  max-width: 24ch;
 }
 
 .o-panel {
-  margin-top: clamp(40px, 5vw, 64px);
+  margin-top: 40px;
 }
 
 fieldset {
@@ -129,11 +129,11 @@ label:has(:focus-visible) .dot {
 }
 
 .answer {
-  margin-top: clamp(40px, 5vw, 64px);
+  margin-top: 40px;
   font-size: var(--t-5);
   font-weight: 500;
   letter-spacing: -0.028em;
-  line-height: 1.15;
+  line-height: 1.3;
 }
 
 .work:has(.late:checked) .yes,
@@ -170,7 +170,7 @@ label:has(:focus-visible) .dot {
     padding: 0;
     font-size: var(--t-2);
     letter-spacing: 0;
-    line-height: 1.55;
+    line-height: 1.5;
   }
 
   .limit {

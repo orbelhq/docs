@@ -7,7 +7,7 @@ import type { DefaultTheme, SiteConfig } from 'vitepress'
 import { publishedPosts, site } from './blog'
 import { guides, latest, type GuideLanguage } from './theme/guides'
 
-const intro = '# Orbel\n\n> Orbel is an open source, API-first framework for JSON APIs in production, in PHP, Go, Rust, Node.js and Kotlin: code organised by business domain, one line per endpoint, versioned routes, validation, RFC 9457 errors, OpenAPI, MCP, strict checks with `orbel check`. The guides come with the first official version, 4.0.\n'
+const intro = '# Orbel\n\n> Orbel is an open source, API-first framework for JSON APIs in production, in PHP, Go, Rust, Node.js and Kotlin: code organised by business domain, one line per endpoint, versioned routes, validation, RFC 9457 errors, OpenAPI, MCP, strict checks with `orbel check`. The first official version, 4.0, is in preparation: the guides are a preview of it, and nothing can be installed yet.\n'
 
 type Skill = { name: string; title: string; description: string; url: string; digest: string }
 type GuidePage = { path: string; title: string; summary: string; body: string }

@@ -31,10 +31,10 @@ summary {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 22px 0;
-  font-size: var(--t-3);
-  letter-spacing: -0.012em;
-  line-height: 1.35;
+  padding: 16px 0;
+  font-size: var(--t-2);
+  letter-spacing: 0;
+  line-height: 1.5;
   list-style: none;
   cursor: pointer;
 }
@@ -70,7 +70,7 @@ summary:hover {
 
 p {
   max-width: 58ch;
-  padding-bottom: 26px;
+  padding-bottom: 20px;
 }
 
 @media (max-width: 760px) {

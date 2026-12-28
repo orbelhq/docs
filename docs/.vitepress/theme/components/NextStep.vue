@@ -14,7 +14,7 @@ defineProps<{ title: string; action: string; link: string }>()
 
 <style scoped>
 h2 {
-  max-width: 17ch;
-  margin-bottom: 32px;
+  max-width: 24ch;
+  margin-bottom: 24px;
 }
 </style>

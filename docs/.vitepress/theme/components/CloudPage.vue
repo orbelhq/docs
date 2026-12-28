@@ -104,15 +104,15 @@ const questions = [
 
 <style scoped>
 .care h2 {
-  max-width: 13ch;
+  max-width: 20ch;
   font-size: var(--t-6);
-  letter-spacing: -0.036em;
-  line-height: 1.06;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
 }
 
 .care p {
   max-width: 40ch;
-  margin-top: 24px;
+  margin-top: 12px;
 }
 
 .chapter {
@@ -127,20 +127,20 @@ const questions = [
 
 .chapter .o-text {
   max-width: 34ch;
-  margin-top: 16px;
+  margin-top: 8px;
 }
 
 .o-panel {
   display: grid;
   align-items: center;
-  min-height: clamp(240px, 27vw, 380px);
+  min-height: clamp(220px, 21vw, 300px);
 }
 
 .address {
   font-size: var(--t-5);
   font-weight: 500;
   letter-spacing: -0.028em;
-  line-height: 1.15;
+  line-height: 1.3;
   text-align: center;
 }
 
@@ -169,11 +169,11 @@ const questions = [
 
 .versions strong {
   display: block;
-  margin-top: clamp(40px, 6vw, 88px);
+  margin-top: clamp(32px, 4vw, 56px);
   font-size: var(--t-3);
   font-weight: 500;
   letter-spacing: -0.012em;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .days {
@@ -209,12 +209,12 @@ table {
 th,
 td {
   width: 25%;
-  padding: 18px 16px 18px 0;
+  padding: 14px 16px 14px 0;
   border-bottom: 1px solid var(--vp-c-divider);
   font-size: var(--t-2);
   font-weight: 400;
   letter-spacing: 0;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 tr > :first-child {

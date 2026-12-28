@@ -109,18 +109,18 @@ const later = [
 
 <style scoped>
 h2 + .o-text {
-  margin-top: 12px;
+  margin-top: 8px;
 }
 
 .meeting {
-  margin-top: clamp(40px, 5vw, 72px);
+  margin-top: 40px;
 }
 
 .meeting div {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 10fr);
   align-items: baseline;
-  padding: 14px 0;
+  padding: 10px 0;
   color: var(--vp-c-text-2);
 }
 
@@ -140,7 +140,7 @@ h2 + .o-text {
   font-size: var(--t-5);
   font-weight: 500;
   letter-spacing: -0.028em;
-  line-height: 1.15;
+  line-height: 1.3;
   text-wrap: balance;
 }
 
@@ -154,7 +154,7 @@ h2 + .o-text {
   max-width: 44ch;
   font-size: var(--t-2);
   letter-spacing: 0;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 .first {
@@ -174,15 +174,15 @@ h2 + .o-text {
 .trust {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(32px, 4vw, 56px) var(--o-gutter);
-  margin: clamp(40px, 5vw, 72px) 0 0;
+  gap: clamp(28px, 3vw, 40px) var(--o-gutter);
+  margin: 40px 0 0;
 }
 
 .trust dt {
   font-size: var(--t-3);
   font-weight: 500;
   letter-spacing: -0.012em;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .trust dd {
@@ -190,7 +190,7 @@ h2 + .o-text {
   margin: 8px 0 0;
   font-size: var(--t-2);
   letter-spacing: 0;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 .later {
@@ -203,11 +203,11 @@ h2 + .o-text {
 
 /* Each moment starts lower than the one before. */
 .later li:nth-child(2) {
-  margin-top: clamp(40px, 6vw, 88px);
+  margin-top: 40px;
 }
 
 .later li:nth-child(3) {
-  margin-top: clamp(80px, 12vw, 176px);
+  margin-top: 80px;
 }
 
 h3 {
@@ -217,7 +217,7 @@ h3 {
   font-size: var(--t-3);
   font-weight: 500;
   letter-spacing: -0.012em;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 @media (max-width: 760px) {

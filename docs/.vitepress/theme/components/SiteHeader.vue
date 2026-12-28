@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useData, useRoute, withBase } from 'vitepress'
-import { isDocs } from '../guides'
+import { isGuidePage } from '../guides'
 import { menu } from '../menu'
 
 // The header of the site. The documentation keeps the navigation of VitePress, with its search and its languages.
 const { page } = useData()
 const route = useRoute()
-const shown = computed(() => !isDocs(page.value.relativePath))
+const shown = computed(() => !isGuidePage(page.value.relativePath))
 // Every page of the site begins on black, except an article, which is a page to read.
 const night = computed(() => !/^blog\/(?!index\.md)/.test(page.value.relativePath))
 const open = ref(false)
@@ -268,7 +268,7 @@ small {
     background: none !important;
     font-size: var(--t-3);
     letter-spacing: -0.012em;
-    line-height: 1.35;
+    line-height: 1.4;
   }
 
   small {
@@ -280,7 +280,7 @@ small {
     padding: 18px 0;
     font-size: var(--t-3);
     letter-spacing: -0.012em;
-    line-height: 1.35;
+    line-height: 1.4;
   }
 
   .docs {

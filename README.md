@@ -18,8 +18,8 @@ This is the source of [orbelhq.com](https://orbelhq.com), the website of [Orbel]
 site, the documentation, the blog, and the same content in a form that AI agents can read.
 
 > [!IMPORTANT]
-> Orbel is under active development: the guides will arrive with its first official version. Until then, the site
-> presents Orbel and holds the blog.
+> Orbel is under active development: its first official version is not released yet, and the guides are a
+> preview of it.
 
 ## Running the Site
 
@@ -38,11 +38,11 @@ Open http://localhost:5173: the page follows each change that you save.
 | To change | Go to |
 | --- | --- |
 | A blog post | `docs/blog/` |
-| A page of a guide | `docs/<language>/<version>/`, once the guides are there |
+| A page of a guide | `docs/<language>/<version>/` |
 | A page of the site | `docs/.vitepress/theme/components/`, such as `HomePage.vue` |
 | The menu of the site | `docs/.vitepress/theme/menu.ts` |
 | Where "Write to us" leads | `docs/.vitepress/theme/contact.ts` |
-| The sidebar of the guides | `docs/.vitepress/config.mts` |
+| The sidebar of the guides | `docs/.vitepress/theme/guides.ts` |
 | The colors and the fonts | `docs/.vitepress/theme/style.css` |
 
 The [writing guide](WRITING.md) explains how to write a page or a blog post, and what the site makes by itself.

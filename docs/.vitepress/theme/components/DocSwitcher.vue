@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, withBase } from 'vitepress'
-import { guides, latest, pageIn, type GuideLanguage } from '../guides'
+import { firstPage, guides, latest, pageIn, type GuideLanguage } from '../guides'
 
 // The language and version menus of a guide. On wide screens they sit in a bar under the navigation, on small
 // screens at the top of the sidebar.
@@ -18,7 +18,7 @@ const version = computed(() => parts.value[1] ?? '')
 const versions = computed(() =>
   language.value ? guides[language.value.slug].versions.map((name, index) => ({ name, note: index === 0 ? 'Latest' : '' })) : [],
 )
-const page = computed(() => (parts.value[2] ?? 'installation').replace(/\.html$/, ''))
+const page = computed(() => (parts.value[2] ?? firstPage).replace(/\.html$/, ''))
 
 // The address of the same subject in another guide, so a reader who switches keeps reading about it.
 function link(slug: string, name: string): string {

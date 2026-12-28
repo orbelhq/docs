@@ -53,27 +53,27 @@ const together = [
 
 <style scoped>
 .o-say {
-  max-width: 18ch;
+  max-width: 24ch;
 }
 
 .gains {
   display: grid;
   justify-items: end;
-  gap: clamp(32px, 4vw, 56px);
+  gap: clamp(28px, 3vw, 40px);
 }
 
 .gains p {
-  width: min(100%, 760px);
+  width: min(100%, 620px);
   font-size: var(--t-4);
   letter-spacing: -0.02em;
-  line-height: 1.25;
+  line-height: 1.3;
   text-wrap: pretty;
 }
 
 .share {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(48px, 7vw, 104px) var(--o-gutter);
+  gap: clamp(40px, 5vw, 64px) var(--o-gutter);
 }
 
 .share h2 {
@@ -81,23 +81,23 @@ const together = [
 }
 
 h3 {
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   font-size: var(--t-3);
   font-weight: 500;
   letter-spacing: -0.012em;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .share p {
   max-width: 34ch;
   font-size: var(--t-2);
   letter-spacing: 0;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 .last p {
   max-width: 48ch;
-  margin: 16px 0 28px;
+  margin: 8px 0 24px;
 }
 
 @media (max-width: 760px) {

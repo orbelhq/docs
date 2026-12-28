@@ -31,7 +31,7 @@ const views = {
 <style scoped>
 /* The height leaves the start of the page in view. The shapes follow that height, never the width of a large screen. */
 .hero {
-  --height: clamp(480px, 68svh, 640px);
+  --height: clamp(420px, 58svh, 540px);
   --radius: min(calc(var(--height) * 0.92), 46vw);
   --side: max(0px, calc(50vw - 720px)); /* what a large screen adds on each side */
 
@@ -53,19 +53,19 @@ const views = {
 .o-page {
   position: relative;
   width: 100%;
-  padding-block: 24px 72px;
+  padding-block: 24px 56px;
 }
 
 .hero h1 {
   font-size: var(--t-7);
-  letter-spacing: -0.04em;
-  line-height: 1;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
 }
 
 .lead {
   max-width: 34ch;
   text-wrap: balance;
-  margin-top: 24px;
+  margin-top: 16px;
   color: var(--vp-c-text-2);
   font-size: var(--t-3);
   letter-spacing: -0.012em;
@@ -81,7 +81,7 @@ const views = {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  margin-top: 32px;
+  margin-top: 28px;
 }
 
 /* The whole shell, a little cut by the edge. */
@@ -124,7 +124,7 @@ const views = {
 
 :is(.orbi, .cheer) .shape {
   bottom: -4px;
-  width: min(42vw, 540px);
+  width: min(40vw, 460px);
 }
 
 @media (max-width: 860px) {
@@ -144,10 +144,6 @@ const views = {
 
   .horizon .o-page {
     padding-bottom: 56px;
-  }
-
-  .hero h1 {
-    font-size: clamp(44px, 13.5vw, 88px);
   }
 
   .hero .shape {

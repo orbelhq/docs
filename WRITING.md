@@ -10,11 +10,12 @@ Before you send it, check that `npm run build` passes. Everything that reaches `
 - **English, in short sentences.** One subject per page, with a complete example.
 - **Start with the reason.** A page opens with an `## Introduction` that says what the feature is for.
 - **From simple to advanced.** Each block of code follows a sentence that introduces it.
-- **Only what exists.** Describe what the released version does, without comparing Orbel to other tools.
+- **Only what exists.** Describe what the released version does, without comparing Orbel to other tools. Until 4.0 is
+  released, the guides are a preview: they show only what is decided, and each page says so by itself.
 - **Tables are for reference.** `> [!TIP]`, `> [!NOTE]` and `> [!WARNING]` mark what a reader must not miss.
 
-The guide of a language lives in `docs/<language>/<version>/`. A new version joins the list in
-`docs/.vitepress/theme/guides.ts`, and every new page joins the sidebar in `docs/.vitepress/config.mts`.
+The guide of a language lives in `docs/<language>/<version>/`. A new version, or a new page of the sidebar,
+joins the lists in `docs/.vitepress/theme/guides.ts`. The five guides have the same pages.
 
 ## Writing a Blog Post
 

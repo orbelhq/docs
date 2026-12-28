@@ -61,13 +61,13 @@ const evening = [
   display: grid;
   align-content: space-between;
   gap: 48px;
-  min-height: clamp(260px, 24vw, 340px);
+  min-height: clamp(200px, 17vw, 240px);
 }
 
 .next h2 {
   font-size: var(--t-6);
-  letter-spacing: -0.036em;
-  line-height: 1.06;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
 }
 
 .come {
@@ -84,7 +84,7 @@ const evening = [
 }
 
 .meet h2 {
-  max-width: 14ch;
+  max-width: 20ch;
 }
 
 .meet .o-text {

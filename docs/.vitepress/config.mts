@@ -3,7 +3,7 @@ import { writeAgentFiles } from './agents'
 import { drafts, site, writeFeed } from './blog'
 import { codeTheme } from './code-theme'
 import { describePage, newestPages, pageTags } from './seo'
-import { guides, isDocs, latest, type GuideLanguage } from './theme/guides'
+import { guides, isGuidePage, latest, sidebarOf, type GuideLanguage } from './theme/guides'
 
 export default defineConfig({
   title: 'Orbel',
@@ -16,12 +16,12 @@ export default defineConfig({
   sitemap: { hostname: site, transformItems: newestPages },
   // The site has its own header: the navigation of VitePress is the one of the documentation.
   transformPageData(page, context) {
-    page.frontmatter.navbar ??= isDocs(page.relativePath)
+    page.frontmatter.navbar ??= isGuidePage(page.relativePath)
     return describePage(page, context)
   },
   // The site is always light, from its first paint; see theme/appearance.ts.
   transformHead: (context) => [
-    ...(isDocs(context.pageData.relativePath) ? [] : [['script', {}, "document.documentElement.classList.remove('dark')"] as HeadConfig]),
+    ...(isGuidePage(context.pageData.relativePath) ? [] : [['script', {}, "document.documentElement.classList.remove('dark')"] as HeadConfig]),
     ...pageTags(context),
   ],
   async buildEnd(config) {
@@ -38,10 +38,11 @@ export default defineConfig({
   ],
   themeConfig: {
     logo: { light: '/docs-light.svg', dark: '/docs-dark.svg', alt: 'Orbel documentation' },
-    logoLink: '/docs',
+    logoLink: '/',
     siteTitle: false,
-    nav: [{ text: 'Back to orbelhq.com', link: '/' }],
-    sidebar: {},
+    nav: [{ text: 'All languages', link: '/docs' }, { text: 'Blog', link: '/blog/' }],
+    sidebar: Object.fromEntries(Object.entries(guides).flatMap(([language, { versions }]) =>
+      versions.map((version) => [`/${language}/${version}/`, sidebarOf(`/${language}/${version}/`)]))),
     socialLinks: [{ icon: 'github', link: 'https://github.com/orbelhq' }],
     search: {
       provider: 'local',

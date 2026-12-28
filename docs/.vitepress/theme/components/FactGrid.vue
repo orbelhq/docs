@@ -16,15 +16,15 @@ defineProps<{ facts: { name: string; text: string }[]; wide?: boolean }>()
 .facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(32px, 4vw, 56px) var(--o-gutter);
-  margin: clamp(32px, 4vw, 56px) 0 0;
+  gap: clamp(28px, 3vw, 40px) var(--o-gutter);
+  margin: clamp(28px, 3vw, 40px) 0 0;
 }
 
 dt {
   font-size: var(--t-3);
   font-weight: 500;
   letter-spacing: -0.012em;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 dd {
@@ -33,7 +33,7 @@ dd {
   color: var(--vp-c-text-2);
   font-size: var(--t-2);
   letter-spacing: 0;
-  line-height: 1.55;
+  line-height: 1.5;
   text-wrap: pretty;
 }
 
@@ -44,12 +44,12 @@ dd {
 .wide dt {
   font-size: var(--t-4);
   letter-spacing: -0.02em;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 .wide dd {
   max-width: 44ch;
-  margin-top: 12px;
+  margin-top: 8px;
 }
 
 @media (max-width: 960px) {

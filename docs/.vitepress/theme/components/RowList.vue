@@ -29,7 +29,7 @@ defineProps<{ rows: Row[]; large?: boolean }>()
   grid-template-columns: calc(50% - var(--o-gutter) / 2) minmax(0, 1fr) auto;
   gap: 4px var(--o-gutter);
   align-items: baseline;
-  padding: 22px 0;
+  padding: 16px 0;
   border-top: 1px solid var(--vp-c-divider);
 }
 
@@ -37,7 +37,7 @@ h3 {
   font-size: var(--t-3);
   font-weight: 500;
   letter-spacing: -0.012em;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 li:first-child .row {
@@ -45,13 +45,13 @@ li:first-child .row {
 }
 
 .large .row {
-  padding: 30px 0;
+  padding: 20px 0;
 }
 
 .large h3 {
   font-size: var(--t-5);
   letter-spacing: -0.028em;
-  line-height: 1.15;
+  line-height: 1.3;
 }
 
 p,
@@ -59,7 +59,7 @@ span {
   color: var(--vp-c-text-2);
   font-size: var(--t-2);
   letter-spacing: 0;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 span {
