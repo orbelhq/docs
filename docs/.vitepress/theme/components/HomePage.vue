@@ -40,7 +40,7 @@ function format(date: string): string {
   <div class="home">
     <div class="o-frame">
       <section class="o-sec hero">
-        <h1>Production APIs,<br />domain by domain.</h1>
+        <h1>You write the rules.<br />Your API keeps them.</h1>
         <p class="intro">An API-first framework for JSON APIs in production, organised by business domain. Write a route and its rules: validation, versions, OpenAPI and MCP come with it.</p>
         <div class="ctas">
           <a class="o-btn main" href="https://github.com/orbelhq">Follow on GitHub →</a>
