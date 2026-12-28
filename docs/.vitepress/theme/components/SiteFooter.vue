@@ -39,7 +39,9 @@ const shown = computed(() => !isDocs(page.value.relativePath))
         </ul>
         <ul class="accounts">
           <li v-for="account in accounts" :key="account.name">
-            <a :href="account.link" :aria-label="account.name"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="account.icon" fill="currentColor" /></svg></a>
+            <component :is="account.link ? 'a' : 'span'" :href="account.link" :role="account.link ? undefined : 'img'" :aria-label="account.link ? account.name : `${account.name}, not open yet`">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="account.icon" fill="currentColor" /></svg>
+            </component>
           </li>
         </ul>
       </div>
@@ -70,7 +72,9 @@ const shown = computed(() => !isDocs(page.value.relativePath))
   align-items: center;
   justify-content: space-between;
   gap: 8px 32px;
-  padding: 28px 0;
+  margin-top: clamp(28px, 3vw, 44px);
+  padding: 20px 0 28px;
+  border-top: 1px solid var(--vp-c-divider);
   color: var(--vp-c-text-2);
   font-size: var(--t-1);
   line-height: 1.5;
@@ -85,7 +89,7 @@ const shown = computed(() => !isDocs(page.value.relativePath))
   list-style: none;
 }
 
-.base a {
+.base :is(a, span) {
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -93,6 +97,10 @@ const shown = computed(() => !isDocs(page.value.relativePath))
 
 .base a:hover {
   color: var(--vp-c-text-1);
+}
+
+.base .accounts {
+  gap: 0 24px;
 }
 
 .accounts svg {

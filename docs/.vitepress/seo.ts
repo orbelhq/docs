@@ -15,7 +15,7 @@ const organization: Schema = {
   name: 'Orbel',
   url: `${site}/`,
   logo: `${site}/apple-touch-icon.png`,
-  sameAs: accounts.map(({ link }) => link),
+  sameAs: accounts.flatMap(({ link }) => link ?? []),
 }
 
 // A page without a description in its front matter is described by its first sentences, and the title of a guide page
@@ -54,7 +54,7 @@ export function pageTags({ pageData, siteConfig, title: fullTitle }: TransformCo
     ['meta', { property: 'og:image', content: image }],
     ['meta', { property: 'og:image:width', content: '1200' }],
     ['meta', { property: 'og:image:height', content: '630' }],
-    ['meta', { property: 'og:image:alt', content: 'Orbel: you write the rules, your API keeps them' }],
+    ['meta', { property: 'og:image:alt', content: 'Orbel: easy to build, hard to break' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
   ]
 

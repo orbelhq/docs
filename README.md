@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center"><strong>You write the rules. Your API keeps them.</strong></p>
+<p align="center"><strong>Easy to build. Hard to break.</strong></p>
 
 <p align="center">
   <a href="https://github.com/orbelhq/docs/actions/workflows/deploy.yml"><img src="https://github.com/orbelhq/docs/actions/workflows/deploy.yml/badge.svg" alt="Deploy"></a>

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import SiteHero from './SiteHero.vue'
 
-// Add the name, the address and the contact of the publisher here as soon as they are known.
+// Add the address and the contact of the publisher here as soon as they are known.
 const notice = [
-  { name: 'Who publishes this site', lines: ['Orbel, an open source project: github.com/orbelhq'] },
+  { name: 'Who publishes this site', lines: ['Nascent Tech, for Orbel, an open source project: github.com/orbelhq'] },
   { name: 'Who hosts it', lines: ['GitHub, Inc., with GitHub Pages', '88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States'] },
   { name: 'Your data', lines: ['This site has no form and no account. It sets no cookie and does not measure your visits.', 'Your browser keeps one choice, light or dark, and does not send it to us.', 'GitHub, which hosts the site, and Google, which serves its font, receive your IP address when a page opens.'] },
   { name: 'What you may reuse', lines: ['The code of Orbel is under the MIT license: you may use it, change it and sell what you build with it.', 'The name and the logo of Orbel stand for the project. Please do not use them for another one.'] },
