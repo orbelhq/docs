@@ -41,7 +41,7 @@ test("order_already_shipped accepts", () => {
 test("order_already_shipped rejects", () => {
   const order = place(line());
   order.ship();
-  assert.throws(() => order.cancel(), { reason: "order_already_shipped" });
+  assert.throws(() => order.cancel(), { code: "order_already_shipped" });
 });
 ```
 

@@ -15,7 +15,7 @@ It has one method, `Run`. The first thing it receives is the caller, who also gi
 // internal/order/orderapp/place.go
 // PlaceOrderInput is what the caller sends.
 type PlaceOrderInput struct {
-	Lines []order.WantedLine `json:"lines"`
+	Lines []order.WantedLine `json:"lines" length:"1,100"`
 }
 
 // PlaceOrder places an order for the caller.

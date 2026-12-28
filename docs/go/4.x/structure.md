@@ -54,26 +54,18 @@ Go shows its links in the code, so a project lists its domains itself:
 
 ```go
 // cmd/api/main.go
-// Command api runs the shop.
-package main
-
-import (
-	"example.com/shop/internal/order/orderhttp"
-	"example.com/shop/internal/order/ordersql"
-	"example.com/shop/internal/receipt/receiptclient"
-	"example.com/shop/internal/receipt/receipthttp"
-	"example.com/shop/internal/receipt/receiptsql"
-	"example.com/shop/kernel"
-)
-
 func main() {
-	kernel.Run(func(k *kernel.Kernel) {
-		orders := ordersql.Repository{DB: k.DB}
-		orderhttp.Routes(k.Router, orders, ordersql.ProductGateway{Reads: k.Reads}, ordersql.Queries{Reads: k.Reads})
+	kernel.Run(connect)
+}
 
-		receipts := receiptsql.Repository{DB: k.DB}
-		receipthttp.Listeners(k.Listeners, receipts, receiptclient.ReceiptGateway{Client: k.Client})
-		receipthttp.Schedules(k.Schedules, receipts, receiptsql.Queries{Reads: k.Reads})
-	})
+// connect gives each domain what it needs.
+func connect(k *kernel.Kernel) {
+	orders := ordersql.Repository{DB: k.DB}
+	orderhttp.Routes(k.Router, orders, ordersql.ProductGateway{Reads: k.Reads}, ordersql.Queries{Reads: k.Reads})
+
+	receipts := receiptsql.Repository{DB: k.DB}
+	gateway := receiptclient.ReceiptGateway{Client: k.Client, URL: k.Settings.Text("RECEIPT_SERVICE_URL")}
+	receipthttp.Listeners(k.Listeners, receipts, gateway)
+	receipthttp.Schedules(k.Schedules, receipts, receiptsql.Queries{Reads: k.Reads})
 }
 ```

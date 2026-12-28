@@ -16,7 +16,7 @@ An event is a fact in the past, such as `OrderPlaced`. A listener names the acti
 // src/receipts/api/receipt-listeners.ts
 export function receiptListeners(listen: Listeners, receipts: ReceiptRepository, gateway: ReceiptGateway): void {
   listen.to("OrderPlaced", new WriteReceipt(receipts));
-  listen.to("ReceiptWritten", new SendReceipt(receipts, gateway)).outsideTransaction();
+  listen.to("ReceiptWritten", new SendReceipt(gateway)).outsideTransaction();
 }
 ```
 

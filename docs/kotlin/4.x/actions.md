@@ -14,7 +14,7 @@ It has one method, `run`. The first thing it receives is the caller, who also gi
 ```kotlin
 // src/main/kotlin/orders/application/PlaceOrder.kt
 @Serializable
-class PlaceOrderInput(val lines: List<WantedLine>)
+class PlaceOrderInput(@Length(1, 100) val lines: List<WantedLine>)
 
 class PlaceOrder(private val orders: OrderRepository, private val products: ProductGateway) {
     fun run(caller: Caller, input: PlaceOrderInput): OrderView {
