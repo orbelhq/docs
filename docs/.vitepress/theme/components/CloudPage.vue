@@ -7,9 +7,9 @@ import SiteHero from './SiteHero.vue'
 
 // What Cloud will do for a project, in the order a team meets it.
 const chapters = [
-  { name: 'Send your project, it will be online', text: 'At your own address, with a secure connection.', view: 'address' },
-  { name: 'Try a change before your customers do', text: 'Each change will have an address of its own. Your team will use it there, then decide.', view: 'versions' },
-  { name: 'See how the week is going', text: 'You will see which day is busy, what is slow and what went wrong.', view: 'days' },
+  { name: 'The shop wants 8 pm. Try it first.', text: 'Each change will have an address of its own. Your team will use it there while customers keep 6 pm, until you say yes.', view: 'versions' },
+  { name: 'Send your project. It will be online.', text: 'At your own address, with a secure connection.', view: 'address' },
+  { name: 'See how the week is going', text: 'You will see that Saturday is busy, which answer is slow and what went wrong.', view: 'days' },
 ]
 
 const days = [
@@ -48,13 +48,9 @@ const questions = [
 <!-- Cloud is not open: only what is decided, in the future tense, with no date and no price. -->
 <template>
   <div>
-    <SiteHero shape="horizon" :title="['Orbel', 'Cloud']" lead="Hosting made for the APIs you build with Orbel. Coming next.">
-      <a class="o-btn" :href="withBase('/framework')">Start with the framework</a>
+    <SiteHero shape="horizon" :title="['You build the API.', 'We will run it.']" lead="Orbel Cloud will host the APIs you build with Orbel. The projects you start today are meant to run there too.">
+      <a class="o-btn" :href="withBase('/#languages')">Choose your language</a>
     </SiteHero>
-    <section class="o-page o-chapter care">
-      <h2>You will not have to look after servers.</h2>
-      <p class="o-text">With Orbel Cloud, we will do it for you, and your team will keep its time for your product.</p>
-    </section>
     <section v-for="chapter in chapters" :key="chapter.name" class="o-page o-chapter chapter">
       <div>
         <h2>{{ chapter.name }}</h2>
@@ -72,10 +68,6 @@ const questions = [
       </div>
     </section>
     <section class="o-page o-chapter">
-      <h2>And as your project grows</h2>
-      <FactGrid :facts="more" />
-    </section>
-    <section class="o-page o-chapter">
       <h2>Who will look after what</h2>
       <table>
         <thead>
@@ -90,31 +82,23 @@ const questions = [
         </tbody>
       </table>
     </section>
+    <section class="o-page o-chapter">
+      <h2>Decide who gets in</h2>
+      <FactGrid :facts="more" />
+    </section>
     <section class="o-page o-chapter free">
-      <h2 class="o-say">You will be free to move your project.</h2>
+      <h2 class="o-say">You will be able to leave, with your project.</h2>
       <div class="o-text">
         <p>The same project is meant to run on Orbel Cloud and on your own server. If you leave, you take it with you.</p>
         <p>If your company needs servers kept for it alone, <a :href="withBase('/companies')">tell us about your project</a>.</p>
       </div>
     </section>
     <QuestionList title="Before you choose Cloud" :questions="questions" />
-    <NextStep title="Be one of the first teams on Orbel Cloud." action="Tell us about your project" link="/companies" />
+    <NextStep title="Start on your own server today." text="Build your first API now, and move it to Orbel Cloud when it opens, if you want to." action="Choose your language" link="/#languages" />
   </div>
 </template>
 
 <style scoped>
-.care h2 {
-  max-width: 20ch;
-  font-size: var(--t-5);
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-}
-
-.care p {
-  max-width: 40ch;
-  margin-top: 12px;
-}
-
 .chapter {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -242,7 +226,7 @@ tbody .us {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: 32px var(--o-gutter);
-  align-items: end;
+  align-items: baseline;
 }
 
 .free p + p {

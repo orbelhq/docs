@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
-import { contact } from '../contact'
+import { contact, contactNote } from '../contact'
 import NextStep from './NextStep.vue'
 import QuestionList from './QuestionList.vue'
 import SiteHero from './SiteHero.vue'
@@ -39,8 +39,8 @@ const words = [
 
 <template>
   <div>
-    <SiteHero shape="steps" :title="['Orbel', 'Training']" lead="Learn to build with Orbel. Coming next.">
-      <a class="o-btn" :href="withBase('/docs')">Start with the documentation</a>
+    <SiteHero shape="steps" :title="['Say the rule clearly.', 'Then build it.']" lead="Courses for the people who decide, and the people who write the code. They open later. The documentation is free today.">
+      <a class="o-btn" :href="withBase('/docs')">Read the documentation</a>
     </SiteHero>
     <section class="o-page o-chapter">
       <div class="exercise">
@@ -49,10 +49,10 @@ const words = [
         <template v-for="word in words" :key="word.text"><label :class="{ unclear: word.id }"><input class="o-choice" type="checkbox" :class="word.id ?? 'fine'" />{{ word.text }}</label>{{ ' ' }}</template>
       </p>
       <div class="found o-panel" role="status">
-        <p class="hint o-text">Your developer would have to guess.</p>
+        <p class="hint o-text">Left like this, your developer has to guess.</p>
         <template v-for="word in words" :key="word.text"><p v-if="word.question" class="o-text" :class="'q-' + word.id">{{ word.question }}</p></template>
-        <p class="clear">After five rentals, a customer can cancel for free until 9 pm the day before.</p>
-        <p class="clear-note o-text">Now everyone reads the same rule, and it can be built.</p>
+        <p class="clear">After five rentals, a customer can cancel for free until 6 pm the day before.</p>
+        <p class="clear-note o-text">Now the manager, the developer and the AI agent read the same rule, and it can be built.</p>
       </div>
       </div>
     </section>
@@ -67,8 +67,8 @@ const words = [
         </div>
       </div>
     </section>
-    <QuestionList title="Before you sign up" :questions="questions" />
-    <NextStep title="You want to train a whole team? Tell us what it works on." action="Write to us" :link="contact" />
+    <QuestionList title="Questions about the courses" :questions="questions" />
+    <NextStep title="Which rule does your team explain again and again?" text="Tell us, and tell us who you would like to train. We are preparing the courses now." action="Write to us" :link="contact" :note="contactNote" />
   </div>
 </template>
 

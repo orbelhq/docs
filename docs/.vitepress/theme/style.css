@@ -20,7 +20,7 @@
   --t-3: 1.125rem;
   --t-4: 1.5rem;
   --t-5: clamp(1.75rem, 2.4vw, 2rem);
-  --t-6: clamp(2.25rem, 2.9vw, 2.5rem);
+  --t-6: clamp(2rem, 1.7rem + 0.9vw, 2.5rem);
   --vp-font-family-base: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
   --vp-font-family-mono: 'Geist Mono', ui-monospace, monospace;
   --vp-c-brand-1: #0c0c0d;

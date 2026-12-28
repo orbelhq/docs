@@ -6,10 +6,7 @@ type Group = { name: string; items: { name: string; text?: string; link: string 
 // the people around Orbel. Each page has one place. The header and the footer read it.
 export const framework: Group = {
   name: 'Framework',
-  items: [
-    { name: 'Overview', text: 'What Orbel does for you', link: '/framework' },
-    ...languagePages.map(({ name, link }) => ({ name, link })),
-  ],
+  items: languagePages.map(({ name, link }) => ({ name, link })),
 }
 
 export const cloud = { name: 'Cloud', link: '/cloud' }
@@ -29,6 +26,7 @@ export const groups: Group[] = [
       { name: 'Blog', text: 'What we build and learn', link: '/blog/' },
       { name: 'Events', text: 'Meet us, dates to come', link: '/events' },
       { name: 'Jobs', text: 'Find one, or hire', link: '/jobs' },
+      { name: 'Sponsors', text: 'Support the framework', link: '/sponsors' },
     ],
   },
 ]

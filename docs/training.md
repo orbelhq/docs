@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Training
-description: Learn to write business rules that hold, and to build the API that keeps them.
+description: Learn to say a business rule clearly, then to build the API that keeps it. Courses open later.
 ---
 
 <TrainingPage />

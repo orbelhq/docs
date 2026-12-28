@@ -12,7 +12,7 @@ const moments = [
 <template>
   <section class="o-page o-chapter work">
     <h2 class="o-say">Decide a rule once. Get the same answer everywhere.</h2>
-    <p class="o-text same">A bike rental shop lets its customers cancel for free until 6 pm the day before. Its website, its app and the hotel that books for its guests all follow that rule.</p>
+    <p class="o-text same">A bike rental shop lets its customers cancel for free until 6 pm the day before. After that hour, it cannot rent the bike to someone else. Its website, its app and the hotel that books for its guests all ask the same API, so they all get the same answer.</p>
     <div class="o-panel">
       <fieldset>
         <legend class="o-text">The bike is booked for Saturday at 10 am. When does the customer cancel?</legend>

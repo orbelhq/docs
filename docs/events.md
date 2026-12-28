@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Events
-description: Meet the people who make Orbel, and the people who build with it.
+description: Bring a rule from your work. We build it with an AI agent in front of you, and you try to break it.
 ---
 
 <EventsPage />

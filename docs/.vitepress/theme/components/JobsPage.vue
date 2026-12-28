@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
-import { contact } from '../contact'
+import { contact, contactNote } from '../contact'
 import FactGrid from './FactGrid.vue'
+import NextStep from './NextStep.vue'
 import SiteHero from './SiteHero.vue'
 
 // What each offer will say, so that nobody has to ask.
@@ -13,16 +14,16 @@ const offer = [
   { name: 'The pay', text: 'An amount or a range, written in the offer.' },
   { name: 'The next step', text: 'Who answers, and what happens after the first message.' },
 ]
-
 </script>
 
 <template>
   <div>
-    <SiteHero shape="orbi" :title="['Orbel', 'Jobs']" lead="Jobs at the companies that build with Orbel.">
-      <a class="o-btn" :href="withBase('/docs')">Learn Orbel</a>
+    <SiteHero shape="orbi" :title="['Change jobs.', 'Keep your bearings.']" lead="Orbel Jobs will list positions at the companies that build with Orbel. It opens with the first five.">
+      <a class="o-btn" href="#write">You plan to hire</a>
+      <a class="o-btn line" :href="withBase('/docs')">Learn Orbel</a>
     </SiteHero>
     <section class="o-page o-chapter known">
-      <h2 class="o-say">A new job, and you already know your way around.</h2>
+      <h2 class="o-say">New company, same places to look.</h2>
       <p class="o-text">Orbel gives every project the same structure. What you learn on one will help you on the next.</p>
     </section>
     <section class="o-page o-chapter sides">
@@ -32,17 +33,14 @@ const offer = [
       </div>
       <div class="o-panel">
         <h2>You are hiring</h2>
-        <p class="o-text">When Orbel Jobs opens, you will be able to publish your offer for free. We will read each one before it goes online. <a :href="contact">Tell us if you plan to hire</a></p>
+        <p class="o-text">When Orbel Jobs opens, you will be able to publish your offer for free. We will read each one before it goes online.</p>
       </div>
     </section>
     <section class="o-page o-chapter">
       <h2>What each offer will tell you</h2>
       <FactGrid :facts="offer" />
     </section>
-    <section class="o-page o-chapter opening">
-      <h2 class="o-say">Orbel Jobs is not open yet.</h2>
-      <p class="o-text">It will open once five companies have a position to fill. <a :href="contact">Be one of the first five</a></p>
-    </section>
+    <NextStep id="write" title="Be one of the first five companies." text="Tell us which position you want to fill, and in which language." action="Write to us" :link="contact" :note="contactNote" />
   </div>
 </template>
 
@@ -51,7 +49,7 @@ const offer = [
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: 32px var(--o-gutter);
-  align-items: end;
+  align-items: baseline;
 }
 
 .sides {
@@ -68,11 +66,6 @@ const offer = [
 .sides .o-text {
   max-width: 34ch;
   margin-top: 8px;
-}
-
-.opening p {
-  max-width: 44ch;
-  margin-top: 12px;
 }
 
 @media (max-width: 760px) {
