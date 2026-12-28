@@ -15,6 +15,7 @@ It has one method, `run`. The first thing it receives is the caller, who also gi
 // src/orders/application/place_order.rs
 #[derive(Input)]
 pub struct PlaceOrderInput {
+    #[length(1, 100)]
     pub lines: Vec<WantedLine>,
 }
 

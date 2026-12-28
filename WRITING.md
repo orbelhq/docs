@@ -17,6 +17,27 @@ Before you send it, check that `npm run build` passes. Everything that reaches `
 The guide of a language lives in `docs/<language>/<version>/`. A new version, or a new page of the sidebar,
 joins the lists in `docs/.vitepress/theme/guides.ts`. The five guides have the same pages.
 
+## Sizes of Text
+
+The site and the guides use six sizes of one font, Schibsted Grotesk. They live in `docs/.vitepress/theme/style.css`, from
+`--t-1` to `--t-6`. A component takes one of them, never a number of its own.
+
+| What it is | Size | Line height | Letter spacing | Weight |
+| --- | --- | --- | --- | --- |
+| Title of a page, `h1` | `--t-6`, 36 to 40 px | 1.1 | -0.03em | 500 |
+| Sentence that carries a section, `.o-say` | `--t-5`, 28 to 32 px | 1.2 | -0.03em | 500 |
+| Title of a section, `h2` | `--t-4`, 24 px | 1.3 | -0.028em | 500 |
+| Title of a part, `h3` | `--t-3`, 18 px | 1.4 | -0.012em | 500 |
+| Description under the title of a page | `--t-3`, 18 px | 1.5 | 0 | 400 |
+| Text | `--t-2`, 16 px | 1.5, and 1.75 in a guide | 0 | 400 |
+| Menu, button, label, table, note | `--t-1`, 14 px | 1.5 | 0 | 400, and 500 on a button |
+
+- **One `h1` per page**, then `h2`, then `h3`, without a jump.
+- **A title is never smaller than its text.** The name of a row in a table may have the size of its text, in weight 500.
+- **A line holds 85 letters at most**, and a description about 40.
+- **Ink for titles, gray for descriptions.** Any text keeps a contrast of 4.5 to 1.
+- **Nothing under 14 px, except code**: a block of code is 13 px in Geist Mono, which looks larger.
+
 ## Writing a Blog Post
 
 A post is one Markdown file in `docs/blog/`, named after its address: `docs/blog/my-post.md` is served at

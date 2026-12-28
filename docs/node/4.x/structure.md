@@ -14,7 +14,8 @@ The first level shows the business. This shop has one domain, the orders:
 ```text
 package.json
 migrations/                  the tables
-src/main.ts                  lists the domains
+src/main.ts                  starts the program
+src/connect.ts               connects the domains
 src/orders/
   domain/                    order.ts  order-event.ts
                              order-repository.ts
@@ -23,6 +24,7 @@ src/orders/
                              order-view.ts
   infrastructure/            sql-order-repository.ts
                              sql-order-queries.ts
+                             sql-product-gateway.ts
   api/                       order-routes.ts
 test/orders/domain/          order.test.ts
 ```
@@ -56,12 +58,12 @@ A domain never opens the files of another. It has three ways to talk to it:
 Node.js shows its links in the code, so a project lists its domains itself:
 
 ```ts
-// src/main.ts
-await run(({ database, reads, client, route, listen, schedule }) => {
+// src/connect.ts
+export function connect({ database, reads, client, settings, route, listen, schedule }: Kernel): void {
   orderRoutes(route, new SqlOrderRepository(database), new SqlProductGateway(reads), new SqlOrderQueries(reads));
 
   const receipts = new SqlReceiptRepository(database);
-  receiptListeners(listen, receipts, new HttpReceiptGateway(client));
+  receiptListeners(listen, receipts, new HttpReceiptGateway(client, settings.text("RECEIPT_SERVICE_URL")));
   receiptSchedules(schedule, receipts, new SqlReceiptQueries(reads));
-});
+}
 ```

@@ -23,6 +23,7 @@ src/main/kotlin/orders/
                              OrderView.kt
   infrastructure/            SqlOrderRepository.kt
                              SqlOrderQueries.kt
+                             SqlProductGateway.kt
   api/                       OrderRoutes.kt
 src/test/kotlin/orders/domain/      OrderTest.kt
 ```
@@ -57,7 +58,9 @@ Kotlin shows its links in the code, so a project lists its domains itself:
 
 ```kotlin
 // src/main/kotlin/Main.kt
-fun main(args: Array<String>) = run(args) {
+fun main(args: Array<String>) = run(args, App::connect)
+
+fun App.connect() {
     bind<OrderRepository, SqlOrderRepository>()
     bind<OrderQueries, SqlOrderQueries>()
     bind<ProductGateway, SqlProductGateway>()

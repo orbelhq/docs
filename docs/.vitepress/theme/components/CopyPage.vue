@@ -37,7 +37,7 @@ async function copy() {
   min-height: 36px;
   margin-bottom: 20px;
   color: var(--vp-c-text-2);
-  font-size: 13.5px;
+  font-size: var(--t-1);
 }
 
 .copy:hover {

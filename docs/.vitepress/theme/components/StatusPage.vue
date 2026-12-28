@@ -9,7 +9,7 @@ import SiteHero from './SiteHero.vue'
   <div>
     <SiteHero :title="['Status']" lead="What you can use today, and what we are still building." />
     <section class="o-page o-chapter">
-      <RowList :rows="offers" large />
+      <RowList :rows="offers" heading="h2" large />
     </section>
     <section class="o-page o-chapter o-beside">
       <h2>Services online</h2>

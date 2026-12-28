@@ -135,18 +135,18 @@ onBeforeUnmount(() => document.removeEventListener('click', close))
   gap: 6px;
   height: 32px;
   color: var(--vp-c-text-1);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--t-1);
+  font-weight: 500;
 }
 
 .label {
   color: var(--vp-c-text-2);
-  font-size: 14px;
+  font-size: var(--t-1);
 }
 
 .mono {
   font-family: var(--vp-font-family-mono);
-  font-size: 13px;
+  font-size: var(--t-1);
 }
 
 .sep {
@@ -182,7 +182,7 @@ onBeforeUnmount(() => document.removeEventListener('click', close))
   gap: 10px;
   padding: 7px 12px;
   color: var(--vp-c-text-2);
-  font-size: 14px;
+  font-size: var(--t-1);
   white-space: nowrap;
 }
 
@@ -193,13 +193,13 @@ onBeforeUnmount(() => document.removeEventListener('click', close))
 
 .list .on {
   color: var(--vp-c-text-1);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .list small {
   margin-left: auto;
   padding-left: 16px;
   color: var(--vp-c-text-2);
-  font-size: 12px;
+  font-size: var(--t-1);
 }
 </style>

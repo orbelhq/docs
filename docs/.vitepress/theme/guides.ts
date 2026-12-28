@@ -14,6 +14,12 @@ export const guides = {
 // The version that is written before it is released: its pages say so. Empty it on the day of the release.
 export const preview = '4.x'
 
+// What these pages say first, on the site and in the Markdown that AI agents read.
+export const previewNote = {
+  title: 'Orbel 4.0 is in development.',
+  text: 'You cannot install it yet, and details can still change.',
+}
+
 // The page that opens a guide.
 export const firstPage = 'introduction'
 
@@ -44,6 +50,11 @@ export function latest(language: GuideLanguage): string {
 // and footer; `/docs`, which leads to the guides, is one of them.
 export function isGuidePage(path: string): boolean {
   return path.split('/')[0] in guides
+}
+
+// Whether a page of a guide is written before its version is released.
+export function isPreviewPage(path: string): boolean {
+  return isGuidePage(path) && path.split('/')[1] === preview
 }
 
 // The pages that carry another name in a guide than in the others, by guide, such as `php/4.x`; every other page has the

@@ -15,10 +15,10 @@ function format(date: string): string {
     <li v-for="post in posts" :key="post.url">
       <a :href="withBase(post.url)">
         <time :datetime="post.date">{{ format(post.date) }}</time>
-        <span>
-          <span class="title">{{ post.title }}</span>
-          <span class="excerpt">{{ post.excerpt }}</span>
-        </span>
+        <div>
+          <h2 class="title">{{ post.title }}</h2>
+          <p class="excerpt">{{ post.excerpt }}</p>
+        </div>
       </a>
     </li>
   </ul>
@@ -48,24 +48,21 @@ time {
   color: var(--vp-c-text-2);
   font-size: var(--t-1);
   letter-spacing: 0;
-  line-height: 1.5;
-  line-height: 28px;
+  line-height: 25px; /* on the line of the title */
 }
 
-.title {
-  display: block;
-  font-size: var(--t-4);
+.posts .title {
+  font-size: var(--t-3);
   font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.3;
+  letter-spacing: -0.012em;
+  line-height: 1.4;
 }
 
 .excerpt {
-  display: block;
   max-width: 62ch;
   margin-top: 6px;
   color: var(--vp-c-text-2);
-  font-size: var(--t-1);
+  font-size: var(--t-2);
   letter-spacing: 0;
   line-height: 1.5;
 }

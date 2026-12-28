@@ -78,16 +78,13 @@ const words = [
 }
 
 .exercise h2 {
-  max-width: 48ch;
+  max-width: 34ch;
   margin: 0 auto;
-  font-size: var(--t-2);
-  letter-spacing: 0;
-  line-height: 1.5;
 }
 
 .rule {
   margin-top: clamp(32px, 4vw, 56px);
-  font-size: var(--t-6);
+  font-size: var(--t-5);
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1.2;
@@ -127,7 +124,7 @@ label:has(:focus-visible) {
 .clear {
   max-width: 24ch;
   margin: 0 auto 16px;
-  font-size: var(--t-5);
+  font-size: var(--t-4);
   font-weight: 500;
   letter-spacing: -0.028em;
   line-height: 1.3;
@@ -154,10 +151,10 @@ label:has(:focus-visible) {
 
 h3 {
   margin-bottom: 8px;
-  color: var(--vp-c-text-2);
-  font-size: var(--t-1);
-  letter-spacing: 0;
-  line-height: 1.5;
+  font-size: var(--t-3);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.4;
 }
 
 ul {
@@ -168,9 +165,9 @@ ul {
 li {
   padding: 14px 0;
   border-bottom: 1px solid var(--vp-c-divider);
-  font-size: var(--t-3);
-  letter-spacing: -0.012em;
-  line-height: 1.4;
+  font-size: var(--t-2);
+  letter-spacing: 0;
+  line-height: 1.5;
 }
 
 @media (max-width: 760px) {

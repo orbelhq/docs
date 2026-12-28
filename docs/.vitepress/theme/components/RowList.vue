@@ -4,14 +4,15 @@ import { withBase } from 'vitepress'
 type Row = { name: string; text: string; state?: string; link?: string }
 
 // One line for each thing: its name, what it is, and where it stands. A row with a link is a link as a whole.
-defineProps<{ rows: Row[]; large?: boolean }>()
+// `heading` follows the titles around it: `h2` where no title stands above the list.
+withDefaults(defineProps<{ rows: Row[]; large?: boolean; heading?: 'h2' | 'h3' }>(), { heading: 'h3' })
 </script>
 
 <template>
   <ul class="rows" :class="{ large }">
     <li v-for="row in rows" :key="row.name">
       <component :is="row.link ? 'a' : 'div'" :href="row.link ? withBase(row.link) : undefined" class="row">
-        <h3>{{ row.name }}</h3>
+        <component :is="heading" class="name">{{ row.name }}</component>
         <p>{{ row.text }}</p>
         <span v-if="row.state">{{ row.state }}</span>
       </component>
@@ -33,7 +34,7 @@ defineProps<{ rows: Row[]; large?: boolean }>()
   border-top: 1px solid var(--vp-c-divider);
 }
 
-h3 {
+.row .name {
   font-size: var(--t-3);
   font-weight: 500;
   letter-spacing: -0.012em;
@@ -48,8 +49,8 @@ li:first-child .row {
   padding: 20px 0;
 }
 
-.large h3 {
-  font-size: var(--t-5);
+.large .name {
+  font-size: var(--t-4);
   letter-spacing: -0.028em;
   line-height: 1.3;
 }
@@ -69,7 +70,7 @@ span {
   text-align: right;
 }
 
-a.row:hover h3 {
+a.row:hover .name {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 6px;

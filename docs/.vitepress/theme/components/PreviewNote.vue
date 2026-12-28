@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vitepress'
-import { isGuidePage, preview } from '../guides'
+import { isPreviewPage, previewNote } from '../guides'
 
 // On each page of a guide that is written before its version is released.
 const route = useRoute()
-const shown = computed(() => isGuidePage(route.path.slice(1)) && route.path.split('/')[2] === preview)
+const shown = computed(() => isPreviewPage(route.path.slice(1)))
 </script>
 
 <template>
-  <p v-if="shown" class="preview"><strong>Preview of Orbel 4.0.</strong> You cannot install it yet, and details can still change.</p>
+  <p v-if="shown" class="preview"><strong>{{ previewNote.title }}</strong> {{ previewNote.text }}</p>
 </template>
 
 <style scoped>

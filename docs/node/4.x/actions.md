@@ -13,7 +13,7 @@ It has one method, `run`. The first thing it receives is the caller, who also gi
 
 ```ts
 // src/orders/application/place-order.ts
-export const placeOrderInput = input({ lines: list(wantedLine) });
+export const placeOrderInput = input({ lines: list(wantedLine, 1, 100) });
 export type PlaceOrderInput = ValueOf<typeof placeOrderInput>;
 
 export class PlaceOrder {

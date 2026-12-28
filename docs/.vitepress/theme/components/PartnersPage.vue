@@ -64,9 +64,9 @@ const together = [
 
 .gains p {
   width: min(100%, 620px);
-  font-size: var(--t-4);
-  letter-spacing: -0.02em;
-  line-height: 1.3;
+  font-size: var(--t-3);
+  letter-spacing: 0;
+  line-height: 1.5;
   text-wrap: pretty;
 }
 

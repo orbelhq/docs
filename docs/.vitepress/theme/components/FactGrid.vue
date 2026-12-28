@@ -41,15 +41,8 @@ dd {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.wide dt {
-  font-size: var(--t-4);
-  letter-spacing: -0.02em;
-  line-height: 1.3;
-}
-
 .wide dd {
   max-width: 44ch;
-  margin-top: 8px;
 }
 
 @media (max-width: 960px) {

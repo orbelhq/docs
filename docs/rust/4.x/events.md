@@ -16,7 +16,7 @@ An event is a fact in the past, such as `OrderPlaced`. A listener names the acti
 // src/receipts/api/listeners.rs
 pub fn listeners<R: ReceiptRepository, G: ReceiptGateway>(listen: &mut Listeners, receipts: &R, gateway: &G) {
     listen.to("OrderPlaced", WriteReceipt(receipts.clone()));
-    listen.to("ReceiptWritten", SendReceipt(receipts.clone(), gateway.clone())).outside_transaction();
+    listen.to("ReceiptWritten", SendReceipt(gateway.clone())).outside_transaction();
 }
 ```
 

@@ -65,7 +65,7 @@ const evening = [
 }
 
 .next h2 {
-  font-size: var(--t-6);
+  font-size: var(--t-5);
   letter-spacing: -0.03em;
   line-height: 1.2;
 }

@@ -56,9 +56,14 @@ pub struct ListOrdersInput {
     pub sort: String,
 }
 
-pub trait OrderQueries {
-    async fn get_order(&self, caller: Caller, id: OrderId) -> Result<OrderView>;
-    async fn list_orders(&self, caller: Caller, input: ListOrdersInput) -> Result<Page<OrderView>>;
+pub trait OrderQueries: Clone + Send + Sync + 'static {
+    fn get_order(&self, caller: Caller, id: OrderId) -> impl Future<Output = Result<OrderView>> + Send;
+
+    fn list_orders(
+        &self,
+        caller: Caller,
+        input: ListOrdersInput,
+    ) -> impl Future<Output = Result<Page<OrderView>>> + Send;
 }
 ```
 

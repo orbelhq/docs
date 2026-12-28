@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { dirname, join, posix } from 'node:path'
 import type { DefaultTheme, SiteConfig } from 'vitepress'
 import { publishedPosts, site } from './blog'
-import { guides, latest, type GuideLanguage } from './theme/guides'
+import { guides, isPreviewPage, latest, previewNote, type GuideLanguage } from './theme/guides'
 
 const intro = '# Orbel\n\n> Orbel is an open source, API-first framework for JSON APIs in production, in PHP, Go, Rust, Node.js and Kotlin: code organised by business domain, one line per endpoint, versioned routes, validation, RFC 9457 errors, OpenAPI, MCP, strict checks with `orbel check`. The first official version, 4.0, is in preparation: the guides are a preview of it, and nothing can be installed yet.\n'
 
@@ -118,7 +118,9 @@ function toMarkdown(page: string, source: string, pages: string[]): string {
     return file ? `](${markdownUrl(file)}${anchor})` : link
   })
 
-  return `${body.trim()}\n`
+  const text = `${body.trim()}\n`
+
+  return isPreviewPage(page) ? text.replace('\n\n', `\n\n> **${previewNote.title}** ${previewNote.text}\n\n`) : text
 }
 
 function withoutFrontMatter(source: string): string {
@@ -129,7 +131,7 @@ function paragraph(source: string): string | undefined {
   return withoutFrontMatter(source)
     .split('\n\n')
     .map((block) => block.trim())
-    .find((block) => block && !block.startsWith('#') && !block.startsWith('<'))
+    .find((block) => block && !block.startsWith('#') && !block.startsWith('<') && !block.startsWith('>'))
     ?.replaceAll('\n', ' ')
 }
 

@@ -17,7 +17,7 @@ An event is a fact in the past, such as `OrderPlaced`. A listener names the acti
 // Listeners says what happens after an event.
 func Listeners(listen *kernel.Listeners, receipts receipt.Repository, gateway receiptapp.ReceiptGateway) {
 	listen.To("OrderPlaced", receiptapp.WriteReceipt{Receipts: receipts})
-	listen.To("ReceiptWritten", receiptapp.SendReceipt{Receipts: receipts, Gateway: gateway}).OutsideTransaction()
+	listen.To("ReceiptWritten", receiptapp.SendReceipt{Gateway: gateway}).OutsideTransaction()
 }
 ```
 

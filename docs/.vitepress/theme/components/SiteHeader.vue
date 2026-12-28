@@ -2,7 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { useData, useRoute, withBase } from 'vitepress'
 import { isGuidePage } from '../guides'
-import { menu } from '../menu'
+import { groups, products } from '../menu'
 
 // The header of the site. The documentation keeps the navigation of VitePress, with its search and its languages.
 const { page } = useData()
@@ -13,6 +13,10 @@ const night = computed(() => !/^blog\/(?!index\.md)/.test(page.value.relativePat
 const open = ref(false)
 const group = ref('')
 const header = ref<HTMLElement>()
+
+function current(link: string): 'page' | undefined {
+  return route.path.startsWith(link) ? 'page' : undefined
+}
 
 function close(): void {
   open.value = false
@@ -44,20 +48,22 @@ watch(() => route.path, close)
       <button class="burger" :aria-expanded="open" aria-controls="site-menu" @click="open = !open">{{ open ? 'Close' : 'Menu' }}</button>
       <nav id="site-menu" :class="{ open }" aria-label="Site">
         <ul>
-          <li v-for="{ name, items } in menu" :key="name" class="group">
-            <button :aria-expanded="group === name" :aria-controls="`menu-${name}`" @click="group = group === name ? '' : name">
+          <li v-for="{ name, link } in products" :key="name">
+            <a :href="withBase(link)" :aria-current="current(link)" @click="close">{{ name }}</a>
+          </li>
+          <li v-for="{ name, items } in groups" :key="name" class="group">
+            <button :class="{ here: items.some(({ link }) => current(link)) }" :aria-expanded="group === name" :aria-controls="`menu-${name}`" @click="group = group === name ? '' : name">
               {{ name }}
               <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
             </button>
             <ul :id="`menu-${name}`">
               <li v-for="item in items" :key="item.name">
-                <a :href="withBase(item.link)" :aria-current="route.path.startsWith(item.link) ? 'page' : undefined" @click="close">{{ item.name }}<small>{{ item.text }}</small></a>
+                <a :href="withBase(item.link)" :aria-current="current(item.link)" @click="close">{{ item.name }}<small>{{ item.text }}</small></a>
               </li>
             </ul>
           </li>
-          <li><a :href="withBase('/jobs')" :aria-current="route.path.startsWith('/jobs') ? 'page' : undefined" @click="close">Jobs</a></li>
         </ul>
-        <a class="docs" :href="withBase('/docs')">Documentation</a>
+        <a class="docs" :href="withBase('/docs')" :aria-current="current('/docs')">Documentation</a>
       </nav>
     </div>
   </header>
@@ -114,7 +120,8 @@ nav > ul > li > a,
 
 nav > ul > li > a:hover,
 nav > ul > li > a[aria-current],
-.group > button:hover {
+.group > button:hover,
+.group > .here {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 6px;
@@ -186,7 +193,7 @@ small {
   transition: background-color 0.16s ease-out, color 0.16s ease-out;
 }
 
-.docs:hover {
+.docs:is(:hover, [aria-current]) {
   border-color: var(--vp-c-text-1);
   background: var(--vp-c-text-1);
   color: var(--vp-c-bg);
@@ -240,7 +247,13 @@ small {
     font-size: var(--t-1);
     letter-spacing: 0;
     line-height: 1.5;
+    text-decoration: none;
     pointer-events: none;
+  }
+
+  li:not(.group) + .group {
+    margin-top: 10px;
+    border-top: 1px solid var(--vp-c-divider);
   }
 
   .group svg {
@@ -277,7 +290,8 @@ small {
   }
 
   nav > ul > li > a {
-    padding: 18px 0;
+    min-height: 0;
+    padding: 9px 0;
     font-size: var(--t-3);
     letter-spacing: -0.012em;
     line-height: 1.4;
@@ -287,7 +301,7 @@ small {
     flex: none;
     justify-content: center;
     min-height: 52px;
-    margin: 12px 0 0;
+    margin: 24px 0 0;
   }
 }
 </style>
