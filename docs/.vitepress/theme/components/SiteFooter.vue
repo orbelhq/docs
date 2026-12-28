@@ -37,7 +37,7 @@ const framed = computed(() => frontmatter.value.layout === 'page')
         <div>
           <h4>Community</h4>
           <a href="https://github.com/orbelhq">GitHub</a>
-          <a href="https://github.com/orbelhq/php-framework/blob/HEAD/CONTRIBUTING.md">Contributing</a>
+          <a href="https://github.com/orbelhq/.github/blob/main/CONTRIBUTING.md">Contributing</a>
           <a href="https://github.com/orbelhq/.github/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
         </div>
       </div>

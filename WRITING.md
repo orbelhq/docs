@@ -1,18 +1,9 @@
-# Contributing to the Orbel Documentation
+# Writing for the Orbel Website
 
-Thank you for helping. This guide is for [orbelhq.com](https://orbelhq.com): its pages, its blog and the files that it
-gives to AI agents.
+How to write a page or a blog post for [orbelhq.com](https://orbelhq.com). To send your change, follow the
+[contribution guide](https://github.com/orbelhq/.github/blob/main/CONTRIBUTING.md).
 
-## How to Help
-
-- **Fix a typo or an unclear sentence.** Open a pull request directly.
-- **Ask for a page, or report a mistake.** Open an [issue](https://github.com/orbelhq/php-framework/issues) and say that
-  it is about the documentation. All issues go there, whatever the repository.
-- **Write a new page.** Open an issue first, so that we agree on what it covers.
-
-The [shared guide](https://github.com/orbelhq/.github/blob/main/CONTRIBUTING.md#send-a-change) gives the steps, from
-your fork to the merge. Before you send a change, check that `npm run build` passes. Everything that reaches `main` is
-published on the site.
+Before you send it, check that `npm run build` passes. Everything that reaches `main` is published on the site.
 
 ## Writing a Page
 
