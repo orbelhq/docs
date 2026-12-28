@@ -11,10 +11,11 @@ export const guides = {
   kotlin: { name: 'Kotlin', versions: ['4.x'] },
 } satisfies Record<string, Guide>
 
-// The version that is written before it is released: its pages say so. Empty it on the day of the release.
-export const preview = '4.x'
+// The version that is written before it is released. Empty it on the day of the release.
+const preview = '4.x'
 
-// What these pages say first, on the site and in the Markdown that AI agents read.
+// What its page about installing says first, on the site and in the Markdown that AI agents read. The other pages do not
+// repeat it.
 export const previewNote = {
   title: 'Orbel 4.0 is in development.',
   text: 'You cannot install it yet, and details can still change.',
@@ -46,15 +47,19 @@ export function latest(language: GuideLanguage): string {
   return guides[language].versions[0]
 }
 
-// Whether a path, such as `php/4.x/routing.md`, is a page of a guide. Every other page is the site, with its own header
-// and footer; `/docs`, which leads to the guides, is one of them.
+// Whether a path, such as `php/4.x/routes.md`, is a page of a guide. Every other page is the site, with its own header
+// and footer: `/docs`, which leads to the guides, and `/php/`, which presents Orbel for PHP, are two of them.
 export function isGuidePage(path: string): boolean {
-  return path.split('/')[0] in guides
+  const [language, , page] = path.split('/')
+
+  return language in guides && Boolean(page)
 }
 
-// Whether a page of a guide is written before its version is released.
+// Whether a page tells how to install a version that is not released.
 export function isPreviewPage(path: string): boolean {
-  return isGuidePage(path) && path.split('/')[1] === preview
+  const [, version, page] = path.split('/')
+
+  return isGuidePage(path) && version === preview && page.startsWith('command-line')
 }
 
 // The pages that carry another name in a guide than in the others, by guide, such as `php/4.x`; every other page has the

@@ -14,13 +14,13 @@
   --o-side: 280px;
   --o-gap: 48px;
   /* The six sizes, from a note to the first words of a page. The writing guide says which one goes where, with its line
-     height, its letter spacing and its weight. */
-  --t-1: 14px;
-  --t-2: 16px;
-  --t-3: 18px;
-  --t-4: 24px;
-  --t-5: clamp(28px, 2.4vw, 32px);
-  --t-6: clamp(36px, 2.9vw, 40px);
+     height, its letter spacing and its weight. In rem, they follow the text size that a visitor sets in the browser. */
+  --t-1: 0.875rem;
+  --t-2: 1rem;
+  --t-3: 1.125rem;
+  --t-4: 1.5rem;
+  --t-5: clamp(1.75rem, 2.4vw, 2rem);
+  --t-6: clamp(2.25rem, 2.9vw, 2.5rem);
   --vp-font-family-base: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
   --vp-font-family-mono: 'Geist Mono', ui-monospace, monospace;
   --vp-c-brand-1: #0c0c0d;
@@ -807,7 +807,7 @@ h4 {
 /* A chapter with its title beside its content. */
 .o-beside {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   gap: 32px var(--o-gutter);
 }
 

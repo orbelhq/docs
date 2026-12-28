@@ -1,16 +1,8 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
-import { firstPage, guides, latest, type GuideLanguage } from '../guides'
+import { firstPage } from '../guides'
+import { languagePages } from '../languages'
 import SiteHero from './SiteHero.vue'
-
-// What makes each guide its own, in one line.
-const lines: Record<GuideLanguage, string> = {
-  php: 'One class per file, and nothing to connect.',
-  go: 'Short packages, and errors returned as values.',
-  rust: 'Your fields are read at compile time.',
-  node: 'Strict TypeScript, with ES modules.',
-  kotlin: 'Data classes, and a typed list of routes.',
-}
 
 const pages = [
   { name: 'Introduction', page: firstPage },
@@ -19,12 +11,7 @@ const pages = [
   { name: 'Declare a route', page: 'routes' },
 ]
 
-const languages = (Object.keys(guides) as GuideLanguage[]).map((slug) => ({
-  slug,
-  name: guides[slug].name,
-  line: lines[slug],
-  base: withBase(`/${slug}/${latest(slug)}/`),
-}))
+const languages = languagePages.map(({ slug, name, line, guide }) => ({ slug, name, line, base: withBase(guide) }))
 </script>
 
 <template>
@@ -45,7 +32,6 @@ const languages = (Object.keys(guides) as GuideLanguage[]).map((slug) => ({
           </li>
         </ul>
       </article>
-      <p class="o-text state">The guides are a preview of Orbel 4.0, the first official version. You cannot install it yet. The <a :href="withBase('/blog/')">blog</a> tells the news.</p>
     </section>
   </div>
 </template>
@@ -99,11 +85,6 @@ a:hover {
 
 li a:hover svg {
   transform: translateX(3px);
-}
-
-.state {
-  max-width: 58ch;
-  margin-top: 36px;
 }
 
 @media (max-width: 760px) {

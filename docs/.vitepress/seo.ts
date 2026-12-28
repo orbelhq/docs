@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import type { HeadConfig, PageData, SitemapItem, TransformContext, TransformPageContext } from 'vitepress'
 import { opening } from './agents'
 import { defaultAuthor, site } from './blog'
-import { firstPage, guides, latest, type GuideLanguage } from './theme/guides'
+import { firstPage, guides, isGuidePage, latest, type GuideLanguage } from './theme/guides'
 import { accounts } from './theme/social'
 
 type Schema = Record<string, unknown>
@@ -132,7 +132,7 @@ function canonical(page: string, pages: string[]): string {
 function guideOf(page: string): { name: string; version: string; folder: string } | undefined {
   const [language, version] = page.split('/')
 
-  return language in guides
+  return isGuidePage(page)
     ? { name: guides[language as GuideLanguage].name, version, folder: `${language}/${version}` }
     : undefined
 }
@@ -140,5 +140,5 @@ function guideOf(page: string): { name: string; version: string; folder: string 
 function isOld(page: string): boolean {
   const [language, version] = page.split('/')
 
-  return language in guides && version !== latest(language as GuideLanguage)
+  return isGuidePage(page) && version !== latest(language as GuideLanguage)
 }

@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { isGuidePage } from '../guides'
-import { groups, products } from '../menu'
+import { cloud, framework, groups } from '../menu'
 import { accounts } from '../social'
 
 // The site footer, under every page of the site; the documentation has none.
@@ -18,17 +18,14 @@ const shown = computed(() => !isGuidePage(page.value.relativePath))
           <a :href="withBase('/')"><img :src="withBase('/logo-dark.svg')" alt="Orbel, home" /></a>
           <p>The open source framework for production APIs, in PHP, Go, Rust, Node.js and Kotlin.</p>
         </div>
-        <nav aria-label="Products">
-          <h2>Products</h2>
-          <a v-for="{ name, link } in products" :key="name" :href="withBase(link)">{{ name }}</a>
-          <a :href="withBase('/docs')">Documentation</a>
-        </nav>
-        <nav v-for="{ name, items } in groups" :key="name" :aria-label="name">
+        <nav v-for="{ name, items } in [framework, ...groups]" :key="name" :aria-label="name">
           <h2>{{ name }}</h2>
           <a v-for="item in items" :key="item.name" :href="withBase(item.link)">{{ item.name }}</a>
         </nav>
-        <nav aria-label="Project">
-          <h2>Project</h2>
+        <nav aria-label="Orbel">
+          <h2>Orbel</h2>
+          <a :href="withBase(cloud.link)">{{ cloud.name }}</a>
+          <a :href="withBase('/docs')">Documentation</a>
           <a href="https://github.com/orbelhq/station">Station</a>
           <a href="https://github.com/orbelhq/.github/blob/main/CONTRIBUTING.md">Contributing</a>
           <a href="https://github.com/orbelhq/.github/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
@@ -156,9 +153,9 @@ nav a:hover {
   text-underline-offset: 5px;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 53.75em) {
   .cols {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
   }
 
   .who {

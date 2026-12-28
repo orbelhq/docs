@@ -1,12 +1,14 @@
 <script setup lang="ts">
-// Short facts side by side, as plain text: a name, and what it changes for the reader.
-defineProps<{ facts: { name: string; text: string }[]; wide?: boolean }>()
+import { withBase } from 'vitepress'
+
+// Short facts side by side, as plain text: a name, and what it changes for the reader. A fact can lead to its page.
+defineProps<{ facts: { name: string; text: string; link?: string }[]; wide?: boolean }>()
 </script>
 
 <template>
   <dl class="facts" :class="{ wide }">
     <div v-for="fact in facts" :key="fact.name">
-      <dt>{{ fact.name }}</dt>
+      <dt><a v-if="fact.link" :href="withBase(fact.link)">{{ fact.name }}</a><template v-else>{{ fact.name }}</template></dt>
       <dd>{{ fact.text }}</dd>
     </div>
   </dl>
@@ -35,6 +37,18 @@ dd {
   letter-spacing: 0;
   line-height: 1.5;
   text-wrap: pretty;
+}
+
+dt a {
+  text-decoration: underline;
+  text-decoration-color: var(--vp-c-divider);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.16s ease-out;
+}
+
+dt a:hover {
+  text-decoration-color: currentColor;
 }
 
 .wide {

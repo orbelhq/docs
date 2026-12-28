@@ -18,7 +18,7 @@ const offer = [
 
 <template>
   <div>
-    <SiteHero shape="orbi" :title="['Orbel', 'Jobs']" lead="Jobs at the companies that build with Orbel. In preparation.">
+    <SiteHero shape="orbi" :title="['Orbel', 'Jobs']" lead="Jobs at the companies that build with Orbel.">
       <a class="o-btn" :href="withBase('/docs')">Learn Orbel</a>
     </SiteHero>
     <section class="o-page o-chapter known">
@@ -41,7 +41,7 @@ const offer = [
     </section>
     <section class="o-page o-chapter opening">
       <h2 class="o-say">Orbel Jobs is not open yet.</h2>
-      <p class="o-text">It will open after Orbel 4.0, once five companies have a position to fill. <a :href="contact">Be one of the first five</a></p>
+      <p class="o-text">It will open once five companies have a position to fill. <a :href="contact">Be one of the first five</a></p>
     </section>
   </div>
 </template>
