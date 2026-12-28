@@ -130,7 +130,7 @@ label:has(:focus-visible) .dot {
 
 .answer {
   margin-top: 40px;
-  font-size: var(--t-5);
+  font-size: var(--t-4);
   font-weight: 500;
   letter-spacing: -0.028em;
   line-height: 1.3;

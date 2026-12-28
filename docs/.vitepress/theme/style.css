@@ -13,15 +13,14 @@
   --o-edge: clamp(20px, 5vw, 40px);
   --o-side: 280px;
   --o-gap: 48px;
-  /* The seven sizes of the site: a note, a text, a line that counts, a small title, a title, a statement, the first words.
-     Small and close to each other: weight, colour and space make the order, more than size does. */
+  /* The six sizes, from a note to the first words of a page. The writing guide says which one goes where, with its line
+     height, its letter spacing and its weight. */
   --t-1: 14px;
   --t-2: 16px;
   --t-3: 18px;
-  --t-4: 20px;
-  --t-5: 24px;
-  --t-6: clamp(28px, 2.4vw, 32px);
-  --t-7: clamp(36px, 2.9vw, 40px);
+  --t-4: 24px;
+  --t-5: clamp(28px, 2.4vw, 32px);
+  --t-6: clamp(36px, 2.9vw, 40px);
   --vp-font-family-base: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
   --vp-font-family-mono: 'Geist Mono', ui-monospace, monospace;
   --vp-c-brand-1: #0c0c0d;
@@ -287,16 +286,17 @@ h4 {
 
 .VPSidebarItem.level-1.is-active > .item .text {
   color: var(--vp-c-text-1) !important;
-  font-weight: 600;
+  font-weight: 500 !important;
 }
 
 .VPSidebarItem .text {
-  font-size: 13px !important;
+  font-size: var(--t-1) !important;
+  font-weight: 400 !important;
   line-height: 20px !important;
 }
 
 .VPSidebarItem.level-0 > .item .text {
-  font-size: var(--t-1) !important;
+  font-weight: 500 !important;
 }
 
 .VPSidebarItem.collapsible > .item .caret {
@@ -311,10 +311,10 @@ h4 {
   transform: rotate(0);
 }
 
-/* Page: a column of about 740px, light titles, roomy lines */
+/* Page: a column of about 690px: 85 letters on a line at most, light titles, roomy lines */
 @media (min-width: 1280px) {
-  .VPDoc.has-aside .content-container {
-    max-width: 736px !important;
+  .VPDoc .content-container {
+    max-width: 688px !important;
   }
 }
 
@@ -326,7 +326,7 @@ h4 {
 .vp-doc h1 + p {
   color: var(--vp-c-text-2);
   font-size: var(--t-3);
-  line-height: 28px;
+  line-height: 1.5;
 }
 
 .vp-doc strong,
@@ -338,7 +338,7 @@ h4 {
 }
 
 .vp-doc h1 {
-  font-size: var(--t-7);
+  font-size: var(--t-6);
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1.1;
@@ -349,10 +349,10 @@ h4 {
   margin: 56px 0 20px;
   padding-top: 0;
   border-top: 0;
-  font-size: var(--t-5);
+  font-size: var(--t-4);
   font-weight: 500;
   letter-spacing: -0.028em;
-  line-height: 32px;
+  line-height: 1.3;
 }
 
 .vp-doc h2 .header-anchor {
@@ -364,7 +364,7 @@ h4 {
   font-size: var(--t-3);
   font-weight: 500;
   letter-spacing: -0.012em;
-  line-height: 28px;
+  line-height: 1.4;
 }
 
 .vp-doc p,
@@ -399,6 +399,10 @@ h4 {
   border-radius: 5px;
   background: var(--vp-c-bg-soft);
   color: var(--vp-c-text-1);
+}
+
+.vp-doc td code {
+  font-size: 13px;
 }
 
 .vp-doc a > code {
@@ -505,15 +509,15 @@ h4 {
 
 .vp-doc .custom-block .custom-block-title {
   margin: 0 !important;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.6;
+  font-size: var(--t-2);
+  font-weight: 500;
+  line-height: 1.5;
 }
 
 .vp-doc .custom-block p {
   margin: 0;
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: var(--t-2);
+  line-height: 1.5;
 }
 
 .vp-doc .custom-block p + p {
@@ -558,7 +562,7 @@ h4 {
 
   .VPDoc:not(.has-sidebar) .content-container {
     display: grid;
-    grid-template-columns: var(--o-side) minmax(0, 720px);
+    grid-template-columns: var(--o-side) minmax(0, 688px);
     column-gap: var(--o-gap);
   }
 
@@ -591,7 +595,7 @@ h4 {
 
 .vp-doc th {
   color: var(--vp-c-text-3);
-  font-size: 13px;
+  font-size: var(--t-1);
   font-weight: 400;
 }
 
@@ -609,8 +613,8 @@ h4 {
 .VPDocAsideOutline .outline-title {
   margin-bottom: 12px;
   color: var(--vp-c-text-1);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--t-1);
+  font-weight: 500;
 }
 
 .VPDocAsideOutline .content {
@@ -620,7 +624,7 @@ h4 {
 
 .VPDocAsideOutline .outline-link {
   color: var(--vp-c-text-2);
-  font-size: 13px;
+  font-size: var(--t-1);
   line-height: 28px;
 }
 
@@ -645,12 +649,12 @@ h4 {
 
 .pager-link .desc {
   color: var(--vp-c-text-3) !important;
-  font-size: 13px !important;
+  font-size: var(--t-1) !important;
 }
 
 .pager-link .title {
   color: var(--vp-c-text-1) !important;
-  font-size: 15px !important;
+  font-size: var(--t-2) !important;
   font-weight: 500 !important;
 }
 
@@ -698,7 +702,7 @@ h4 {
 }
 
 .o-page h1 {
-  font-size: var(--t-6);
+  font-size: var(--t-5);
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1.2;
@@ -706,7 +710,7 @@ h4 {
 }
 
 .o-page h2 {
-  font-size: var(--t-5);
+  font-size: var(--t-4);
   font-weight: 500;
   letter-spacing: -0.028em;
   line-height: 1.3;
@@ -729,7 +733,7 @@ h4 {
 }
 
 .o-page .o-say {
-  font-size: var(--t-6);
+  font-size: var(--t-5);
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1.2;
@@ -786,8 +790,8 @@ h4 {
   padding: 16px 0;
   border-bottom: 1px solid var(--vp-c-divider);
   font-size: var(--t-2);
-  letter-spacing: -0.012em;
-  line-height: 1.4;
+  letter-spacing: 0;
+  line-height: 1.5;
   counter-increment: step;
 }
 
@@ -975,4 +979,8 @@ h4 {
 /* The menu icon ends on the content edge, like the GitHub icon on wide screens. */
 .VPNavBar:not(.has-sidebar) .VPNavBarHamburger {
   margin-right: -20px;
+}
+
+.VPLocalNav :is(.menu, .VPLocalNavOutlineDropdown button) {
+  font-size: var(--t-1);
 }

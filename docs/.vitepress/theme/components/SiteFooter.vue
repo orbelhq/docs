@@ -83,7 +83,7 @@ const shown = computed(() => !isGuidePage(page.value.relativePath))
   margin-top: 16px;
   color: var(--vp-c-text-2);
   font-size: var(--t-1);
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
 /* Under the links: who signs, the pages about the site, the accounts. */

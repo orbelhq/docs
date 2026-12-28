@@ -22,7 +22,7 @@ const date = computed(() =>
   gap: 32px;
   margin-bottom: 16px;
   color: var(--vp-c-text-2);
-  font-size: 15px;
+  font-size: var(--t-1);
 }
 
 a {

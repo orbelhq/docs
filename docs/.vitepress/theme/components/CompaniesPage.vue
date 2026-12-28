@@ -137,7 +137,7 @@ h2 + .o-text {
 
 .meeting dd {
   margin: 0;
-  font-size: var(--t-5);
+  font-size: var(--t-4);
   font-weight: 500;
   letter-spacing: -0.028em;
   line-height: 1.3;

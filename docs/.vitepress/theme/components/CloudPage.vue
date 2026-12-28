@@ -105,7 +105,7 @@ const questions = [
 <style scoped>
 .care h2 {
   max-width: 20ch;
-  font-size: var(--t-6);
+  font-size: var(--t-5);
   letter-spacing: -0.03em;
   line-height: 1.2;
 }
@@ -137,7 +137,7 @@ const questions = [
 }
 
 .address {
-  font-size: var(--t-5);
+  font-size: var(--t-4);
   font-weight: 500;
   letter-spacing: -0.028em;
   line-height: 1.3;

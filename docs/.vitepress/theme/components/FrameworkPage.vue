@@ -149,7 +149,7 @@ const questions = [
 }
 
 h3 {
-  font-size: var(--t-1);
+  font-size: var(--t-2);
   font-weight: 500;
   letter-spacing: 0;
   line-height: 1.5;
@@ -222,7 +222,7 @@ h3 {
   flex-wrap: wrap;
   gap: 0 0.45em;
   margin: 20px 0 16px;
-  font-size: var(--t-6);
+  font-size: var(--t-5);
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1.2;

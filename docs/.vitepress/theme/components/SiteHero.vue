@@ -57,7 +57,7 @@ const views = {
 }
 
 .hero h1 {
-  font-size: var(--t-7);
+  font-size: var(--t-6);
   letter-spacing: -0.03em;
   line-height: 1.1;
 }
@@ -68,8 +68,8 @@ const views = {
   margin-top: 16px;
   color: var(--vp-c-text-2);
   font-size: var(--t-3);
-  letter-spacing: -0.012em;
-  line-height: 1.4;
+  letter-spacing: 0;
+  line-height: 1.5;
 }
 
 .quarter .lead {

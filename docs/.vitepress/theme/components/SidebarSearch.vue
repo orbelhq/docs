@@ -42,7 +42,7 @@ function open() {
     border-radius: var(--o-radius-small);
     background: var(--vp-c-bg-soft);
     color: var(--vp-c-text-2);
-    font-size: 14px;
+    font-size: var(--t-1);
   }
 
   .search:hover {
@@ -61,7 +61,7 @@ function open() {
   kbd {
     margin-left: auto;
     color: var(--vp-c-text-2);
-    font: 12px var(--vp-font-family-mono);
+    font: 13px var(--vp-font-family-mono);
   }
 }
 </style>
