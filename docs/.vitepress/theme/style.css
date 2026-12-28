@@ -1,89 +1,85 @@
-/* Orbel theme: white pages (60), ink text and code (30), orange for the main action only (10). */
+/* Orbel theme: black and white. White page, black text, gray areas; colour only inside the icon of a callout. */
 :root {
   --vp-nav-logo-height: 34px;
-  --o-bg: #ffffff;
-  --o-ink: #11131a;
-  --o-deep: #11131a;
-  --o-cream: #f6f3ec;
-  --o-flare: #f2561c;
-  --o-ion: #0f7a6e;
-  --code-bg: #fafafa;
-  --code-bar: #f4f4f5;
-  --code-line: #eaeaea;
-  --code-fg: #11131a;
-  --code-dim: #5e6270;
-  --code-mute: #8d909a;
-  --code-k: #b8400f;
-  --code-s: #0f7a6e;
-  --o-edge: clamp(23px, 5vw, 72px);
-  --vp-font-family-base: 'Geist', ui-sans-serif, system-ui, sans-serif;
-  --vp-font-family-mono: 'Geist Mono', ui-monospace, monospace;
-  --vp-c-brand-1: #c9460f;
-  --vp-c-brand-2: #b8400f;
-  --vp-c-brand-3: #f2561c;
-  --vp-c-brand-soft: rgba(242, 86, 28, 0.1);
-  --vp-c-bg: #ffffff;
-  --vp-c-bg-alt: #ffffff;
-  --vp-c-bg-elv: #fafafa;
-  --vp-c-bg-soft: #f4f4f5;
-  --vp-c-text-1: #11131a;
-  --vp-c-text-2: #5e6270;
-  --vp-c-text-3: #8d909a;
-  --vp-c-divider: #eaeaea;
-  --vp-c-gutter: #eaeaea;
-  --vp-code-block-bg: #fafafa;
-  --vp-code-block-color: #11131a;
-  --vp-code-copy-code-bg: #f4f4f5;
-  --vp-code-line-height: 1.8;
-  --vp-code-font-size: 0.82em;
-  --vp-code-bg: #fafafa;
-  --vp-code-color: #11131a;
-  --vp-button-brand-bg: #f2561c;
-  --vp-button-brand-hover-bg: #d14a14;
-  --vp-button-brand-active-bg: #b8400f;
-  --vp-custom-block-tip-border: transparent;
-  --vp-custom-block-tip-bg: #fafafa;
-  --vp-sidebar-bg-color: #ffffff;
-  --vp-nav-bg-color: #ffffff;
-  --vp-local-search-bg: #fafafa;
+  --o-control: #7a7b80;
+  --o-band: #9a9ba0;
+  --o-shell-hover: #2c2c30;
+  --o-space: clamp(80px, 9.5vw, 144px);
+  --o-gutter: clamp(32px, 4vw, 56px);
   --o-scroll: #d4d4d8;
   --o-scroll-hover: #a1a1aa;
+  --o-radius: 12px;
+  --o-radius-small: 8px;
+  --o-edge: clamp(20px, 5vw, 40px);
+  --o-side: 280px;
+  --o-gap: 48px;
+  --vp-font-family-base: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --vp-font-family-mono: 'Geist Mono', ui-monospace, monospace;
+  --vp-c-brand-1: #0c0c0d;
+  --vp-c-brand-2: #2c2c30;
+  --vp-c-brand-3: #0c0c0d;
+  --vp-c-brand-soft: #f4f4f5;
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-alt: #ffffff;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: #f4f4f5;
+  --vp-c-text-1: #0c0c0d;
+  --vp-c-text-2: #5f6065;
+  --vp-c-text-3: #5f6065;
+  --vp-c-divider: #e4e4e6;
+  --vp-c-gutter: #e4e4e6;
+  --vp-code-block-bg: #f4f4f5;
+  --vp-code-block-color: #0c0c0d;
+  --vp-code-copy-code-bg: #ffffff;
+  --vp-code-font-size: 0.9em;
+  --vp-code-bg: #f4f4f5;
+  --vp-code-color: #0c0c0d;
+  --vp-code-line-highlight-color: #e4e4e6;
+  --vp-sidebar-bg-color: #ffffff;
+  --vp-nav-bg-color: #ffffff;
+  --vp-local-search-bg: #ffffff;
+  --vp-shadow-3: none;
 }
 
 .dark {
-  --o-scroll: #2e3340;
-  --o-scroll-hover: #4a5060;
-  --o-bg: #0e1015;
-  --o-ink: #f6f3ec;
-  --o-ion: #3cc7b5;
-  --code-bg: #11131a;
-  --code-bar: #0b0d12;
-  --code-line: #232733;
-  --code-fg: #d6d8df;
-  --code-dim: #9ea2ad;
-  --code-mute: #6b7080;
-  --code-k: #ff8a5c;
-  --code-s: #7fd8cb;
-  --vp-c-brand-1: #ff8a5c;
-  --vp-c-brand-2: #f2561c;
-  --vp-c-bg: #0e1015;
-  --vp-c-bg-alt: #0e1015;
-  --vp-c-bg-elv: #14171e;
-  --vp-c-bg-soft: #1a1d26;
-  --vp-c-text-1: #f6f3ec;
-  --vp-c-text-2: #9ea2ad;
-  --vp-c-text-3: #6f7380;
-  --vp-c-divider: #242833;
-  --vp-c-gutter: #242833;
-  --vp-code-block-bg: #14171e;
-  --vp-code-block-color: #d6d8df;
-  --vp-code-copy-code-bg: #1a1d26;
-  --vp-code-bg: #14171e;
-  --vp-code-color: #f6f3ec;
-  --vp-sidebar-bg-color: #0e1015;
-  --vp-nav-bg-color: #0e1015;
-  --vp-custom-block-tip-bg: #14171e;
-  --vp-local-search-bg: #14171e;
+  --o-shell-hover: #e4e4e6;
+  --o-scroll: #2c2c30;
+  --o-scroll-hover: #5f6065;
+  --vp-c-brand-1: #ffffff;
+  --vp-c-brand-2: #e4e4e6;
+  --vp-c-brand-3: #ffffff;
+  --vp-c-brand-soft: #1f1f22;
+  --vp-c-bg: #0c0c0d;
+  --vp-c-bg-alt: #0c0c0d;
+  --vp-c-bg-elv: #161618;
+  --vp-c-bg-soft: #1f1f22;
+  --vp-c-text-1: #ffffff;
+  --vp-c-text-2: #a6a7ac;
+  --vp-c-text-3: #a6a7ac;
+  --vp-c-divider: #2c2c30;
+  --vp-c-gutter: #2c2c30;
+  --vp-code-block-bg: #161618;
+  --vp-code-block-color: #ffffff;
+  --vp-code-copy-code-bg: #1f1f22;
+  --vp-code-bg: #1f1f22;
+  --vp-code-color: #ffffff;
+  --vp-code-line-highlight-color: #2c2c30;
+  --vp-sidebar-bg-color: #0c0c0d;
+  --vp-nav-bg-color: #0c0c0d;
+  --vp-local-search-bg: #161618;
+}
+
+/* A black area of the site, in both themes: what is inside takes the colours of the dark theme. */
+.o-night {
+  --vp-c-bg: #0c0c0d;
+  --vp-c-bg-soft: #1f1f22;
+  --vp-c-text-1: #ffffff;
+  --vp-c-text-2: #a6a7ac;
+  --vp-c-divider: #2c2c30;
+  --vp-c-brand-2: #e4e4e6;
+
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
 }
 
 body {
@@ -108,8 +104,13 @@ h4 {
   display: none;
 }
 
-.dark .only-dark {
+.dark .only-dark,
+.o-night .only-dark {
   display: block;
+}
+
+.o-night .only-light {
+  display: none;
 }
 
 /* Scrollbars: thin, grey, no track, same on every scroll area. */
@@ -142,11 +143,7 @@ h4 {
 .VPNavBar,
 .VPNavBar.has-sidebar .content-body,
 .VPNavBar:not(.home) .divider-line {
-  background: color-mix(in srgb, var(--vp-c-bg) 90%, transparent) !important;
-}
-
-.VPNavBar {
-  backdrop-filter: blur(14px);
+  background: var(--vp-c-bg) !important;
 }
 
 /* One hairline under the whole bar, drawn above its children so nothing hides part of it. */
@@ -179,10 +176,9 @@ h4 {
   color: var(--vp-c-text-1) !important;
 }
 
-/* Guides: a bar with the language and version under the navigation, then the sidebar, the page and its outline.
-   Corners are square and lines are hairlines, so the page reads as one sheet. */
+/* Guides: a bar with the language and version under the navigation, then the sidebar, the page and its outline. */
 :root {
-  --o-docbar-height: 44px;
+  --o-docbar-height: 48px;
 }
 
 @media (min-width: 960px) {
@@ -236,7 +232,7 @@ h4 {
   }
 }
 
-/* Sidebar: folded sections with a chevron, the open section on a grey line, the page in orange on the line */
+/* Sidebar: folded sections with a chevron, the open section on a grey line, the page in black on the line */
 .VPSidebar {
   border-right: 1px solid var(--vp-c-divider);
 }
@@ -277,12 +273,12 @@ h4 {
 }
 
 .VPSidebarItem.level-1.is-active > .item {
-  border-left-color: var(--o-flare);
+  border-left-color: var(--vp-c-text-1);
 }
 
 .VPSidebarItem.level-1.is-active > .item .text {
-  color: var(--vp-c-brand-1) !important;
-  font-weight: 400;
+  color: var(--vp-c-text-1) !important;
+  font-weight: 600;
 }
 
 .VPSidebarItem .text {
@@ -309,7 +305,14 @@ h4 {
 }
 
 .vp-doc {
+  color: var(--vp-c-text-1);
+}
+
+/* The first paragraph says what the page is for. */
+.vp-doc h1 + p {
   color: var(--vp-c-text-2);
+  font-size: 19px;
+  line-height: 1.6;
 }
 
 .vp-doc strong,
@@ -321,27 +324,21 @@ h4 {
 }
 
 .vp-doc h1 {
-  font-size: 40px;
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
 }
 
-/* A section starts under a line, except the first one right under the title. */
+/* A section starts after a wide space, without a line. */
 .vp-doc h2 {
-  margin-top: 56px;
-  padding-top: 48px;
-  border-top: 1px solid var(--vp-c-divider);
-  font-size: 24px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.3;
-}
-
-.vp-doc h1 + h2 {
-  margin-top: 40px;
+  margin-top: 64px;
   padding-top: 0;
   border-top: 0;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
 }
 
 .vp-doc h2 .header-anchor {
@@ -350,9 +347,9 @@ h4 {
 
 .vp-doc h3 {
   margin-top: 48px;
-  font-size: 18px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 .vp-doc p,
@@ -368,13 +365,13 @@ h4 {
 .vp-doc a {
   color: var(--vp-c-text-1);
   text-decoration: underline;
-  text-decoration-color: var(--vp-c-text-3);
+  text-decoration-color: var(--o-control);
   text-underline-offset: 3px;
   font-weight: 400;
 }
 
 .vp-doc a:hover {
-  color: var(--vp-c-brand-1);
+  color: var(--vp-c-text-1);
   text-decoration-color: currentColor;
 }
 
@@ -383,8 +380,8 @@ h4 {
 }
 
 .vp-doc :not(pre) > code {
-  padding: 2px 5px;
-  border-radius: 0;
+  padding: 2px 6px;
+  border-radius: 5px;
   background: var(--vp-c-bg-soft);
   color: var(--vp-c-text-1);
 }
@@ -400,52 +397,26 @@ h4 {
   font-size: 0.9em;
 }
 
-/* Code: a white sheet with a hairline frame and line numbers, without a language label */
+/* Code: a gray area without a frame, a label or line numbers. */
 .vp-doc div[class*='language-'] {
   margin: 24px 0 !important;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 0 !important;
-  background: var(--vp-c-bg) !important;
-}
-
-.vp-doc div[class*='language-'] pre {
-  padding: 22px 0 !important;
+  border-radius: var(--o-radius) !important;
+  background: var(--vp-code-block-bg) !important;
 }
 
 .vp-doc div[class*='language-'] code {
-  font-size: 13px;
-  line-height: 26px;
+  padding: 0 24px;
+  font-size: 14px;
+  line-height: 1.7;
 }
 
 .vp-doc div[class*='language-'] > span.lang {
   display: none;
 }
 
-.vp-doc .line-numbers-wrapper {
-  top: 22px;
-  width: 44px;
-  padding-top: 0;
-  border-right: 0;
-  color: var(--vp-c-text-3);
-  font-size: 13px;
-  line-height: 26px;
-}
-
-.vp-doc .line-numbers-mode .line-numbers-wrapper ~ pre code,
-.vp-doc div.line-numbers-mode pre {
-  padding-left: 0 !important;
-}
-
-.vp-doc div.line-numbers-mode {
-  padding-left: 44px;
-}
-
-.vp-doc div[class*='language-'] code {
-  padding: 0 24px 0 8px;
-}
-
 .vp-doc div[class*='language-'] > button.copy {
-  border-radius: 0;
+  border-color: var(--vp-c-divider);
+  border-radius: var(--o-radius-small);
 }
 
 /* A code group reads as one box: its tabs sit on top of the code. */
@@ -454,86 +425,88 @@ h4 {
 }
 
 .vp-doc .vp-code-group .tabs {
-  border: 1px solid var(--vp-c-divider);
-  border-bottom: 0;
-  border-radius: 0;
-  background: var(--vp-c-bg);
+  border-radius: var(--o-radius) var(--o-radius) 0 0;
+  background: var(--vp-code-block-bg);
 }
 
 .vp-doc .vp-code-group div[class*='language-'] {
   margin-top: 0 !important;
 }
 
-/* Callouts: a grey sheet with a hairline frame and a square mark on the left */
+/* Callouts: a gray area with the text in black; only the icon has a colour, and each kind has its own shape. */
 .vp-doc .custom-block {
+  --icon: url('./icons/alert-info.svg');
+
   position: relative;
   margin: 28px 0;
-  padding: 24px 28px 24px 84px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 0;
-  background: var(--vp-c-bg-elv);
-  color: var(--vp-c-text-2);
-  font-size: 16px;
+  padding: 20px 24px 20px 60px;
+  border: 0;
+  border-radius: var(--o-radius);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc .custom-block.tip {
+  --icon: url('./icons/alert-success.svg');
+}
+
+.vp-doc .custom-block.warning,
+.vp-doc .custom-block.important {
+  --icon: url('./icons/alert-warning.svg');
+}
+
+.vp-doc .custom-block.danger,
+.vp-doc .custom-block.caution {
+  --icon: url('./icons/alert-danger.svg');
+}
+
+.dark .vp-doc .custom-block {
+  --icon: url('./icons/alert-info-reverse.svg');
+}
+
+.dark .vp-doc .custom-block.tip {
+  --icon: url('./icons/alert-success-reverse.svg');
+}
+
+.dark .vp-doc .custom-block.warning,
+.dark .vp-doc .custom-block.important {
+  --icon: url('./icons/alert-warning-reverse.svg');
+}
+
+.dark .vp-doc .custom-block.danger,
+.dark .vp-doc .custom-block.caution {
+  --icon: url('./icons/alert-danger-reverse.svg');
 }
 
 .vp-doc .custom-block::before {
   position: absolute;
-  top: 26px;
-  left: 20px;
-  display: grid;
-  width: 32px;
-  height: 32px;
-  place-items: center;
-  background: var(--vp-c-text-1);
-  color: var(--vp-c-bg);
-  font: 600 16px var(--vp-font-family-mono);
-  content: 'i';
+  top: 21px;
+  left: 22px;
+  width: 24px;
+  height: 24px;
+  background: var(--icon) center / contain no-repeat;
+  content: '';
 }
 
-.vp-doc .custom-block.warning::before,
-.vp-doc .custom-block.danger::before,
-.vp-doc .custom-block.caution::before,
-.vp-doc .custom-block.important::before {
-  background: var(--o-flare);
-  color: #fff;
-  content: '!';
-}
-
-.vp-doc .custom-block.tip::before {
-  background: var(--o-ion);
-  color: #fff;
-  content: '✓';
-}
-
-/* The dark theme has a lighter green, so its mark takes the page colour to stay readable. */
-.dark .vp-doc .custom-block.tip::before {
-  color: var(--vp-c-bg);
+.vp-doc .custom-block .custom-block-title {
+  margin: 0 !important;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
 }
 
 .vp-doc .custom-block p {
   margin: 0;
   font-size: 16px;
-  line-height: 1.75;
+  line-height: 1.6;
 }
 
 .vp-doc .custom-block p + p {
-  margin-top: 12px;
+  margin-top: 8px;
 }
 
 .vp-doc .custom-block .custom-block-title + p {
-  margin-top: 0;
-}
-
-/* The kind of the callout opens its first line, as a word in capitals. */
-.vp-doc .custom-block .custom-block-title {
-  float: left;
-  margin: 0 !important;
-  padding-right: 8px;
-  font-size: 16px;
-  line-height: 1.75;
-  color: var(--vp-c-text-1);
-  font-weight: 500;
-  text-transform: uppercase;
+  margin-top: 2px;
 }
 
 .vp-doc .custom-block a,
@@ -542,16 +515,49 @@ h4 {
 }
 
 .vp-doc .custom-block :not(pre) > code {
-  background: var(--vp-c-bg-soft);
+  padding: 0;
+  background: none;
+  font-weight: 500;
 }
 
 .vp-doc .custom-block div[class*='language-'] {
   margin: 16px 0 0 !important;
 }
 
-/* Blog posts end closer to the footer. */
+/* Blog posts: on the grid of the home page, the date beside the text on wide screens. */
 .VPDoc:not(.has-sidebar) {
   padding-bottom: 96px !important;
+}
+
+@media (min-width: 1100px) {
+  .VPDoc:not(.has-sidebar) {
+    padding: 88px var(--o-edge) 128px !important;
+  }
+
+  .VPDoc:not(.has-sidebar) .container,
+  .VPDoc:not(.has-sidebar) .content,
+  .VPDoc:not(.has-sidebar) .content-container {
+    max-width: 1120px !important;
+    padding: 0 !important;
+  }
+
+  .VPDoc:not(.has-sidebar) .content-container {
+    display: grid;
+    grid-template-columns: var(--o-side) minmax(0, 720px);
+    column-gap: var(--o-gap);
+  }
+
+  .VPDoc:not(.has-sidebar) .content-container > * {
+    grid-column: 2;
+  }
+
+  .VPDoc:not(.has-sidebar) .content-container > .post-header {
+    grid-row: 1;
+    grid-column: 1;
+    align-content: start;
+    gap: 16px;
+    padding-top: 10px;
+  }
 }
 
 .vp-doc table {
@@ -578,13 +584,17 @@ h4 {
   font-size: 15px;
 }
 
-/* Outline: "On this page" in small capitals, the headings on a grey line */
+.vp-doc th:first-child,
+.vp-doc td:first-child {
+  padding-left: 0;
+}
+
+/* Outline: the headings of the page on a gray line */
 .VPDocAsideOutline .outline-title {
   margin-bottom: 12px;
-  color: var(--vp-c-text-3);
-  font: 400 11px var(--vp-font-family-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  color: var(--vp-c-text-1);
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .VPDocAsideOutline .content {
@@ -604,12 +614,12 @@ h4 {
 }
 
 .VPDocAsideOutline .outline-marker {
-  background-color: var(--o-flare);
+  background-color: var(--vp-c-text-1);
 }
 
 .pager-link {
   border-color: var(--vp-c-divider) !important;
-  border-radius: 0 !important;
+  border-radius: var(--o-radius) !important;
   transition: border-color 0.15s;
 }
 
@@ -664,97 +674,239 @@ h4 {
   }
 }
 
-/* Home and blog: a framed grid of sections */
-.o-frame {
-  max-width: 1280px;
+/* Home and blog: one wide column, sections parted by space. */
+.o-page {
+  max-width: calc(1280px + 2 * var(--o-edge));
   margin: 0 auto;
-  border-inline: 1px solid var(--vp-c-divider);
+  padding-inline: var(--o-edge);
 }
 
-.o-sec {
-  padding: clamp(56px, 7vw, 104px) var(--o-edge);
-  border-bottom: 1px solid var(--vp-c-divider);
-}
-
-.o-sec h1,
-.o-sec h2 {
-  font-weight: 600;
-  line-height: 1.06;
-}
-
-.o-label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 20px;
-  color: var(--vp-c-text-3);
-  font: 500 13px var(--vp-font-family-mono);
-}
-
-.o-label b {
-  color: var(--vp-c-brand-1);
+.o-page h1 {
+  font-size: clamp(36px, 5.4vw, 76px);
   font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+  text-wrap: balance;
 }
 
-.o-sh {
+.o-page h2 {
+  font-size: clamp(26px, 2.7vw, 36px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/* The list under the first screen of a page. */
+.o-rows {
+  padding-block: var(--o-space);
+  list-style: none;
+}
+
+/* A chapter of the story of a page, the sentence that carries it, and the text around it. */
+.o-chapter {
+  padding-block: var(--o-space);
+}
+
+.o-chapter + .o-chapter {
+  padding-top: 0;
+}
+
+.o-page .o-say {
+  font-size: clamp(32px, 5vw, 68px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.o-text {
+  color: var(--vp-c-text-2);
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.o-text a {
+  color: var(--vp-c-text-1);
+  text-decoration: underline;
+  text-decoration-color: var(--o-control);
+  text-underline-offset: 4px;
+}
+
+.o-note {
+  color: var(--vp-c-text-2);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* The gray of the shell, once on a page. Its text is always ink, in light and in dark. */
+.o-panel {
+  --vp-c-bg: var(--o-band);
+  --vp-c-text-1: #0c0c0d;
+  --vp-c-text-2: #0c0c0d;
+  --vp-c-divider: rgb(12 12 13 / 32%);
+  --o-control: #0c0c0d;
+
+  padding: clamp(24px, 4.4vw, 64px);
+  border-radius: var(--o-radius);
+  background: var(--o-band);
+  color: var(--vp-c-text-1);
+}
+
+/* Steps that follow each other: the number is their order. */
+.o-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.o-steps li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  padding: 20px 0;
+  border-bottom: 1px solid var(--vp-c-divider);
+  font-size: clamp(20px, 1.9vw, 24px);
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  counter-increment: step;
+}
+
+.o-steps li:first-child {
+  padding-top: 0;
+}
+
+.o-steps li::before {
+  color: var(--vp-c-text-2);
+  content: counter(step);
+}
+
+/* A chapter with its title beside its content. */
+.o-beside {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px var(--o-gutter);
+}
+
+@media (max-width: 760px) {
+  .o-beside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A control drawn as something else: still there for the keyboard and for screen readers. */
+.o-choice {
+  position: absolute;
+  opacity: 0;
+}
+
+/* A section of the site, and the one that puts its title beside its content. */
+.o-block {
+  padding-top: var(--o-space);
+}
+
+.o-split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px 80px;
+}
+
+@media (max-width: 760px) {
+  .o-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The title of an index page, with the end of the page as wide as its start. */
+.o-top {
+  padding: clamp(56px, 8vw, 112px) 0 clamp(40px, 5vw, 64px);
+}
+
+.o-page:has(> .o-top) {
+  padding-bottom: clamp(72px, 9vw, 128px);
+}
+
+.o-lead {
+  max-width: 48ch;
+  margin-top: 20px;
+  color: var(--vp-c-text-2);
+  font-size: clamp(18px, 1.6vw, 20px);
+  line-height: 1.55;
+}
+
+.o-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: end;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 24px;
-  margin-bottom: clamp(40px, 5vw, 64px);
-}
-
-.o-sh p,
-.o-lead {
-  max-width: 54ch;
-  margin-top: 16px;
-  color: var(--vp-c-text-2);
-  font-size: 17px;
+  gap: 12px 24px;
 }
 
 .o-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 14.5px;
-  font-weight: 500;
+  color: var(--vp-c-text-1);
+  text-decoration: underline;
+  text-decoration-color: var(--o-control);
+  text-underline-offset: 4px;
 }
 
+.o-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* The site has its own header, so the bar that VitePress adds on small screens stays in the documentation. */
+.site-header ~ .VPLocalNav {
+  display: none;
+}
+
+/* The solid button of a page, with round ends like the shell. `line` is the second choice beside it. */
 .o-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: 8px;
-  font-size: 15px;
+  flex: none;
+  min-height: 54px;
+  padding: 0 28px;
+  border: 1px solid var(--vp-c-text-1);
+  border-radius: 999px;
+  background: var(--vp-c-text-1);
+  color: var(--vp-c-bg);
+  font-size: 17px;
   font-weight: 500;
-  white-space: nowrap;
-}
-
-.o-btn.main {
-  background: var(--o-flare);
-  color: #fff;
-}
-
-.o-btn.main:hover {
-  background: #d14a14;
+  letter-spacing: -0.015em;
+  transition: background-color 0.16s ease-out, border-color 0.16s ease-out, color 0.16s ease-out, transform 0.16s ease-out;
 }
 
 .o-btn.line {
-  background: var(--vp-c-bg-elv);
-  box-shadow: inset 0 0 0 1px var(--vp-c-divider);
+  border-color: color-mix(in srgb, var(--vp-c-text-1) 38%, transparent);
+  background: transparent;
+  color: var(--vp-c-text-1);
+}
+
+@media (hover: hover) {
+  .o-btn:hover {
+    border-color: #9a9ba0;
+    background: #9a9ba0;
+    color: #0c0c0d;
+  }
+
+  .o-btn.line:hover {
+    border-color: var(--vp-c-text-1);
+    background: var(--vp-c-text-1);
+    color: var(--vp-c-bg);
+  }
+}
+
+.o-btn:active {
+  transform: scale(0.97);
 }
 
 .VPPage {
   padding: 0 !important;
 }
 
-
 :focus-visible {
-  outline: 2px solid var(--o-flare);
+  outline: 2px solid var(--vp-c-text-1);
   outline-offset: 2px;
 }
 
@@ -786,7 +938,7 @@ h4 {
   }
 
   .VPNavBar.has-sidebar .content {
-    padding-left: 160px !important;
+    padding-left: 208px !important;
   }
 }
 
@@ -796,11 +948,11 @@ h4 {
 }
 
 .VPNavBar:not(.has-sidebar) .container {
-  max-width: 1280px;
-  padding-inline: calc(var(--o-edge) + 1px);
+  max-width: calc(1280px + 2 * var(--o-edge));
+  padding-inline: var(--o-edge);
 }
 
 /* The menu icon ends on the content edge, like the GitHub icon on wide screens. */
 .VPNavBar:not(.has-sidebar) .VPNavBarHamburger {
-  margin-right: -24px;
+  margin-right: -20px;
 }

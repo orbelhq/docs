@@ -25,8 +25,9 @@ export async function writeAgentFiles(config: SiteConfig): Promise<void> {
     name: guides[language].name,
     pages: guidePages(config, `/${language}/${latest(language)}/`, read),
   }))
+  const pages = sitePages(config)
   const blog = await blogSection()
-  const index = `${intro}${newest.map(guideSection).join('')}\n${blog}`
+  const index = `${intro}${siteSection(pages)}${newest.map(guideSection).join('')}\n${blog}`
 
   write('llms.txt', index)
   write('llms-full.txt', `${intro}${newest
@@ -36,6 +37,7 @@ export async function writeAgentFiles(config: SiteConfig): Promise<void> {
   // The source of these three pages is a Vue component: their Markdown is the list they show.
   write('index.md', index)
   write('docs.md', index)
+  pages.forEach(({ path, body }) => write(path, body))
   write('blog/index.md', blog.replace('## Blog', '# Orbel blog'))
 
   const skills = readSkills(join(config.srcDir, 'public/.well-known/agent-skills'))
@@ -44,6 +46,55 @@ export async function writeAgentFiles(config: SiteConfig): Promise<void> {
   // ai-catalog.json is the name that ard.json replaces: agents read one or the other.
   write('.well-known/ard.json', resourceCatalog(skills))
   write('.well-known/ai-catalog.json', resourceCatalog(skills))
+}
+
+// The pages that sell Orbel are made of components, so their Markdown is read back from the HTML of the build.
+function sitePages(config: SiteConfig): GuidePage[] {
+  return config.pages
+    .filter((page) => /^layout: page$/m.test(readFileSync(join(config.srcDir, page), 'utf8')) && !page.includes('/') && !['index.md', 'docs.md'].includes(page))
+    .map((path) => {
+      const source = readFileSync(join(config.srcDir, path), 'utf8')
+      const body = fromHtml(readFileSync(join(config.outDir, path.replace(/md$/, 'html')), 'utf8'))
+
+      return { path, body, title: field(source, 'title'), summary: field(source, 'description') }
+    })
+}
+
+function siteSection(pages: GuidePage[]): string {
+  return `\n## Orbel\n\n${pages.map(({ title, path, summary }) => `- [${title}](${markdownUrl(path)}): ${summary}`).join('\n')}\n`
+}
+
+function field(source: string, name: string): string {
+  return source.match(new RegExp(`^${name}: (.+)$`, 'm'))?.[1] ?? ''
+}
+
+// The titles, texts, lists and tables of a built page, without its header and footer.
+function fromHtml(html: string): string {
+  const content = html.slice(html.indexOf('class="VPPage"'), html.indexOf('<footer'))
+  const blocks = [...content.matchAll(/<(h1|h2|h3|p|li|dt|dd|summary|tr)\b[^>]*>([\s\S]*?)<\/\1>/g)]
+  const marks: Record<string, string> = { h1: '# ', h2: '## ', h3: '### ', summary: '### ', li: '- ', tr: '- ' }
+
+  return `${blocks
+    .map(([, tag, inner]) => [marks[tag] ?? '', plain(tag === 'dt' ? `<strong>${inner}</strong>` : inner)])
+    .filter(([, text]) => text.length > 1) // The letters of a drawing say nothing alone.
+    .map(([mark, text]) => mark + text)
+    .join('\n\n')
+    .replace(/(\n- .*)\n(?=\n- )/g, '$1')}\n`
+}
+
+function plain(html: string): string {
+  return html
+    .replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g, (_, href, text) => `[${text}](${new URL(href, site)})`)
+    .replace(/<strong[^>]*>/g, ' **')
+    .replaceAll('</strong>', '**')
+    .replace(/<\/t[dh]>\s*(?=<t)/g, ' | ')
+    .replace(/<br[^>]*>/g, ' ')
+    .replace(/<[^>]+>/g, '')
+    .replaceAll('&#39;', "'")
+    .replaceAll('&quot;', '"')
+    .replaceAll('&amp;', '&')
+    .replace(/\s+/g, ' ')
+    .trim()
 }
 
 // The Markdown file of a page: `blog/station.md` is served at `/blog/station.md`, next to `/blog/station`.

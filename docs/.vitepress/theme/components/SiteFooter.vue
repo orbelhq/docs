@@ -1,117 +1,160 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
-import { isGuidePage } from '../guides'
+import { isDocs } from '../guides'
+import { menu } from '../menu'
+import { accounts } from '../social'
+import WordMark from './WordMark.vue'
 
-// The site footer, under every page that is not a documentation page.
-const { page, frontmatter } = useData()
-const shown = computed(() => !isGuidePage(page.value.relativePath))
-// Framed pages (home, blog) keep the frame lines down to the bottom.
-const framed = computed(() => frontmatter.value.layout === 'page')
+// The site footer, under every page of the site; the documentation has none.
+const { page } = useData()
+const shown = computed(() => !isDocs(page.value.relativePath))
 </script>
 
 <template>
-  <div v-if="shown" class="o-frame site-foot" :class="{ plain: !framed }">
-    <footer class="foot">
+  <footer v-if="shown" class="foot o-night">
+    <div class="o-page">
       <div class="cols">
-        <div>
-          <img class="flogo only-light" :src="withBase('/logo-light.svg')" alt="Orbel" />
-          <img class="flogo only-dark" :src="withBase('/logo-dark.svg')" alt="Orbel" />
-          <p>An API-first framework for JSON APIs in production, and the tools around it. Open source under the MIT license.</p>
+        <div class="sign">
+          <p>Open source,<br />free to use.</p>
+          <ul>
+            <li v-for="account in accounts" :key="account.name">
+              <a :href="account.link" :aria-label="account.name"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="account.icon" fill="currentColor" /></svg></a>
+            </li>
+          </ul>
+          <small>© 2026 Orbel, MIT license</small>
         </div>
-        <div>
-          <h4>Docs</h4>
-          <a :href="withBase('/docs')">Documentation</a>
-          <a :href="withBase('/llms.txt')">llms.txt</a>
-        </div>
-        <div>
-          <h4>Products</h4>
+        <nav v-for="{ name, items } in menu" :key="name" :aria-label="name">
+          <h2>{{ name }}</h2>
+          <a v-for="item in items" :key="item.name" :href="withBase(item.link)">{{ item.name }}</a>
+          <a v-if="name === 'Learn'" :href="withBase('/docs')">Documentation</a>
+        </nav>
+        <nav aria-label="Project">
+          <h2>Project</h2>
           <a href="https://github.com/orbelhq/station">Station</a>
-          <a href="https://github.com/orbelhq/cli">CLI</a>
-        </div>
-        <div>
-          <h4>Resources</h4>
-          <a :href="withBase('/blog/')">Blog</a>
-        </div>
-        <div>
-          <h4>Community</h4>
-          <a href="https://github.com/orbelhq">GitHub</a>
           <a href="https://github.com/orbelhq/.github/blob/main/CONTRIBUTING.md">Contributing</a>
           <a href="https://github.com/orbelhq/.github/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
-        </div>
+          <a :href="withBase('/status')">Status</a>
+        </nav>
+        <nav aria-label="Site">
+          <h2>Site</h2>
+          <a :href="withBase('/legal')">Legal notice</a>
+          <a href="/sitemap.xml">Sitemap</a>
+          <a href="/blog/feed.xml">Blog feed</a>
+          <a href="/llms.txt">llms.txt</a>
+        </nav>
       </div>
-      <div class="legal"><span>© 2026 Orbel</span><span>PHP · Go · Rust · Node.js · Kotlin</span></div>
-    </footer>
-  </div>
+      <WordMark />
+    </div>
+  </footer>
 </template>
 
 <style scoped>
-.site-foot {
+.foot {
   border-top: 1px solid var(--vp-c-divider);
 }
 
-.site-foot.plain {
-  max-width: none;
-  border-inline: 0;
+.foot .o-page {
+  padding-top: clamp(56px, 6vw, 96px);
 }
 
-.plain .foot {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding-inline: calc(clamp(23px, 5vw, 72px) + 1px);
-}
-
-.foot {
-  padding: 56px clamp(23px, 5vw, 72px) 64px;
-  color: var(--vp-c-text-2);
-  font-size: 14px;
-}
-
-.foot .cols {
+.cols {
   display: grid;
-  grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr));
-  gap: 32px;
+  grid-template-columns: minmax(0, 1.7fr) repeat(5, minmax(0, 1fr));
+  gap: 48px var(--o-gutter);
+  margin-bottom: clamp(56px, 6vw, 96px);
 }
 
-.foot .cols > div {
+/* What the project is, then who signs it, on the last line of the menus. */
+.sign {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sign p {
+  max-width: 13ch;
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.sign ul {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 auto -12px;
+  padding: 0;
+  list-style: none;
+}
+
+.sign ul a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition: background-color 0.16s ease-out, color 0.16s ease-out;
+}
+
+.sign ul a:hover {
+  background: var(--vp-c-text-1);
+  color: var(--vp-c-bg);
+}
+
+.sign svg {
+  width: 20px;
+}
+
+nav {
   display: grid;
   align-content: start;
-  gap: 10px;
+  justify-items: start;
 }
 
-.flogo {
-  height: 34px;
+.foot h2,
+.sign small {
+  color: var(--vp-c-text-2);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.5;
 }
 
-.foot h4 {
-  margin: 0 0 4px;
-  color: var(--vp-c-text-1);
-  font-size: 14px;
-  font-weight: 500;
+.foot h2 {
+  margin-bottom: 12px;
 }
 
-.foot a:hover {
-  color: var(--vp-c-text-1);
+nav a {
+  padding: 5px 0;
+  font-size: 19px;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
 }
 
-.legal {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 56px;
-  padding-top: 24px;
-  border-top: 1px solid var(--vp-c-divider);
-  font-size: 13px;
+nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
 }
 
-@media (max-width: 960px) {
-  .foot .cols {
+@media (max-width: 860px) {
+  .cols {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .foot .cols > div:first-child {
+  .sign {
     grid-column: 1 / -1;
+  }
+
+  .sign p {
+    max-width: 20ch;
+  }
+
+  nav a {
+    min-height: 44px;
+    padding: 9px 0;
   }
 }
 </style>

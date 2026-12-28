@@ -15,11 +15,11 @@
 ## About the Orbel Documentation
 
 This is the source of [orbelhq.com](https://orbelhq.com), the website of [Orbel](https://github.com/orbelhq): the
-documentation, the blog, and the same content in a form that AI agents can read.
+site, the documentation, the blog, and the same content in a form that AI agents can read.
 
 > [!IMPORTANT]
-> Orbel is under active development: the guides will arrive with its first official version. Until then, the site holds
-> the home page and the blog.
+> Orbel is under active development: the guides will arrive with its first official version. Until then, the site
+> presents Orbel and holds the blog.
 
 ## Running the Site
 
@@ -39,8 +39,10 @@ Open http://localhost:5173: the page follows each change that you save.
 | --- | --- |
 | A blog post | `docs/blog/` |
 | A page of a guide | `docs/<language>/<version>/`, once the guides are there |
-| The menu and the sidebar | `docs/.vitepress/config.mts` |
-| The home page | `docs/.vitepress/theme/components/HomePage.vue` |
+| A page of the site | `docs/.vitepress/theme/components/`, such as `HomePage.vue` |
+| The menu of the site | `docs/.vitepress/theme/menu.ts` |
+| Where "Write to us" leads | `docs/.vitepress/theme/contact.ts` |
+| The sidebar of the guides | `docs/.vitepress/config.mts` |
 | The colors and the fonts | `docs/.vitepress/theme/style.css` |
 
 The [writing guide](WRITING.md) explains how to write a page or a blog post, and what the site makes by itself.
