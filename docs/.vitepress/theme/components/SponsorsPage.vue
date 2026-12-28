@@ -29,14 +29,14 @@ const questions = [
       </ul>
     </section>
     <section class="o-page o-chapter">
-      <div class="o-panel">
-        <h2 class="o-say">Our sponsors</h2>
+      <div class="o-frame">
+        <h2 class="o-frame-name">Our sponsors</h2>
         <ul v-if="sponsors.length" class="names">
           <li v-for="sponsor in sponsors" :key="sponsor.name">
             <a v-if="sponsor.link" :href="sponsor.link">{{ sponsor.name }}</a><template v-else>{{ sponsor.name }}</template>
           </li>
         </ul>
-        <p v-else class="o-text soon">This place is for the first ones.</p>
+        <p v-else class="first">This place is for the first ones.</p>
       </div>
     </section>
     <QuestionList title="Before you support us" :questions="questions" />
@@ -82,11 +82,22 @@ h3 {
   line-height: 1.2;
 }
 
+.names,
+.first {
+  padding: 32px 24px;
+}
+
+.first {
+  font-size: var(--t-4);
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 1.3;
+}
+
 .names {
   display: flex;
   flex-wrap: wrap;
   gap: 16px 48px;
-  margin-top: 24px;
   font-size: var(--t-4);
   font-weight: 500;
   letter-spacing: -0.028em;

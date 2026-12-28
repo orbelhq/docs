@@ -1,4 +1,5 @@
-/* Orbel theme: black and white. White page, black text, gray areas; colour only inside the icon of a callout. */
+/* Orbel theme: black and white. White page, black text, gray areas. Colour stays small: the icon of a callout or of an
+   answer, and the words of a block of code. */
 :root {
   --vp-nav-logo-height: 34px;
   --o-control: #7a7b80;
@@ -762,20 +763,6 @@ h4 {
   line-height: 1.5;
 }
 
-/* The gray of the shell, once on a page. Its text is always ink, in light and in dark. */
-.o-panel {
-  --vp-c-bg: var(--o-band);
-  --vp-c-text-1: #0c0c0d;
-  --vp-c-text-2: #0c0c0d;
-  --vp-c-divider: rgb(12 12 13 / 32%);
-  --o-control: #0c0c0d;
-
-  padding: clamp(24px, 3.4vw, 48px);
-  border-radius: var(--o-radius);
-  background: var(--o-band);
-  color: var(--vp-c-text-1);
-}
-
 /* Steps that follow each other: the number is their order. */
 .o-steps {
   margin: 0;
@@ -815,6 +802,59 @@ h4 {
   .o-beside {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* An example on the page: what a person or a program would see, under its name. */
+.o-frame {
+  overflow: hidden;
+  align-self: start;
+  min-width: 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--o-radius);
+}
+
+.o-frame .o-frame-name {
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  font-size: var(--t-1);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .o-frame .o-frame-name {
+    padding-inline: 20px;
+  }
+}
+
+/* What became of a request, as a small shape in colour before its words, which say it too. */
+.o-sign::before {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 10px;
+  background: var(--sign) center / contain no-repeat;
+  vertical-align: -3px;
+  content: '';
+}
+
+.o-sign.yes {
+  --sign: url('./icons/alert-success.svg');
+}
+
+.o-sign.no {
+  --sign: url('./icons/alert-danger.svg');
+}
+
+.strong .o-sign.yes {
+  --sign: url('./icons/alert-success-reverse.svg');
+}
+
+.strong .o-sign.no {
+  --sign: url('./icons/alert-danger-reverse.svg');
 }
 
 /* A control drawn as something else: still there for the keyboard and for screen readers. */

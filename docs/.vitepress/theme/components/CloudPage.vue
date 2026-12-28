@@ -1,15 +1,21 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
+import ExchangeFrame from './ExchangeFrame.vue'
 import FactGrid from './FactGrid.vue'
 import NextStep from './NextStep.vue'
 import QuestionList from './QuestionList.vue'
 import SiteHero from './SiteHero.vue'
 
 // What Cloud will do for a project, in the order a team meets it.
-const chapters = [
-  { name: 'The shop wants 8 pm. Try it first.', text: 'Each change will have an address of its own. Your team will use it there while customers keep 6 pm, until you say yes.', view: 'versions' },
-  { name: 'Send your project. It will be online.', text: 'At your own address, with a secure connection.', view: 'address' },
-  { name: 'See how the week is going', text: 'You will see that Saturday is busy, which answer is slow and what went wrong.', view: 'days' },
+const versions = [
+  { who: 'Your customers', words: 'Free cancellation until 6 pm.' },
+  { who: 'Your team', words: 'Free cancellation until 8 pm.', strong: true },
+]
+
+const online = [
+  { who: 'Address', words: 'api.your-shop.com' },
+  { who: 'Connection', words: 'Secure' },
+  { who: 'State', words: 'Online', strong: true, sign: 'yes' },
 ]
 
 const days = [
@@ -51,36 +57,48 @@ const questions = [
     <SiteHero shape="horizon" :title="['You build the API.', 'We will run it.']" lead="Orbel Cloud will host the APIs you build with Orbel. The projects you start today are meant to run there too.">
       <a class="o-btn" :href="withBase('/#languages')">Choose your language</a>
     </SiteHero>
-    <section v-for="chapter in chapters" :key="chapter.name" class="o-page o-chapter chapter">
+    <section class="o-page o-chapter">
+      <ExchangeFrame
+        title="The shop wants 8 pm. Try it first."
+        text="Each change will have an address of its own. Your team will use it there while customers keep 6 pm, until you say yes."
+        name="One API, two versions"
+        :lines="versions"
+      />
+    </section>
+    <section class="o-page o-chapter">
+      <ExchangeFrame title="Send your project. It will be online." text="At your own address, with a secure connection." name="Your project" :lines="online" />
+    </section>
+    <section class="o-page o-chapter chapter">
       <div>
-        <h2>{{ chapter.name }}</h2>
-        <p class="o-text">{{ chapter.text }}</p>
+        <h2 class="o-say">See how the week is going.</h2>
+        <p class="o-text">You will see that Saturday is busy, which answer is slow and what went wrong.</p>
       </div>
-      <div class="o-panel" aria-hidden="true">
-        <p v-if="chapter.view === 'address'" class="address">api.your-shop.com</p>
-        <div v-else-if="chapter.view === 'versions'" class="versions">
-          <p>Online<strong>Free cancellation until 6 pm</strong></p>
-          <p>To try first<strong>Free cancellation until 8 pm</strong></p>
-        </div>
-        <div v-else class="days">
-          <p v-for="(day, index) in days" :key="index"><span :style="{ height: day.height + '%' }" />{{ day.name }}</p>
+      <div class="o-frame" aria-hidden="true">
+        <p class="o-frame-name">Requests this week</p>
+        <div class="days">
+          <p v-for="(day, index) in days" :key="index" :class="{ busy: day.height === 100 }"><span :style="{ height: day.height + '%' }" />{{ day.name }}</p>
         </div>
       </div>
     </section>
-    <section class="o-page o-chapter">
-      <h2>Who will look after what</h2>
-      <table>
-        <thead>
-          <tr><td /><th scope="col">Your own server</th><th scope="col">Orbel Cloud</th></tr>
-        </thead>
-        <tbody>
-          <tr v-for="row in care" :key="row.what">
-            <th scope="row">{{ row.what }}</th>
-            <td>{{ row.own }}</td>
-            <td :class="{ us: row.cloud === 'Orbel' }">{{ row.cloud }}</td>
-          </tr>
-        </tbody>
-      </table>
+    <section class="o-page o-chapter chapter">
+      <div>
+        <h2 class="o-say">Your rules stay with you. The servers come to us.</h2>
+        <p class="o-text">On your own server, your team looks after everything. On Orbel Cloud, it will keep what makes your business different.</p>
+      </div>
+      <div class="o-frame">
+        <table>
+          <thead>
+            <tr><th scope="col">Who will look after what</th><th scope="col">Your own server</th><th scope="col">Orbel Cloud</th></tr>
+          </thead>
+          <tbody>
+            <tr v-for="row in care" :key="row.what">
+              <th scope="row">{{ row.what }}</th>
+              <td>{{ row.own }}</td>
+              <td :class="{ us: row.cloud === 'Orbel' }">{{ row.cloud }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
     <section class="o-page o-chapter">
       <h2>Decide who gets in</h2>
@@ -102,69 +120,21 @@ const questions = [
 .chapter {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 32px var(--o-gutter);
-}
-
-.chapter + .chapter {
-  margin-top: calc(var(--o-gutter) - var(--o-space));
+  gap: 40px clamp(40px, 6vw, 88px);
 }
 
 .chapter .o-text {
-  max-width: 34ch;
-  margin-top: 8px;
-}
-
-.o-panel {
-  display: grid;
-  align-items: center;
-  min-height: clamp(220px, 21vw, 300px);
-}
-
-.address {
-  font-size: var(--t-4);
-  font-weight: 500;
-  letter-spacing: -0.028em;
-  line-height: 1.3;
-  text-align: center;
-}
-
-.versions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.versions p {
-  padding: 20px;
-  border-radius: var(--o-radius-small);
-  font-size: var(--t-1);
-  letter-spacing: 0;
-  line-height: 1.5;
-}
-
-.versions p:first-child {
-  background: #0c0c0d;
-  color: #fff;
-}
-
-.versions p:last-child {
-  background: #fff;
-}
-
-.versions strong {
-  display: block;
-  margin-top: clamp(32px, 4vw, 56px);
-  font-size: var(--t-3);
-  font-weight: 500;
-  letter-spacing: -0.012em;
-  line-height: 1.4;
+  max-width: 44ch;
+  margin-top: 16px;
 }
 
 .days {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: clamp(6px, 1vw, 14px);
-  height: 100%;
+  height: 260px;
+  padding: 24px;
+  color: var(--vp-c-text-2);
   font-size: var(--t-1);
   letter-spacing: 0;
   line-height: 1.5;
@@ -180,12 +150,20 @@ const questions = [
 
 .days span {
   border-radius: 4px 4px 0 0;
-  background: #0c0c0d;
+  background: var(--vp-c-divider);
+}
+
+.days .busy {
+  color: var(--vp-c-text-1);
+  font-weight: 500;
+}
+
+.days .busy span {
+  background: var(--vp-c-text-1);
 }
 
 table {
   width: 100%;
-  margin-top: 40px;
   border-collapse: collapse;
   text-align: left;
 }
@@ -193,9 +171,8 @@ table {
 th,
 td {
   width: 25%;
-  padding: 14px 16px 14px 0;
+  padding: 14px 8px;
   overflow-wrap: anywhere;
-  border-bottom: 1px solid var(--vp-c-divider);
   font-size: var(--t-2);
   font-weight: 400;
   letter-spacing: 0;
@@ -204,6 +181,19 @@ td {
 
 tr > :first-child {
   width: 50%;
+  padding-left: 24px;
+}
+
+tr > :last-child {
+  padding-right: 24px;
+}
+
+tbody tr {
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+thead {
+  background: var(--vp-c-bg-soft);
 }
 
 thead th,
@@ -212,6 +202,7 @@ tbody td {
 }
 
 thead th {
+  padding-block: 12px;
   font-size: var(--t-1);
   letter-spacing: 0;
   line-height: 1.5;
@@ -233,14 +224,10 @@ tbody .us {
   margin-top: 1em;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 860px) {
   .chapter,
   .free {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .chapter + .chapter {
-    margin-top: 0;
   }
 }
 </style>
