@@ -33,7 +33,7 @@ const people = [
     <section class="o-page o-chapter">
       <h2>What is open, and what is coming</h2>
       <RowList class="offers" :rows="offers.slice(0, 4)" large />
-      <p class="o-text all"><a :href="withBase('/status')">Partners, events and jobs</a></p>
+      <p class="o-text all"><a :href="withBase('/status')">See everything we are preparing</a></p>
     </section>
     <NextStep title="Your software keeps losing a rule? Tell us which one." action="Write to us" :link="contact" />
   </div>

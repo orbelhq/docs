@@ -2,9 +2,8 @@
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { isGuidePage } from '../guides'
-import { menu } from '../menu'
+import { groups, products } from '../menu'
 import { accounts } from '../social'
-import WordMark from './WordMark.vue'
 
 // The site footer, under every page of the site; the documentation has none.
 const { page } = useData()
@@ -15,10 +14,18 @@ const shown = computed(() => !isGuidePage(page.value.relativePath))
   <footer v-if="shown" class="foot o-night">
     <div class="o-page">
       <div class="cols">
-        <nav v-for="{ name, items } in menu" :key="name" :aria-label="name">
+        <div class="who">
+          <a :href="withBase('/')"><img :src="withBase('/logo-dark.svg')" alt="Orbel, home" /></a>
+          <p>The open source framework for production APIs, in PHP, Go, Rust, Node.js and Kotlin.</p>
+        </div>
+        <nav aria-label="Products">
+          <h2>Products</h2>
+          <a v-for="{ name, link } in products" :key="name" :href="withBase(link)">{{ name }}</a>
+          <a :href="withBase('/docs')">Documentation</a>
+        </nav>
+        <nav v-for="{ name, items } in groups" :key="name" :aria-label="name">
           <h2>{{ name }}</h2>
           <a v-for="item in items" :key="item.name" :href="withBase(item.link)">{{ item.name }}</a>
-          <a v-if="name === 'Learn'" :href="withBase('/docs')">Documentation</a>
         </nav>
         <nav aria-label="Project">
           <h2>Project</h2>
@@ -27,7 +34,6 @@ const shown = computed(() => !isGuidePage(page.value.relativePath))
           <a href="https://github.com/orbelhq/.github/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
         </nav>
       </div>
-      <WordMark />
       <div class="base">
         <p>© 2026 Orbel, MIT license</p>
         <ul>
@@ -60,19 +66,34 @@ const shown = computed(() => !isGuidePage(page.value.relativePath))
 
 .cols {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr));
   gap: 48px var(--o-gutter);
-  margin-bottom: clamp(48px, 4.5vw, 64px);
 }
 
-/* Under the name: who signs, the pages about the site, the accounts. */
+.who a {
+  display: inline-block;
+}
+
+.who img {
+  height: 34px;
+}
+
+.who p {
+  max-width: 34ch;
+  margin-top: 16px;
+  color: var(--vp-c-text-2);
+  font-size: var(--t-1);
+  line-height: 1.6;
+}
+
+/* Under the links: who signs, the pages about the site, the accounts. */
 .base {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px 32px;
-  margin-top: clamp(28px, 3vw, 44px);
+  margin-top: clamp(48px, 4.5vw, 64px);
   padding: 20px 0 28px;
   border-top: 1px solid var(--vp-c-divider);
   color: var(--vp-c-text-2);
@@ -114,15 +135,12 @@ nav {
 }
 
 .foot h2 {
+  margin-bottom: 8px;
   color: var(--vp-c-text-2);
   font-size: var(--t-1);
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.5;
-}
-
-.foot h2 {
-  margin-bottom: 8px;
 }
 
 nav a {
@@ -141,6 +159,10 @@ nav a:hover {
 @media (max-width: 860px) {
   .cols {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .who {
+    grid-column: 1 / -1;
   }
 
   nav a {
