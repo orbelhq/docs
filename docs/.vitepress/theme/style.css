@@ -762,20 +762,6 @@ h4 {
   line-height: 1.5;
 }
 
-/* The gray of the shell, once on a page. Its text is always ink, in light and in dark. */
-.o-panel {
-  --vp-c-bg: var(--o-band);
-  --vp-c-text-1: #0c0c0d;
-  --vp-c-text-2: #0c0c0d;
-  --vp-c-divider: rgb(12 12 13 / 32%);
-  --o-control: #0c0c0d;
-
-  padding: clamp(24px, 3.4vw, 48px);
-  border-radius: var(--o-radius);
-  background: var(--o-band);
-  color: var(--vp-c-text-1);
-}
-
 /* Steps that follow each other: the number is their order. */
 .o-steps {
   margin: 0;
@@ -826,18 +812,19 @@ h4 {
   border-radius: var(--o-radius);
 }
 
-.o-frame-name {
+.o-frame .o-frame-name {
   padding: 12px 24px;
   border-bottom: 1px solid var(--vp-c-divider);
   background: var(--vp-c-bg-soft);
   color: var(--vp-c-text-2);
   font-size: var(--t-1);
+  font-weight: 400;
   letter-spacing: 0;
   line-height: 1.5;
 }
 
 @media (max-width: 480px) {
-  .o-frame-name {
+  .o-frame .o-frame-name {
     padding-inline: 20px;
   }
 }

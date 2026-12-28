@@ -2,6 +2,7 @@
 import { withBase } from 'vitepress'
 import { contact, contactNote } from '../contact'
 import { partner } from '../users'
+import ExchangeFrame from './ExchangeFrame.vue'
 import FactGrid from './FactGrid.vue'
 import NextStep from './NextStep.vue'
 import QuestionList from './QuestionList.vue'
@@ -9,15 +10,23 @@ import SiteHero from './SiteHero.vue'
 
 const services = [
   { name: 'Build your API', text: 'From the first conversation to the day it goes online.' },
-  { name: 'Put your rules in order', text: 'What is in a spreadsheet, or in the head of one person, is written down and protected.' },
+  { name: 'Put your rules in order', text: 'What is in a spreadsheet, or in the head of one person, goes into the software, with its tests.' },
   { name: 'Replace an old system', text: 'One part after the other, while your business keeps running.' },
   { name: 'Connect what you have', text: 'Your website, your app and the services you already pay for work with the same data.' },
   { name: 'Look at your project', text: 'A second opinion on a project made with Orbel, before a big change.' },
   { name: 'Stay beside your team', text: 'Your developers learn on your own project, then go on without help.' },
 ]
 
+// A morning in an agency, after the person who built the project has gone.
+const call = [
+  { who: 'The client', words: 'We want free cancellation until 8 pm now.' },
+  { who: 'New developer', words: 'I arrived last week. Where is that rule?' },
+  { who: 'The project', words: 'In one place, with its two tests.', strong: true },
+  { who: 'New developer', words: 'Changed. The website and the app follow.' },
+]
+
 const gains = [
-  { name: 'A developer leaves', text: 'The person who takes over finds the rules of your client in the project, not in someone’s memory.' },
+  { name: 'Each project looks like the last', text: 'Your developers move from one client to another and know where to look.' },
   { name: 'The client changes their mind', text: 'You change the rule once, and the website and the app follow.' },
   { name: '“It worked last week”', text: 'A change that breaks a rule your team has written in Orbel is stopped before your client sees it.' },
 ]
@@ -47,10 +56,16 @@ const questions = [
       <a class="o-btn line" href="#companies">Find a team</a>
     </SiteHero>
     <section id="agencies" class="o-page o-chapter">
-      <div class="o-panel">
-        <h2 class="o-say">Start each client project from the same base.</h2>
-        <FactGrid :facts="gains" />
-      </div>
+      <ExchangeFrame
+        title="The developer who knew has gone. The client calls."
+        text="The person who takes over finds the rule in the project, not in someone’s memory."
+        name="Monday morning"
+        :lines="call"
+      />
+    </section>
+    <section class="o-page o-chapter">
+      <h2 class="o-say">Start each client project from the same base.</h2>
+      <FactGrid :facts="gains" />
     </section>
     <section class="o-page o-chapter o-beside">
       <h2>Your first project, with us beside you</h2>

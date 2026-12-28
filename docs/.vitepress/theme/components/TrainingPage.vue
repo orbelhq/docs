@@ -44,23 +44,29 @@ const words = [
     </SiteHero>
     <section class="o-page o-chapter">
       <div class="exercise">
-      <h2>A bike rental shop gives you this rule. Two of its words are not clear enough. Choose them.</h2>
-      <p class="rule">
-        <template v-for="word in words" :key="word.text"><label :class="{ unclear: word.id }"><input class="o-choice" type="checkbox" :class="word.id ?? 'fine'" />{{ word.text }}</label>{{ ' ' }}</template>
-      </p>
-      <div class="found o-panel" role="status">
-        <p class="hint o-text">Left like this, your developer has to guess.</p>
-        <template v-for="word in words" :key="word.text"><p v-if="word.question" class="o-text" :class="'q-' + word.id">{{ word.question }}</p></template>
-        <p class="clear">After five rentals, a customer can cancel for free until 6 pm the day before.</p>
-        <p class="clear-note o-text">Now the manager, the developer and the AI agent read the same rule, and it can be built.</p>
-      </div>
+        <div>
+          <h2 class="o-say">Two words of this rule are not clear enough.</h2>
+          <p class="o-text">A bike rental shop gives it to you. Choose the two words, and see what is missing.</p>
+        </div>
+        <div class="o-frame">
+          <p class="o-frame-name">A rule to make clear</p>
+          <p class="rule">
+            <template v-for="word in words" :key="word.text"><label :class="{ unclear: word.id }"><input class="o-choice" type="checkbox" :class="word.id ?? 'fine'" />{{ word.text }}</label>{{ ' ' }}</template>
+          </p>
+          <div class="found" role="status">
+            <p class="hint o-text">Left like this, your developer has to guess.</p>
+            <template v-for="word in words" :key="word.text"><p v-if="word.question" class="o-text" :class="'q-' + word.id">{{ word.question }}</p></template>
+            <p class="clear">After five rentals, a customer can cancel for free until 6 pm the day before.</p>
+            <p class="clear-note o-text">Now the manager, the developer and the AI agent read the same rule.</p>
+          </div>
+        </div>
       </div>
     </section>
     <section class="o-page o-chapter">
-      <h2>What you will be able to do</h2>
+      <h2 class="o-say">What you will be able to do.</h2>
       <div class="program">
-        <div v-for="part in program" :key="part.name">
-          <h3>{{ part.name }}</h3>
+        <div v-for="part in program" :key="part.name" class="o-frame">
+          <h3 class="o-frame-name">{{ part.name }}</h3>
           <ul>
             <li v-for="lesson in part.lessons" :key="lesson">{{ lesson }}</li>
           </ul>
@@ -74,21 +80,22 @@ const words = [
 
 <style scoped>
 .exercise {
-  text-align: center;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 40px clamp(40px, 6vw, 88px);
 }
 
-.exercise h2 {
-  max-width: 34ch;
-  margin: 0 auto;
+.exercise h2 + .o-text {
+  max-width: 44ch;
+  margin-top: 16px;
 }
 
 .rule {
-  margin-top: clamp(32px, 4vw, 56px);
+  padding: 32px 24px;
   font-size: var(--t-5);
   font-weight: 500;
   letter-spacing: -0.03em;
-  line-height: 1.2;
-  text-wrap: balance;
+  line-height: 1.3;
 }
 
 label {
@@ -115,20 +122,17 @@ label:has(:focus-visible) {
 }
 
 .found {
-  display: grid;
-  align-content: center;
-  min-height: 220px;
-  margin-top: 40px;
+  min-height: 148px;
+  padding: 24px;
+  border-top: 1px solid var(--vp-c-divider);
 }
 
 .clear {
-  max-width: 24ch;
-  margin: 0 auto 16px;
-  font-size: var(--t-4);
+  margin-bottom: 8px;
+  font-size: var(--t-3);
   font-weight: 500;
-  letter-spacing: -0.028em;
-  line-height: 1.3;
-  text-wrap: balance;
+  letter-spacing: -0.012em;
+  line-height: 1.4;
 }
 
 .exercise:not(:has(.who:checked)) .q-who,
@@ -145,16 +149,8 @@ label:has(:focus-visible) {
 .program {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 48px var(--o-gutter);
+  gap: 24px;
   margin-top: 40px;
-}
-
-h3 {
-  margin-bottom: 8px;
-  font-size: var(--t-3);
-  font-weight: 500;
-  letter-spacing: -0.012em;
-  line-height: 1.4;
 }
 
 ul {
@@ -163,14 +159,18 @@ ul {
 }
 
 li {
-  padding: 14px 0;
-  border-bottom: 1px solid var(--vp-c-divider);
+  padding: 14px 24px;
   font-size: var(--t-2);
   letter-spacing: 0;
   line-height: 1.5;
 }
 
-@media (max-width: 760px) {
+li + li {
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+@media (max-width: 860px) {
+  .exercise,
   .program {
     grid-template-columns: minmax(0, 1fr);
   }

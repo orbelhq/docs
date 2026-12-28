@@ -4,7 +4,7 @@ import { withBase } from 'vitepress'
 import type { GuideLanguage } from '../guides'
 import { languagePages } from '../languages'
 import { data as samples, type SampleName } from '../samples.data'
-import AgentExchange from './AgentExchange.vue'
+import ExchangeFrame from './ExchangeFrame.vue'
 import CodeSample from './CodeSample.vue'
 import FactGrid from './FactGrid.vue'
 import QuestionItems from './QuestionItems.vue'
@@ -108,9 +108,9 @@ const chapters = computed<Chapter[]>(() => [
 const exchange = [
   { who: 'You', words: 'Let customers cancel from the orders page.' },
   { who: 'AI agent', words: 'Done. Every order can be cancelled.' },
-  { who: 'Orbel', words: 'Stopped. A shipped order can no longer be cancelled.' },
+  { who: 'Orbel', words: 'Stopped. A shipped order can no longer be cancelled.', strong: true },
   { who: 'AI agent', words: 'Corrected. A shipped order is refused again.' },
-  { who: 'Orbel', words: 'Accepted.' },
+  { who: 'Orbel', words: 'Accepted.', strong: true },
 ]
 
 const questions = computed(() => [
@@ -172,10 +172,11 @@ onBeforeUnmount(() => observer?.disconnect())
           </section>
           <template v-if="chapter.id === 'rules'">
             <section id="agents">
-              <AgentExchange
+              <ExchangeFrame
                 stacked
                 title="Now an agent changes the code."
                 text="It writes fast, and it does not know what nobody told it. The tests of the rule are there to tell it."
+                name="A change, by an AI agent"
                 :lines="exchange"
                 note="Orbel protects the rules you have written. It cannot guess the others."
               />

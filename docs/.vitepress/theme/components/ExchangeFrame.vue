@@ -1,7 +1,8 @@
 <script setup lang="ts">
-// A change made by an AI agent, and what Orbel does with it. The mistake is always the one of the agent.
-// `stacked` puts the text above the exchange, where the page already has a menu beside it.
-defineProps<{ title: string; text: string; lines: { who: string; words: string }[]; note: string; stacked?: boolean }>()
+// A text, and beside it a frame of short lines: who, then their words. The line that matters is black.
+// In an exchange with an AI agent, the mistake is always the one of the agent.
+// `stacked` puts the text above the frame, where the page already has a menu beside it.
+defineProps<{ title: string; text: string; note?: string; name: string; lines: { who: string; words: string; strong?: boolean }[]; stacked?: boolean }>()
 </script>
 
 <template>
@@ -9,12 +10,12 @@ defineProps<{ title: string; text: string; lines: { who: string; words: string }
     <div>
       <h2 class="o-say">{{ title }}</h2>
       <p class="o-text">{{ text }}</p>
-      <p class="o-text">{{ note }}</p>
+      <p v-if="note" class="o-text">{{ note }}</p>
     </div>
     <div class="o-frame">
-      <p class="o-frame-name">A change, by an AI agent</p>
+      <p class="o-frame-name">{{ name }}</p>
       <dl>
-        <div v-for="line in lines" :key="line.words" :class="{ orbel: line.who === 'Orbel' }">
+        <div v-for="line in lines" :key="line.words" :class="{ strong: line.strong }">
           <dt>{{ line.who }}</dt>
           <dd>{{ line.words }}</dd>
         </div>
@@ -51,7 +52,7 @@ dl {
 
 dl div {
   display: grid;
-  grid-template-columns: 104px minmax(0, 1fr);
+  grid-template-columns: 128px minmax(0, 1fr);
   align-items: baseline;
   padding: 16px 24px;
 }
@@ -74,16 +75,15 @@ dd {
   line-height: 1.5;
 }
 
-/* The answers of Orbel stand out: they are what the page is about. */
-.orbel {
+.strong {
   background: var(--vp-c-text-1);
 }
 
-.orbel :is(dt, dd) {
+.strong :is(dt, dd) {
   color: var(--vp-c-bg);
 }
 
-.orbel dd {
+.strong dd {
   font-weight: 500;
 }
 
