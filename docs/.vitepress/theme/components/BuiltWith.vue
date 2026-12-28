@@ -5,7 +5,7 @@ import { users } from '../users'
 <!-- The names of the companies and products that run on Orbel, under the top of the home page. -->
 <template>
   <section class="o-page built">
-    <h2>They build with Orbel</h2>
+    <h2>Built with Orbel</h2>
     <ul>
       <li v-for="name in users" :key="name">{{ name }}</li>
     </ul>
@@ -19,13 +19,6 @@ import { users } from '../users'
   align-items: center;
   gap: 16px var(--o-gutter);
   padding-block: 40px;
-}
-
-.built::after {
-  grid-column: 1 / -1;
-  margin-top: 24px;
-  border-bottom: 1px solid var(--vp-c-divider);
-  content: '';
 }
 
 .built h2 {

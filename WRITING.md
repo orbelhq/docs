@@ -54,6 +54,7 @@ The rest of a page of the site keeps the same order for the reader:
 - **One size for the title of every section**, whatever the section holds.
 - **A second column starts at one of two places**: a third of the page, or its middle.
 - **The icons of the callouts stay in the guides.** On the site, a colour is one word or one line.
+- **A long page has a bar of its parts** (`JumpBar.vue`), in the order of the page. What is open comes before what is to come.
 
 The contrast, the text twice as large and the screen of 320 px come from the level AA of the
 [Web Content Accessibility Guidelines](https://www.w3.org/TR/WCAG22/). The other numbers are our choice.

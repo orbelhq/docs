@@ -1,7 +1,7 @@
 // What Orbel offers, in the order of the menu, with where each one stands. The status page reads it.
 export const offers = [
   { name: 'Documentation', text: 'Five guides, one for each language.', open: true, link: '/docs' },
-  { name: 'Framework', text: 'Free, open source, in five languages.', open: false, link: '/#languages' },
+  { name: 'Framework', text: 'Free, open source, in five languages.', open: false, link: '/#framework' },
   { name: 'Cloud', text: 'Hosting for the APIs you build with Orbel.', open: false, link: '/cloud' },
   { name: 'Companies', text: 'A first project with the people who make Orbel. Open to a few companies.', open: true, link: '/companies' },
   { name: 'Training', text: 'For the people who decide, and the people who write the code.', open: false, link: '/training' },

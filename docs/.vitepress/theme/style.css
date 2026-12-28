@@ -23,6 +23,7 @@
   --t-5: clamp(1.75rem, 2.4vw, 2rem);
   --o-earth: #a3451f; /* the two small colours of the site: the warm one of the logo, and the green of a yes */
   --o-leaf: #0f7a4a;
+  --o-display: clamp(min(3rem, 13vw), 7.4vw, 6.5rem); /* a word as large as a drawing, on the home page */
   --t-6: clamp(2rem, 1.7rem + 0.9vw, 2.5rem);
   --vp-font-family-base: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
   --vp-font-family-mono: 'Geist Mono', ui-monospace, monospace;
