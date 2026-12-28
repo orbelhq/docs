@@ -168,4 +168,4 @@ orbel new my-api
 
 From there, read the tour of [Orbel for PHP](/blog/orbel-php) or [Orbel for Go](/blog/orbel-go). The code of the
 command is on [GitHub](https://github.com/orbelhq/cli), with
-[the contract](https://github.com/orbelhq/cli/blob/0.x/LANGUAGES.md) that a new language follows to join it.
+[the contract](https://github.com/orbelhq/cli/blob/v0.5.1/LANGUAGES.md) that a new language follows to join it.
