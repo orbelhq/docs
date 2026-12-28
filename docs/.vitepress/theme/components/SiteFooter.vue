@@ -15,15 +15,6 @@ const shown = computed(() => !isDocs(page.value.relativePath))
   <footer v-if="shown" class="foot o-night">
     <div class="o-page">
       <div class="cols">
-        <div class="sign">
-          <p>Open source,<br />free to use.</p>
-          <ul>
-            <li v-for="account in accounts" :key="account.name">
-              <a :href="account.link" :aria-label="account.name"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="account.icon" fill="currentColor" /></svg></a>
-            </li>
-          </ul>
-          <small>© 2026 Orbel, MIT license</small>
-        </div>
         <nav v-for="{ name, items } in menu" :key="name" :aria-label="name">
           <h2>{{ name }}</h2>
           <a v-for="item in items" :key="item.name" :href="withBase(item.link)">{{ item.name }}</a>
@@ -34,17 +25,24 @@ const shown = computed(() => !isDocs(page.value.relativePath))
           <a href="https://github.com/orbelhq/station">Station</a>
           <a href="https://github.com/orbelhq/.github/blob/main/CONTRIBUTING.md">Contributing</a>
           <a href="https://github.com/orbelhq/.github/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
-          <a :href="withBase('/status')">Status</a>
-        </nav>
-        <nav aria-label="Site">
-          <h2>Site</h2>
-          <a :href="withBase('/legal')">Legal notice</a>
-          <a href="/sitemap.xml">Sitemap</a>
-          <a href="/blog/feed.xml">Blog feed</a>
-          <a href="/llms.txt">llms.txt</a>
         </nav>
       </div>
       <WordMark />
+      <div class="base">
+        <p>© 2026 Orbel, MIT license</p>
+        <ul>
+          <li><a :href="withBase('/legal')">Legal notice</a></li>
+          <li><a :href="withBase('/status')">Status</a></li>
+          <li><a href="/sitemap.xml">Sitemap</a></li>
+          <li><a href="/blog/feed.xml">Blog feed</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul>
+        <ul class="accounts">
+          <li v-for="account in accounts" :key="account.name">
+            <a :href="account.link" :aria-label="account.name"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="account.icon" fill="currentColor" /></svg></a>
+          </li>
+        </ul>
+      </div>
     </div>
   </footer>
 </template>
@@ -60,50 +58,44 @@ const shown = computed(() => !isDocs(page.value.relativePath))
 
 .cols {
   display: grid;
-  grid-template-columns: minmax(0, 1.7fr) repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 48px var(--o-gutter);
   margin-bottom: clamp(56px, 6vw, 96px);
 }
 
-/* What the project is, then who signs it, on the last line of the menus. */
-.sign {
+/* Under the name: who signs, the pages about the site, the accounts. */
+.base {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 8px 32px;
+  padding: 28px 0;
+  color: var(--vp-c-text-2);
+  font-size: var(--t-1);
+  line-height: 1.5;
 }
 
-.sign p {
-  max-width: 13ch;
-  font-size: clamp(26px, 2.6vw, 36px);
-  font-weight: 500;
-  letter-spacing: -0.04em;
-  line-height: 1.1;
-}
-
-.sign ul {
+.base ul {
   display: flex;
-  gap: 4px;
-  margin: 0 0 auto -12px;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.sign ul a {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  transition: background-color 0.16s ease-out, color 0.16s ease-out;
+.base a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
 }
 
-.sign ul a:hover {
-  background: var(--vp-c-text-1);
-  color: var(--vp-c-bg);
+.base a:hover {
+  color: var(--vp-c-text-1);
 }
 
-.sign svg {
+.accounts svg {
   width: 20px;
 }
 
@@ -113,10 +105,9 @@ nav {
   justify-items: start;
 }
 
-.foot h2,
-.sign small {
+.foot h2 {
   color: var(--vp-c-text-2);
-  font-size: 15px;
+  font-size: var(--t-1);
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.5;
@@ -128,9 +119,9 @@ nav {
 
 nav a {
   padding: 5px 0;
-  font-size: 19px;
-  letter-spacing: -0.015em;
-  line-height: 1.4;
+  font-size: var(--t-2);
+  letter-spacing: 0;
+  line-height: 1.55;
 }
 
 nav a:hover {
@@ -142,14 +133,6 @@ nav a:hover {
 @media (max-width: 860px) {
   .cols {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .sign {
-    grid-column: 1 / -1;
-  }
-
-  .sign p {
-    max-width: 20ch;
   }
 
   nav a {

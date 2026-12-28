@@ -14,17 +14,13 @@ const offer = [
   { name: 'The next step', text: 'Who answers, and what happens after the first message.' },
 ]
 
-const publish = [
-  'You send us the offer, and the project it is about.',
-  'We read it. If something is missing, we ask you.',
-  'It goes online, and candidates answer you directly.',
-  'You tell us when the person is found, and the offer goes away.',
-]
 </script>
 
 <template>
   <div>
-    <SiteHero shape="orbi" :title="['Orbel', 'Jobs']" lead="Jobs at the companies that build with Orbel. In preparation." />
+    <SiteHero shape="orbi" :title="['Orbel', 'Jobs']" lead="Jobs at the companies that build with Orbel. In preparation.">
+      <a class="o-btn" :href="withBase('/docs')">Learn Orbel</a>
+    </SiteHero>
     <section class="o-page o-chapter known">
       <h2 class="o-say">A new job, and you already know your way around.</h2>
       <p class="o-text">Orbel gives every project the same structure. What you learn on one will help you on the next.</p>
@@ -42,12 +38,6 @@ const publish = [
     <section class="o-page o-chapter">
       <h2>What each offer will tell you</h2>
       <FactGrid :facts="offer" />
-    </section>
-    <section class="o-page o-chapter o-beside">
-      <h2>How a company will publish</h2>
-      <ol class="o-steps">
-        <li v-for="step in publish" :key="step">{{ step }}</li>
-      </ol>
     </section>
     <section class="o-page o-chapter opening">
       <h2 class="o-say">Orbel Jobs is not open yet.</h2>

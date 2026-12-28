@@ -46,16 +46,18 @@ function format(date: string): string {
 
 time {
   color: var(--vp-c-text-2);
-  font-size: 15px;
+  font-size: var(--t-1);
+  letter-spacing: 0;
+  line-height: 1.5;
   line-height: 28px;
 }
 
 .title {
   display: block;
-  font-size: clamp(24px, 2.7vw, 38px);
+  font-size: var(--t-4);
   font-weight: 500;
-  letter-spacing: -0.04em;
-  line-height: 1.15;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .excerpt {
@@ -63,8 +65,9 @@ time {
   max-width: 62ch;
   margin-top: 6px;
   color: var(--vp-c-text-2);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: var(--t-1);
+  letter-spacing: 0;
+  line-height: 1.5;
 }
 
 .posts a:hover .title {

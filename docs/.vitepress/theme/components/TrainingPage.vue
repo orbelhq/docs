@@ -20,7 +20,6 @@ const program = [
 const questions = [
   { ask: 'When do the courses open?', answer: 'After Orbel 4.0. The documentation will come first, and it is free.' },
   { ask: 'Do I need to know how to code?', answer: 'Not for the business part. It is made for the people who decide: a manager, a product owner, the person who answers customers.' },
-  { ask: 'Which language are the exercises in?', answer: 'The one you already use, among PHP, Go, Rust, Node.js and Kotlin. The exercises are the same in all of them.' },
   { ask: 'Can we train on our own project?', answer: 'Yes, that is what we plan for companies. The person who knows the business and the person who writes the code will work on it together.' },
 ]
 
@@ -81,17 +80,17 @@ const words = [
 .exercise h2 {
   max-width: 48ch;
   margin: 0 auto;
-  font-size: clamp(18px, 1.6vw, 21px);
+  font-size: var(--t-2);
   letter-spacing: 0;
   line-height: 1.55;
 }
 
 .rule {
   margin-top: clamp(48px, 6vw, 88px);
-  font-size: clamp(40px, 6.4vw, 88px);
+  font-size: var(--t-6);
   font-weight: 500;
-  letter-spacing: -0.055em;
-  line-height: 1.14;
+  letter-spacing: -0.036em;
+  line-height: 1.06;
   text-wrap: balance;
 }
 
@@ -128,10 +127,10 @@ label:has(:focus-visible) {
 .clear {
   max-width: 24ch;
   margin: 0 auto 16px;
-  font-size: clamp(24px, 3vw, 40px);
+  font-size: var(--t-5);
   font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 1.2;
+  letter-spacing: -0.028em;
+  line-height: 1.15;
   text-wrap: balance;
 }
 
@@ -156,7 +155,9 @@ label:has(:focus-visible) {
 h3 {
   margin-bottom: 8px;
   color: var(--vp-c-text-2);
-  font-size: 16px;
+  font-size: var(--t-1);
+  letter-spacing: 0;
+  line-height: 1.5;
 }
 
 ul {
@@ -167,9 +168,9 @@ ul {
 li {
   padding: 16px 0;
   border-bottom: 1px solid var(--vp-c-divider);
-  font-size: clamp(20px, 1.9vw, 25px);
-  letter-spacing: -0.025em;
-  line-height: 1.3;
+  font-size: var(--t-3);
+  letter-spacing: -0.012em;
+  line-height: 1.35;
 }
 
 @media (max-width: 760px) {

@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitepress'
+import { defineConfig, type HeadConfig } from 'vitepress'
 import { writeAgentFiles } from './agents'
 import { drafts, site, writeFeed } from './blog'
 import { codeTheme } from './code-theme'
@@ -19,7 +19,11 @@ export default defineConfig({
     page.frontmatter.navbar ??= isDocs(page.relativePath)
     return describePage(page, context)
   },
-  transformHead: pageTags,
+  // The site is always light, from its first paint; see theme/appearance.ts.
+  transformHead: (context) => [
+    ...(isDocs(context.pageData.relativePath) ? [] : [['script', {}, "document.documentElement.classList.remove('dark')"] as HeadConfig]),
+    ...pageTags(context),
+  ],
   async buildEnd(config) {
     await writeFeed(config)
     await writeAgentFiles(config)
@@ -30,7 +34,7 @@ export default defineConfig({
     ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
     ['link', { rel: 'ai-catalog', href: '/.well-known/ard.json' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
-    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap' }],
+    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=Geist+Mono:wght@400..600&display=swap' }],
   ],
   themeConfig: {
     logo: { light: '/docs-light.svg', dark: '/docs-dark.svg', alt: 'Orbel documentation' },

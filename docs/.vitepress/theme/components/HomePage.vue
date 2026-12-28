@@ -1,11 +1,9 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
-import { data as posts } from '../blog.data'
 import { contact } from '../contact'
 import { offers } from '../offers'
 import FactGrid from './FactGrid.vue'
 import NextStep from './NextStep.vue'
-import PostList from './PostList.vue'
 import RowList from './RowList.vue'
 import RuleAtWork from './RuleAtWork.vue'
 import SiteHero from './SiteHero.vue'
@@ -19,7 +17,7 @@ const people = [
 
 <template>
   <div>
-    <SiteHero shape="quarter" :title="['You write the rules.', 'Your API keeps them.']" lead="The open source framework for production APIs.">
+    <SiteHero shape="quarter" :title="['You write the rules.', 'Your API keeps them.']" lead="The open source framework for production APIs, in PHP, Go, Rust, Node.js and Kotlin.">
       <a class="o-btn" :href="withBase('/framework')">Discover the framework</a>
       <a class="o-btn line" href="https://github.com/orbelhq">GitHub</a>
     </SiteHero>
@@ -34,11 +32,8 @@ const people = [
     </section>
     <section class="o-page o-chapter">
       <h2>What is open, and what is coming</h2>
-      <RowList class="offers" :rows="offers" large />
-    </section>
-    <section class="o-page o-chapter">
-      <h2>From the blog</h2>
-      <PostList class="news" :posts="posts.slice(0, 3)" />
+      <RowList class="offers" :rows="offers.slice(0, 4)" large />
+      <p class="o-text all"><a :href="withBase('/status')">Partners, events and jobs</a></p>
     </section>
     <NextStep title="Your software keeps losing a rule? Tell us which one." action="Write to us" :link="contact" />
   </div>
@@ -54,8 +49,8 @@ const people = [
   margin-top: 28px;
 }
 
-.offers,
-.news {
+.all,
+.offers {
   margin-top: 24px;
 }
 </style>

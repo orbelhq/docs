@@ -1,14 +1,6 @@
 <script setup lang="ts">
 import { contact } from '../contact'
-import FactGrid from './FactGrid.vue'
 import SiteHero from './SiteHero.vue'
-
-const partners = [
-  { name: 'Agencies', text: 'You deliver projects to many clients, and you want the next one to start further than the last.' },
-  { name: 'Independent developers', text: 'You work alone or with two or three others. Sign-in, access rights and messages are already there.' },
-  { name: 'Integrators', text: 'You connect the tools of a large company, and each connection has to hold for years.' },
-  { name: 'Trainers and schools', text: 'You teach people to build services that will really be used.' },
-]
 
 const together = [
   'You tell us what you build, and for whom.',
@@ -30,12 +22,7 @@ const together = [
     <section class="o-page o-chapter gains">
       <p>Someone leaves for another project. The person who takes over finds the rules of your client in the project, not in someone's memory.</p>
       <p>The client changes a rule in the middle of the project. You change it once, and the website and the app follow.</p>
-      <p>The client asks what you delivered. You hand over a project that belongs to them, with no licence to pay.</p>
       <p>A change breaks a rule your client gave you. If your team has written that rule in Orbel, the change is stopped before it goes online.</p>
-    </section>
-    <section class="o-page o-chapter">
-      <h2>Who we would like to work with</h2>
-      <FactGrid :facts="partners" wide />
     </section>
     <section class="o-page o-chapter">
       <div class="o-panel share">
@@ -77,8 +64,8 @@ const together = [
 
 .gains p {
   width: min(100%, 760px);
-  font-size: clamp(22px, 2.5vw, 34px);
-  letter-spacing: -0.03em;
+  font-size: var(--t-4);
+  letter-spacing: -0.02em;
   line-height: 1.25;
   text-wrap: pretty;
 }
@@ -95,15 +82,17 @@ const together = [
 
 h3 {
   margin-bottom: 12px;
-  font-size: clamp(22px, 2.1vw, 28px);
+  font-size: var(--t-3);
   font-weight: 500;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.012em;
+  line-height: 1.35;
 }
 
 .share p {
   max-width: 34ch;
-  font-size: clamp(18px, 1.6vw, 21px);
-  line-height: 1.5;
+  font-size: var(--t-2);
+  letter-spacing: 0;
+  line-height: 1.55;
 }
 
 .last p {

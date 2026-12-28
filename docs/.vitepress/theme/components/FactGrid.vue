@@ -21,18 +21,19 @@ defineProps<{ facts: { name: string; text: string }[]; wide?: boolean }>()
 }
 
 dt {
-  font-size: clamp(20px, 1.8vw, 24px);
+  font-size: var(--t-3);
   font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.25;
+  letter-spacing: -0.012em;
+  line-height: 1.35;
 }
 
 dd {
   max-width: 36ch;
   margin: 8px 0 0;
   color: var(--vp-c-text-2);
-  font-size: 18px;
-  line-height: 1.5;
+  font-size: var(--t-2);
+  letter-spacing: 0;
+  line-height: 1.55;
   text-wrap: pretty;
 }
 
@@ -41,9 +42,9 @@ dd {
 }
 
 .wide dt {
-  font-size: clamp(26px, 3vw, 40px);
-  letter-spacing: -0.04em;
-  line-height: 1.12;
+  font-size: var(--t-4);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .wide dd {

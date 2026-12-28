@@ -29,55 +29,57 @@ const views = {
 </template>
 
 <style scoped>
+/* The height leaves the start of the page in view. The shapes follow that height, never the width of a large screen. */
 .hero {
-  --radius: min(82svh, 54vw);
+  --height: clamp(480px, 68svh, 640px);
+  --radius: min(calc(var(--height) * 0.92), 46vw);
+  --side: max(0px, calc(50vw - 720px)); /* what a large screen adds on each side */
 
   position: relative;
   margin-top: -1px; /* no thin line under the header when the browser zooms */
   display: flex;
   align-items: center;
   overflow: clip;
-  min-height: calc(100svh - 88px);
-  border-bottom: 1px solid var(--vp-c-divider);
+  min-height: var(--height);
 }
 
 .shape {
   position: absolute;
-  bottom: 0;
-  left: calc(100% - var(--radius));
+  right: calc(var(--side) - var(--radius));
+  bottom: -1px; /* no thin line under the shape */
   width: calc(2 * var(--radius));
 }
 
 .o-page {
   position: relative;
   width: 100%;
-  padding-block: 32px calc(18svh + 32px);
+  padding-block: 24px 72px;
 }
 
 .hero h1 {
-  font-size: clamp(48px, min(7.8vw, 15svh), 124px);
-  letter-spacing: -0.055em;
-  line-height: 0.96;
+  font-size: var(--t-7);
+  letter-spacing: -0.04em;
+  line-height: 1;
 }
 
 .quarter h1 {
-  font-size: clamp(34px, min(5.7vw, 11svh), 92px);
-  letter-spacing: -0.05em;
-  line-height: 1;
+  font-size: clamp(34px, 4.9vw, 70px);
+  line-height: 1.04;
   white-space: nowrap;
 }
 
 .lead {
   max-width: 34ch;
   text-wrap: balance;
-  margin-top: 28px;
+  margin-top: 24px;
   color: var(--vp-c-text-2);
-  font-size: clamp(18px, 1.5vw, 21px);
-  line-height: 1.5;
+  font-size: var(--t-3);
+  letter-spacing: -0.012em;
+  line-height: 1.4;
 }
 
 .quarter .lead {
-  max-width: none;
+  max-width: 38ch;
 }
 
 .actions {
@@ -85,85 +87,85 @@ const views = {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  margin-top: 36px;
+  margin-top: 32px;
 }
 
 /* The whole shell, a little cut by the edge. */
 .dome {
-  --radius: min(60svh, 31vw);
+  --radius: min(calc(var(--height) * 0.72), 30vw);
 }
 
 .dome .shape {
-  left: calc(100% - 1.8 * var(--radius));
+  right: calc(var(--side) - 0.2 * var(--radius));
 }
 
 /* So large that only its top rises, like the ground seen from the sky. */
 .horizon .shape {
+  top: 70%;
+  right: auto;
   bottom: auto;
-  left: -12vw;
-  top: 68%;
-  width: 124vw;
+  left: 50%;
+  width: min(124vw, 1900px);
+  transform: translateX(-50%);
 }
 
 .horizon .o-page {
-  padding-bottom: calc(32svh + 32px);
+  padding-bottom: calc(var(--height) * 0.3 + 24px);
 }
 
 /* The whole shell, on the ground of the page. */
 .whole {
-  --radius: min(56svh, 24vw);
+  --radius: min(calc(var(--height) * 0.62), 24vw);
 }
 
-.whole .shape {
-  left: auto;
+.whole .shape,
+:is(.orbi, .cheer) .shape {
   right: max(var(--o-edge), calc((100vw - 1280px) / 2));
-  transform: scaleX(-1);
 }
 
 /* Seen from the other side. */
-.turned .shape {
+:is(.whole, .turned) .shape {
   transform: scaleX(-1);
 }
 
 :is(.orbi, .cheer) .shape {
-  right: max(var(--o-edge), calc((100vw - 1280px) / 2));
   bottom: -4px;
-  left: auto;
-  width: min(44vw, 640px);
+  width: min(42vw, 540px);
 }
-
 
 @media (max-width: 860px) {
   .hero {
-    --radius: 90vw;
+    --radius: 74vw;
+    --side: 0px;
 
     flex-direction: column;
-    justify-content: space-between;
-    min-height: calc(100svh - 72px);
+    align-items: stretch;
+    min-height: 0;
   }
 
   .o-page {
     order: -1;
-    padding-block: clamp(32px, 8svh, 72px) 48px;
+    padding-block: 40px 56px;
   }
 
   .horizon .o-page {
-    padding-bottom: 48px;
+    padding-bottom: 56px;
   }
 
   .hero h1 {
-    font-size: clamp(52px, 17vw, 120px);
+    font-size: clamp(44px, 13.5vw, 88px);
   }
 
   .quarter h1 {
-    font-size: clamp(28px, 9vw, 72px);
+    font-size: clamp(28px, 8.8vw, 64px);
   }
 
-  .shape {
+  .hero .shape {
     position: static;
     flex: none;
-    align-self: flex-start;
-    margin-left: calc(100vw - var(--radius));
+    margin-bottom: -1px;
+    align-self: flex-end;
+    margin-right: calc(-1 * var(--radius));
   }
 
   .whole {
@@ -171,25 +173,26 @@ const views = {
   }
 
   .whole .shape {
-    margin-left: var(--o-edge);
+    margin-right: var(--o-edge);
   }
 
   .dome {
-    --radius: 56vw;
+    --radius: 50vw;
   }
 
   .dome .shape {
-    margin-left: 6vw;
+    margin-right: -12vw;
   }
 
   .horizon .shape {
-    width: 260vw;
-    margin: 0 0 -76vw -80vw;
+    align-self: center;
+    width: 200vw;
+    margin: 0 0 -68vw;
+    transform: none;
   }
 
   :is(.orbi, .cheer) .shape {
-    align-self: flex-end;
-    width: 74vw;
+    width: 66vw;
     margin: 0 var(--o-edge) -2px 0;
   }
 }
@@ -200,6 +203,6 @@ const views = {
 }
 
 .bare .o-page {
-  padding-block: clamp(48px, 9vw, 136px) clamp(48px, 6vw, 88px);
+  padding-block: clamp(32px, 5vw, 72px) clamp(48px, 5vw, 72px);
 }
 </style>

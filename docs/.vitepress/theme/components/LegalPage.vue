@@ -39,10 +39,10 @@ dl {
 }
 
 dt {
-  font-size: clamp(22px, 2vw, 28px);
+  font-size: var(--t-3);
   font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
+  letter-spacing: -0.012em;
+  line-height: 1.35;
 }
 
 dd {

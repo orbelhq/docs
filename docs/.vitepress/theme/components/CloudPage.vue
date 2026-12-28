@@ -24,11 +24,8 @@ const days = [
 
 const more = [
   { name: 'Your whole team', text: 'Everyone will work in the same place, with the rights you give them.' },
-  { name: 'A demonstration to share', text: 'You will send a link, and a client or a colleague will try your API.' },
   { name: 'Open to the people you invite', text: 'An API will be able to stay private, for one customer or one partner.' },
-  { name: 'Asleep when nobody uses it', text: 'A small project will rest at night and wake up with the first visitor.' },
   { name: 'The sign-in of your company', text: 'Your employees will use the account they already have at work.' },
-  { name: 'AI agents too', text: 'You will be able to open your API to the assistants your customers use, with the same rules.' },
 ]
 
 // Who looks after what, with and without Cloud.
@@ -45,7 +42,6 @@ const questions = [
   { ask: 'When does it open?', answer: 'After Orbel 4.0. No date is set yet.' },
   { ask: 'What will it cost?', answer: 'The prices will be announced at the opening.' },
   { ask: 'Do we have to use it?', answer: 'No. An Orbel project runs on the server you choose. Nothing in the framework is kept for Cloud customers.' },
-  { ask: 'Which languages will it host?', answer: 'The five languages of Orbel: PHP, Go, Rust, Node.js and Kotlin.' },
 ]
 </script>
 
@@ -109,14 +105,14 @@ const questions = [
 <style scoped>
 .care h2 {
   max-width: 13ch;
-  font-size: clamp(46px, 9.4vw, 132px);
-  letter-spacing: -0.06em;
-  line-height: 0.96;
+  font-size: var(--t-6);
+  letter-spacing: -0.036em;
+  line-height: 1.06;
 }
 
 .care p {
   max-width: 40ch;
-  margin: clamp(32px, 4vw, 56px) 0 0 auto;
+  margin-top: 24px;
 }
 
 .chapter {
@@ -141,9 +137,10 @@ const questions = [
 }
 
 .address {
-  font-size: clamp(26px, 4vw, 54px);
+  font-size: var(--t-5);
   font-weight: 500;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.028em;
+  line-height: 1.15;
   text-align: center;
 }
 
@@ -156,7 +153,9 @@ const questions = [
 .versions p {
   padding: 20px;
   border-radius: var(--o-radius-small);
-  font-size: 16px;
+  font-size: var(--t-1);
+  letter-spacing: 0;
+  line-height: 1.5;
 }
 
 .versions p:first-child {
@@ -171,10 +170,10 @@ const questions = [
 .versions strong {
   display: block;
   margin-top: clamp(40px, 6vw, 88px);
-  font-size: clamp(19px, 1.9vw, 25px);
+  font-size: var(--t-3);
   font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
+  letter-spacing: -0.012em;
+  line-height: 1.35;
 }
 
 .days {
@@ -182,7 +181,9 @@ const questions = [
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: clamp(6px, 1vw, 14px);
   height: 100%;
-  font-size: 16px;
+  font-size: var(--t-1);
+  letter-spacing: 0;
+  line-height: 1.5;
   text-align: center;
 }
 
@@ -210,10 +211,10 @@ td {
   width: 25%;
   padding: 18px 16px 18px 0;
   border-bottom: 1px solid var(--vp-c-divider);
-  font-size: clamp(17px, 1.7vw, 22px);
+  font-size: var(--t-2);
   font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.3;
+  letter-spacing: 0;
+  line-height: 1.55;
 }
 
 tr > :first-child {
@@ -226,8 +227,9 @@ tbody td {
 }
 
 thead th {
-  font-size: 16px;
+  font-size: var(--t-1);
   letter-spacing: 0;
+  line-height: 1.5;
 }
 
 tbody .us {

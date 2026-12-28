@@ -107,7 +107,9 @@ nav > ul > li > a,
   gap: 7px;
   min-height: 44px;
   padding: 0 14px;
-  font-size: 16px;
+  font-size: var(--t-1);
+  letter-spacing: 0;
+  line-height: 1.5;
 }
 
 nav > ul > li > a:hover,
@@ -152,8 +154,9 @@ svg {
   display: block;
   padding: 11px 16px;
   border-radius: var(--o-radius-small);
-  font-size: 16px;
-  line-height: 1.35;
+  font-size: var(--t-1);
+  letter-spacing: 0;
+  line-height: 1.5;
 }
 
 .group li a:hover,
@@ -164,7 +167,9 @@ svg {
 small {
   display: block;
   color: var(--vp-c-text-2);
-  font-size: 15px;
+  font-size: var(--t-1);
+  letter-spacing: 0;
+  line-height: 1.5;
 }
 
 .docs {
@@ -175,7 +180,9 @@ small {
   padding: 0 18px;
   border: 1px solid var(--o-control);
   border-radius: 999px;
-  font-size: 16px;
+  font-size: var(--t-1);
+  letter-spacing: 0;
+  line-height: 1.5;
   transition: background-color 0.16s ease-out, color 0.16s ease-out;
 }
 
@@ -188,8 +195,10 @@ small {
 .burger {
   display: none;
   min-height: 44px;
-  font-size: 16px;
+  font-size: var(--t-1);
   font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.5;
 }
 
 @media (max-width: 860px) {
@@ -228,7 +237,9 @@ small {
     min-height: 0;
     padding: 18px 0 4px;
     color: var(--vp-c-text-2);
-    font-size: 15px;
+    font-size: var(--t-1);
+    letter-spacing: 0;
+    line-height: 1.5;
     pointer-events: none;
   }
 
@@ -255,8 +266,9 @@ small {
     gap: 16px;
     padding: 9px 0;
     background: none !important;
-    font-size: 22px;
-    letter-spacing: -0.02em;
+    font-size: var(--t-3);
+    letter-spacing: -0.012em;
+    line-height: 1.35;
   }
 
   small {
@@ -266,8 +278,9 @@ small {
 
   nav > ul > li > a {
     padding: 18px 0;
-    font-size: 22px;
-    letter-spacing: -0.02em;
+    font-size: var(--t-3);
+    letter-spacing: -0.012em;
+    line-height: 1.35;
   }
 
   .docs {
