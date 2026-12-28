@@ -63,17 +63,13 @@ const views = {
 }
 
 .lead {
-  max-width: 34ch;
+  max-width: 38ch;
   text-wrap: balance;
   margin-top: 16px;
   color: var(--vp-c-text-2);
   font-size: var(--t-3);
   letter-spacing: 0;
   line-height: 1.5;
-}
-
-.quarter .lead {
-  max-width: 38ch;
 }
 
 .actions {
@@ -172,8 +168,8 @@ const views = {
 
   .horizon .shape {
     align-self: center;
-    width: 200vw;
-    margin: 0 0 -68vw;
+    width: 150vw;
+    margin: 0 0 -40vw;
     transform: none;
   }
 

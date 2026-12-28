@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { withBase } from 'vitepress'
 import { contact, contactNote } from '../contact'
 import NextStep from './NextStep.vue'
 import SiteHero from './SiteHero.vue'
@@ -24,22 +23,6 @@ const courses = [
     <SiteHero shape="steps" :title="['Learn to ask clearly.', 'Then to build it.']" lead="Courses for the people who decide, and the people who write the code. They open later.">
       <a class="o-btn" href="#courses">See the two courses</a>
     </SiteHero>
-    <section class="o-page o-chapter">
-      <h2>What does this sentence forget to say?</h2>
-      <p class="sentence"><mark>Regular</mark> customers can return an order for <mark>a few</mark> days.</p>
-      <dl>
-        <div>
-          <dt>Regular</dt>
-          <dd>After how many orders?</dd>
-        </div>
-        <div>
-          <dt>A few</dt>
-          <dd>How many days, and counted from when?</dd>
-        </div>
-      </dl>
-      <p class="answer">After <strong>five</strong> orders, a customer can return an order within <strong>14</strong> days of its delivery.</p>
-      <p class="o-text">Now your developer, or an AI agent, does not have to guess. The first course begins here.</p>
-    </section>
     <section id="courses" class="o-page o-chapter">
       <h2 class="o-say">Two courses, for two kinds of people.</h2>
       <div class="courses">
@@ -52,83 +35,74 @@ const courses = [
         </div>
       </div>
     </section>
-    <section class="o-page o-chapter o-beside">
-      <h2>Bring your own project</h2>
-      <div class="own o-text">
-        <p>For companies, we plan to work on a real project of yours. The person who knows the business and the person who writes the code will sit at the same table.</p>
-        <p>No date is set. Until then, your developers can <a :href="withBase('/docs')">read the documentation</a>, for free.</p>
+    <section class="o-page o-chapter">
+      <div class="o-title">
+        <h2 class="o-say">It begins with a clear request.</h2>
+        <p class="o-text">A sentence that leaves a doubt gives software that guesses. The first course teaches you to find the doubt, before a developer or an AI agent writes the code.</p>
       </div>
+      <dl class="request">
+        <div>
+          <dt>Before</dt>
+          <dd><mark>Regular</mark> customers can return an order for <mark class="whole">a few</mark> days.</dd>
+        </div>
+        <div>
+          <dt>After the course</dt>
+          <dd>After <mark>five</mark> orders, a customer can return an order within <mark>14</mark> days of its delivery.</dd>
+        </div>
+      </dl>
     </section>
-    <NextStep title="What does your team explain again and again?" text="Tell us, and tell us who you would like to train. We are preparing the courses now." action="Suggest a course" :link="contact" :note="contactNote" />
+    <section class="o-page o-chapter o-title">
+      <h2 class="o-say">Work on your own project.</h2>
+      <p class="o-text">For companies, we plan to work on a real project of yours. The person who knows the business and the person who writes the code will sit at the same table.</p>
+    </section>
+    <NextStep title="Tell us what your team needs." text="The courses are not open, and no date is set. Your message helps us prepare them. Until then, the documentation is free." action="Suggest a course" :link="contact" :note="contactNote" />
   </div>
 </template>
 
 <style scoped>
-.sentence {
-  max-width: 24ch;
-  margin-top: 28px;
-  font-size: var(--t-6);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.35;
+.request {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px var(--o-gutter);
+  margin: 40px 0 0;
 }
 
-mark {
-  border-bottom: 3px solid var(--o-earth);
-  background: none;
-  color: inherit;
-}
-
-dl {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 72px;
-  margin: 28px 0 0;
+.request div {
+  padding-top: 20px;
+  border-top: 1px solid var(--vp-c-divider);
 }
 
 dt {
-  color: var(--o-earth);
+  color: var(--vp-c-text-2);
   font-size: var(--t-1);
   letter-spacing: 0;
   line-height: 1.5;
 }
 
 dd {
-  margin: 0;
-  font-size: var(--t-3);
-  letter-spacing: -0.012em;
-  line-height: 1.4;
-}
-
-.answer {
-  max-width: 44ch;
-  margin: 48px 0 12px;
-  padding-top: 40px;
-  border-top: 1px solid var(--vp-c-divider);
+  max-width: 34ch;
+  margin: 12px 0 0;
   font-size: var(--t-4);
   font-weight: 500;
   letter-spacing: -0.028em;
   line-height: 1.5;
 }
 
-.answer strong {
-  border-bottom: 3px solid var(--o-leaf);
-  font-weight: inherit;
+mark {
+  border-bottom: 2px solid var(--vp-c-text-1);
+  background: none;
+  color: inherit;
+}
+
+.whole {
+  white-space: nowrap;
 }
 
 .courses {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px var(--o-gutter);
   margin-top: 40px;
-}
-
-.courses > div {
-  padding-right: clamp(24px, 4vw, 56px);
-}
-
-.courses > div + div {
-  padding: 0 0 0 clamp(24px, 4vw, 56px);
-  border-left: 1px solid var(--vp-c-divider);
 }
 
 h3 {
@@ -157,24 +131,10 @@ li {
   line-height: 1.5;
 }
 
-.own {
-  max-width: 62ch;
-}
-
-.own p + p {
-  margin-top: 16px;
-}
-
 @media (max-width: 760px) {
-  .courses {
+  .courses,
+  .request {
     grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
-  }
-
-  .courses > div,
-  .courses > div + div {
-    padding: 0;
-    border: 0;
   }
 }
 </style>

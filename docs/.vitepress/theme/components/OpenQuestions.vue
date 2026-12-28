@@ -1,6 +1,6 @@
 <script setup lang="ts">
-// Questions with their answers in view. Each page has its own look: side by side, on lines, or beside the title.
-defineProps<{ title: string; look: 'grid' | 'lines' | 'beside'; questions: { ask: string; answer: string }[] }>()
+// Questions with their answers in view. Each page has its own look: side by side, or on lines.
+defineProps<{ title: string; look: 'grid' | 'lines'; questions: { ask: string; answer: string }[] }>()
 </script>
 
 <template>
@@ -19,7 +19,7 @@ defineProps<{ title: string; look: 'grid' | 'lines' | 'beside'; questions: { ask
 .questions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px clamp(40px, 6vw, 88px);
+  gap: 40px var(--o-gutter);
   margin-top: 40px;
 }
 
@@ -47,27 +47,18 @@ h3 {
   gap: 4px var(--o-gutter);
   align-items: baseline;
   padding: 20px 0;
-  border-bottom: 1px solid var(--vp-c-divider);
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.lines .questions > div:first-child {
+  border: 0;
 }
 
 .lines .o-text {
   margin-top: 0;
 }
 
-.beside {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: 28px var(--o-gutter);
-}
-
-.beside .questions {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 28px;
-  margin-top: 4px;
-}
-
 @media (max-width: 760px) {
-  .beside,
   .lines .questions > div {
     grid-template-columns: minmax(0, 1fr);
   }

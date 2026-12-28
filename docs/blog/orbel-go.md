@@ -4,7 +4,7 @@ editLink: false
 sidebar: false
 aside: false
 title: 'Orbel for Go: typed handlers, a clear structure, one binary'
-description: A tour of the Go framework for JSON APIs, where the types of a handler describe the endpoint and each domain keeps HTTP away from its rules.
+description: A tour of the Go framework for JSON APIs, where the types of a handler describe the endpoint and each domain keeps HTTP away from its logic.
 date: 2026-12-21T18:30:00Z
 category: Product
 ---

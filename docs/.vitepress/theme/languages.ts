@@ -21,7 +21,7 @@ const languages: Record<GuideLanguage, Language> = {
     lead: 'The open source PHP framework for JSON APIs.',
     shape: 'dome',
     facts: [
-      { name: 'One class, one file', text: 'You open a project written by someone else and you know where to look.' },
+      { name: 'One class, one file', text: 'The name of the class is the name of the file. Your editor opens it in one step.' },
       { name: 'The standards you follow', text: 'PER Coding Style and PSR-4, as in the rest of the PHP world.' },
     ],
     own: { title: 'Name what you need. Orbel finds the class.', text: 'The route names an interface, and you write the class that reads the database. Orbel puts them together when it starts. There is no list to keep, and no class to register.', page: 'routes#read-without-an-action', action: 'Read a list' },
@@ -53,7 +53,7 @@ const languages: Record<GuideLanguage, Language> = {
     lead: 'The open source Rust framework for JSON APIs.',
     shape: 'quarter',
     facts: [
-      { name: 'The compiler asks', text: 'Use match on a status, and the compiler shows each place where a new one has no answer.' },
+      { name: 'A new status', text: 'Use match on a status, and the compiler shows each place where a new one has no answer.' },
       { name: 'Rust as you write it', text: 'Newtypes, enums and Result, with the names of the Rust API Guidelines.' },
     ],
     own: { title: 'Add a field. The compiler asks where it comes from.', text: 'What leaves your API is a struct, filled in one place. Add a field to it, and the project does not compile until you give it a value. A field that is not in the struct is never shown.', page: 'actions#what-it-shows', action: 'Shape an answer' },
@@ -72,7 +72,7 @@ const languages: Record<GuideLanguage, Language> = {
       { name: 'Strict from the first file', text: 'TypeScript in its strict mode, and Biome to check the code. Your team has no setting to debate.' },
       { name: 'Modern Node.js', text: 'ES modules everywhere, as in the projects you start today.' },
     ],
-    own: { title: 'Types vanish when the program runs. These stay.', text: 'TypeScript cannot check what a stranger sends you: its types are gone by then. So you describe a request as a value. Orbel checks it while the program runs, and TypeScript draws the type from it.', page: 'routes#read-without-an-action', action: 'Describe a request' },
+    own: { title: 'Types vanish when the program runs. The checks stay.', text: 'TypeScript cannot check what a stranger sends you: its types are gone by then. So you describe a request as a value. Orbel checks it while the program runs, and TypeScript draws the type from it.', page: 'routes#read-without-an-action', action: 'Describe a request' },
     action: 'A class with one async method. Its input is described just above it.',
     questions: [
       { ask: 'Do I need to know TypeScript?', answer: 'Yes, the basics: classes and types. The guide shows each file you write, from the route to the test.' },

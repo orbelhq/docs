@@ -15,11 +15,7 @@ const sources = {
   action: ['actions', 0],
   refusal: ['write-a-rule', 0],
   tests: ['write-a-rule', 1],
-  answer: ['write-a-rule', 2],
-  listeners: ['events', 0],
-  schedules: ['events', 1],
   start: ['command-line', 0],
-  project: ['structure', 0],
 } satisfies Record<string, [page: string, place: number]>
 
 // The one that the page of a language shows alone, because it exists only there.

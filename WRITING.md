@@ -26,8 +26,8 @@ The site and the guides use six sizes of one font, Schibsted Grotesk. They live 
 | What it is | Size | Line height | Letter spacing | Weight |
 | --- | --- | --- | --- | --- |
 | Title of a page, `h1` | `--t-6`, 32 to 40 px | 1.1 | -0.03em | 500 |
-| Sentence that carries a section, `.o-say` | `--t-5`, 28 to 32 px | 1.2 | -0.03em | 500 |
-| Title of a section, `h2` | `--t-4`, 24 px | 1.3 | -0.028em | 500 |
+| Title of a section of the site, `.o-say` | `--t-5`, 28 to 32 px | 1.2 | -0.03em | 500 |
+| Title of a section of a guide, `h2` | `--t-4`, 24 px | 1.3 | -0.028em | 500 |
 | Title of a part, `h3` | `--t-3`, 18 px | 1.4 | -0.012em | 500 |
 | Description under the title of a page | `--t-3`, 18 px | 1.5 | 0 | 400 |
 | Text | `--t-2`, 16 px | 1.5, and 1.75 in a guide | 0 | 400 |
@@ -47,6 +47,13 @@ The top of a page of the site has rules of its own:
 - **No text on the drawing.** The drawing goes under the text when the screen is narrow.
 - **It follows the visitor.** Sizes are in rem and the widths where the layout changes in em, so the page still reads with
   a text twice as large, and on a screen of 320 px.
+
+The rest of a page of the site keeps the same order for the reader:
+
+- **The offer comes first.** The first section says what the page offers. An example, a detail or a drawing comes after it.
+- **One size for the title of every section**, whatever the section holds.
+- **A second column starts at one of two places**: a third of the page, or its middle.
+- **The icons of the callouts stay in the guides.** On the site, a colour is one word or one line.
 
 The contrast, the text twice as large and the screen of 320 px come from the level AA of the
 [Web Content Accessibility Guidelines](https://www.w3.org/TR/WCAG22/). The other numbers are our choice.

@@ -5,7 +5,7 @@ import OpenQuestions from './OpenQuestions.vue'
 import SiteHero from './SiteHero.vue'
 
 // Who will look after what.
-const yours = ['Your product', 'Its code']
+const yours = ['Your product', 'Its code', 'Your data', 'The moment to publish']
 const ours = ['Putting a version online', 'The servers and their updates', 'The database', 'The secure connection']
 
 const inside = [
@@ -29,15 +29,15 @@ const questions = [
       <a class="o-btn" href="#work">See who will do what</a>
     </SiteHero>
     <section id="work" class="o-page o-chapter">
-      <h2>The work that will leave your desk</h2>
+      <h2 class="o-say">You write the product. We look after what is under it.</h2>
       <div class="crossing">
-        <div class="keep">
-          <h3>You keep</h3>
+        <div>
+          <h3>You will keep</h3>
           <ul>
             <li v-for="name in yours" :key="name">{{ name }}</li>
           </ul>
         </div>
-        <div class="leave">
+        <div>
           <h3>Orbel will look after</h3>
           <ul>
             <li v-for="name in ours" :key="name">{{ name }}</li>
@@ -46,27 +46,34 @@ const questions = [
       </div>
     </section>
     <section class="o-page o-chapter">
-      <p class="try">Each change will have an address of its own. <span>Your team will try it there while your customers keep the version they know, until you say yes.</span></p>
+      <div class="o-title">
+        <h2 class="o-say">Try a change before your customers see it.</h2>
+        <p class="o-text">Each change will have an address of its own. Your team opens it and tries it, while your customers keep the version they know.</p>
+      </div>
+      <div class="versions">
+        <p><span>Your customers</span><strong>shop.example</strong><span>The version they know</span></p>
+        <p><span>Your team</span><strong><mark>receipts</mark>.shop.example</strong><span>The change, waiting for your yes</span></p>
+      </div>
     </section>
     <section class="o-page o-chapter">
-      <h2>Once your API is online</h2>
+      <h2 class="o-say">What you will see once it is online.</h2>
       <FactGrid :facts="inside" />
     </section>
-    <OpenQuestions look="beside" title="Before it opens." :questions="questions" />
+    <OpenQuestions look="lines" title="What you may want to know." :questions="questions" />
     <NextStep title="Until Cloud opens, any server will do." text="The documentation shows how to put a project on yours." action="Read the documentation" link="/docs" />
   </div>
 </template>
 
 <style scoped>
-/* The work crosses a line: what stays on the left, and what goes to Orbel, lower on the right. */
-.crossing {
+.crossing,
+.versions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px var(--o-gutter);
   margin-top: 40px;
 }
 
 h3 {
-  margin-bottom: 16px;
   color: var(--vp-c-text-2);
   font-size: var(--t-2);
   font-weight: 400;
@@ -75,77 +82,68 @@ h3 {
 }
 
 ul {
-  margin: 0;
+  margin: 12px 0 0;
   padding: 0;
   list-style: none;
 }
 
 li {
-  position: relative;
-  padding: 8px 0;
-  font-size: var(--t-5);
+  padding: 16px 0;
+  border-top: 1px solid var(--vp-c-divider);
+  font-size: var(--t-4);
   font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
+  letter-spacing: -0.028em;
+  line-height: 1.3;
 }
 
-.keep {
-  padding: 0 40px 120px 0;
+/* Two versions of the same project, each one at its address. */
+.versions p {
+  display: grid;
+  gap: 4px;
+  padding: 28px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--o-radius);
 }
 
-.leave {
-  padding: 120px 0 0 clamp(32px, 5vw, 72px);
-  border-left: 1px solid var(--vp-c-text-1);
+.versions p + p {
+  border-color: var(--vp-c-text-1);
 }
 
-.leave li::before {
-  position: absolute;
-  top: calc(8px + 0.6em - 5px);
-  left: calc(-1 * clamp(32px, 5vw, 72px) - 6px);
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--o-leaf);
-  content: '';
-}
-
-.try {
-  max-width: 34ch;
-  font-size: var(--t-6);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-  text-wrap: pretty;
-}
-
-.try span {
+.versions span {
   color: var(--vp-c-text-2);
+  font-size: var(--t-1);
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.versions strong {
+  font-size: var(--t-4);
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+mark {
+  background: none;
+  color: var(--o-earth);
 }
 
 @media (max-width: 760px) {
-  .crossing {
+  .crossing,
+  .versions {
     grid-template-columns: minmax(0, 1fr);
     margin-top: 28px;
   }
 
+  .versions {
+    gap: 16px;
+  }
+
   li {
-    font-size: var(--t-4);
-    letter-spacing: -0.028em;
-    line-height: 1.3;
-  }
-
-  .keep {
-    padding: 0 0 28px;
-  }
-
-  .leave {
-    margin-left: 6px;
-    padding: 28px 0 0 28px;
-  }
-
-  .leave li::before {
-    top: calc(8px + 0.65em - 5px);
-    left: -34px;
+    font-size: var(--t-3);
+    letter-spacing: -0.012em;
+    line-height: 1.4;
   }
 }
 </style>

@@ -15,7 +15,12 @@ Each domain has one file of routes:
 ```go
 // internal/order/orderhttp/routes.go
 // Routes gives the addresses of the orders.
-func Routes(route *kernel.Router, orders order.Repository, products orderapp.ProductGateway, queries orderapp.Queries) {
+func Routes(
+	route *kernel.Router,
+	orders order.Repository,
+	products orderapp.ProductGateway,
+	queries orderapp.Queries,
+) {
 	route.Post("/v1/orders", orderapp.PlaceOrder{Orders: orders, Products: products}, http.StatusCreated)
 	route.Get("/v1/orders", queries.ListOrders)
 	route.Get("/v1/orders/{orderId}", queries.GetOrder)

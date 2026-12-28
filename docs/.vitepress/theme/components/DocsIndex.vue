@@ -6,9 +6,9 @@ import SiteHero from './SiteHero.vue'
 
 const pages = [
   { name: 'Introduction', page: firstPage },
-  { name: 'Write a rule', page: 'write-a-rule' },
   { name: 'Read a project', page: 'structure' },
   { name: 'Declare a route', page: 'routes' },
+  { name: 'Write an action', page: 'actions' },
 ]
 
 const languages = languagePages.map(({ slug, name, line, guide }) => ({ slug, name, line, base: withBase(guide) }))
@@ -16,7 +16,7 @@ const languages = languagePages.map(({ slug, name, line, guide }) => ({ slug, na
 
 <template>
   <div>
-    <SiteHero shape="steps" :title="['Documentation']" lead="Choose your language. The five guides teach the same Orbel, each in its own way." />
+    <SiteHero :title="['Documentation']" lead="Choose your language. The five guides teach the same Orbel, each in its own way." />
     <section class="o-page o-rows">
       <article v-for="language in languages" :id="language.slug" :key="language.slug">
         <div>
@@ -39,14 +39,15 @@ const languages = languagePages.map(({ slug, name, line, guide }) => ({ slug, na
 <style scoped>
 article {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px var(--o-gutter);
   padding: 36px 0;
-  border-bottom: 1px solid var(--vp-c-divider);
+  border-top: 1px solid var(--vp-c-divider);
 }
 
 article:first-child {
   padding-top: 0;
+  border: 0;
 }
 
 article .o-text {

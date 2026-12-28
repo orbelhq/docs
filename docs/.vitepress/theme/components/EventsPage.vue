@@ -1,7 +1,14 @@
 <script setup lang="ts">
 import { contact, contactNote } from '../contact'
+import NextStep from './NextStep.vue'
 import RowList from './RowList.vue'
 import SiteHero from './SiteHero.vue'
+
+const evening = [
+  { name: 'Someone gives an idea', text: 'It comes from their work. We ask questions until everyone sees the same thing.' },
+  { name: 'An AI agent writes the code', text: 'On the screen, in front of the room, with Orbel.' },
+  { name: 'The room tries to break it', text: 'We look at what happens, and talk about it together.' },
+]
 
 const kinds = [
   { name: 'Talk', text: 'We show, you ask. For a meetup, a conference or a school.' },
@@ -10,119 +17,64 @@ const kinds = [
 ]
 </script>
 
-<!-- No event has a date yet. When one does, its poster takes the place of the empty one. -->
+<!-- No event has a date yet. When one does, it comes first on this page. -->
 <template>
   <div>
-    <SiteHero shape="cheer" :title="['Bring an idea.', 'Watch it get built.']" lead="Live, with an AI agent, in front of the room. The first evening could be yours.">
-      <a class="o-btn" href="#write">Invite us</a>
+    <SiteHero shape="cheer" :title="['Bring an idea.', 'Watch it get built.']" lead="Live, with an AI agent, in front of the room. The first evening could be in your city.">
+      <a class="o-btn" :href="contact">Invite us</a>
     </SiteHero>
     <section class="o-page o-chapter">
-      <h2>How an evening could go</h2>
-      <div class="evening">
-        <p>Someone in the room gives an idea from their work. We ask questions until everyone sees the same thing.</p>
-        <p>An AI agent writes the code on the screen. Then the room tries to break it, and we look at what happens together.</p>
-      </div>
+      <h2 class="o-say">How an evening could go.</h2>
+      <ol>
+        <li v-for="moment in evening" :key="moment.name">
+          <h3>{{ moment.name }}</h3>
+          <p class="o-text">{{ moment.text }}</p>
+        </li>
+      </ol>
     </section>
     <section class="o-page o-chapter">
-      <h2 class="o-say">Pick a format.</h2>
-      <RowList :rows="kinds" large />
+      <h2 class="o-say">Choose a format.</h2>
+      <RowList class="kinds" :rows="kinds" large />
     </section>
-    <section id="write" class="o-page o-chapter">
-      <div class="poster">
-        <h2>The first date could be yours.</h2>
-        <dl>
-          <div v-for="blank in ['Date', 'City', 'Host']" :key="blank"><dt>{{ blank }}</dt></div>
-        </dl>
-        <div class="call">
-          <p class="o-text">Tell us the city, who will come, and the format you prefer. We speak French and English. People who do not code are welcome too.</p>
-          <div>
-            <a class="o-btn" :href="contact">Invite us</a>
-            <p class="o-note">{{ contactNote }}</p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <NextStep title="Invite us to your city." text="Tell us the city, who will come, and the format you prefer. We speak French and English. People who do not code are welcome too." action="Invite us" :link="contact" :note="contactNote" />
   </div>
 </template>
 
 <style scoped>
-.evening {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px clamp(40px, 6vw, 88px);
-  margin-top: 28px;
-  font-size: var(--t-4);
-  letter-spacing: -0.028em;
-  line-height: 1.4;
-}
-
-.evening p {
-  text-wrap: pretty;
-}
-
-.o-say {
-  margin-bottom: 12px;
-}
-
-/* A poster with nothing printed on its three lines yet. */
-.poster {
-  max-width: 880px;
-  margin-inline: auto;
-  padding: clamp(28px, 5vw, 64px);
-  border: 1px solid var(--vp-c-text-1);
-}
-
-.poster h2 {
-  max-width: 12ch;
-  font-size: var(--t-6);
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-}
-
-dl {
+ol {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  margin: clamp(96px, 14vw, 180px) 0 0;
+  gap: 28px var(--o-gutter);
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-dl div {
-  padding-top: 8px;
+ol li {
+  padding-top: 20px;
   border-top: 1px solid var(--vp-c-text-1);
 }
 
-dt {
-  color: var(--vp-c-text-2);
-  font-size: var(--t-1);
-  letter-spacing: 0;
-  line-height: 1.5;
+h3 {
+  font-size: var(--t-4);
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 1.3;
 }
 
-.call {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 40px;
+.o-text {
+  max-width: 38ch;
+  margin-top: 8px;
 }
 
-.o-note {
-  margin-top: 12px;
+.kinds {
+  margin-top: 16px;
 }
 
 @media (max-width: 760px) {
-  .evening,
-  .call {
+  ol {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .evening {
-    font-size: var(--t-3);
-    letter-spacing: -0.012em;
-  }
-
-  dl {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 48px;
+    margin-top: 28px;
   }
 }
 </style>

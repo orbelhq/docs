@@ -1,5 +1,5 @@
-/* Orbel theme: black and white. White page, black text, gray areas. Colour stays small: the icon of a callout or of an
-   answer, and the words of a block of code. */
+/* Orbel theme: black and white. White page, black text, gray areas. Colour stays small: the icon of a callout, a word
+   here and there, and the words of a block of code. */
 :root {
   --vp-nav-logo-height: 34px;
   --o-control: #7a7b80;
@@ -765,6 +765,27 @@ h4 {
   line-height: 1.5;
 }
 
+/* The title of a chapter, and the sentence that explains it, on the two halves of the page. */
+.o-title {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px var(--o-gutter);
+}
+
+.o-title .o-say {
+  max-width: 24ch;
+}
+
+.o-title .o-text {
+  max-width: 52ch;
+}
+
+@media (max-width: 860px) {
+  .o-title {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* A chapter with its title beside its content. */
 .o-beside {
   display: grid;
@@ -774,57 +795,6 @@ h4 {
 
 @media (max-width: 760px) {
   .o-beside {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* A light frame around a part of the page that changes with a choice. */
-.o-frame {
-  overflow: hidden;
-  align-self: start;
-  min-width: 0;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: var(--o-radius);
-}
-
-/* What became of a request, as a small shape in colour before its words, which say it too. */
-.o-sign::before {
-  display: inline-block;
-  width: 18px;
-  height: 18px;
-  margin-right: 10px;
-  background: var(--sign) center / contain no-repeat;
-  vertical-align: -3px;
-  content: '';
-}
-
-.o-sign.yes {
-  --sign: url('./icons/alert-success.svg');
-}
-
-.o-sign.no {
-  --sign: url('./icons/alert-danger.svg');
-}
-
-/* A control drawn as something else: still there for the keyboard and for screen readers. */
-.o-choice {
-  position: absolute;
-  opacity: 0;
-}
-
-/* A section of the site, and the one that puts its title beside its content. */
-.o-block {
-  padding-top: var(--o-space);
-}
-
-.o-split {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 32px 80px;
-}
-
-@media (max-width: 760px) {
-  .o-split {
     grid-template-columns: minmax(0, 1fr);
   }
 }
