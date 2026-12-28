@@ -13,9 +13,9 @@ import SiteHero from './SiteHero.vue'
 const exchange = [
   { who: 'The shop', words: 'Add a way to cancel from the app.' },
   { who: 'AI agent', words: 'Done. Customers can cancel for free until the bike leaves.' },
-  { who: 'Orbel', words: 'Stopped. Free cancellation ends at 6 pm the day before.', strong: true },
+  { who: 'Orbel', words: 'Stopped. Free cancellation ends at 6 pm the day before.', strong: true, sign: 'no' },
   { who: 'AI agent', words: 'Corrected. The app now follows the 6 pm rule.' },
-  { who: 'Orbel', words: 'Accepted.', strong: true },
+  { who: 'Orbel', words: 'Accepted.', strong: true, sign: 'yes' },
 ]
 
 const readers = [

@@ -15,7 +15,7 @@ const versions = [
 const online = [
   { who: 'Address', words: 'api.your-shop.com' },
   { who: 'Connection', words: 'Secure' },
-  { who: 'State', words: 'Online', strong: true },
+  { who: 'State', words: 'Online', strong: true, sign: 'yes' },
 ]
 
 const days = [

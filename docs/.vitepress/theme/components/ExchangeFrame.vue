@@ -2,7 +2,7 @@
 // A text, and beside it a frame of short lines: who, then their words. The line that matters is black.
 // In an exchange with an AI agent, the mistake is always the one of the agent.
 // `stacked` puts the text above the frame, where the page already has a menu beside it.
-defineProps<{ title: string; text: string; note?: string; name: string; lines: { who: string; words: string; strong?: boolean }[]; stacked?: boolean }>()
+defineProps<{ title: string; text: string; note?: string; name: string; lines: { who: string; words: string; strong?: boolean; sign?: 'yes' | 'no' }[]; stacked?: boolean }>()
 </script>
 
 <template>
@@ -17,7 +17,7 @@ defineProps<{ title: string; text: string; note?: string; name: string; lines: {
       <dl>
         <div v-for="line in lines" :key="line.words" :class="{ strong: line.strong }">
           <dt>{{ line.who }}</dt>
-          <dd>{{ line.words }}</dd>
+          <dd><span :class="line.sign && ['o-sign', line.sign]">{{ line.words }}</span></dd>
         </div>
       </dl>
     </div>

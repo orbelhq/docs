@@ -108,9 +108,9 @@ const chapters = computed<Chapter[]>(() => [
 const exchange = [
   { who: 'You', words: 'Let customers cancel from the orders page.' },
   { who: 'AI agent', words: 'Done. Every order can be cancelled.' },
-  { who: 'Orbel', words: 'Stopped. A shipped order can no longer be cancelled.', strong: true },
+  { who: 'Orbel', words: 'Stopped. A shipped order can no longer be cancelled.', strong: true, sign: 'no' },
   { who: 'AI agent', words: 'Corrected. A shipped order is refused again.' },
-  { who: 'Orbel', words: 'Accepted.', strong: true },
+  { who: 'Orbel', words: 'Accepted.', strong: true, sign: 'yes' },
 ]
 
 const questions = computed(() => [

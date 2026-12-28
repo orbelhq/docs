@@ -32,7 +32,7 @@ const free = computed(() => moments.find(({ name }) => name === chosen.value)!.f
       <dl aria-live="polite">
         <div v-for="place in places" :key="place">
           <dt>{{ place }}</dt>
-          <dd>{{ free ? 'Cancelled. Nothing to pay.' : 'Too late to cancel for free.' }}</dd>
+          <dd><span class="o-sign" :class="free ? 'yes' : 'no'">{{ free ? 'Cancelled. Nothing to pay.' : 'Too late to cancel for free.' }}</span></dd>
         </div>
       </dl>
     </div>

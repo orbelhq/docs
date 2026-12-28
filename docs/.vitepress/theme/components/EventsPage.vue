@@ -18,7 +18,7 @@ const evening = [
   { who: 'The room', words: 'Then four at most, for one customer.' },
   { who: 'AI agent', words: 'Done. The rule is written, with its two tests.' },
   { who: 'The room', words: 'I try with five.' },
-  { who: 'Orbel', words: 'Refused. Four bikes at most for the same hour.', strong: true },
+  { who: 'Orbel', words: 'Refused. Four bikes at most for the same hour.', strong: true, sign: 'no' },
 ]
 </script>
 
