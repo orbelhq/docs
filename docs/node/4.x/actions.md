@@ -13,7 +13,7 @@ It has one method, `run`. The first thing it receives is the caller, who also gi
 
 ```ts
 // src/orders/application/place-order.ts
-export const placeOrderInput = input({ lines: list(wantedLine, 1, 100) });
+export const placeOrderInput = input({ lines: list(wantedLine) });
 export type PlaceOrderInput = ValueOf<typeof placeOrderInput>;
 
 export class PlaceOrder {
@@ -29,7 +29,7 @@ export class PlaceOrder {
 
   async run(caller: Caller, input: PlaceOrderInput): Promise<OrderView> {
     const products = await this.#products.listProducts(input.lines.map((line) => line.productId));
-    const order = Order.place(orderId.new(), caller.id, input.lines, products, caller.now);
+    const order = Order.place(orderId.new(), customerId.of(caller.id), input.lines, products, caller.now);
     await this.#orders.save(order);
 
     return orderView.of(order);
@@ -61,7 +61,7 @@ The view is what the caller sees. A field that is not in the view is never shown
 // src/orders/application/order-view.ts
 export const orderView = view({
   id: orderId,
-  customerId: userId,
+  customerId,
   status: orderStatus,
   lines: list(orderLine),
   total: money,

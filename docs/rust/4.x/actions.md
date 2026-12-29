@@ -15,7 +15,6 @@ It has one method, `run`. The first thing it receives is the caller, who also gi
 // src/orders/application/place_order.rs
 #[derive(Input)]
 pub struct PlaceOrderInput {
-    #[length(1, 100)]
     pub lines: Vec<WantedLine>,
 }
 
@@ -27,7 +26,7 @@ impl<R: OrderRepository, G: ProductGateway> Action<PlaceOrderInput> for PlaceOrd
     async fn run(&self, caller: Caller, input: PlaceOrderInput) -> Result<OrderView> {
         let Self(orders, products) = self;
         let known = products.list_products(&input.lines).await?;
-        let order = Order::place(OrderId::create(), caller.id, &input.lines, &known, caller.now)?;
+        let order = Order::place(OrderId::create(), CustomerId::from(caller.id), &input.lines, &known, caller.now)?;
         orders.save(&order).await?;
 
         Ok(OrderView::from(&order))
@@ -60,7 +59,7 @@ The view is what the caller sees. A field that is not in the view is never shown
 #[derive(View)]
 pub struct OrderView {
     pub id: OrderId,
-    pub customer_id: UserId,
+    pub customer_id: CustomerId,
     pub status: OrderStatus,
     pub lines: Vec<OrderLine>,
     pub total: Money,

@@ -33,7 +33,7 @@ const tools: Tool[] = [
     description: 'Read a page of the Orbel site as Markdown.',
     inputSchema: {
       type: 'object',
-      properties: { path: { type: 'string', description: 'The path of the page, for example "/blog/station".' } },
+      properties: { path: { type: 'string', description: 'The path of the page, for example "/php/4.x/routes".' } },
       required: ['path'],
     },
     annotations: { readOnlyHint: true },

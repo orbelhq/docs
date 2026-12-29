@@ -9,7 +9,7 @@ Each file has one place and one name. You find it without searching, and so does
 
 ## The files
 
-The first level shows the business. This shop has one domain, the orders:
+The first level shows the business. Here is one domain of a shop, the orders:
 
 ```text
 go.mod
@@ -21,7 +21,7 @@ internal/order/              order.go  product.go  events.go
                              queries.go  view.go
   ordersql/                  repository.go  queries.go
                              product_gateway.go
-  orderhttp/                 routes.go
+  orderentrypoints/          routes.go
 ```
 
 ## The four layers
@@ -32,15 +32,17 @@ Inside a domain, the files are sorted by what they know:
 | --- | --- |
 | The business | `order` |
 | What a user can do or see | `orderapp` |
-| The database and the other services | `ordersql` |
-| The routes, the listeners and the schedules | `orderhttp` |
+| The database | `ordersql` |
+| Another service | A package of its own, such as `receiptclient` |
+| The routes, the listeners and the schedules | `orderentrypoints` |
 
 The business knows nothing of the web or of the database. It is what stays true for the company, even without a computer.
 A layer that you do not need is not created.
 
 ## Two domains
 
-A domain never opens the files of another. It has three ways to talk to it:
+A domain never opens the files of another, except to name one of its [guards](./routes.md) on a route. It has three ways to
+talk to it:
 
 | It needs to | It does |
 | --- | --- |
@@ -60,13 +62,14 @@ func main() {
 
 // connect gives each domain what it needs.
 func connect(k *kernel.Kernel) {
+	teamOnly := userapp.TeamOnly{Users: usersql.Repository{DB: k.DB}}
+
 	orders := ordersql.Repository{DB: k.DB}
 	products := ordersql.ProductGateway{Reads: k.Reads}
-	orderhttp.Routes(k.Router, orders, products, ordersql.Queries{Reads: k.Reads})
+	orderentrypoints.Routes(k.Router, orders, products, ordersql.Queries{Reads: k.Reads}, teamOnly)
 
 	receipts := receiptsql.Repository{DB: k.DB}
-	gateway := receiptclient.ReceiptGateway{Client: k.Client, URL: k.Settings.Text("RECEIPT_SERVICE_URL")}
-	receipthttp.Listeners(k.Listeners, receipts, gateway)
-	receipthttp.Schedules(k.Schedules, receipts, receiptsql.Queries{Reads: k.Reads})
+	receiptentrypoints.Listeners(k.Listeners, receipts, receiptclient.ReceiptGateway{Client: k.Client})
+	receiptentrypoints.Schedules(k.Schedules, receipts, receiptsql.Queries{Reads: k.Reads})
 }
 ```

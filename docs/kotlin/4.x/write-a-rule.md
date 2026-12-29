@@ -17,9 +17,16 @@ The order refuses by itself, so no route and no action can go around the rule:
 ```kotlin
 // src/main/kotlin/orders/domain/Order.kt
 fun cancel() {
-    if (status == OrderStatus.SHIPPED) throw OrderError.AlreadyShipped()
+    if (status == OrderStatus.SHIPPED) throw OrderAlreadyShipped()
     status = OrderStatus.CANCELLED
 }
+```
+
+The refusal is a small class. Its name gives the code that the caller receives:
+
+```kotlin
+// src/main/kotlin/orders/domain/OrderError.kt
+class OrderAlreadyShipped : Conflict("The order is already shipped.")
 ```
 
 > [!NOTE]
@@ -39,7 +46,7 @@ fun `order_already_shipped accepts`() =
 @Test
 fun `order_already_shipped rejects`() {
     val order = place(line()).apply { ship() }
-    assertFailsWith<OrderError.AlreadyShipped> { order.cancel() }
+    assertFailsWith<OrderAlreadyShipped> { order.cancel() }
 }
 ```
 

@@ -20,7 +20,7 @@ final readonly class PlaceOrder
     public function run(Caller $caller, PlaceOrderInput $input): OrderView
     {
         $products = $this->products->listProducts(array_column($input->lines, 'productId'));
-        $order = Order::place(OrderId::new(), $caller->id, $input->lines, $products, $caller->now);
+        $order = Order::place(OrderId::new(), new CustomerId($caller->id), $input->lines, $products, $caller->now);
         $this->orders->save($order);
 
         return OrderView::of($order);
@@ -40,7 +40,6 @@ final class PlaceOrderInput
 {
     /** @var list<WantedLine> */
     #[ListOf(WantedLine::class)]
-    #[Length(1, 100)]
     public array $lines;
 }
 ```
@@ -66,7 +65,7 @@ final readonly class OrderView extends View
     /** @param list<OrderLine> $lines */
     public function __construct(
         public OrderId $id,
-        public UserId $customerId,
+        public CustomerId $customerId,
         public OrderStatus $status,
         #[ListOf(OrderLine::class)]
         public array $lines,

@@ -18,12 +18,18 @@ The order refuses by itself, so no route and no action can go around the rule:
 // src/Orders/Domain/Order.php
 public function cancel(): void
 {
-    Conflict::when(
-        $this->status === OrderStatus::Shipped,
-        'order_already_shipped',
-        'The order is already shipped.',
-    );
+    OrderAlreadyShipped::when($this->status === OrderStatus::Shipped);
     $this->status = OrderStatus::Cancelled;
+}
+```
+
+The refusal is a small class. Its name gives the code that the caller receives:
+
+```php
+// src/Orders/Domain/Errors/OrderAlreadyShipped.php
+final class OrderAlreadyShipped extends Conflict
+{
+    protected $message = 'The order is already shipped.';
 }
 ```
 
@@ -48,7 +54,7 @@ public function testOrderAlreadyShippedRejects(): void
 {
     $order = self::order(self::line());
     $order->ship();
-    $this->expectExceptionMessage('The order is already shipped.');
+    $this->expectException(OrderAlreadyShipped::class);
     $order->cancel();
 }
 ```

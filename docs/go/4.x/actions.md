@@ -15,7 +15,7 @@ It has one method, `Run`. The first thing it receives is the caller, who also gi
 // internal/order/orderapp/place.go
 // PlaceOrderInput is what the caller sends.
 type PlaceOrderInput struct {
-	Lines []order.WantedLine `json:"lines" length:"1,100"`
+	Lines []order.WantedLine `json:"lines"`
 }
 
 // PlaceOrder places an order for the caller.
@@ -35,7 +35,7 @@ func (a PlaceOrder) Run(
 		return OrderView{}, err
 	}
 
-	placed, err := order.Place(order.NewID(), caller.ID, input.Lines, products, caller.Now)
+	placed, err := order.Place(order.NewID(), order.CustomerID(caller.ID), input.Lines, products, caller.Now)
 	if err != nil {
 		return OrderView{}, err
 	}
@@ -68,12 +68,12 @@ The view is what the caller sees. A field that is not in the view is never shown
 // internal/order/orderapp/view.go
 // OrderView is what a customer sees of an order.
 type OrderView struct {
-	ID         order.ID      `json:"id"`
-	CustomerID domain.UserID `json:"customerId"`
-	Status     order.Status  `json:"status"`
-	Lines      []order.Line  `json:"lines"`
-	Total      domain.Money  `json:"total"`
-	PlacedAt   time.Time     `json:"placedAt"`
+	ID         order.ID         `json:"id"`
+	CustomerID order.CustomerID `json:"customerId"`
+	Status     order.Status     `json:"status"`
+	Lines      []order.Line     `json:"lines"`
+	Total      order.Money      `json:"total"`
+	PlacedAt   time.Time        `json:"placedAt"`
 }
 
 func viewOf(shown *order.Order) OrderView {
