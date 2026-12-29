@@ -53,8 +53,12 @@ const shown = computed(() => !isGuidePage(page.value.relativePath))
 </template>
 
 <style scoped>
-.foot {
+/* In the dark guides, the page is black too: a line shows where it ends. */
+:global(.dark .foot) {
   border-top: 1px solid var(--vp-c-divider);
+}
+
+.foot {
 }
 
 .foot .o-page {

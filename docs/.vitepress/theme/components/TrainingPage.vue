@@ -37,7 +37,7 @@ const questions = [
       <a class="o-btn" href="#decide">See the two courses</a>
     </SiteHero>
 
-    <SitePart id="decide" name="For those who decide" title="Say it so that nobody has to guess." text="For managers, product owners and the people who answer customers. You will learn to find the case nobody mentioned, and to judge what an AI agent made. No code.">
+    <SitePart id="decide" title="Say it so that nobody has to guess." text="For managers, product owners and the people who answer customers. You will learn to find the case nobody mentioned, and to judge what an AI agent made. No code.">
       <template #object>
         <div class="request">
           <p class="o-example">Example of a request, corrected</p>
@@ -47,7 +47,7 @@ const questions = [
       </template>
     </SitePart>
 
-    <SitePart name="For those who code" title="Build one API, from empty to online." text="For developers who know PHP, Go, Rust, Node.js or Kotlin. Orbel can be new to you. Each lesson will add to the same project.">
+    <SitePart title="Build one API, from empty to online." text="For developers who know PHP, Go, Rust, Node.js or Kotlin. Orbel can be new to you. Each lesson will add to the same project.">
       <template #object>
         <ol class="grows">
           <li v-for="stage in grows" :key="stage">{{ stage }}</li>
@@ -55,7 +55,7 @@ const questions = [
       </template>
     </SitePart>
 
-    <SitePart night name="Together" title="Put both people at the same table." text="For companies, we plan to work on a real project of yours. The person who knows the business will talk with the person who writes the code.">
+    <SitePart night title="Put both people at the same table." text="For companies, we plan to work on a real project of yours. The person who knows the business will talk with the person who writes the code.">
       <template #object>
         <div>
           <p class="o-example">Example of a talk</p>
@@ -66,7 +66,7 @@ const questions = [
       </template>
     </SitePart>
 
-    <SitePart name="A day" title="Come with a problem. Work on a first part." text="We are preparing days with more practice than slides. This is how one could go.">
+    <SitePart title="Come with a problem. Work on a first part." text="We are preparing days with more practice than slides. This is how one could go.">
       <template #object>
         <dl class="day">
           <div v-for="part in day" :key="part.moment"><dt>{{ part.moment }}</dt><dd>{{ part.work }}</dd></div>
@@ -74,7 +74,7 @@ const questions = [
       </template>
     </SitePart>
 
-    <SitePart name="Before the courses" title="Begin this week, for free." text="You do not have to wait for us. This is open today.">
+    <SitePart title="Begin this week, for free." text="You do not have to wait for us. This is open today.">
       <a class="o-btn" :href="withBase('/docs')">Read the documentation</a>
       <template #object>
         <p class="now">Read <a :href="withBase('/docs')">the guide of your language</a>. Follow what we learn on <a :href="withBase('/blog/')">the blog</a>. Then <a :href="contact">ask us what you want to know</a>, on a public GitHub page.</p>
@@ -178,17 +178,10 @@ dt {
   grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
   align-items: baseline;
   gap: 4px 24px;
-  padding: 24px 0;
-  border-top: 1px solid var(--vp-c-divider);
 }
 
-.day div:first-child {
-  padding-top: 0;
-  border: 0;
-}
-
-.day div:last-child {
-  padding-bottom: 0;
+.day div + div {
+  margin-top: 36px;
 }
 
 .day dd {

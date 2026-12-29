@@ -83,9 +83,9 @@ function format(date: string): string {
     </section>
 
     <section id="framework" class="o-page o-part">
-      <p class="o-mark">Framework</p>
       <div class="o-halves">
         <div class="o-tell">
+          <p class="o-mark">Framework</p>
           <h2 class="o-say">Start in a language your team knows.</h2>
           <p class="o-text">Orbel gives your product a solid base from the first day. It is open source, and the code you write stays yours.</p>
           <p class="languages"><a v-for="{ name, link } in languagePages" :key="name" :href="withBase(link)">{{ name }}</a></p>
@@ -96,9 +96,9 @@ function format(date: string): string {
     </section>
 
     <section id="ai" class="o-page o-part">
-      <p class="o-mark">AI agents</p>
       <div class="o-halves">
         <div class="o-tell">
+          <p class="o-mark">AI agents</p>
           <h2 class="o-say">Your AI agent writes the code. Your team can still follow it.</h2>
           <p class="o-text">You say what you want. With Orbel, the agent puts each part of your product in its own place, so you, or the next developer, can take over at any time.</p>
           <a class="o-btn" :href="withBase('/docs')">Start with your agent</a>
@@ -117,9 +117,9 @@ function format(date: string): string {
 
     <section id="cloud" class="o-night o-part">
       <div class="o-page">
-        <p class="o-mark">Cloud</p>
         <div class="o-halves">
         <div class="o-tell">
+          <p class="o-mark">Cloud</p>
           <h2 class="o-say">You will build. We will host.</h2>
           <p class="o-text">You will keep your product, and Orbel Cloud will carry what is under it. It is not open yet: today, Orbel runs on the server you choose.</p>
           <MoreLink link="/cloud" name="See what we are preparing" />
@@ -138,9 +138,9 @@ function format(date: string): string {
     </section>
 
     <section id="companies" class="o-page o-part">
-      <p class="o-mark">Companies</p>
       <div class="o-halves">
         <div class="o-tell">
+          <p class="o-mark">Companies</p>
           <h2 class="o-say">Improve your software without starting over.</h2>
           <p class="o-text">You work with the people who make Orbel, one part at a time. You can stop after the first one.</p>
           <a class="o-btn" :href="withBase('/companies')">Start a project</a>
@@ -156,9 +156,9 @@ function format(date: string): string {
     </section>
 
     <section id="training" class="o-page o-part">
-      <p class="o-mark">Training</p>
       <div class="o-halves">
         <div class="o-tell">
+          <p class="o-mark">Training</p>
           <h2 class="o-say">One team. Two courses.</h2>
           <p class="o-text">One for the people who decide, one for the people who write the code. Both are in preparation.</p>
           <MoreLink link="/training" name="See the courses" />
@@ -173,9 +173,9 @@ function format(date: string): string {
     </section>
 
     <section id="partners" class="o-page o-part">
-      <p class="o-mark">Partners</p>
       <div class="o-halves">
         <div class="o-tell">
+          <p class="o-mark">Partners</p>
           <h2 class="o-say">Build with Orbel for your clients.</h2>
           <p class="o-text">You run an agency? We help your team with its first project, and your clients stay yours.</p>
           <a class="o-btn" :href="withBase('/partners')">Become a partner</a>
@@ -188,10 +188,7 @@ function format(date: string): string {
       </div>
     </section>
 
-    <OpenQuestions title="Before you choose Orbel." :questions="questions" />
-
     <section id="blog" class="o-page o-part">
-      <p class="o-mark">Blog</p>
       <div class="head">
         <h2 class="o-say">From the Orbel blog.</h2>
         <MoreLink link="/blog/" name="Read the blog" />
@@ -211,9 +208,9 @@ function format(date: string): string {
     </section>
 
     <section id="events" class="o-page o-part">
-      <p class="o-mark">Events</p>
       <div class="o-halves">
         <div class="o-tell">
+          <p class="o-mark">Events</p>
           <h2 class="o-say">Spend an evening building with us.</h2>
           <p class="o-text">It is for people who code, and for people who do not. The first one could be in your city.</p>
           <a class="o-btn" :href="withBase('/events')">Invite us</a>
@@ -228,9 +225,9 @@ function format(date: string): string {
     </section>
 
     <section id="jobs" class="o-page o-part">
-      <p class="o-mark">Jobs</p>
       <div class="o-halves">
         <div class="o-tell">
+          <p class="o-mark">Jobs</p>
           <h2 class="o-say">Hire someone to build with Orbel.</h2>
           <p class="o-text">Tell us who you need. Publishing will be free, and we will read each offer before it goes online.</p>
           <a class="o-btn" :href="withBase('/jobs')">Publish the first offer</a>
@@ -251,9 +248,9 @@ function format(date: string): string {
     </section>
 
     <section id="sponsors" class="o-page o-part">
-      <p class="o-mark">Sponsors</p>
       <div class="o-halves">
         <div class="o-tell">
+          <p class="o-mark">Sponsors</p>
           <h2 class="o-say">Keep Orbel free for everyone.</h2>
           <p class="o-text">Sponsors give us time to write the framework and its documentation. It is optional: every feature stays free for everyone.</p>
           <a class="o-btn line" :href="withBase('/sponsors')">Become a sponsor</a>
@@ -269,6 +266,8 @@ function format(date: string): string {
         </ul>
       </div>
     </section>
+
+    <OpenQuestions title="Before you choose Orbel." :questions="questions" />
 
     <NextStep title="Tell us what you need." text="An idea, software to improve, a team to train: write to us. If Orbel is the wrong choice, we will say so." action="Start a project with us" link="/companies#write">
       <a class="o-btn line" :href="withBase('/docs')">Start building</a>
@@ -312,6 +311,11 @@ dl {
   gap: 4px var(--o-gutter);
   padding: 24px 0;
   border-top: 1px solid var(--vp-c-divider);
+}
+
+.ways li:first-child a {
+  padding-top: 0;
+  border: 0;
 }
 
 .ways strong {
@@ -425,13 +429,8 @@ dl {
 }
 
 /* Each step stands lower and further than the one before. */
-.stairs li {
-  padding: 16px 0 24px;
-  border-top: 1px solid var(--vp-c-text-1);
-}
-
-.stairs li:last-child {
-  padding-bottom: 0;
+.stairs li + li {
+  margin-top: 28px;
 }
 
 .stairs li:nth-child(2) {
@@ -477,13 +476,12 @@ dl {
 .stack > div {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  padding: 12px 28px;
+  padding: 26px 28px;
   border: 1px solid var(--vp-c-text-1);
   border-radius: 0 0 var(--o-radius) var(--o-radius);
 }
 
 .stack h3 {
-  padding: 14px 0;
   font-size: var(--t-3);
   font-weight: 500;
   letter-spacing: -0.012em;
@@ -491,15 +489,13 @@ dl {
 }
 
 .stack li {
-  padding: 14px 0;
-  border-top: 1px solid var(--vp-c-divider);
   font-size: var(--t-3);
   letter-spacing: -0.012em;
   line-height: 1.4;
 }
 
-.stack li:first-child {
-  border: 0;
+.stack li + li {
+  margin-top: 14px;
 }
 
 .learn {
@@ -530,8 +526,8 @@ dl {
   line-height: 1.2;
 }
 
-.partners li {
-  border-top: 1px solid var(--vp-c-divider);
+.partners li + li {
+  margin-top: 28px;
 }
 
 .partners li,
@@ -545,15 +541,6 @@ dl {
 
 .partners a {
   width: 100%;
-}
-
-.partners li:not(:has(a)),
-.partners a {
-  padding: 28px 0;
-}
-
-.partners li:last-child a {
-  padding-bottom: 0;
 }
 
 .partners a:hover .next {
@@ -584,10 +571,10 @@ dl {
 }
 
 .latest h3 {
-  max-width: 18ch;
-  font-size: var(--t-5);
-  letter-spacing: -0.03em;
-  line-height: 1.2;
+  max-width: 24ch;
+  font-size: var(--t-4);
+  letter-spacing: -0.028em;
+  line-height: 1.3;
 }
 
 .latest .o-text {
@@ -602,17 +589,10 @@ dl {
 
 .blog li a {
   display: block;
-  padding: 24px 0;
-  border-top: 1px solid var(--vp-c-divider);
 }
 
-.blog li:first-child a {
-  padding-top: 0;
-  border: 0;
-}
-
-.blog li:last-child a {
-  padding-bottom: 0;
+.blog li + li {
+  margin-top: 32px;
 }
 
 .blog li time {
@@ -624,7 +604,6 @@ dl {
   color: var(--o-earth);
 }
 
-/* The mascot walks on the first line. */
 .moments img {
   width: 200px;
   margin: 0 32px -4px auto;
@@ -632,20 +611,20 @@ dl {
 }
 
 .moments li {
-  padding: 24px 0;
-  border-top: 1px solid var(--vp-c-divider);
   font-size: var(--t-4);
   font-weight: 500;
   letter-spacing: -0.028em;
   line-height: 1.3;
 }
 
-.moments li:first-child {
-  border-color: var(--vp-c-text-1);
+/* The ground under the mascot. */
+.moments ol {
+  padding-top: 28px;
+  border-top: 1px solid var(--vp-c-text-1);
 }
 
-.moments li:last-child {
-  padding-bottom: 0;
+.moments li + li {
+  margin-top: 20px;
 }
 
 /* The offer on top, and two more under it. */
@@ -721,12 +700,10 @@ dl {
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   align-items: baseline;
   gap: 4px 24px;
-  padding: 18px 0;
-  border-top: 1px solid var(--vp-c-divider);
 }
 
-.amounts li:last-child {
-  padding-bottom: 0;
+.amounts li + li {
+  margin-top: 28px;
 }
 
 .amounts li > p:first-child {

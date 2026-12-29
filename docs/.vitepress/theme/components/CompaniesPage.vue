@@ -46,7 +46,7 @@ const questions = [
       <a class="o-btn" href="#write">Start a project</a>
     </SiteHero>
 
-    <SitePart name="One part" title="Your software stays. One part changes." text="The new part takes its place beside what you already have. Your customers and your team keep the rest as it is.">
+    <SitePart title="Your software stays. One part changes." text="The new part takes its place beside what you already have. Your customers and your team keep the rest as it is.">
       <template #object>
         <div>
           <p class="o-example">Example of a company</p>
@@ -58,7 +58,7 @@ const questions = [
       </template>
     </SitePart>
 
-    <SitePart name="Where to begin" title="Start where it already costs you time." text="A good first part is useful by itself. We choose it with you, and we tell you if Orbel is the wrong tool for it.">
+    <SitePart title="Start where it already costs you time." text="A good first part is useful by itself. We choose it with you, and we tell you if Orbel is the wrong tool for it.">
       <template #object>
         <div class="signs">
           <ul>
@@ -69,7 +69,7 @@ const questions = [
       </template>
     </SitePart>
 
-    <SitePart name="The proposal" title="Read everything before you say yes." text="You receive a short document, in plain words. The work begins once you agree with it.">
+    <SitePart title="Read everything before you say yes." text="You receive a short document, in plain words. The work begins once you agree with it.">
       <a class="o-btn" href="#write">Start a project</a>
       <template #object>
         <div class="sheet">
@@ -81,7 +81,7 @@ const questions = [
       </template>
     </SitePart>
 
-    <SitePart name="The team" title="You work with the people who make Orbel." text="Nascent Tech makes Orbel, and builds its own products with it. The same people will build your part, with your developers or your agency.">
+    <SitePart title="You work with the people who make Orbel." text="Nascent Tech makes Orbel, and builds its own products with it. The same people will build your part, with your developers or your agency.">
       <MoreLink link="/partners" name="You are an agency?" />
       <template #object>
         <table class="work">
@@ -95,7 +95,7 @@ const questions = [
       </template>
     </SitePart>
 
-    <SitePart night name="What you keep" title="When we leave, everything stays." text="You need no subscription to keep your software running. Your team, or another one, can go on with it.">
+    <SitePart night title="When we leave, everything stays." text="You need no subscription to keep your software running. Your team, or another one, can go on with it.">
       <template #object>
         <ul class="kept">
           <li v-for="thing in kept" :key="thing">{{ thing }}</li>
@@ -210,22 +210,20 @@ tr:last-child td {
 }
 
 .sheet dl {
-  margin-top: 20px;
+  margin-top: 28px;
 }
 
 .sheet dl div {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   gap: 4px 24px;
-  padding: 14px 0;
-  border-top: 1px solid var(--vp-c-divider);
   font-size: var(--t-2);
   letter-spacing: 0;
   line-height: 1.5;
 }
 
-.sheet dl div:last-child {
-  padding-bottom: 0;
+.sheet dl div + div {
+  margin-top: 20px;
 }
 
 .sheet dt {

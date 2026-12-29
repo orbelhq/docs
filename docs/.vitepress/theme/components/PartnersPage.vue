@@ -51,7 +51,7 @@ const questions = [
       <a class="o-btn line" href="#companies">Find a team</a>
     </SiteHero>
 
-    <SitePart name="Your place" title="Your client knows you. We stay behind." text="You sell, you decide, you deliver under your name. We answer your developers, and only them.">
+    <SitePart title="Your client knows you. We stay behind." text="You sell, you decide, you deliver under your name. We answer your developers, and only them.">
       <template #object>
         <ol class="chain">
           <li v-for="link in chain" :key="link.name"><strong>{{ link.name }}</strong><span class="o-text">{{ link.text }}</span></li>
@@ -59,7 +59,7 @@ const questions = [
       </template>
     </SitePart>
 
-    <SitePart night name="Every project" title="New client. Same way of working." text="Each project can use another language. Your developers still find each thing in the same place, so they can move from one client to the next.">
+    <SitePart night title="New client. Same way of working." text="Each project can use another language. Your developers still find each thing in the same place, so they can move from one client to the next.">
       <p class="languages"><a v-for="{ name, link } in languagePages" :key="name" :href="withBase(link)">{{ name }}</a></p>
       <template #object>
         <div class="base">
@@ -71,7 +71,7 @@ const questions = [
       </template>
     </SitePart>
 
-    <SitePart name="Your next meeting" title="Good answers for your client." text="A client worries about being locked in. With Orbel, your answers are short.">
+    <SitePart title="Good answers for your client." text="A client worries about being locked in. With Orbel, your answers are short.">
       <template #object>
         <dl class="answers">
           <div v-for="line in answers" :key="line.ask"><dt>{{ line.ask }}</dt><dd>{{ line.answer }}</dd></div>
@@ -79,7 +79,7 @@ const questions = [
       </template>
     </SitePart>
 
-    <SitePart name="The first project" title="We go with you on the first one." text="Bring a project you have to deliver. We help your team until you deliver it.">
+    <SitePart title="We go with you on the first one." text="Bring a project you have to deliver. We help your team until you deliver it.">
       <a class="o-btn" href="#write">Become a partner</a>
       <template #object>
         <div class="road">
@@ -91,7 +91,7 @@ const questions = [
       </template>
     </SitePart>
 
-    <SitePart id="companies" name="Find a team" title="You are a company, and you look for a team?" text="The agencies that join us will be listed here. Today, you can work with the team that makes Orbel.">
+    <SitePart id="companies" title="You are a company, and you look for a team?" text="The agencies that join us will be listed here. Today, you can work with the team that makes Orbel.">
       <MoreLink link="/companies" name="See how a first project goes" />
       <template #object>
         <div class="entry">
@@ -235,18 +235,8 @@ const questions = [
   line-height: 1.2;
 }
 
-.answers div {
-  padding: 24px 0;
-  border-top: 1px solid var(--vp-c-divider);
-}
-
-.answers div:first-child {
-  padding-top: 0;
-  border: 0;
-}
-
-.answers div:last-child {
-  padding-bottom: 0;
+.answers div + div {
+  margin-top: 40px;
 }
 
 dt {

@@ -46,7 +46,7 @@ const questions = [
       <a class="o-btn line" href="#candidates">Look for a job</a>
     </SiteHero>
 
-    <SitePart name="The offer" title="Say it all in one short text." text="Before writing to you, a good candidate wants to know the work, the team, the place and the pay.">
+    <SitePart title="Say it all in one short text." text="Before writing to you, a good candidate wants to know the work, the team, the place and the pay.">
       <a class="o-btn" href="#write">Publish an offer</a>
       <template #object>
         <div>
@@ -58,7 +58,7 @@ const questions = [
       </template>
     </SitePart>
 
-    <SitePart name="Publishing" title="From your message to a published offer." text="Publishing will be free. We will tell you when your offer is online.">
+    <SitePart title="From your message to a published offer." text="Publishing will be free. We will tell you when your offer is online.">
       <template #object>
         <ol class="stops">
           <li v-for="stop in stops" :key="stop.name"><strong>{{ stop.name }}</strong><p class="o-text">{{ stop.text }}</p></li>
@@ -66,7 +66,7 @@ const questions = [
       </template>
     </SitePart>
 
-    <SitePart night name="Our reading" title="We will ask for plain words." text="We will read each offer before it goes online. When a sentence says too little, we will ask you for a better one.">
+    <SitePart night title="We will ask for plain words." text="We will read each offer before it goes online. When a sentence says too little, we will ask you for a better one.">
       <template #object>
         <ul class="words">
           <li v-for="word in words" :key="word.vague"><del>{{ word.vague }}</del><strong>{{ word.clear }}</strong></li>
@@ -74,7 +74,7 @@ const questions = [
       </template>
     </SitePart>
 
-    <SitePart id="candidates" name="Candidates" title="Be ready for the first offer." text="There is no offer to read today. Until then, choose a language you know, build something small, and keep it to show to companies.">
+    <SitePart id="candidates" title="Be ready for the first offer." text="There is no offer to read today. Until then, choose a language you know, build something small, and keep it to show to companies.">
       <a class="o-btn" :href="withBase('/docs')">Read the documentation</a>
       <template #object>
         <ul class="languages">
@@ -166,17 +166,10 @@ dt {
 .words li {
   display: grid;
   gap: 4px;
-  padding: 24px 0;
-  border-top: 1px solid var(--vp-c-divider);
 }
 
-.words li:first-child {
-  padding-top: 0;
-  border: 0;
-}
-
-.words li:last-child {
-  padding-bottom: 0;
+.words li + li {
+  margin-top: 40px;
 }
 
 .words del {

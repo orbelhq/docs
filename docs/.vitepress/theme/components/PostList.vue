@@ -32,15 +32,14 @@ function format(date: string): string {
   list-style: none;
 }
 
-.posts li {
-  border-top: 1px solid var(--vp-c-text-1);
+.posts li + li {
+  margin-top: clamp(48px, 6vw, 88px);
 }
 
 .posts a {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px var(--o-gutter);
-  padding: 32px 0 56px;
 }
 
 .subject {
@@ -84,7 +83,6 @@ time {
 @media (max-width: 860px) {
   .posts a {
     grid-template-columns: minmax(0, 1fr);
-    padding: 24px 0 40px;
   }
 
   .subject {

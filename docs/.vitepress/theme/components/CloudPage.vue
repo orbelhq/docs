@@ -29,7 +29,7 @@ const questions = [
       <a class="o-btn" href="#work">See what will change for you</a>
     </SiteHero>
 
-    <SitePart id="work" name="Your work" title="Keep the product. Hand over the servers." text="Orbel Cloud will do the work your customers never see. You will keep your code, your data and the moment to publish.">
+    <SitePart id="work" title="Keep the product. Hand over the servers." text="Orbel Cloud will do the work your customers never see. You will keep your code, your data and the moment to publish.">
       <template #object>
         <div>
           <p class="o-note">Your list, once Orbel Cloud is open</p>
@@ -41,7 +41,7 @@ const questions = [
       </template>
     </SitePart>
 
-    <SitePart name="Changes" title="Try a change before your customers see it." text="Each change will have its own address. Your team will try it there, while your customers keep the version they know.">
+    <SitePart title="Try a change before your customers see it." text="Each change will have its own address. Your team will try it there, while your customers keep the version they know.">
       <template #object>
         <ol class="route">
           <li>
@@ -57,7 +57,7 @@ const questions = [
       </template>
     </SitePart>
 
-    <SitePart night name="Your week" title="Know how your week went." text="Busy days, slow answers and errors will be on one page, in words that everyone in the team understands.">
+    <SitePart night title="Know how your week went." text="Busy days, slow answers and errors will be on one page, in words that everyone in the team understands.">
       <template #object>
         <div class="week">
           <p class="o-example">Example of a week</p>
@@ -66,7 +66,7 @@ const questions = [
       </template>
     </SitePart>
 
-    <SitePart name="Your people" title="Open it to the right people." text="Your team will sign in with the account they already have at work. A private API will answer only the people you invite.">
+    <SitePart title="Open it to the right people." text="Your team will sign in with the account they already have at work. A private API will answer only the people you invite.">
       <template #object>
         <div class="ring">
           <p>Everyone else will get no answer</p>
@@ -80,7 +80,7 @@ const questions = [
       </template>
     </SitePart>
 
-    <SitePart name="Today, and later" title="Start on your server. Move later if you want." text="The same project is meant to run in both places, so what you build now will still be good then.">
+    <SitePart title="Start on your server. Move later if you want." text="The same project is meant to run in both places, so what you build now will still be good then.">
       <a class="o-btn" :href="withBase('/docs')">Read the documentation</a>
       <template #object>
         <ol class="places">

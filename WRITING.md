@@ -50,13 +50,22 @@ The top of a page of the site has rules of its own:
 
 The rest of a page of the site keeps the same order for the reader:
 
-- **Each part opens with a line and its name.** Its words are on the left, with its button. On the right, one thing to look at,
-  that shows the same idea. `SitePart.vue` keeps this order, and `NextStep.vue` closes every page in black.
+- **White space separates two parts**, not a line. There is always more space between two parts than inside one, and a title
+  stays closer to its own text than to the part before it. One black band per page marks a change of subject.
+- **A line has a reason.** It stays between the rows of a table, between links that take the whole width, or in a drawing. It never
+  separates the items of a simple list. Try more space first.
+- **Words on the left, with their button. On the right, one thing to look at**, that shows the same idea. `SitePart.vue` keeps this
+  order, and `NextStep.vue` closes every page in black.
+- **A name above a title** is for the home page only, where each part leads to a page of the menu.
 - **An example says so**, with `.o-example`, until a real one takes its place.
 - **The offer comes first.** The first section says what the page offers. An example, a detail or a drawing comes after it.
 - **One size for the title of every section**, whatever the section holds.
 - **A second column starts at one of two places**: a third of the page, or its middle.
 - **The icons of the callouts stay in the guides.** On the site, a colour is one word or one line.
+
+The use of space and lines follows the Nielsen Norman Group, on [proximity](https://www.nngroup.com/articles/gestalt-proximity/)
+and [common region](https://www.nngroup.com/articles/common-region/), and the page of
+[Material Design](https://m1.material.io/components/dividers.html) on dividers.
 
 The contrast, the text twice as large and the screen of 320 px come from the level AA of the
 [Web Content Accessibility Guidelines](https://www.w3.org/TR/WCAG22/). The other numbers are our choice.

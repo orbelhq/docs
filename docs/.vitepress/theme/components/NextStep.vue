@@ -21,11 +21,6 @@ defineProps<{ title: string; text: string; action: string; link: string; note?: 
 </template>
 
 <style scoped>
-/* A thin line keeps the end of the page apart from the footer, black too. */
-.o-night {
-  border-bottom: 1px solid var(--vp-c-divider);
-}
-
 .o-halves h2 {
   max-width: 22ch;
   font-size: var(--t-6);

@@ -800,17 +800,16 @@ h4 {
   }
 }
 
-/* A part of a page of the site: a line with its name, the words on the left, one thing to look at on the right. */
+/* A part of a page of the site: the words on the left, one thing to look at on the right. White space separates two parts:
+   there is always more of it between them than inside them. A name, when there is one, stays close to its title. */
 .o-part {
   overflow-wrap: anywhere; /* a very large text stays in a small screen */
-  padding-block: calc(var(--o-space) * 0.8);
+  padding-block: var(--o-space);
   scroll-margin-top: 58px;
 }
 
 .o-mark {
-  margin-bottom: 56px;
-  padding-top: 20px;
-  border-top: 1px solid var(--vp-c-text-1);
+  margin-bottom: 12px;
   color: var(--vp-c-text-2);
   font-size: var(--t-1);
   letter-spacing: 0;
@@ -890,11 +889,6 @@ h4 {
 }
 
 @media (max-width: 860px) {
-  .o-mark {
-    margin-bottom: 32px;
-    padding-top: 16px;
-  }
-
   .o-halves {
     grid-template-columns: minmax(0, 1fr);
   }

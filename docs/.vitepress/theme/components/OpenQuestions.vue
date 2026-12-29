@@ -5,7 +5,6 @@ defineProps<{ title: string; questions: { ask: string; answer: string }[] }>()
 
 <template>
   <section class="o-page o-part">
-    <p class="o-mark">Questions</p>
     <div class="o-halves">
       <h2 class="o-say">{{ title }}</h2>
       <div>
@@ -28,17 +27,8 @@ defineProps<{ title: string; questions: { ask: string; answer: string }[] }>()
   margin-top: 8px;
 }
 
-.question {
-  padding: 20px 0;
-  border-top: 1px solid var(--vp-c-divider);
+.question + .question {
+  margin-top: 32px;
 }
 
-.question:first-child {
-  padding-top: 4px;
-  border: 0;
-}
-
-.question:last-child {
-  padding-bottom: 0;
-}
 </style>

@@ -31,7 +31,7 @@ const questions = [
       <a class="o-btn" :href="sponsorLink">Become a sponsor</a>
     </SiteHero>
 
-    <SitePart name="For everyone" title="The framework stays the same for everyone." text="Orbel is open source, under the MIT license. Sponsors help it move forward, and everyone receives the result.">
+    <SitePart title="The framework stays the same for everyone." text="Orbel is open source, under the MIT license. Sponsors help it move forward, and everyone receives the result.">
       <template #object>
         <div class="shared">
           <p class="all">Everyone</p>
@@ -41,7 +41,7 @@ const questions = [
       </template>
     </SitePart>
 
-    <SitePart name="The work" title="What your support gives time to." text="A framework is never finished. Languages change, people find faults, and a page that is clear to us is not always clear to you.">
+    <SitePart title="What your support gives time to." text="A framework is never finished. Languages change, people find faults, and a page that is clear to us is not always clear to you.">
       <MoreLink link="/status" name="See what is ready" />
       <template #object>
         <ul class="work">
@@ -51,7 +51,7 @@ const questions = [
     </SitePart>
 
     <section v-if="sponsors.length" class="o-page o-part">
-      <p class="o-mark">Our sponsors</p>
+      <h2 class="o-say">Our sponsors.</h2>
       <ul class="names">
         <li v-for="sponsor in sponsors" :key="sponsor.name">
           <a v-if="sponsor.link" :href="sponsor.link">{{ sponsor.name }}</a><template v-else>{{ sponsor.name }}</template>
@@ -59,7 +59,7 @@ const questions = [
       </ul>
     </section>
 
-    <SitePart id="levels" name="Amounts" title="Choose what you give each month." text="Each amount has its place on this page. You sign up on GitHub with the account you already have.">
+    <SitePart id="levels" title="Choose what you give each month." text="Each amount has its place on this page. You sign up on GitHub with the account you already have.">
       <a class="o-btn" :href="sponsorLink">Sponsor on GitHub</a>
       <template #object>
         <ul class="wall">
@@ -71,7 +71,7 @@ const questions = [
       </template>
     </SitePart>
 
-    <SitePart night name="Companies" title="Ask your company to take part." text="If your team builds with Orbel, its future matters to your product. Here is a message you can send today.">
+    <SitePart night title="Ask your company to take part." text="If your team builds with Orbel, its future matters to your product. Here is a message you can send today.">
       <template #object>
         <blockquote>
           <p>Hello,</p>
@@ -81,7 +81,7 @@ const questions = [
       </template>
     </SitePart>
 
-    <SitePart name="Without money" title="Your time helps too." text="Tell us where you got lost. It shows us what to repair first.">
+    <SitePart title="Your time helps too." text="Tell us where you got lost. It shows us what to repair first.">
       <template #object>
         <ul class="time">
           <li><strong>A minute</strong><span>Show Orbel to someone who could need it.</span></li>
@@ -138,7 +138,7 @@ const questions = [
   display: flex;
   flex-wrap: wrap;
   gap: 16px 48px;
-  margin: 0;
+  margin: 40px 0 0;
   padding: 0;
   list-style: none;
   font-size: var(--t-4);
@@ -225,17 +225,10 @@ blockquote p + p {
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   align-items: baseline;
   gap: 4px 24px;
-  padding: 24px 0;
-  border-top: 1px solid var(--vp-c-divider);
 }
 
-.time li:first-child {
-  padding-top: 0;
-  border: 0;
-}
-
-.time li:last-child {
-  padding-bottom: 0;
+.time li + li {
+  margin-top: 36px;
 }
 
 .time strong {

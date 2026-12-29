@@ -24,6 +24,6 @@ import SiteHero from './SiteHero.vue'
 
 <style scoped>
 .o-note {
-  margin-top: 32px;
+  margin-top: clamp(48px, 6vw, 88px);
 }
 </style>

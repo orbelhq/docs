@@ -50,7 +50,7 @@ const questions = [
       <a class="o-btn" href="#write">Invite us</a>
     </SiteHero>
 
-    <SitePart name="The evening" title="One idea, from a sentence to a first version." text="The idea will come from someone in the room. Everyone will follow the work on the screen, and can stop it to ask a question.">
+    <SitePart title="One idea, from a sentence to a first version." text="The idea will come from someone in the room. Everyone will follow the work on the screen, and can stop it to ask a question.">
       <MoreLink link="#formats" name="Choose a format" />
       <template #object>
         <div class="programme">
@@ -62,7 +62,7 @@ const questions = [
       </template>
     </SitePart>
 
-    <SitePart name="The idea" title="A good idea fits in one sentence." text="Bring something from your work, or from your street. We will ask questions until everyone in the room sees the same thing.">
+    <SitePart title="A good idea fits in one sentence." text="Bring something from your work, or from your street. We will ask questions until everyone in the room sees the same thing.">
       <template #object>
         <div>
           <p class="o-example">Example</p>
@@ -73,7 +73,7 @@ const questions = [
       </template>
     </SitePart>
 
-    <SitePart id="formats" night name="Formats" title="Choose what suits your group." text="The same idea works on a stage, around a table or from home.">
+    <SitePart id="formats" night title="Choose what suits your group." text="The same idea works on a stage, around a table or from home.">
       <template #object>
         <ul class="formats">
           <li v-for="format in formats" :key="format.name">
@@ -87,7 +87,7 @@ const questions = [
       </template>
     </SitePart>
 
-    <SitePart name="Hosting" title="You bring the people. We bring the demonstration." text="You know your city, and we know Orbel. We will prepare the rest together.">
+    <SitePart title="You bring the people. We bring the demonstration." text="You know your city, and we know Orbel. We will prepare the rest together.">
       <a class="o-btn" href="#write">Invite us</a>
       <template #object>
         <dl class="hosting">
@@ -124,12 +124,10 @@ const questions = [
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
   gap: 4px 24px;
-  padding: 14px 0;
-  border-top: 1px solid var(--vp-c-divider);
 }
 
-.programme dl div:last-child {
-  padding-bottom: 0;
+.programme dl div + div {
+  margin-top: 20px;
 }
 
 dt {
@@ -183,17 +181,10 @@ dd {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px 24px;
-  padding: 28px 0;
-  border-top: 1px solid var(--vp-c-divider);
 }
 
-.formats li:first-child {
-  padding-top: 0;
-  border: 0;
-}
-
-.formats li:last-child {
-  padding-bottom: 0;
+.formats li + li {
+  margin-top: 40px;
 }
 
 .formats strong {
@@ -251,6 +242,19 @@ dd {
   .programme dl div,
   .formats li {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .formats li {
+    gap: 8px;
+  }
+
+  .formats li + li {
+    margin-top: 32px;
+  }
+
+  .formats dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
   }
 }
 </style>
