@@ -1,149 +1,249 @@
 <script setup lang="ts">
-import FactGrid from './FactGrid.vue'
+import { withBase } from 'vitepress'
+import { contact, contactNote } from '../contact'
 import NextStep from './NextStep.vue'
 import OpenQuestions from './OpenQuestions.vue'
 import SiteHero from './SiteHero.vue'
+import SitePart from './SitePart.vue'
 
-// Who will look after what.
-const yours = ['Your product', 'Its code', 'Your data', 'The moment to publish']
-const ours = ['Putting a version online', 'The servers and their updates', 'The database', 'The secure connection']
+// The work that leaves the list of the customer.
+const carried = ['Prepare a server', 'Install its updates', 'Look after the database', 'Renew the secure connection', 'Put the new version online']
 
-const inside = [
-  { name: 'The week at a glance', text: 'Busy days, slow answers and errors will be on one page.' },
-  { name: 'Your whole team', text: 'Everyone will work in the same place, with the account they already have at work.' },
-  { name: 'A private API', text: 'Only the customers and the partners you invite will reach it.' },
-]
+// An example of the page that sums up the week.
+const week = ['Thursday was your busiest day.', 'The list of orders was slow to answer.', 'Receipts failed on Tuesday. They work again.']
 
 const questions = [
   { ask: 'When does it open?', answer: 'After the framework. No date is set yet.' },
-  { ask: 'What will it cost?', answer: 'The prices will be announced at the opening.' },
-  { ask: 'Will we be able to leave?', answer: 'Yes. The same project is meant to run on your server and on Orbel Cloud, so you will be able to move either way.' },
-  { ask: 'Which one will suit us?', answer: 'Orbel Cloud, if nobody in your team wants to look after servers. Your own server, if you already have people for it.' },
+  { ask: 'What will it cost?', answer: 'The prices are not set. You will see them before you move anything.' },
+  { ask: 'Should we wait for it?', answer: 'No. Plan for your own server. If you already have people who look after servers, you may never need Orbel Cloud.' },
+  { ask: 'Will we be able to leave?', answer: 'That is the plan. You will be able to take your project and your data to your own server.' },
+  { ask: 'Will it host software made without Orbel?', answer: 'No. It is being prepared for Orbel projects only.' },
+  { ask: 'In which country will our data be?', answer: 'This is not decided. Tell us which one you need.' },
 ]
 </script>
 
-<!-- Cloud is not open: only what is decided, in the future tense, with no date and no price. -->
+<!-- Cloud is not open: only what we prepare, in the future tense, with no date and no price. -->
 <template>
   <div>
     <SiteHero shape="horizon" :title="['You build the API.', 'We will run it.']" lead="Orbel Cloud will host your Orbel projects. It is not open yet.">
-      <a class="o-btn" href="#work">See who will do what</a>
+      <a class="o-btn" href="#work">See what will change for you</a>
     </SiteHero>
-    <section id="work" class="o-page o-chapter">
-      <h2 class="o-say">You write the product. We look after what is under it.</h2>
-      <div class="crossing">
+
+    <SitePart id="work" name="Your work" title="Keep the product. Hand over the servers." text="Orbel Cloud will do the work your customers never see. You will keep your code, your data and the moment to publish.">
+      <template #object>
         <div>
-          <h3>You will keep</h3>
-          <ul>
-            <li v-for="name in yours" :key="name">{{ name }}</li>
+          <p class="o-note">Your list, once Orbel Cloud is open</p>
+          <ul class="todo">
+            <li v-for="work in carried" :key="work"><s>{{ work }}</s></li>
+            <li>Choose what to build next</li>
           </ul>
         </div>
-        <div>
-          <h3>Orbel will look after</h3>
-          <ul>
-            <li v-for="name in ours" :key="name">{{ name }}</li>
-          </ul>
+      </template>
+    </SitePart>
+
+    <SitePart name="Changes" title="Try a change before your customers see it." text="Each change will have its own address. Your team will try it there, while your customers keep the version they know.">
+      <template #object>
+        <ol class="route">
+          <li>
+            <strong><mark>receipts</mark>.shop.example</strong>
+            <p class="o-text">Your team tries the change</p>
+          </li>
+          <li class="yes">You say yes</li>
+          <li>
+            <strong>shop.example</strong>
+            <p class="o-text">Your customers receive it</p>
+          </li>
+        </ol>
+      </template>
+    </SitePart>
+
+    <SitePart night name="Your week" title="Know how your week went." text="Busy days, slow answers and errors will be on one page, in words that everyone in the team understands.">
+      <template #object>
+        <div class="week">
+          <p class="o-example">Example of a week</p>
+          <p v-for="line in week" :key="line">{{ line }}</p>
         </div>
-      </div>
-    </section>
-    <section class="o-page o-chapter">
-      <div class="o-title">
-        <h2 class="o-say">Try a change before your customers see it.</h2>
-        <p class="o-text">Each change will have an address of its own. Your team opens it and tries it, while your customers keep the version they know.</p>
-      </div>
-      <div class="versions">
-        <p><span>Your customers</span><strong>shop.example</strong><span>The version they know</span></p>
-        <p><span>Your team</span><strong><mark>receipts</mark>.shop.example</strong><span>The change, waiting for your yes</span></p>
-      </div>
-    </section>
-    <section class="o-page o-chapter">
-      <h2 class="o-say">What you will see once it is online.</h2>
-      <FactGrid :facts="inside" />
-    </section>
-    <OpenQuestions look="lines" title="What you may want to know." :questions="questions" />
-    <NextStep title="Until Cloud opens, any server will do." text="The documentation shows how to put a project on yours." action="Read the documentation" link="/docs" />
+      </template>
+    </SitePart>
+
+    <SitePart name="Your people" title="Open it to the right people." text="Your team will sign in with the account they already have at work. A private API will answer only the people you invite.">
+      <template #object>
+        <div class="ring">
+          <p>Everyone else will get no answer</p>
+          <div class="ring">
+            <p>The customers and partners you invite will use it</p>
+            <div class="ring heart">
+              <p>Your team will look after it</p>
+            </div>
+          </div>
+        </div>
+      </template>
+    </SitePart>
+
+    <SitePart name="Today, and later" title="Start on your server. Move later if you want." text="The same project is meant to run in both places, so what you build now will still be good then.">
+      <a class="o-btn" :href="withBase('/docs')">Read the documentation</a>
+      <template #object>
+        <ol class="places">
+          <li>
+            <span class="o-open">Today</span>
+            <strong>Your server</strong>
+            <p class="o-text">You look after it.</p>
+          </li>
+          <li>
+            <span class="o-note">Later</span>
+            <strong>Orbel Cloud</strong>
+            <p class="o-text">We will look after it.</p>
+          </li>
+        </ol>
+      </template>
+    </SitePart>
+
+    <OpenQuestions title="Before Orbel Cloud opens." :questions="questions" />
+    <NextStep title="What do you host today?" text="Tell us what runs, and what takes your time. It will help us decide what Orbel Cloud does first." action="Tell us" :link="contact" :note="contactNote">
+      <a class="o-btn line" :href="withBase('/docs')">Start building</a>
+    </NextStep>
   </div>
 </template>
 
 <style scoped>
-.crossing,
-.versions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px var(--o-gutter);
-  margin-top: 40px;
+.todo {
+  margin-top: 12px;
 }
 
-h3 {
-  color: var(--vp-c-text-2);
-  font-size: var(--t-2);
-  font-weight: 400;
-  letter-spacing: 0;
-  line-height: 1.5;
-}
-
-ul {
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-li {
-  padding: 16px 0;
-  border-top: 1px solid var(--vp-c-divider);
-  font-size: var(--t-4);
+.todo li {
+  padding: 10px 0;
+  font-size: var(--t-5);
   font-weight: 500;
-  letter-spacing: -0.028em;
-  line-height: 1.3;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
 }
 
-/* Two versions of the same project, each one at its address. */
-.versions p {
-  display: grid;
-  gap: 4px;
-  padding: 28px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: var(--o-radius);
-}
-
-.versions p + p {
-  border-color: var(--vp-c-text-1);
-}
-
-.versions span {
+.todo s {
   color: var(--vp-c-text-2);
-  font-size: var(--t-1);
-  letter-spacing: 0;
-  line-height: 1.5;
+  text-decoration-thickness: 2px;
 }
 
-.versions strong {
-  font-size: var(--t-4);
+/* From one address to the other, once you say yes. */
+.route strong {
+  display: block;
+  font-size: clamp(1.5rem, 3vw, 2.75rem);
   font-weight: 500;
-  letter-spacing: -0.028em;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
 }
 
-mark {
+.route mark {
   background: none;
   color: var(--o-earth);
 }
 
-@media (max-width: 760px) {
-  .crossing,
-  .versions {
-    grid-template-columns: minmax(0, 1fr);
-    margin-top: 28px;
-  }
+.route .o-text {
+  margin-top: 4px;
+}
 
-  .versions {
-    gap: 16px;
-  }
+.route .yes {
+  display: flex;
+  align-items: center;
+  min-height: 120px;
+  margin: 20px 0 20px 8px;
+  padding-left: 24px;
+  border-left: 2px solid var(--vp-c-text-1);
+  font-size: var(--t-3);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.4;
+}
 
-  li {
-    font-size: var(--t-3);
-    letter-spacing: -0.012em;
-    line-height: 1.4;
+.week p + p {
+  margin-top: 20px;
+  font-size: var(--t-5);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+/* Your team in the middle, then the people you invite, then everyone else. */
+.ring {
+  padding: 20px 24px 24px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 28px;
+}
+
+.ring .ring {
+  margin-top: 20px;
+  border-color: var(--vp-c-text-1);
+  border-radius: 20px;
+}
+
+.ring .heart {
+  padding-bottom: 72px;
+  border-radius: 12px;
+  background: var(--vp-c-text-1);
+  color: var(--vp-c-bg);
+}
+
+.ring p {
+  font-size: var(--t-3);
+  letter-spacing: -0.012em;
+  line-height: 1.4;
+}
+
+.ring:not(.ring .ring) > p {
+  color: var(--vp-c-text-2);
+}
+
+.heart p {
+  font-size: var(--t-5);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+/* One line between the two places: full where you are, empty where you will be able to go. */
+.places {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.places li {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 32px 24px 0 0;
+  border-top: 2px solid var(--vp-c-text-1);
+}
+
+.places li:last-child {
+  border-top-style: dashed;
+  border-top-color: var(--o-band);
+}
+
+.places li::before {
+  position: absolute;
+  top: -9px;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--vp-c-text-1);
+  border-radius: 50%;
+  background: var(--vp-c-text-1);
+  content: '';
+}
+
+.places li:last-child::before {
+  background: var(--vp-c-bg);
+}
+
+.places strong {
+  font-size: var(--t-5);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+@media (max-width: 860px) {
+  .places li {
+    padding-top: 24px;
   }
 }
 </style>

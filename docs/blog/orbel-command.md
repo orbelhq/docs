@@ -4,6 +4,7 @@ editLink: false
 sidebar: false
 aside: false
 title: 'The orbel command: one tool for every Orbel project'
+subject: Command
 description: Install one small binary, create projects in PHP or Go, and run the commands of each project from any of its folders.
 date: 2026-12-21T18:00:00Z
 category: Product

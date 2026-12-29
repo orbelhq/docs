@@ -50,6 +50,9 @@ The top of a page of the site has rules of its own:
 
 The rest of a page of the site keeps the same order for the reader:
 
+- **Each part opens with a line and its name.** Its words are on the left, with its button. On the right, one thing to look at,
+  that shows the same idea. `SitePart.vue` keeps this order, and `NextStep.vue` closes every page in black.
+- **An example says so**, with `.o-example`, until a real one takes its place.
 - **The offer comes first.** The first section says what the page offers. An example, a detail or a drawing comes after it.
 - **One size for the title of every section**, whatever the section holds.
 - **A second column starts at one of two places**: a third of the page, or its middle.
@@ -70,6 +73,7 @@ editLink: false
 sidebar: false
 aside: false
 title: 'The title of the post'
+subject: Go
 description: One sentence for the blog list, the RSS feed and the preview of a shared link.
 date: 2027-01-15T10:00:00Z
 category: Release
@@ -85,6 +89,7 @@ The first paragraph says what is new, and for whom.
 | Key | What it does |
 | --- | --- |
 | `title`, `description` | What the blog list, the RSS feed and the preview of a shared link show |
+| `subject` | One or two words, in large letters on the blog list: a language, or a tool. Without it, the list shows the category |
 | `date` | The date of publication, in UTC. The newest post comes first |
 | `category` | `Release`, `Product` or `Guide`: the filters of the blog |
 | `author` | The name under the title. Without it, the site shows `The Orbel team` |

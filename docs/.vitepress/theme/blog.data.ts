@@ -2,6 +2,7 @@ import { createContentLoader } from 'vitepress'
 
 export interface Post {
   title: string
+  subject: string
   url: string
   date: string
   category: string
@@ -19,6 +20,7 @@ export default createContentLoader('blog/*.md', {
       .filter((page) => page.frontmatter.date && !page.frontmatter.draft)
       .map((page) => ({
         title: page.frontmatter.title,
+        subject: page.frontmatter.subject ?? page.frontmatter.category,
         url: page.url,
         date: new Date(page.frontmatter.date).toISOString(),
         category: page.frontmatter.category,

@@ -800,6 +800,106 @@ h4 {
   }
 }
 
+/* A part of a page of the site: a line with its name, the words on the left, one thing to look at on the right. */
+.o-part {
+  overflow-wrap: anywhere; /* a very large text stays in a small screen */
+  padding-block: calc(var(--o-space) * 0.8);
+  scroll-margin-top: 58px;
+}
+
+.o-mark {
+  margin-bottom: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--vp-c-text-1);
+  color: var(--vp-c-text-2);
+  font-size: var(--t-1);
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.o-halves {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px var(--o-gutter);
+  align-items: start;
+}
+
+.o-halves ul,
+.o-halves ol,
+.o-halves dl,
+.o-halves dd {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.o-tell .o-say {
+  max-width: 20ch;
+}
+
+.o-tell .o-text {
+  max-width: 46ch;
+  margin-top: 16px;
+}
+
+.o-tell .o-btn {
+  margin-top: 28px;
+}
+
+.o-tell .o-note {
+  max-width: 46ch;
+  margin-top: 12px;
+}
+
+.o-tell .o-open {
+  margin-top: 16px;
+}
+
+/* A short line in large letters, and the smaller one of a name. */
+.o-line {
+  font-size: var(--t-4);
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 1.3;
+}
+
+.o-page .o-name {
+  font-size: var(--t-3);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.4;
+}
+
+/* What is not real, and what is open: the two small touches of colour. */
+.o-example,
+.o-open {
+  color: var(--o-earth);
+  font-size: var(--t-1);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.o-open {
+  color: var(--o-leaf);
+}
+
+/* On black, the same colours, lighter. */
+.o-night .o-example {
+  color: #e59a78;
+}
+
+@media (max-width: 860px) {
+  .o-mark {
+    margin-bottom: 32px;
+    padding-top: 16px;
+  }
+
+  .o-halves {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* The title of an index page, with the end of the page as wide as its start. */
 .o-top {
   padding: clamp(56px, 6.7vw, 96px) 0 48px;
@@ -848,8 +948,9 @@ h4 {
   align-items: center;
   justify-content: center;
   flex: none;
+  max-width: 100%;
   min-height: 44px;
-  padding: 0 20px;
+  padding: 4px 20px;
   border: 1px solid var(--vp-c-text-1);
   border-radius: 999px;
   background: var(--vp-c-text-1);
@@ -858,6 +959,7 @@ h4 {
   font-weight: 500;
   letter-spacing: 0;
   line-height: 1.5;
+  text-align: center;
   transition: background-color 0.16s ease-out, border-color 0.16s ease-out, color 0.16s ease-out, transform 0.16s ease-out;
 }
 

@@ -4,6 +4,7 @@ editLink: false
 sidebar: false
 aside: false
 title: 'Orbel for PHP: describe the endpoint, write the logic'
+subject: PHP
 description: A tour of the PHP framework for JSON APIs, from the first resource to a condition of your business, a test, a new version and a tool for AI agents.
 date: 2026-12-21T19:00:00Z
 category: Product
