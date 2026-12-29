@@ -7,7 +7,7 @@ import type { DefaultTheme, SiteConfig } from 'vitepress'
 import { publishedPosts, site } from './blog'
 import { guides, isPreviewPage, latest, previewNote, type GuideLanguage } from './theme/guides'
 
-const intro = '# Orbel\n\n> Orbel is an open source, API-first framework for JSON APIs in production, in PHP, Go, Rust, Node.js and Kotlin: code organised by business domain, one line per endpoint, versioned routes, validation, RFC 9457 errors, OpenAPI, MCP, strict checks with `orbel check`. It cannot be installed yet: the first official version is 4.0.\n'
+const intro = '# Orbel\n\n> Orbel is an open source, API-first framework for JSON APIs in production, in PHP, Go, Rust, Node.js and Kotlin: code organised by business domain, one line per route, validation, RFC 9457 errors, OpenAPI, strict checks with `orbel check`. It cannot be installed yet: the first official version is 4.0.\n'
 
 type Skill = { name: string; title: string; description: string; url: string; digest: string }
 type GuidePage = { path: string; title: string; summary: string; body: string }
@@ -105,7 +105,7 @@ function plain(html: string, address: string): string {
     .trim()
 }
 
-// The Markdown file of a page: `blog/station.md` is served at `/blog/station.md`, next to `/blog/station`.
+// The Markdown file of a page: `php/4.x/routes.md` is served at `/php/4.x/routes.md`, next to `/php/4.x/routes`.
 export function markdownUrl(page: string): string {
   return `${site}/${page}`
 }
@@ -169,7 +169,7 @@ async function blogSection(): Promise<string> {
   const links = (await publishedPosts()).map(({ url, frontmatter }) =>
     `- [${frontmatter.title}](${markdownUrl(`${url.slice(1)}.md`)}) (${new Date(frontmatter.date).toISOString().slice(0, 10)}): ${frontmatter.description}`)
 
-  return `## Blog\n\n${links.join('\n')}\n`
+  return `## Blog\n\n${links.join('\n') || 'There is no article yet.'}\n`
 }
 
 function readSkills(folder: string): Skill[] {

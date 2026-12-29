@@ -14,12 +14,12 @@ It has one method, `run`. The first thing it receives is the caller, who also gi
 ```kotlin
 // src/main/kotlin/orders/application/PlaceOrder.kt
 @Serializable
-class PlaceOrderInput(@Length(1, 100) val lines: List<WantedLine>)
+class PlaceOrderInput(val lines: List<WantedLine>)
 
 class PlaceOrder(private val orders: OrderRepository, private val products: ProductGateway) {
     fun run(caller: Caller, input: PlaceOrderInput): OrderView {
         val known = products.listProducts(input.lines.map { it.productId })
-        val order = Order.place(OrderId.new(), caller.id, input.lines, known, caller.now)
+        val order = Order.place(OrderId.new(), CustomerId(caller.id), input.lines, known, caller.now)
         orders.save(order)
 
         return OrderView(order)
@@ -52,7 +52,7 @@ The view is what the caller sees. A field that is not in the view is never shown
 @Serializable
 data class OrderView(
     val id: OrderId,
-    val customerId: UserId,
+    val customerId: CustomerId,
     val status: OrderStatus,
     val lines: List<OrderLine>,
     val total: Money,

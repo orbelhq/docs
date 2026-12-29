@@ -6,17 +6,17 @@ description: Run an action after something happened, or at a fixed time, in Node
 # Events and schedules
 
 Some work follows another: a receipt after an order. Some work waits for its hour: an archive every night. Both are
-ordinary [actions](./actions.md), started by one line.
+ordinary [actions](./actions.md), started by one line. Before the first one, `orbel add jobs` writes the table that they need.
 
 ## After an event
 
 An event is a fact in the past, such as `OrderPlaced`. A listener names the action that follows:
 
 ```ts
-// src/receipts/api/receipt-listeners.ts
+// src/receipts/entry-points/receipt-listeners.ts
 export function receiptListeners(listen: Listeners, receipts: ReceiptRepository, gateway: ReceiptGateway): void {
   listen.to("OrderPlaced", new WriteReceipt(receipts));
-  listen.to("ReceiptWritten", new SendReceipt(gateway)).outsideTransaction();
+  listen.to("ReceiptWritten", new SendReceipt(receipts, gateway)).outsideTransaction();
 }
 ```
 
@@ -30,7 +30,7 @@ answer of someone else.
 A schedule names the hour, the action, and the list it goes through:
 
 ```ts
-// src/receipts/api/receipt-schedules.ts
+// src/receipts/entry-points/receipt-schedules.ts
 export function receiptSchedules(schedule: Schedules, receipts: ReceiptRepository, queries: ReceiptQueries): void {
   schedule.daily("03:00", new ArchiveReceipt(receipts)).each(receiptQueries, queries, "listOldReceipts");
 }

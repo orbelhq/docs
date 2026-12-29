@@ -5,8 +5,8 @@ description: What Orbel for Rust is, what you write, and what it does for you.
 
 # Introduction
 
-Orbel helps you build JSON APIs for production in Rust. You write the rules of your business. Orbel does the rest: the
-requests, the checks, the database, the background work and the documentation.
+Orbel helps you build JSON APIs for production in Rust. You write what your business allows and refuses. Orbel does the
+rest: the requests, the checks, the database, the background work and the documentation.
 
 ## What you write
 

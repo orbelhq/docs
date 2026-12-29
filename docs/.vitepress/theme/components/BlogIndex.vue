@@ -13,17 +13,12 @@ import SiteHero from './SiteHero.vue'
       <template #lead><a class="o-link" :href="withBase('/blog/feed.xml')" target="_blank">Follow by RSS</a></template>
     </SiteHero>
     <section class="o-page o-rows">
-      <PostList :posts="posts" />
-      <p class="o-note">These articles describe earlier versions of Orbel. For the next one, read <a class="o-link" :href="withBase('/docs')">the documentation</a>.</p>
+      <PostList v-if="posts.length" :posts="posts" />
+      <p v-else class="o-text">There is no article yet. To see how you will work with Orbel, read <a class="o-link" :href="withBase('/docs')">the documentation</a>.</p>
     </section>
-    <NextStep title="Read the next one when it comes out." text="Add the blog to your RSS reader. We do not ask for your email address." note="A subject to suggest opens a public page on GitHub." action="Follow by RSS" link="/blog/feed.xml">
+    <NextStep title="Read the first one when it comes out." text="Add the blog to your RSS reader. We do not ask for your email address." note="A subject to suggest opens a public page on GitHub." action="Follow by RSS" link="/blog/feed.xml">
       <a class="o-btn line" :href="contact">Suggest a subject</a>
     </NextStep>
   </div>
 </template>
 
-<style scoped>
-.o-note {
-  margin-top: clamp(48px, 6vw, 88px);
-}
-</style>

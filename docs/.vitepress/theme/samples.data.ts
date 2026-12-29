@@ -9,12 +9,12 @@ export interface Sample {
 }
 
 // The code that the page of a language shows, by name: the page of the guide it comes from, and its place on that page.
-// The guide stays the only place where the code is written.
+// The guide stays the only place where the code is written. A negative place counts from the end of the page.
 const sources = {
   routes: ['routes', 0],
   action: ['actions', 0],
   refusal: ['write-a-rule', 0],
-  tests: ['write-a-rule', 1],
+  tests: ['write-a-rule', -2],
   start: ['command-line', 0],
 } satisfies Record<string, [page: string, place: number]>
 
@@ -44,9 +44,9 @@ export default {
 
     const sample = (language: GuideLanguage, [page, place]: [string, number]): Sample => {
       const path = join(srcDir, language, latest(language), `${page}.md`)
-      const block = [...readFileSync(path, 'utf8').matchAll(/^```(\w+)\n([\s\S]*?)^```$/gm)][place]
+      const block = [...readFileSync(path, 'utf8').matchAll(/^```(\w+)\n([\s\S]*?)^```$/gm)].at(place)
 
-      if (!block) throw new Error(`${path} has no block of code number ${place + 1}.`)
+      if (!block) throw new Error(`${path} has no block of code at the place ${place}.`)
 
       const [, syntax, code] = block
       const file = code.match(/^\/\/ (\S+?),?(?: .*)?\n/)

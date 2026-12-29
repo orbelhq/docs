@@ -188,7 +188,7 @@ function format(date: string): string {
       </div>
     </section>
 
-    <section id="blog" class="o-page o-part">
+    <section v-if="latest" id="blog" class="o-page o-part">
       <div class="head">
         <h2 class="o-say">From the Orbel blog.</h2>
         <MoreLink link="/blog/" name="Read the blog" />

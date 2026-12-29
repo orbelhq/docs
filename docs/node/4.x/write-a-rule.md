@@ -17,8 +17,19 @@ The order refuses by itself, so no route and no action can go around the rule:
 ```ts
 // src/orders/domain/order.ts
 cancel(): void {
-  if (this.#status === "shipped") throw OrderError.alreadyShipped();
+  if (this.#status === "shipped") throw new OrderAlreadyShipped();
   this.#status = "cancelled";
+}
+```
+
+The refusal is a small class. Its name gives the code that the caller receives:
+
+```ts
+// src/orders/domain/order-error.ts
+export class OrderAlreadyShipped extends Conflict {
+  constructor() {
+    super("The order is already shipped.");
+  }
 }
 ```
 
@@ -41,7 +52,7 @@ test("order_already_shipped accepts", () => {
 test("order_already_shipped rejects", () => {
   const order = place(line());
   order.ship();
-  assert.throws(() => order.cancel(), { code: "order_already_shipped" });
+  assert.throws(() => order.cancel(), OrderAlreadyShipped);
 });
 ```
 
