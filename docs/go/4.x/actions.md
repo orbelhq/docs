@@ -25,7 +25,11 @@ type PlaceOrder struct {
 }
 
 // Run places an order for the caller.
-func (a PlaceOrder) Run(ctx context.Context, caller kernel.Caller, input PlaceOrderInput) (OrderView, error) {
+func (a PlaceOrder) Run(
+	ctx context.Context,
+	caller kernel.Caller,
+	input PlaceOrderInput,
+) (OrderView, error) {
 	products, err := a.Products.ListProducts(ctx, input.Lines)
 	if err != nil {
 		return OrderView{}, err

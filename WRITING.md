@@ -26,8 +26,8 @@ The site and the guides use six sizes of one font, Schibsted Grotesk. They live 
 | What it is | Size | Line height | Letter spacing | Weight |
 | --- | --- | --- | --- | --- |
 | Title of a page, `h1` | `--t-6`, 32 to 40 px | 1.1 | -0.03em | 500 |
-| Sentence that carries a section, `.o-say` | `--t-5`, 28 to 32 px | 1.2 | -0.03em | 500 |
-| Title of a section, `h2` | `--t-4`, 24 px | 1.3 | -0.028em | 500 |
+| Title of a section of the site, `.o-say` | `--t-5`, 28 to 32 px | 1.2 | -0.03em | 500 |
+| Title of a section of a guide, `h2` | `--t-4`, 24 px | 1.3 | -0.028em | 500 |
 | Title of a part, `h3` | `--t-3`, 18 px | 1.4 | -0.012em | 500 |
 | Description under the title of a page | `--t-3`, 18 px | 1.5 | 0 | 400 |
 | Text | `--t-2`, 16 px | 1.5, and 1.75 in a guide | 0 | 400 |
@@ -48,6 +48,25 @@ The top of a page of the site has rules of its own:
 - **It follows the visitor.** Sizes are in rem and the widths where the layout changes in em, so the page still reads with
   a text twice as large, and on a screen of 320 px.
 
+The rest of a page of the site keeps the same order for the reader:
+
+- **White space separates two parts**, not a line. There is always more space between two parts than inside one, and a title
+  stays closer to its own text than to the part before it. One black band per page marks a change of subject.
+- **A line has a reason.** It stays between the rows of a table, between links that take the whole width, or in a drawing. It never
+  separates the items of a simple list. Try more space first.
+- **Words on the left, with their button. On the right, one thing to look at**, that shows the same idea. `SitePart.vue` keeps this
+  order, and `NextStep.vue` closes every page in black.
+- **A name above a title** is for the home page only, where each part leads to a page of the menu.
+- **An example says so**, with `.o-example`, until a real one takes its place.
+- **The offer comes first.** The first section says what the page offers. An example, a detail or a drawing comes after it.
+- **One size for the title of every section**, whatever the section holds.
+- **A second column starts at one of two places**: a third of the page, or its middle.
+- **The icons of the callouts stay in the guides.** On the site, a colour is one word or one line.
+
+The use of space and lines follows the Nielsen Norman Group, on [proximity](https://www.nngroup.com/articles/gestalt-proximity/)
+and [common region](https://www.nngroup.com/articles/common-region/), and the page of
+[Material Design](https://m1.material.io/components/dividers.html) on dividers.
+
 The contrast, the text twice as large and the screen of 320 px come from the level AA of the
 [Web Content Accessibility Guidelines](https://www.w3.org/TR/WCAG22/). The other numbers are our choice.
 
@@ -63,6 +82,7 @@ editLink: false
 sidebar: false
 aside: false
 title: 'The title of the post'
+subject: Go
 description: One sentence for the blog list, the RSS feed and the preview of a shared link.
 date: 2027-01-15T10:00:00Z
 category: Release
@@ -78,6 +98,7 @@ The first paragraph says what is new, and for whom.
 | Key | What it does |
 | --- | --- |
 | `title`, `description` | What the blog list, the RSS feed and the preview of a shared link show |
+| `subject` | One or two words, in large letters on the blog list: a language, or a tool. Without it, the list shows the category |
 | `date` | The date of publication, in UTC. The newest post comes first |
 | `category` | `Release`, `Product` or `Guide`: the filters of the blog |
 | `author` | The name under the title. Without it, the site shows `The Orbel team` |

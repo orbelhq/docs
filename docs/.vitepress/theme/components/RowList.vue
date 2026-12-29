@@ -1,20 +1,18 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
 
-type Row = { name: string; text: string; state?: string; link?: string }
+type Row = { name: string; text: string; link?: string }
 
-// One line for each thing: its name, what it is, and where it stands. A row with a link is a link as a whole.
-// `heading` follows the titles around it: `h2` where no title stands above the list.
-withDefaults(defineProps<{ rows: Row[]; large?: boolean; heading?: 'h2' | 'h3' }>(), { heading: 'h3' })
+// One line for each thing: its name, and what it is. A row with a link is a link as a whole.
+defineProps<{ rows: Row[]; large?: boolean }>()
 </script>
 
 <template>
   <ul class="rows" :class="{ large }">
     <li v-for="row in rows" :key="row.name">
       <component :is="row.link ? 'a' : 'div'" :href="row.link ? withBase(row.link) : undefined" class="row">
-        <component :is="heading" class="name">{{ row.name }}</component>
+        <h3 class="name">{{ row.name }}</h3>
         <p>{{ row.text }}</p>
-        <span v-if="row.state">{{ row.state }}</span>
       </component>
     </li>
   </ul>
@@ -27,7 +25,7 @@ withDefaults(defineProps<{ rows: Row[]; large?: boolean; heading?: 'h2' | 'h3' }
 
 .row {
   display: grid;
-  grid-template-columns: calc(50% - var(--o-gutter) / 2) minmax(0, 1fr) auto;
+  grid-template-columns: calc(50% - var(--o-gutter) / 2) minmax(0, 1fr);
   gap: 4px var(--o-gutter);
   align-items: baseline;
   padding: 16px 0;
@@ -49,25 +47,22 @@ li:first-child .row {
   padding: 20px 0;
 }
 
+/* Beside its title, the list starts on the same line. */
+.o-beside li:first-child .row {
+  padding-top: 4px;
+}
+
 .large .name {
   font-size: var(--t-4);
   letter-spacing: -0.028em;
   line-height: 1.3;
 }
 
-p,
-span {
+p {
   color: var(--vp-c-text-2);
   font-size: var(--t-2);
   letter-spacing: 0;
   line-height: 1.5;
-}
-
-span {
-  font-size: var(--t-1);
-  letter-spacing: 0;
-  line-height: 1.5;
-  text-align: right;
 }
 
 a.row:hover .name {
@@ -79,10 +74,6 @@ a.row:hover .name {
 @media (max-width: 760px) {
   .row {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  span {
-    text-align: left;
   }
 }
 </style>

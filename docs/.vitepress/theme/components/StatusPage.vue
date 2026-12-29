@@ -2,18 +2,32 @@
 import { offers } from '../offers'
 import RowList from './RowList.vue'
 import SiteHero from './SiteHero.vue'
+
+const today = offers.filter(({ open }) => open)
+const next = offers.filter(({ open }) => !open)
 </script>
 
-<!-- When Cloud opens, its state takes the place of the last section. -->
+<!-- When Cloud opens, this page also shows whether it works. -->
 <template>
   <div>
-    <SiteHero :title="['Status']" lead="What you can use today, and what we are still building." />
-    <section class="o-page o-chapter">
-      <RowList :rows="offers" heading="h2" large />
+    <SiteHero :title="['Status']" lead="What is open today, and what we are still building." />
+    <section class="o-page o-chapter o-beside">
+      <h2 class="o-say">Open now.</h2>
+      <RowList :rows="today" large />
     </section>
     <section class="o-page o-chapter o-beside">
-      <h2>Services online</h2>
-      <p class="o-text">Orbel does not host anything for its users yet. When Orbel Cloud opens, this page will show whether it works, and what happened when it did not.</p>
+      <div>
+        <h2 class="o-say">In preparation.</h2>
+        <p class="o-text">The first official version of the framework, 4.0, is not out yet. The documentation shows how you will work with it.</p>
+      </div>
+      <RowList :rows="next" large />
     </section>
   </div>
 </template>
+
+<style scoped>
+.o-text {
+  max-width: 36ch;
+  margin-top: 16px;
+}
+</style>

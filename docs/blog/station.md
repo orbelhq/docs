@@ -4,7 +4,8 @@ editLink: false
 sidebar: false
 aside: false
 title: 'Station: run your Orbel projects from a desktop app'
-description: Orbel Station runs PHP projects on macOS, Linux and Windows with nothing else to install, on the PHP version each one asks for.
+subject: Station
+description: What the first version of Orbel Station did for PHP projects. The app is being rebuilt for every language.
 date: 2026-12-21T19:30:00Z
 category: Product
 ---

@@ -1,5 +1,5 @@
-/* Orbel theme: black and white. White page, black text, gray areas. Colour stays small: the icon of a callout or of an
-   answer, and the words of a block of code. */
+/* Orbel theme: black and white. White page, black text, gray areas. Colour stays small: the icon of a callout, a word
+   here and there, and the words of a block of code. */
 :root {
   --vp-nav-logo-height: 34px;
   --o-control: #7a7b80;
@@ -23,6 +23,7 @@
   --t-5: clamp(1.75rem, 2.4vw, 2rem);
   --o-earth: #a3451f; /* the two small colours of the site: the warm one of the logo, and the green of a yes */
   --o-leaf: #0f7a4a;
+  --o-display: clamp(min(3rem, 13vw), 7.4vw, 6.5rem); /* a word as large as a drawing, on the home page */
   --t-6: clamp(2rem, 1.7rem + 0.9vw, 2.5rem);
   --vp-font-family-base: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
   --vp-font-family-mono: 'Geist Mono', ui-monospace, monospace;
@@ -765,6 +766,27 @@ h4 {
   line-height: 1.5;
 }
 
+/* The title of a chapter, and the sentence that explains it, on the two halves of the page. */
+.o-title {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px var(--o-gutter);
+}
+
+.o-title .o-say {
+  max-width: 24ch;
+}
+
+.o-title .o-text {
+  max-width: 52ch;
+}
+
+@media (max-width: 860px) {
+  .o-title {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* A chapter with its title beside its content. */
 .o-beside {
   display: grid;
@@ -778,53 +800,96 @@ h4 {
   }
 }
 
-/* A light frame around a part of the page that changes with a choice. */
-.o-frame {
-  overflow: hidden;
-  align-self: start;
-  min-width: 0;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: var(--o-radius);
+/* A part of a page of the site: the words on the left, one thing to look at on the right. White space separates two parts:
+   there is always more of it between them than inside them. A name, when there is one, stays close to its title. */
+.o-part {
+  overflow-wrap: anywhere; /* a very large text stays in a small screen */
+  padding-block: var(--o-space);
+  scroll-margin-top: 58px;
 }
 
-/* What became of a request, as a small shape in colour before its words, which say it too. */
-.o-sign::before {
-  display: inline-block;
-  width: 18px;
-  height: 18px;
-  margin-right: 10px;
-  background: var(--sign) center / contain no-repeat;
-  vertical-align: -3px;
-  content: '';
+.o-mark {
+  margin-bottom: 12px;
+  color: var(--vp-c-text-2);
+  font-size: var(--t-1);
+  letter-spacing: 0;
+  line-height: 1.5;
 }
 
-.o-sign.yes {
-  --sign: url('./icons/alert-success.svg');
-}
-
-.o-sign.no {
-  --sign: url('./icons/alert-danger.svg');
-}
-
-/* A control drawn as something else: still there for the keyboard and for screen readers. */
-.o-choice {
-  position: absolute;
-  opacity: 0;
-}
-
-/* A section of the site, and the one that puts its title beside its content. */
-.o-block {
-  padding-top: var(--o-space);
-}
-
-.o-split {
+.o-halves {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 32px 80px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px var(--o-gutter);
+  align-items: start;
 }
 
-@media (max-width: 760px) {
-  .o-split {
+.o-halves ul,
+.o-halves ol,
+.o-halves dl,
+.o-halves dd {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.o-tell .o-say {
+  max-width: 20ch;
+}
+
+.o-tell .o-text {
+  max-width: 46ch;
+  margin-top: 16px;
+}
+
+.o-tell .o-btn {
+  margin-top: 28px;
+}
+
+.o-tell .o-note {
+  max-width: 46ch;
+  margin-top: 12px;
+}
+
+.o-tell .o-open {
+  margin-top: 16px;
+}
+
+/* A short line in large letters, and the smaller one of a name. */
+.o-line {
+  font-size: var(--t-4);
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 1.3;
+}
+
+.o-page .o-name {
+  font-size: var(--t-3);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.4;
+}
+
+/* What is not real, and what is open: the two small touches of colour. */
+.o-example,
+.o-open {
+  color: var(--o-earth);
+  font-size: var(--t-1);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.o-open {
+  color: var(--o-leaf);
+}
+
+/* On black, the same colours, lighter. */
+.o-night .o-example {
+  color: #e59a78;
+}
+
+@media (max-width: 860px) {
+  .o-halves {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -877,8 +942,9 @@ h4 {
   align-items: center;
   justify-content: center;
   flex: none;
+  max-width: 100%;
   min-height: 44px;
-  padding: 0 20px;
+  padding: 4px 20px;
   border: 1px solid var(--vp-c-text-1);
   border-radius: 999px;
   background: var(--vp-c-text-1);
@@ -887,6 +953,7 @@ h4 {
   font-weight: 500;
   letter-spacing: 0;
   line-height: 1.5;
+  text-align: center;
   transition: background-color 0.16s ease-out, border-color 0.16s ease-out, color 0.16s ease-out, transform 0.16s ease-out;
 }
 

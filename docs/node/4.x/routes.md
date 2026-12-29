@@ -14,7 +14,12 @@ Each domain has one file of routes:
 
 ```ts
 // src/orders/api/order-routes.ts
-export function orderRoutes(route: Router, orders: OrderRepository, products: ProductGateway, queries: OrderQueries): void {
+export function orderRoutes(
+  route: Router,
+  orders: OrderRepository,
+  products: ProductGateway,
+  queries: OrderQueries,
+): void {
   route.post("/v1/orders", new PlaceOrder(orders, products), 201);
   route.get("/v1/orders", orderQueries, queries, "listOrders");
   route.get("/v1/orders/{orderId}", orderQueries, queries, "getOrder");

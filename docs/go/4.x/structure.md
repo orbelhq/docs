@@ -61,7 +61,8 @@ func main() {
 // connect gives each domain what it needs.
 func connect(k *kernel.Kernel) {
 	orders := ordersql.Repository{DB: k.DB}
-	orderhttp.Routes(k.Router, orders, ordersql.ProductGateway{Reads: k.Reads}, ordersql.Queries{Reads: k.Reads})
+	products := ordersql.ProductGateway{Reads: k.Reads}
+	orderhttp.Routes(k.Router, orders, products, ordersql.Queries{Reads: k.Reads})
 
 	receipts := receiptsql.Repository{DB: k.DB}
 	gateway := receiptclient.ReceiptGateway{Client: k.Client, URL: k.Settings.Text("RECEIPT_SERVICE_URL")}

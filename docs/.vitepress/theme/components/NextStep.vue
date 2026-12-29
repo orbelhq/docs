@@ -1,34 +1,51 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
 
-// The end of a page: one sentence, and the one thing to do next. `text` says what happens after it.
-defineProps<{ title: string; action: string; link: string; text?: string; note?: string }>()
+// The end of a page, in black: one sentence, and the one thing to do next. A second button goes in the slot.
+defineProps<{ title: string; text: string; action: string; link: string; note?: string }>()
 </script>
 
 <template>
-  <section class="o-page o-chapter end">
-    <h2 class="o-say">{{ title }}</h2>
-    <p v-if="text" class="o-text">{{ text }}</p>
-    <a class="o-btn" :href="withBase(link)">{{ action }}</a>
-    <p v-if="note" class="o-note">{{ note }}</p>
+  <section class="o-night o-part">
+    <div class="o-page o-halves">
+      <div>
+        <h2>{{ title }}</h2>
+        <p class="o-text">{{ text }}</p>
+      </div>
+      <div class="do">
+        <div class="buttons"><a class="o-btn" :href="withBase(link)">{{ action }}</a><slot /></div>
+        <p v-if="note" class="o-note">{{ note }}</p>
+      </div>
+    </div>
   </section>
 </template>
 
 <style scoped>
-h2 {
-  max-width: 28ch;
+.o-halves h2 {
+  max-width: 22ch;
+  font-size: var(--t-6);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
 }
 
 .o-text {
-  max-width: 52ch;
+  max-width: 46ch;
   margin-top: 12px;
 }
 
-.o-btn {
-  margin-top: 24px;
+/* The buttons start on the line of the title. */
+.do {
+  padding-top: 4px;
 }
 
-.o-note {
-  margin-top: 12px;
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.do .o-note {
+  max-width: 40ch;
+  margin-top: 16px;
 }
 </style>
